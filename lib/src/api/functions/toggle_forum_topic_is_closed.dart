@@ -5,7 +5,7 @@ import '../tdapi.dart';
 
 /// Toggles whether a topic is closed in a forum supergroup chat; requires
 /// can_manage_topics administrator right in the supergroup unless the user is
-/// creator of the topic
+/// the creator of the topic
 /// Returns [Ok]
 @immutable
 final class ToggleForumTopicIsClosed extends TdFunction {

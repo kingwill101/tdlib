@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes type of clickable area on a story media to be added
+/// Describes type of clickable area on story media to be added
 @immutable
 sealed class InputStoryAreaType extends TdObject {
   const InputStoryAreaType();
@@ -14,7 +14,6 @@ sealed class InputStoryAreaType extends TdObject {
   String getConstructor() => constructor;
 
   /// Inherited by:
-  /// [InputStoryAreaTypeFoundVenue]
   /// [InputStoryAreaTypeLink]
   /// [InputStoryAreaTypeLocation]
   /// [InputStoryAreaTypeMessage]
@@ -28,9 +27,6 @@ sealed class InputStoryAreaType extends TdObject {
     }
 
     switch (json['@type']) {
-      case InputStoryAreaTypeFoundVenue.constructor:
-        return InputStoryAreaTypeFoundVenue.fromJson(json);
-
       case InputStoryAreaTypeLink.constructor:
         return InputStoryAreaTypeLink.fromJson(json);
 
@@ -64,50 +60,7 @@ sealed class InputStoryAreaType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// An area pointing to a venue found by the bot
-/// getOption("venue_search_bot_username")
-@immutable
-final class InputStoryAreaTypeFoundVenue extends InputStoryAreaType {
-  InputStoryAreaTypeFoundVenue({required this.queryId, required this.resultId});
-
-  /// [queryId] Identifier of the inline query, used to found the venue
-  final int queryId;
-
-  /// [resultId] Identifier of the inline query result
-  final String resultId;
-
-  static const String constructor = 'inputStoryAreaTypeFoundVenue';
-
-  @override
-  String getConstructor() => constructor;
-
-  @override
-  Map<String, dynamic> toJson() => <String, dynamic>{
-    'query_id': queryId.toString(),
-    'result_id': resultId,
-    '@type': constructor,
-  };
-
-  static InputStoryAreaTypeFoundVenue? fromJson(Map<String, dynamic>? json) {
-    if (json == null) {
-      return null;
-    }
-
-    return InputStoryAreaTypeFoundVenue(
-      queryId:
-          int.tryParse((json['query_id'] as dynamic)?.toString() ?? '') ?? 0,
-      resultId: (json['result_id'] as String?) ?? '',
-    );
-  }
-
-  @override
-  bool operator ==(Object other) => overriddenEquality(other);
-
-  @override
-  int get hashCode => overriddenHashCode;
-}
-
-/// An area pointing to a HTTP or tg:// link
+/// An area pointing to an HTTP or tg:// link
 @immutable
 final class InputStoryAreaTypeLink extends InputStoryAreaType {
   InputStoryAreaTypeLink({required this.url});
@@ -282,10 +235,10 @@ final class InputStoryAreaTypeSuggestedReaction extends InputStoryAreaType {
   /// [reactionType] Type of the reaction
   final ReactionType? reactionType;
 
-  /// [isDark] True, if reaction has a dark background
+  /// [isDark] True, if the reaction has a dark background
   final bool isDark;
 
-  /// [isFlipped] True, if reaction corner is flipped
+  /// [isFlipped] True, if the reaction corner is flipped
   final bool isFlipped;
 
   static const String constructor = 'inputStoryAreaTypeSuggestedReaction';
@@ -367,7 +320,7 @@ final class InputStoryAreaTypeWeather extends InputStoryAreaType {
     required this.backgroundColor,
   });
 
-  /// [temperature] Temperature, in degree Celsius
+  /// [temperature] Temperature, in degrees Celsius
   final double temperature;
 
   /// [emoji] Emoji representing the weather

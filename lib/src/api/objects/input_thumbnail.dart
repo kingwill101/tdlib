@@ -9,14 +9,14 @@ import '../tdapi.dart';
 final class InputThumbnail extends TdObject {
   InputThumbnail({this.thumbnail, required this.width, required this.height});
 
-  /// [thumbnail] Thumbnail file to send. Sending thumbnails by file_id is
-  /// currently not supported
+  /// [thumbnail] Thumbnail file to send. Sending thumbnails by inputFileId or
+  /// inputFileRemote is currently not supported
   final InputFile? thumbnail;
 
-  /// [width] Thumbnail width, usually shouldn't exceed 320. Use 0 if unknown
+  /// [width] Thumbnail width; usually shouldn't exceed 320. Use 0 if unknown
   final int width;
 
-  /// [height] Thumbnail height, usually shouldn't exceed 320. Use 0 if unknown
+  /// [height] Thumbnail height; usually shouldn't exceed 320. Use 0 if unknown
   final int height;
 
   static const String constructor = 'inputThumbnail';

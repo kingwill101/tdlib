@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes an option for buying Telegram Premium to a user
+/// Describes an option for buying Telegram Premium for a user
 @immutable
 final class PremiumPaymentOption extends TdObject {
   PremiumPaymentOption({
@@ -35,9 +35,9 @@ final class PremiumPaymentOption extends TdObject {
   /// option
   final String storeProductId;
 
-  /// [paymentLink] An internal link to be opened for buying Telegram Premium to
-  /// the user if store payment isn't possible; may be null if direct payment
-  /// isn't available
+  /// [paymentLink] An internal link to be opened for buying Telegram Premium
+  /// for the user if store payment isn't possible; may be null if direct
+  /// payment isn't available
   final InternalLinkType? paymentLink;
 
   static const String constructor = 'premiumPaymentOption';

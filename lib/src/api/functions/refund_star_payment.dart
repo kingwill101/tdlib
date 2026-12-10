@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Refunds a previously done payment in Telegram Stars; for bots only
+/// Refunds a previously made payment in Telegram Stars; for bots only
 /// Returns [Ok]
 @immutable
 final class RefundStarPayment extends TdFunction {
@@ -12,7 +12,7 @@ final class RefundStarPayment extends TdFunction {
     required this.telegramPaymentChargeId,
   });
 
-  /// [userId] Identifier of the user who did the payment
+  /// [userId] Identifier of the user who made the payment
   final int userId;
 
   /// [telegramPaymentChargeId] Telegram payment identifier

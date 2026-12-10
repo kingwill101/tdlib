@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about features, available to Business users
+/// Returns information about features available to Business users
 /// Returns [BusinessFeatures]
 @immutable
 final class GetBusinessFeatures extends TdFunction {

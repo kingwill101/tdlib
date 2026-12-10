@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Checks whether the specified bot can send messages to the user. Returns a
-/// 404 error if can't and the access can be granted by call to
+/// 404 error if it can't and the access can be granted by a call to
 /// allowBotToSendMessages
 /// Returns [Ok]
 @immutable

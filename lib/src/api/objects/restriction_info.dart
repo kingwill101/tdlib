@@ -14,11 +14,11 @@ final class RestrictionInfo extends TdObject {
 
   /// [restrictionReason] A human-readable description of the reason why access
   /// to the content must be restricted. If empty, then the content can be
-  /// accessed, but may be covered by hidden with 18+ spoiler anyway
+  /// accessed, but may be hidden with an 18+ spoiler anyway
   final String restrictionReason;
 
-  /// [hasSensitiveContent] True, if media content of the messages must be
-  /// hidden with 18+ spoiler. Use value of the option
+  /// [hasSensitiveContent] True, if the media content of the messages must be
+  /// hidden with an 18+ spoiler. Use the value of the option
   /// "can_ignore_sensitive_content_restrictions" to check whether the current
   /// user can ignore the restriction. If age verification parameters were
   /// received in updateAgeVerificationParameters, then the user must complete

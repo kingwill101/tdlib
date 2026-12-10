@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A detailed statistics about Telegram Stars earned by a user or a chat
+/// Detailed statistics about Telegram Stars earned by a user or a chat
 @immutable
 final class StarRevenueStatistics extends TdObject {
   StarRevenueStatistics({
@@ -12,13 +12,14 @@ final class StarRevenueStatistics extends TdObject {
     required this.usdRate,
   });
 
-  /// [revenueByDayGraph] A graph containing amount of revenue in a given day
+  /// [revenueByDayGraph] A graph containing the amount of revenue on a given
+  /// day
   final StatisticalGraph? revenueByDayGraph;
 
   /// [status] Telegram Star revenue status
   final StarRevenueStatus? status;
 
-  /// [usdRate] Current conversion rate of a Telegram Star to USD
+  /// [usdRate] Current exchange rate of a Telegram Star to USD
   final double usdRate;
 
   static const String constructor = 'starRevenueStatistics';

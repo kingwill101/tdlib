@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Edits a business chat link of the current account. Requires Telegram
+/// Edits a business chat link of the current account. Requires a Telegram
 /// Business subscription. Returns the edited link
 /// Returns [BusinessChatLink]
 @immutable

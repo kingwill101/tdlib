@@ -40,7 +40,7 @@ sealed class PublicChatType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The chat is public, because it has an active username
+/// The chat is public because it has an active username
 @immutable
 final class PublicChatTypeHasUsername extends PublicChatType {
   const PublicChatTypeHasUsername();
@@ -68,7 +68,7 @@ final class PublicChatTypeHasUsername extends PublicChatType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The chat is public, because it is a location-based supergroup
+/// The chat is public because it is a location-based supergroup
 @immutable
 final class PublicChatTypeIsLocationBased extends PublicChatType {
   const PublicChatTypeIsLocationBased();

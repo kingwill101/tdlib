@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns application config, provided by the server. Can be called before
-/// authorization
+/// Returns the application config provided by the server. Can be called
+/// before authorization
 /// Returns [JsonValue]
 @immutable
 final class GetApplicationConfig extends TdFunction {

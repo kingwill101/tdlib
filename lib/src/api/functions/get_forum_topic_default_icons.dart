@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the list of custom emoji, which can be used as forum topic icon by
+/// Returns the list of custom emoji that can be used as forum topic icon by
 /// all users
 /// Returns [Stickers]
 @immutable

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about status of a user in a giveaway
+/// Contains information about the status of a user in a giveaway
 @immutable
 sealed class GiveawayParticipantStatus extends TdObject {
   const GiveawayParticipantStatus();
@@ -52,7 +52,7 @@ sealed class GiveawayParticipantStatus extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user can't participate in the giveaway, because they are an
+/// The user can't participate in the giveaway because they are an
 /// administrator in one of the chats that created the giveaway
 @immutable
 final class GiveawayParticipantStatusAdministrator
@@ -92,8 +92,8 @@ final class GiveawayParticipantStatusAdministrator
   int get hashCode => overriddenHashCode;
 }
 
-/// The user can't participate in the giveaway, because they have already been
-/// member of the chat
+/// The user can't participate in the giveaway because they have already been
+/// a member of the chat
 @immutable
 final class GiveawayParticipantStatusAlreadyWasMember
     extends GiveawayParticipantStatus {
@@ -133,7 +133,7 @@ final class GiveawayParticipantStatusAlreadyWasMember
   int get hashCode => overriddenHashCode;
 }
 
-/// The user can't participate in the giveaway, because their phone number is
+/// The user can't participate in the giveaway because their phone number is
 /// from a disallowed country
 @immutable
 final class GiveawayParticipantStatusDisallowedCountry

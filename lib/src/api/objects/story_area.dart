@@ -3,13 +3,13 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a clickable rectangle area on a story media
+/// Describes a clickable rectangular area on story media
 @immutable
 final class StoryArea extends TdObject {
   StoryArea({this.position, this.type});
 
   /// [position] Position of the area
-  final StoryAreaPosition? position;
+  final AreaPosition? position;
 
   /// [type] Type of the area
   final StoryAreaType? type;
@@ -32,7 +32,7 @@ final class StoryArea extends TdObject {
     }
 
     return StoryArea(
-      position: StoryAreaPosition.fromJson(tdMapFromJson(json['position'])),
+      position: AreaPosition.fromJson(tdMapFromJson(json['position'])),
       type: StoryAreaType.fromJson(tdMapFromJson(json['type'])),
     );
   }

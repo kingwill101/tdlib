@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Creates a bot which will be managed by another bot. Returns the created
+/// Creates a bot that will be managed by another bot. Returns the created
 /// bot. May return an error with a message "BOT_CREATE_LIMIT_EXCEEDED" if the
 /// user already owns the maximum allowed number of bots as per
 /// getOption("owned_bot_count_max"). An internal link
@@ -25,8 +25,13 @@ final class CreateBot extends TdFunction {
   /// [name] Name of the bot; 1-64 characters
   final String name;
 
-  /// [username] Username of the bot. The username must end with "bot". Use
-  /// checkBotUsername to find whether the name is suitable
+  /// [username] Username of the bot. The username must end with "bot" or a
+  /// string from updateAllowedBotUsernamePremiumSuffixes, case-insensitive. Use
+  /// checkBotUsername to find whether the name is suitable. If the username
+  /// doesn't end with "bot", then the current user must have a Telegram Premium
+  /// subscription, the chosen username will be assigned as secondary and an
+  /// additional regular username ending with "bot" will be automatically
+  /// assigned to the created bot
   final String username;
 
   /// [viaLink] Pass true if the bot is created from an

@@ -15,8 +15,8 @@ final class FoundWebApp extends TdObject {
   /// [webApp] The Web App
   final WebApp? webApp;
 
-  /// [requestWriteAccess] True, if the user must be asked for the permission to
-  /// the bot to send them messages
+  /// [requestWriteAccess] True, if the user must be asked for the permission
+  /// for the bot to send them messages
   final bool requestWriteAccess;
 
   /// [skipConfirmation] True, if there is no need to show an ordinary open URL

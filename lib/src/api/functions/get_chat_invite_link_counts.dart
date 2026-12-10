@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the list of chat administrators with number of their invite links.
-/// Requires owner privileges in the chat
+/// Returns the list of chat administrators with the number of their invite
+/// links. Requires owner privileges in the chat
 /// Returns [ChatInviteLinkCounts]
 @immutable
 final class GetChatInviteLinkCounts extends TdFunction {

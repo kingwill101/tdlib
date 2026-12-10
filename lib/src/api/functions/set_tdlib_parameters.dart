@@ -25,7 +25,7 @@ final class SetTdlibParameters extends TdFunction {
     required this.applicationVersion,
   });
 
-  /// [useTestDc] Pass true to use Telegram test environment instead of the
+  /// [useTestDc] Pass true to use the Telegram test environment instead of the
   /// production environment
   final bool useTestDc;
 
@@ -46,7 +46,7 @@ final class SetTdlibParameters extends TdFunction {
   final bool useFileDatabase;
 
   /// [useChatInfoDatabase] Pass true to keep cache of users, basic groups,
-  /// supergroups, channels and secret chats between restarts. Implies
+  /// supergroups, channels, and secret chats between restarts. Implies
   /// use_file_database
   final bool useChatInfoDatabase;
 

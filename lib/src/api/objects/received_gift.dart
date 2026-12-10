@@ -16,6 +16,7 @@ final class ReceivedGift extends TdObject {
     required this.isPinned,
     required this.canBeUpgraded,
     required this.canBeTransferred,
+    required this.canBeDeleted,
     required this.wasRefunded,
     required this.date,
     this.gift,
@@ -27,7 +28,7 @@ final class ReceivedGift extends TdObject {
     required this.dropOriginalDetailsStarCount,
     required this.nextTransferDate,
     required this.nextResaleDate,
-    required this.exportDate,
+    required this.mintDate,
     required this.prepaidUpgradeHash,
     required this.craftDate,
   });
@@ -48,7 +49,7 @@ final class ReceivedGift extends TdObject {
   final int uniqueGiftNumber;
 
   /// [isPrivate] True, if the sender and gift text are shown only to the gift
-  /// receiver; otherwise, everyone are able to see them
+  /// receiver; otherwise, everyone is able to see them
   final bool isPrivate;
 
   /// [isSaved] True, if the gift is displayed on the chat's profile page; only
@@ -67,6 +68,10 @@ final class ReceivedGift extends TdObject {
   /// transferred to another owner; only for the receiver of the gift
   final bool canBeTransferred;
 
+  /// [canBeDeleted] True, if the gift is a regular gift that can be deleted
+  /// using deleteGift; only for the receiver of the gift
+  final bool canBeDeleted;
+
   /// [wasRefunded] True, if the gift was refunded and isn't available anymore
   final bool wasRefunded;
 
@@ -81,8 +86,8 @@ final class ReceivedGift extends TdObject {
   final List<int> collectionIds;
 
   /// [sellStarCount] Number of Telegram Stars that can be claimed by the
-  /// receiver instead of the regular gift; 0 if the gift can't be sold by the
-  /// current user
+  /// receiver instead of the regular gift within getOption("gift_sell_period")
+  /// seconds from its sending; 0 if the gift can't be sold by the receiver
   final int sellStarCount;
 
   /// [prepaidUpgradeStarCount] Number of Telegram Stars that were paid by the
@@ -90,7 +95,7 @@ final class ReceivedGift extends TdObject {
   final int prepaidUpgradeStarCount;
 
   /// [isUpgradeSeparate] True, if the upgrade was bought after the gift was
-  /// sent. In this case, prepaid upgrade cost must not be added to the gift
+  /// sent. In this case, the prepaid upgrade cost must not be added to the gift
   /// cost
   final bool isUpgradeSeparate;
 
@@ -99,8 +104,8 @@ final class ReceivedGift extends TdObject {
   final int transferStarCount;
 
   /// [dropOriginalDetailsStarCount] Number of Telegram Stars that must be paid
-  /// to drop original details of the upgraded gift; 0 if not available; only
-  /// for the receiver of the gift
+  /// to drop the original details of the upgraded gift; 0 if not available;
+  /// only for the receiver of the gift
   final int dropOriginalDetailsStarCount;
 
   /// [nextTransferDate] Point in time (Unix timestamp) when the gift can be
@@ -114,10 +119,10 @@ final class ReceivedGift extends TdObject {
   /// only for the receiver of the gift
   final int nextResaleDate;
 
-  /// [exportDate] Point in time (Unix timestamp) when the upgraded gift can be
-  /// transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT
-  /// export isn't possible; only for the receiver of the gift
-  final int exportDate;
+  /// [mintDate] Point in time (Unix timestamp) when the upgraded gift can be
+  /// minted as an NFT; can be in the past; 0 if the gift can't be minted; only
+  /// for the receiver of the gift
+  final int mintDate;
 
   /// [prepaidUpgradeHash] If non-empty, then the user can pay for an upgrade of
   /// the gift using buyGiftUpgrade
@@ -143,6 +148,7 @@ final class ReceivedGift extends TdObject {
     'is_pinned': isPinned,
     'can_be_upgraded': canBeUpgraded,
     'can_be_transferred': canBeTransferred,
+    'can_be_deleted': canBeDeleted,
     'was_refunded': wasRefunded,
     'date': date,
     'gift': gift?.toJson(),
@@ -154,7 +160,7 @@ final class ReceivedGift extends TdObject {
     'drop_original_details_star_count': dropOriginalDetailsStarCount,
     'next_transfer_date': nextTransferDate,
     'next_resale_date': nextResaleDate,
-    'export_date': exportDate,
+    'mint_date': mintDate,
     'prepaid_upgrade_hash': prepaidUpgradeHash,
     'craft_date': craftDate,
     '@type': constructor,
@@ -175,6 +181,7 @@ final class ReceivedGift extends TdObject {
       isPinned: (json['is_pinned'] as bool?) ?? false,
       canBeUpgraded: (json['can_be_upgraded'] as bool?) ?? false,
       canBeTransferred: (json['can_be_transferred'] as bool?) ?? false,
+      canBeDeleted: (json['can_be_deleted'] as bool?) ?? false,
       wasRefunded: (json['was_refunded'] as bool?) ?? false,
       date: (json['date'] as int?) ?? 0,
       gift: SentGift.fromJson(tdMapFromJson(json['gift'])),
@@ -192,7 +199,7 @@ final class ReceivedGift extends TdObject {
           (json['drop_original_details_star_count'] as int?) ?? 0,
       nextTransferDate: (json['next_transfer_date'] as int?) ?? 0,
       nextResaleDate: (json['next_resale_date'] as int?) ?? 0,
-      exportDate: (json['export_date'] as int?) ?? 0,
+      mintDate: (json['mint_date'] as int?) ?? 0,
       prepaidUpgradeHash: (json['prepaid_upgrade_hash'] as String?) ?? '',
       craftDate: (json['craft_date'] as int?) ?? 0,
     );

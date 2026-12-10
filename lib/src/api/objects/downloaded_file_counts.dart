@@ -3,7 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains number of being downloaded and recently downloaded files found
+/// Contains the number of files being downloaded and recently downloaded
+/// files found
 @immutable
 final class DownloadedFileCounts extends TdObject {
   DownloadedFileCounts({

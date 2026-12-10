@@ -51,7 +51,7 @@ final class ForumTopicInfo extends TdObject {
   final bool isClosed;
 
   /// [isHidden] True, if the topic is hidden above the topic list and closed;
-  /// for General topic only
+  /// for the General topic only
   final bool isHidden;
 
   /// [isNameImplicit] True, if the name of the topic wasn't added explicitly

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Disconnects website from the current user's Telegram account
+/// Disconnects a website from the current user's Telegram account
 /// Returns [Ok]
 @immutable
 final class DisconnectWebsite extends TdFunction {

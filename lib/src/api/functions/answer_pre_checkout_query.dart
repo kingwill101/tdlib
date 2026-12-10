@@ -15,7 +15,7 @@ final class AnswerPreCheckoutQuery extends TdFunction {
   /// [preCheckoutQueryId] Identifier of the pre-checkout query
   final int preCheckoutQueryId;
 
-  /// [errorMessage] An error message, empty on success
+  /// [errorMessage] An error message; empty on success
   final String errorMessage;
 
   static const String constructor = 'answerPreCheckoutQuery';

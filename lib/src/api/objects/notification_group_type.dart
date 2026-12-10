@@ -48,7 +48,7 @@ sealed class NotificationGroupType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// A group containing notifications of type notificationTypeNewCall
+/// A group containing notifications of the type notificationTypeNewCall
 @immutable
 final class NotificationGroupTypeCalls extends NotificationGroupType {
   const NotificationGroupTypeCalls();
@@ -76,9 +76,9 @@ final class NotificationGroupTypeCalls extends NotificationGroupType {
   int get hashCode => overriddenHashCode;
 }
 
-/// A group containing notifications of type notificationTypeNewMessage and
-/// notificationTypeNewPushMessage with unread mentions of the current user,
-/// replies to their messages, or a pinned message
+/// A group containing notifications of the types notificationTypeNewMessage
+/// and notificationTypeNewPushMessage with unread mentions of the current
+/// user, replies to their messages, or a pinned message
 @immutable
 final class NotificationGroupTypeMentions extends NotificationGroupType {
   const NotificationGroupTypeMentions();
@@ -106,8 +106,8 @@ final class NotificationGroupTypeMentions extends NotificationGroupType {
   int get hashCode => overriddenHashCode;
 }
 
-/// A group containing notifications of type notificationTypeNewMessage and
-/// notificationTypeNewPushMessage with ordinary unread messages
+/// A group containing notifications of the types notificationTypeNewMessage
+/// and notificationTypeNewPushMessage with ordinary unread messages
 @immutable
 final class NotificationGroupTypeMessages extends NotificationGroupType {
   const NotificationGroupTypeMessages();
@@ -135,7 +135,8 @@ final class NotificationGroupTypeMessages extends NotificationGroupType {
   int get hashCode => overriddenHashCode;
 }
 
-/// A group containing a notification of type notificationTypeNewSecretChat
+/// A group containing a notification of the type
+/// notificationTypeNewSecretChat
 @immutable
 final class NotificationGroupTypeSecretChat extends NotificationGroupType {
   const NotificationGroupTypeSecretChat();

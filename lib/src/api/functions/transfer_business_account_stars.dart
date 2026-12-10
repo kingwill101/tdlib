@@ -13,7 +13,7 @@ final class TransferBusinessAccountStars extends TdFunction {
     required this.starCount,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection
+  /// [businessConnectionId] Unique identifier of the business connection
   final String businessConnectionId;
 
   /// [starCount] Number of Telegram Stars to transfer

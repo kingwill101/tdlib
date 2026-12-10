@@ -19,7 +19,7 @@ final class GetPollOptionProperties extends TdFunction {
   /// [messageId] Identifier of the message
   final int messageId;
 
-  /// [pollOptionId] Unique identifier of the answer option, which properties
+  /// [pollOptionId] Unique identifier of the answer option whose properties
   /// will be returned
   final String pollOptionId;
 

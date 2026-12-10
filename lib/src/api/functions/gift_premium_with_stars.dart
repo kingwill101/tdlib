@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Allows to buy a Telegram Premium subscription for another user with
+/// Allows buying a Telegram Premium subscription for another user with
 /// payment in Telegram Stars; for bots only
 /// Returns [Ok]
 @immutable
@@ -15,10 +15,10 @@ final class GiftPremiumWithStars extends TdFunction {
     this.text,
   });
 
-  /// [userId] Identifier of the user which will receive Telegram Premium
+  /// [userId] Identifier of the user who will receive Telegram Premium
   final int userId;
 
-  /// [starCount] The number of Telegram Stars to pay for subscription
+  /// [starCount] The number of Telegram Stars to pay for a subscription
   final int starCount;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be

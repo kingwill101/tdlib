@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a price required to pay to upgrade a gift
+/// Describes a price that must be paid to upgrade a gift
 @immutable
 final class GiftUpgradePrice extends TdObject {
   GiftUpgradePrice({required this.date, required this.starCount});
@@ -11,7 +11,7 @@ final class GiftUpgradePrice extends TdObject {
   /// [date] Point in time (Unix timestamp) when the price will be in effect
   final int date;
 
-  /// [starCount] The Telegram Star amount required to pay to upgrade the gift
+  /// [starCount] The Telegram Star amount that must be paid to upgrade the gift
   final int starCount;
 
   static const String constructor = 'giftUpgradePrice';

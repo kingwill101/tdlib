@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches for sticker sets by looking for specified query in their title
-/// and name. Excludes installed sticker sets from the results
+/// Searches for sticker sets by looking for the specified query in their
+/// title and name. Excludes installed sticker sets from the results
 /// Returns [StickerSets]
 @immutable
 final class SearchStickerSets extends TdFunction {

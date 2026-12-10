@@ -84,7 +84,7 @@ sealed class AuthorizationState extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// TDLib client is in its final state. All databases are closed and all
+/// The TDLib client is in its final state. All databases are closed and all
 /// resources are released. No other updates will be received after this. All
 /// queries will be responded to with error code 500. To continue working, one
 /// must create a new instance of the TDLib client
@@ -115,7 +115,7 @@ final class AuthorizationStateClosed extends AuthorizationState {
   int get hashCode => overriddenHashCode;
 }
 
-/// TDLib is closing, all subsequent queries will be answered with the error
+/// TDLib is closing; all subsequent queries will be answered with the error
 /// 500. Note that closing TDLib can take a while. All resources will be freed
 /// only after authorizationStateClosed has been received
 @immutable
@@ -243,7 +243,8 @@ final class AuthorizationStateWaitCode extends AuthorizationState {
 
 /// TDLib needs the user's email address to authorize. Call
 /// setAuthenticationEmailAddress to provide the email address, or directly
-/// call checkAuthenticationEmailCode with Apple ID/Google ID token if allowed
+/// call checkAuthenticationEmailCode with an Apple ID/Google ID token if
+/// allowed
 @immutable
 final class AuthorizationStateWaitEmailAddress extends AuthorizationState {
   AuthorizationStateWaitEmailAddress({
@@ -351,7 +352,7 @@ final class AuthorizationStateWaitEmailCode extends AuthorizationState {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user needs to confirm authorization on another logged in device by
+/// The user needs to confirm authorization on another logged-in device by
 /// scanning a QR code with the provided link
 @immutable
 final class AuthorizationStateWaitOtherDeviceConfirmation
@@ -505,11 +506,11 @@ final class AuthorizationStateWaitPremiumPurchase extends AuthorizationState {
   final String storeProductId;
 
   /// [premiumDayCount] Duration of the Telegram Premium subscription after the
-  /// purchase; may be 0 if Telegram Premium subscription will not be granted
+  /// purchase; may be 0 if a Telegram Premium subscription will not be granted
   final int premiumDayCount;
 
   /// [supportEmailAddress] Email address to use for support if the user has
-  /// issues with Telegram Premium purchase
+  /// issues with the Telegram Premium purchase
   final String supportEmailAddress;
 
   /// [supportEmailSubject] Subject for the email sent to the support email
@@ -552,14 +553,15 @@ final class AuthorizationStateWaitPremiumPurchase extends AuthorizationState {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user is unregistered and needs to accept terms of service and enter
-/// their first name and last name to finish registration. Call registerUser
-/// to accept the terms of service and provide the data
+/// The user is unregistered and needs to accept the terms of service and
+/// enter their first name and last name to finish registration. Call
+/// registerUser to accept the terms of service and provide the data
 @immutable
 final class AuthorizationStateWaitRegistration extends AuthorizationState {
   AuthorizationStateWaitRegistration({this.termsOfService});
 
-  /// [termsOfService] Telegram terms of service
+  /// [termsOfService] Telegram terms of service; may be null if there are no
+  /// terms of service to accept
   final TermsOfService? termsOfService;
 
   static const String constructor = 'authorizationStateWaitRegistration';

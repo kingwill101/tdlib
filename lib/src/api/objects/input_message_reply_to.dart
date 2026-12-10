@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about the message or the story to be replied
+/// Contains information about the message or the story to be replied to
 @immutable
 sealed class InputMessageReplyTo extends TdObject {
   const InputMessageReplyTo();
@@ -48,12 +48,13 @@ sealed class InputMessageReplyTo extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Describes an ephemeral message to be replied; for bots only
+/// Describes an ephemeral message to be replied to; for bots only
 @immutable
 final class InputMessageReplyToEphemeralMessage extends InputMessageReplyTo {
   InputMessageReplyToEphemeralMessage({required this.ephemeralMessageId});
 
   /// [ephemeralMessageId] The identifier of the ephemeral message to be replied
+  /// to
   final int ephemeralMessageId;
 
   static const String constructor = 'inputMessageReplyToEphemeralMessage';
@@ -86,8 +87,8 @@ final class InputMessageReplyToEphemeralMessage extends InputMessageReplyTo {
   int get hashCode => overriddenHashCode;
 }
 
-/// Describes a message to be replied that is from a different chat or a forum
-/// topic; not supported in secret chats
+/// Describes a message to be replied to that is from a different chat or a
+/// forum topic; not supported in secret chats
 @immutable
 final class InputMessageReplyToExternalMessage extends InputMessageReplyTo {
   InputMessageReplyToExternalMessage({
@@ -98,24 +99,24 @@ final class InputMessageReplyToExternalMessage extends InputMessageReplyTo {
     required this.pollOptionId,
   });
 
-  /// [chatId] The identifier of the chat to which the message to be replied
+  /// [chatId] The identifier of the chat to which the message to be replied to
   /// belongs
   final int chatId;
 
-  /// [messageId] The identifier of the message to be replied in the specified
-  /// chat. A message can be replied in another chat or forum topic only if
-  /// messageProperties.can_be_replied_in_another_chat
+  /// [messageId] The identifier of the message to be replied to in the
+  /// specified chat. A message can be replied to in another chat or forum topic
+  /// only if messageProperties.can_be_replied_in_another_chat
   final int messageId;
 
-  /// [quote] Quote from the message to be replied; pass null if none
+  /// [quote] Quote from the message to be replied to; pass null if none
   final InputTextQuote? quote;
 
   /// [checklistTaskId] Identifier of the checklist task in the message to be
-  /// replied; pass 0 to reply to the whole message
+  /// replied to; pass 0 to reply to the whole message
   final int checklistTaskId;
 
-  /// [pollOptionId] Identifier of the poll option in the message to be replied;
-  /// pass an empty string if none
+  /// [pollOptionId] Identifier of the poll option in the message to be replied
+  /// to; pass an empty string if none
   final String pollOptionId;
 
   static const String constructor = 'inputMessageReplyToExternalMessage';
@@ -156,7 +157,7 @@ final class InputMessageReplyToExternalMessage extends InputMessageReplyTo {
   int get hashCode => overriddenHashCode;
 }
 
-/// Describes a message to be replied in the same chat and forum topic
+/// Describes a message to be replied to in the same chat and forum topic
 @immutable
 final class InputMessageReplyToMessage extends InputMessageReplyTo {
   InputMessageReplyToMessage({
@@ -166,21 +167,21 @@ final class InputMessageReplyToMessage extends InputMessageReplyTo {
     required this.pollOptionId,
   });
 
-  /// [messageId] The identifier of the message to be replied in the same chat
-  /// and forum topic. A message can be replied in the same chat and forum topic
-  /// only if messageProperties.can_be_replied
+  /// [messageId] The identifier of the message to be replied to in the same
+  /// chat and forum topic. A message can be replied to in the same chat and
+  /// forum topic only if messageProperties.can_be_replied
   final int messageId;
 
-  /// [quote] Quote from the message to be replied; pass null if none. Must
+  /// [quote] Quote from the message to be replied to; pass null if none. Must
   /// always be null for replies in secret chats
   final InputTextQuote? quote;
 
   /// [checklistTaskId] Identifier of the checklist task in the message to be
-  /// replied; pass 0 to reply to the whole message
+  /// replied to; pass 0 to reply to the whole message
   final int checklistTaskId;
 
-  /// [pollOptionId] Identifier of the poll option in the message to be replied;
-  /// pass an empty string if none
+  /// [pollOptionId] Identifier of the poll option in the message to be replied
+  /// to; pass an empty string if none
   final String pollOptionId;
 
   static const String constructor = 'inputMessageReplyToMessage';
@@ -217,7 +218,7 @@ final class InputMessageReplyToMessage extends InputMessageReplyTo {
   int get hashCode => overriddenHashCode;
 }
 
-/// Describes a story to be replied
+/// Describes a story to be replied to
 @immutable
 final class InputMessageReplyToStory extends InputMessageReplyTo {
   InputMessageReplyToStory({
@@ -226,8 +227,8 @@ final class InputMessageReplyToStory extends InputMessageReplyTo {
   });
 
   /// [storyPosterChatId] The identifier of the poster of the story. Currently,
-  /// stories can be replied only in the chat that posted the story; channel
-  /// stories can't be replied
+  /// stories can be replied to only in the chat that posted the story; channel
+  /// stories can't be replied to
   final int storyPosterChatId;
 
   /// [storyId] The identifier of the story

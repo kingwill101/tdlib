@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Increases a bid for an auction gift without changing gift text and
+/// Increases a bid for an auction gift without changing the gift text and
 /// receiver
 /// Returns [Ok]
 @immutable

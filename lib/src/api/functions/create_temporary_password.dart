@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Creates a new temporary password for processing payments
+/// Creates a new temporary password
 /// Returns [TemporaryPasswordState]
 @immutable
 final class CreateTemporaryPassword extends TdFunction {

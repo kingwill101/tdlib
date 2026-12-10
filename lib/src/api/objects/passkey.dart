@@ -23,12 +23,12 @@ final class Passkey extends TdObject {
   /// [additionDate] Point in time (Unix timestamp) when the passkey was added
   final int additionDate;
 
-  /// [lastUsageDate] Point in time (Unix timestamp) when the passkey was used
-  /// last time; 0 if never
+  /// [lastUsageDate] Point in time (Unix timestamp) when the passkey was last
+  /// used; 0 if never
   final int lastUsageDate;
 
   /// [softwareIconCustomEmojiId] Identifier of the custom emoji that is used as
-  /// the icon of the software, which created the passkey; 0 if unknown
+  /// the icon of the software that created the passkey; 0 if unknown
   final int softwareIconCustomEmojiId;
 
   static const String constructor = 'passkey';

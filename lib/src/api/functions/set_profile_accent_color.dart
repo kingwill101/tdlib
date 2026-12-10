@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes accent color and background custom emoji for profile of the
-/// current user; for Telegram Premium users only
+/// Changes the accent color and background custom emoji for the profile of
+/// the current user; for Telegram Premium users only
 /// Returns [Ok]
 @immutable
 final class SetProfileAccentColor extends TdFunction {
@@ -13,8 +13,8 @@ final class SetProfileAccentColor extends TdFunction {
     required this.profileBackgroundCustomEmojiId,
   });
 
-  /// [profileAccentColorId] Identifier of the accent color to use for profile;
-  /// pass -1 if none
+  /// [profileAccentColorId] Identifier of the accent color to use for the
+  /// profile; pass -1 if none
   final int profileAccentColorId;
 
   /// [profileBackgroundCustomEmojiId] Identifier of a custom emoji to be shown

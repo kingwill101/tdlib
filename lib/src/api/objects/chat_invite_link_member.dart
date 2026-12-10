@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a chat member joined a chat via an invite link
+/// Describes a chat member who joined a chat via an invite link
 @immutable
 final class ChatInviteLinkMember extends TdObject {
   ChatInviteLinkMember({
@@ -24,8 +24,8 @@ final class ChatInviteLinkMember extends TdObject {
   /// invite link for a chat folder
   final bool viaChatFolderInviteLink;
 
-  /// [approverUserId] User identifier of the chat administrator, approved user
-  /// join request
+  /// [approverUserId] User identifier of the chat administrator who approved
+  /// the user join request
   final int approverUserId;
 
   static const String constructor = 'chatInviteLinkMember';

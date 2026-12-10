@@ -25,7 +25,8 @@ final class EncryptedPassportElement extends TdObject {
   /// [data] Encrypted JSON-encoded data about the user
   final String data;
 
-  /// [frontSide] The front side of an identity document
+  /// [frontSide] The front side of an identity document; may be null if the
+  /// element isn't an identity document
   final DatedFile? frontSide;
 
   /// [reverseSide] The reverse side of an identity document; may be null

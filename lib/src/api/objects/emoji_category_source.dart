@@ -97,9 +97,8 @@ final class EmojiCategorySourceSearch extends EmojiCategorySource {
 
     return EmojiCategorySourceSearch(
       emojis: List<String>.from(
-        tdListFromJson(
-          json['emojis'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['emojis'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

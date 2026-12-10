@@ -55,7 +55,7 @@ sealed class ChatRevenueTransactionType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Describes a refund for failed withdrawal of earnings through Fragment
+/// Describes a refund for a failed withdrawal of earnings through Fragment
 @immutable
 final class ChatRevenueTransactionTypeFragmentRefund
     extends ChatRevenueTransactionType {

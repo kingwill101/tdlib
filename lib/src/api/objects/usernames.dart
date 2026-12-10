@@ -11,11 +11,12 @@ final class Usernames extends TdObject {
     required this.disabledUsernames,
     required this.editableUsername,
     required this.collectibleUsernames,
+    required this.secondaryUsername,
   });
 
   /// [activeUsernames] List of active usernames; the first one must be shown as
   /// the primary username. The order of active usernames can be changed with
-  /// reorderActiveUsernames, reorderBotActiveUsernames or
+  /// reorderActiveUsernames, reorderBotActiveUsernames, or
   /// reorderSupergroupActiveUsernames
   final List<String> activeUsernames;
 
@@ -33,6 +34,13 @@ final class Usernames extends TdObject {
   /// details
   final List<String> collectibleUsernames;
 
+  /// [secondaryUsername] Secondary non-collectible username. Currently, must be
+  /// non-empty only for bot accounts. Can't be used in
+  /// toggleBotUsernameIsActive; use addBotSecondaryUsername or
+  /// deleteBotSecondaryUsername to edit it. If the username is disabled, then a
+  /// Telegram Premium subscription is required to re-enable it
+  final String secondaryUsername;
+
   static const String constructor = 'usernames';
 
   @override
@@ -44,6 +52,7 @@ final class Usernames extends TdObject {
     'disabled_usernames': disabledUsernames.map((item) => item).toList(),
     'editable_username': editableUsername,
     'collectible_usernames': collectibleUsernames.map((item) => item).toList(),
+    'secondary_username': secondaryUsername,
     '@type': constructor,
   };
 
@@ -54,21 +63,19 @@ final class Usernames extends TdObject {
 
     return Usernames(
       activeUsernames: List<String>.from(
-        tdListFromJson(
-          json['active_usernames'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['active_usernames'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
       disabledUsernames: List<String>.from(
-        tdListFromJson(
-          json['disabled_usernames'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['disabled_usernames'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
       editableUsername: (json['editable_username'] as String?) ?? '',
       collectibleUsernames: List<String>.from(
-        tdListFromJson(
-          json['collectible_usernames'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['collectible_usernames'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
+      secondaryUsername: (json['secondary_username'] as String?) ?? '',
     );
   }
 

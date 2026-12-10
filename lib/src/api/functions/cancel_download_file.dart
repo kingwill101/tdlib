@@ -14,7 +14,7 @@ final class CancelDownloadFile extends TdFunction {
   final int fileId;
 
   /// [onlyIfPending] Pass true to stop downloading only if it hasn't been
-  /// started, i.e. request hasn't been sent to server
+  /// started, i.e., the request hasn't been sent to the server
   final bool onlyIfPending;
 
   static const String constructor = 'cancelDownloadFile';

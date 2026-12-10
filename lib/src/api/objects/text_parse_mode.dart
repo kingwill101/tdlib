@@ -40,8 +40,8 @@ sealed class TextParseMode extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The text uses HTML-style formatting. The same as Telegram Bot API "HTML"
-/// parse mode
+/// The text uses HTML-style formatting. The same as the Telegram Bot API
+/// "HTML" parse mode
 @immutable
 final class TextParseModeHTML extends TextParseMode {
   const TextParseModeHTML();
@@ -74,8 +74,8 @@ final class TextParseModeHTML extends TextParseMode {
 final class TextParseModeMarkdown extends TextParseMode {
   TextParseModeMarkdown({required this.version});
 
-  /// [version] Version of the parser: 0 or 1 - Telegram Bot API "Markdown"
-  /// parse mode, 2 - Telegram Bot API "MarkdownV2" parse mode
+  /// [version] Version of the parser: 0 or 1 for the Telegram Bot API
+  /// "Markdown" parse mode; 2 for the Telegram Bot API "MarkdownV2" parse mode
   final int version;
 
   static const String constructor = 'textParseModeMarkdown';

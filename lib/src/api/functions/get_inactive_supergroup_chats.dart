@@ -4,9 +4,9 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns a list of recently inactive supergroups and channels. Can be used
-/// when user reaches limit on the number of joined supergroups and channels
-/// and receives the error "CHANNELS_TOO_MUCH". Also, the limit can be
-/// increased with Telegram Premium
+/// when the user reaches the limit on the number of joined supergroups and
+/// channels and receives the error "CHANNELS_TOO_MUCH". Also, the limit can
+/// be increased with Telegram Premium
 /// Returns [Chats]
 @immutable
 final class GetInactiveSupergroupChats extends TdFunction {

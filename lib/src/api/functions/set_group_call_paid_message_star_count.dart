@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the minimum number of Telegram Stars that must be paid by general
-/// participant for each sent message to a live story call. Requires
+/// Changes the minimum number of Telegram Stars that must be paid by a
+/// general participant for each sent message to a live story call. Requires
 /// groupCall.can_be_managed right
 /// Returns [Ok]
 @immutable

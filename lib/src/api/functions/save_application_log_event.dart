@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Saves application log event on the server. Can be called before
+/// Saves an application log event on the server. Can be called before
 /// authorization
 /// Returns [Ok]
 @immutable
@@ -13,7 +13,7 @@ final class SaveApplicationLogEvent extends TdFunction {
   /// [type] Event type
   final String type;
 
-  /// [chatId] Optional chat identifier, associated with the event
+  /// [chatId] Optional chat identifier associated with the event
   final int? chatId;
 
   /// [data] The log event data

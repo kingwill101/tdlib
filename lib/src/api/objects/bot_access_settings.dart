@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes users that have access to a bot
+/// Describes users who have access to a bot
 @immutable
 final class BotAccessSettings extends TdObject {
   BotAccessSettings({required this.isRestricted, required this.addedUserIds});
@@ -12,8 +12,8 @@ final class BotAccessSettings extends TdObject {
   /// selected users
   final bool isRestricted;
 
-  /// [addedUserIds] Identifiers of the users who can use the bot additionally
-  /// to the owner of the bot
+  /// [addedUserIds] Identifiers of the users who can use the bot in addition to
+  /// the owner of the bot
   final List<int> addedUserIds;
 
   static const String constructor = 'botAccessSettings';

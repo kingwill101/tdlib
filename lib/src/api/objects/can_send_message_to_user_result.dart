@@ -120,7 +120,7 @@ final class CanSendMessageToUserResultUserHasPaidMessages
   int get hashCode => overriddenHashCode;
 }
 
-/// The user can't be messaged, because they are deleted or unknown
+/// The user can't be messaged because they are deleted or unknown
 @immutable
 final class CanSendMessageToUserResultUserIsDeleted
     extends CanSendMessageToUserResult {
@@ -151,7 +151,7 @@ final class CanSendMessageToUserResultUserIsDeleted
   int get hashCode => overriddenHashCode;
 }
 
-/// The user can't be messaged, because they restrict new chats with
+/// The user can't be messaged because they restrict new chats with
 /// non-contacts
 @immutable
 final class CanSendMessageToUserResultUserRestrictsNewChats

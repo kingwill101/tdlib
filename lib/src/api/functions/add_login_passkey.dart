@@ -5,7 +5,7 @@ import '../tdapi.dart';
 
 /// Adds a passkey allowed to be used for the login by the current user and
 /// returns the added passkey. Call getPasskeyParameters to get parameters for
-/// creating of the passkey
+/// creating the passkey
 /// Returns [Passkey]
 @immutable
 final class AddLoginPasskey extends TdFunction {

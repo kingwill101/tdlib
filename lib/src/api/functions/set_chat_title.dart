@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the chat title. Supported only for basic groups, supergroups and
+/// Changes the chat title. Supported only for basic groups, supergroups, and
 /// channels. Requires can_change_info member right
 /// Returns [Ok]
 @immutable

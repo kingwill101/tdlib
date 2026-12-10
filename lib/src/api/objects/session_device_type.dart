@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents the type of device from which session was created
+/// Represents the type of device from which the session was created
 @immutable
 sealed class SessionDeviceType extends TdObject {
   const SessionDeviceType();

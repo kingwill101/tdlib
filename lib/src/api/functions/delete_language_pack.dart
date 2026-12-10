@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Deletes all information about a language pack in the current localization
-/// target. The language pack which is currently in use (including base
+/// target. The language pack that is currently in use (including the base
 /// language pack) or is being synchronized can't be deleted. Can be called
 /// before authorization
 /// Returns [Ok]

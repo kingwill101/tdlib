@@ -171,11 +171,12 @@ final class AuthenticationCodeTypeFirebaseIos extends AuthenticationCodeType {
   });
 
   /// [receipt] Receipt of successful application token validation to compare
-  /// with receipt from push notification
+  /// with the receipt from a push notification
   final String receipt;
 
-  /// [pushTimeout] Time after the next authentication method is expected to be
-  /// used if verification push notification isn't received, in seconds
+  /// [pushTimeout] Time after which the next authentication method is expected
+  /// to be used if the verification push notification isn't received, in
+  /// seconds
   final int pushTimeout;
 
   /// [length] Length of the code
@@ -345,8 +346,8 @@ final class AuthenticationCodeTypeMissedCall extends AuthenticationCodeType {
 }
 
 /// A digit-only authentication code is delivered via an SMS message to the
-/// specified phone number; non-official applications may not receive this
-/// type of code
+/// specified phone number; unofficial applications may not receive this type
+/// of code
 @immutable
 final class AuthenticationCodeTypeSms extends AuthenticationCodeType {
   AuthenticationCodeTypeSms({required this.length});
@@ -380,9 +381,9 @@ final class AuthenticationCodeTypeSms extends AuthenticationCodeType {
   int get hashCode => overriddenHashCode;
 }
 
-/// An authentication code is a phrase from multiple words delivered via an
-/// SMS message to the specified phone number; non-official applications may
-/// not receive this type of code
+/// An authentication code is a phrase of multiple words delivered via an SMS
+/// message to the specified phone number; unofficial applications may not
+/// receive this type of code
 @immutable
 final class AuthenticationCodeTypeSmsPhrase extends AuthenticationCodeType {
   AuthenticationCodeTypeSmsPhrase({required this.firstWord});
@@ -419,8 +420,8 @@ final class AuthenticationCodeTypeSmsPhrase extends AuthenticationCodeType {
 }
 
 /// An authentication code is a word delivered via an SMS message to the
-/// specified phone number; non-official applications may not receive this
-/// type of code
+/// specified phone number; unofficial applications may not receive this type
+/// of code
 @immutable
 final class AuthenticationCodeTypeSmsWord extends AuthenticationCodeType {
   AuthenticationCodeTypeSmsWord({required this.firstLetter});

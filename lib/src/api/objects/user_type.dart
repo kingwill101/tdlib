@@ -58,6 +58,7 @@ final class UserTypeBot extends UserType {
     required this.canReadAllGroupMessages,
     required this.hasMainWebApp,
     required this.hasTopics,
+    required this.hasTopicSidebar,
     required this.allowsUsersToCreateTopics,
     required this.canManageBots,
     required this.isInline,
@@ -91,6 +92,10 @@ final class UserTypeBot extends UserType {
   /// [hasTopics] True, if the bot has topics
   final bool hasTopics;
 
+  /// [hasTopicSidebar] True, if the bot has topics, which are shown in a
+  /// sidebar
+  final bool hasTopicSidebar;
+
   /// [allowsUsersToCreateTopics] True, if users can create and delete topics in
   /// the chat with the bot
   final bool allowsUsersToCreateTopics;
@@ -101,7 +106,7 @@ final class UserTypeBot extends UserType {
   /// [isInline] True, if the bot supports inline queries
   final bool isInline;
 
-  /// [inlineQueryPlaceholder] Placeholder for inline queries (displayed on the
+  /// [inlineQueryPlaceholder] Placeholder for inline queries (displayed in the
   /// application input field)
   final String inlineQueryPlaceholder;
 
@@ -120,8 +125,8 @@ final class UserTypeBot extends UserType {
   /// accounts for chat automation
   final bool canConnectToBusiness;
 
-  /// [canBeAddedToAttachmentMenu] True, if the bot can be added to attachment
-  /// or side menu
+  /// [canBeAddedToAttachmentMenu] True, if the bot can be added to the
+  /// attachment or side menu
   final bool canBeAddedToAttachmentMenu;
 
   /// [activeUserCount] The number of recently active users of the bot
@@ -139,6 +144,7 @@ final class UserTypeBot extends UserType {
     'can_read_all_group_messages': canReadAllGroupMessages,
     'has_main_web_app': hasMainWebApp,
     'has_topics': hasTopics,
+    'has_topic_sidebar': hasTopicSidebar,
     'allows_users_to_create_topics': allowsUsersToCreateTopics,
     'can_manage_bots': canManageBots,
     'is_inline': isInline,
@@ -164,6 +170,7 @@ final class UserTypeBot extends UserType {
           (json['can_read_all_group_messages'] as bool?) ?? false,
       hasMainWebApp: (json['has_main_web_app'] as bool?) ?? false,
       hasTopics: (json['has_topics'] as bool?) ?? false,
+      hasTopicSidebar: (json['has_topic_sidebar'] as bool?) ?? false,
       allowsUsersToCreateTopics:
           (json['allows_users_to_create_topics'] as bool?) ?? false,
       canManageBots: (json['can_manage_bots'] as bool?) ?? false,

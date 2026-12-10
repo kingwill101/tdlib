@@ -11,7 +11,7 @@ final class GroupCallRecentSpeaker extends TdObject {
   /// [participantId] Group call participant identifier
   final MessageSender? participantId;
 
-  /// [isSpeaking] True, is the user has spoken recently
+  /// [isSpeaking] True, if the user has spoken recently
   final bool isSpeaking;
 
   static const String constructor = 'groupCallRecentSpeaker';

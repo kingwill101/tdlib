@@ -18,7 +18,7 @@ final class PremiumGiftCodeInfo extends TdObject {
   });
 
   /// [creatorId] Identifier of a chat or a user who created the gift code; may
-  /// be null if unknown. If null and the code is from messagePremiumGiftCode
+  /// be null if unknown. If null and the code is from a messagePremiumGiftCode
   /// message, then creator_id from the message can be used
   final MessageSender? creatorId;
 
@@ -33,14 +33,14 @@ final class PremiumGiftCodeInfo extends TdObject {
   final int giveawayMessageId;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be
-  /// active after code activation; 0 if the number of months isn't integer
+  /// active after code activation; 0 if the number of months isn't an integer
   final int monthCount;
 
   /// [dayCount] Number of days the Telegram Premium subscription will be active
   /// after code activation
   final int dayCount;
 
-  /// [userId] Identifier of a user for which the code was created; 0 if none
+  /// [userId] Identifier of a user for whom the code was created; 0 if none
   final int userId;
 
   /// [useDate] Point in time (Unix timestamp) when the code was activated; 0 if

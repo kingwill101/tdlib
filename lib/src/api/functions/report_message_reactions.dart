@@ -21,7 +21,7 @@ final class ReportMessageReactions extends TdFunction {
   /// [messageId] Message identifier
   final int messageId;
 
-  /// [senderId] Identifier of the sender, which added the reaction
+  /// [senderId] Identifier of the sender who added the reaction
   final MessageSender? senderId;
 
   static const String constructor = 'reportMessageReactions';

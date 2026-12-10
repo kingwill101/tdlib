@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Searches for call and group call messages. Returns the results in reverse
-/// chronological order (i.e., in order of decreasing message_id). For optimal
+/// chronological order (i.e., in order of decreasing message.id). For optimal
 /// performance, the number of returned messages is chosen by TDLib
 /// Returns [FoundMessages]
 @immutable
@@ -16,7 +16,7 @@ final class SearchCallMessages extends TdFunction {
   });
 
   /// [offset] Offset of the first entry to return as received from the previous
-  /// request; use empty string to get the first chunk of results
+  /// request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of messages to be returned; up to 100. For

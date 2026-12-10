@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains a list of chat members joined a chat via an invite link
+/// Contains a list of chat members who joined a chat via an invite link
 @immutable
 final class ChatInviteLinkMembers extends TdObject {
   ChatInviteLinkMembers({required this.totalCount, required this.members});
@@ -11,7 +11,7 @@ final class ChatInviteLinkMembers extends TdObject {
   /// [totalCount] Approximate total number of chat members found
   final int totalCount;
 
-  /// [members] List of chat members, joined a chat via an invite link
+  /// [members] List of chat members who joined a chat via an invite link
   final List<ChatInviteLinkMember> members;
 
   static const String constructor = 'chatInviteLinkMembers';

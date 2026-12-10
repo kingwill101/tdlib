@@ -70,7 +70,7 @@ final class TelegramPaymentPurposeGiftedStars extends TelegramPaymentPurpose {
     required this.starCount,
   });
 
-  /// [userId] Identifier of the user to which Telegram Stars are gifted
+  /// [userId] Identifier of the user to whom Telegram Stars are gifted
   final int userId;
 
   /// [currency] ISO 4217 currency code of the payment currency
@@ -172,7 +172,7 @@ final class TelegramPaymentPurposePremiumGift extends TelegramPaymentPurpose {
   /// [amount] Paid amount, in the smallest units of the currency
   final int amount;
 
-  /// [userId] Identifier of the user which will receive Telegram Premium
+  /// [userId] Identifier of the user who will receive Telegram Premium
   final int userId;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be
@@ -237,9 +237,9 @@ final class TelegramPaymentPurposePremiumGiftCodes
     this.text,
   });
 
-  /// [boostedChatId] Identifier of the supergroup or channel chat, which will
-  /// be automatically boosted by the users for duration of the Premium
-  /// subscription and which is administered by the user
+  /// [boostedChatId] Identifier of the supergroup or channel chat that will be
+  /// automatically boosted by the users for the duration of the Premium
+  /// subscription and that is administered by the user
   final int boostedChatId;
 
   /// [currency] ISO 4217 currency code of the payment currency
@@ -248,7 +248,7 @@ final class TelegramPaymentPurposePremiumGiftCodes
   /// [amount] Paid amount, in the smallest units of the currency
   final int amount;
 
-  /// [userIds] Identifiers of the users which can activate the gift codes
+  /// [userIds] Identifiers of the users who can activate the gift codes
   final List<int> userIds;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be
@@ -326,8 +326,7 @@ final class TelegramPaymentPurposePremiumGiveaway
   /// [amount] Paid amount, in the smallest units of the currency
   final int amount;
 
-  /// [winnerCount] Number of users which will be able to activate the gift
-  /// codes
+  /// [winnerCount] Number of users who will be able to activate the gift codes
   final int winnerCount;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be
@@ -461,7 +460,9 @@ final class TelegramPaymentPurposeStars extends TelegramPaymentPurpose {
   final int starCount;
 
   /// [chatId] Identifier of the chat that is supposed to receive the Telegram
-  /// Stars; pass 0 if none
+  /// Stars; pass 0 if none. If non-zero and getOption("star_top_up_disabled"),
+  /// then the payment isn't allowed and the user can't buy Telegram Stars in
+  /// this place
   final int chatId;
 
   static const String constructor = 'telegramPaymentPurposeStars';

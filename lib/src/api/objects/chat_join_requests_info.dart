@@ -11,7 +11,7 @@ final class ChatJoinRequestsInfo extends TdObject {
   /// [totalCount] Total number of pending join requests
   final int totalCount;
 
-  /// [userIds] Identifiers of at most 3 users sent the newest pending join
+  /// [userIds] Identifiers of at most 3 users who sent the newest pending join
   /// requests
   final List<int> userIds;
 

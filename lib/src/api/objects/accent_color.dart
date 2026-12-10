@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about supported accent color for user/chat name,
-/// background of empty chat photo, replies to messages and link previews
+/// Contains information about a supported accent color for user/chat name,
+/// background of empty chat photo, replies to messages, and link previews
 @immutable
 final class AccentColor extends TdObject {
   AccentColor({
@@ -18,7 +18,7 @@ final class AccentColor extends TdObject {
   /// [id] Accent color identifier
   final int id;
 
-  /// [builtInAccentColorId] Identifier of a built-in color to use in places,
+  /// [builtInAccentColorId] Identifier of a built-in color to use in places
   /// where only one color is needed; 0-6
   final int builtInAccentColorId;
 

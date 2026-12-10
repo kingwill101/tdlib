@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains a list of downloaded files, found by a search
+/// Contains a list of downloaded files found by a search
 @immutable
 final class FoundFileDownloads extends TdObject {
   FoundFileDownloads({

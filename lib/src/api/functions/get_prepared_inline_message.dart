@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Saves an inline message to be sent by the given user
+/// Returns an inline message prepared by a bot to be sent by the current user
 /// Returns [PreparedInlineMessage]
 @immutable
 final class GetPreparedInlineMessage extends TdFunction {

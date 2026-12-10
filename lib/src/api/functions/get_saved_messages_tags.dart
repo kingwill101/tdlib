@@ -9,8 +9,8 @@ import '../tdapi.dart';
 final class GetSavedMessagesTags extends TdFunction {
   GetSavedMessagesTags({required this.savedMessagesTopicId});
 
-  /// [savedMessagesTopicId] Identifier of Saved Messages topic which tags will
-  /// be returned; pass 0 to get all Saved Messages tags
+  /// [savedMessagesTopicId] Identifier of the Saved Messages topic whose tags
+  /// will be returned; pass 0 to get all Saved Messages tags
   final int savedMessagesTopicId;
 
   static const String constructor = 'getSavedMessagesTags';

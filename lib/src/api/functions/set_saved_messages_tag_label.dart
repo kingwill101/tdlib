@@ -3,13 +3,13 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes label of a Saved Messages tag; for Telegram Premium users only
+/// Changes the label of a Saved Messages tag; for Telegram Premium users only
 /// Returns [Ok]
 @immutable
 final class SetSavedMessagesTagLabel extends TdFunction {
   SetSavedMessagesTagLabel({this.tag, required this.label});
 
-  /// [tag] The tag which label will be changed
+  /// [tag] The tag whose label will be changed
   final ReactionType? tag;
 
   /// [label] New label for the tag; 0-12 characters

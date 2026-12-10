@@ -74,7 +74,7 @@ final class SavedMessagesTopicTypeAuthorHidden extends SavedMessagesTopicType {
   int get hashCode => overriddenHashCode;
 }
 
-/// Topic containing messages sent by the current user of forwarded from an
+/// Topic containing messages sent by the current user or forwarded from an
 /// unknown chat
 @immutable
 final class SavedMessagesTopicTypeMyNotes extends SavedMessagesTopicType {

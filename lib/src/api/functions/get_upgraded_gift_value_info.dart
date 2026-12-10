@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about value of an upgraded gift by its name
+/// Returns information about the value of an upgraded gift by its name
 /// Returns [UpgradedGiftValueInfo]
 @immutable
 final class GetUpgradedGiftValueInfo extends TdFunction {

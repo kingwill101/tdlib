@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Informs server about an in-store purchase of Telegram Premium before
+/// Informs the server about an in-store purchase of Telegram Premium before
 /// authorization. Works only when the current authorization state is
 /// authorizationStateWaitPremiumPurchase
 /// Returns [Ok]
@@ -21,7 +21,7 @@ final class SetAuthenticationPremiumPurchaseTransaction extends TdFunction {
   final StoreTransaction? transaction;
 
   /// [isRestore] Pass true if this is a restore of a Telegram Premium purchase;
-  /// only for App Store
+  /// only for the App Store
   final bool isRestore;
 
   /// [premiumDayCount] The number of days for which the Telegram Premium

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Replaces existing sticker in a set. The function is equivalent to
+/// Replaces an existing sticker in a set. The function is equivalent to
 /// removeStickerFromSet, then addStickerToSet, then setStickerPositionInSet
 /// Returns [Ok]
 @immutable

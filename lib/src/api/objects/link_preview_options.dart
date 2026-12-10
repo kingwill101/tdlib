@@ -14,24 +14,24 @@ final class LinkPreviewOptions extends TdObject {
     required this.showAboveText,
   });
 
-  /// [isDisabled] True, if link preview must be disabled
+  /// [isDisabled] True, if the link preview must be disabled
   final bool isDisabled;
 
-  /// [url] URL to use for link preview. If empty, then the first URL found in
-  /// the message text will be used
+  /// [url] URL to use for the link preview. If empty, then the first URL found
+  /// in the message text will be used
   final String url;
 
-  /// [forceSmallMedia] True, if shown media preview must be small; ignored in
-  /// secret chats or if the URL isn't explicitly specified
+  /// [forceSmallMedia] True, if the shown media preview must be small; ignored
+  /// in secret chats or if the URL isn't explicitly specified
   final bool forceSmallMedia;
 
-  /// [forceLargeMedia] True, if shown media preview must be large; ignored in
-  /// secret chats or if the URL isn't explicitly specified
+  /// [forceLargeMedia] True, if the shown media preview must be large; ignored
+  /// in secret chats or if the URL isn't explicitly specified
   final bool forceLargeMedia;
 
-  /// [showAboveText] True, if link preview must be shown above message text;
-  /// otherwise, the link preview will be shown below the message text; ignored
-  /// in secret chats
+  /// [showAboveText] True, if the link preview must be shown above the message
+  /// text; otherwise, the link preview will be shown below the message text;
+  /// ignored in secret chats
   final bool showAboveText;
 
   static const String constructor = 'linkPreviewOptions';

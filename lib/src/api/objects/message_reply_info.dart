@@ -15,7 +15,7 @@ final class MessageReplyInfo extends TdObject {
   });
 
   /// [replyCount] Number of times the message was directly or indirectly
-  /// replied
+  /// replied to
   final int replyCount;
 
   /// [recentReplierIds] Identifiers of at most 3 recent repliers to the

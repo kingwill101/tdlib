@@ -84,7 +84,7 @@ final class CheckChatUsernameResultOk extends CheckChatUsernameResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user has too many chats with username, one of them must be made
+/// The user has too many chats with a username; one of them must be made
 /// private first
 @immutable
 final class CheckChatUsernameResultPublicChatsTooMany

@@ -83,7 +83,7 @@ final class StoryPrivacySettingsCloseFriends extends StoryPrivacySettings {
 final class StoryPrivacySettingsContacts extends StoryPrivacySettings {
   StoryPrivacySettingsContacts({required this.exceptUserIds});
 
-  /// [exceptUserIds] User identifiers of the contacts that can't see the story;
+  /// [exceptUserIds] User identifiers of the contacts who can't see the story;
   /// always unknown and empty for non-owned stories
   final List<int> exceptUserIds;
 
@@ -124,7 +124,7 @@ final class StoryPrivacySettingsContacts extends StoryPrivacySettings {
 final class StoryPrivacySettingsEveryone extends StoryPrivacySettings {
   StoryPrivacySettingsEveryone({required this.exceptUserIds});
 
-  /// [exceptUserIds] Identifiers of the users that can't see the story; always
+  /// [exceptUserIds] Identifiers of the users who can't see the story; always
   /// unknown and empty for non-owned stories
   final List<int> exceptUserIds;
 

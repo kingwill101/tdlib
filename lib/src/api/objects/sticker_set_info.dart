@@ -74,8 +74,8 @@ final class StickerSetInfo extends TdObject {
   final int size;
 
   /// [covers] Up to the first 5 stickers from the set, depending on the
-  /// context. If the application needs more stickers the full sticker set needs
-  /// to be requested
+  /// context. If the application needs more stickers, the full sticker set
+  /// needs to be requested
   final List<Sticker> covers;
 
   static const String constructor = 'stickerSetInfo';

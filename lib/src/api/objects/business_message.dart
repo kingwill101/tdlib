@@ -11,8 +11,8 @@ final class BusinessMessage extends TdObject {
   /// [message] The message
   final Message? message;
 
-  /// [replyToMessage] Message that is replied by the message in the same chat;
-  /// may be null if none
+  /// [replyToMessage] Message that is replied to by the message in the same
+  /// chat; may be null if none
   final Message? replyToMessage;
 
   static const String constructor = 'businessMessage';

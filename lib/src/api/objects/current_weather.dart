@@ -8,7 +8,7 @@ import '../tdapi.dart';
 final class CurrentWeather extends TdObject {
   CurrentWeather({required this.temperature, required this.emoji});
 
-  /// [temperature] Temperature, in degree Celsius
+  /// [temperature] Temperature, in degrees Celsius
   final double temperature;
 
   /// [emoji] Emoji representing the weather

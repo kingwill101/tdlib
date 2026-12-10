@@ -89,9 +89,9 @@ final class UserStatusEmpty extends UserStatus {
 final class UserStatusLastMonth extends UserStatus {
   UserStatusLastMonth({required this.byMyPrivacySettings});
 
-  /// [byMyPrivacySettings] Exact user's status is hidden because the current
-  /// user enabled userPrivacySettingShowStatus privacy setting for the user and
-  /// has no Telegram Premium
+  /// [byMyPrivacySettings] The user's exact status is hidden because the
+  /// current user enabled the userPrivacySettingShowStatus privacy setting for
+  /// the user and has no Telegram Premium
   final bool byMyPrivacySettings;
 
   static const String constructor = 'userStatusLastMonth';
@@ -127,9 +127,9 @@ final class UserStatusLastMonth extends UserStatus {
 final class UserStatusLastWeek extends UserStatus {
   UserStatusLastWeek({required this.byMyPrivacySettings});
 
-  /// [byMyPrivacySettings] Exact user's status is hidden because the current
-  /// user enabled userPrivacySettingShowStatus privacy setting for the user and
-  /// has no Telegram Premium
+  /// [byMyPrivacySettings] The user's exact status is hidden because the
+  /// current user enabled the userPrivacySettingShowStatus privacy setting for
+  /// the user and has no Telegram Premium
   final bool byMyPrivacySettings;
 
   static const String constructor = 'userStatusLastWeek';
@@ -234,9 +234,9 @@ final class UserStatusOnline extends UserStatus {
 final class UserStatusRecently extends UserStatus {
   UserStatusRecently({required this.byMyPrivacySettings});
 
-  /// [byMyPrivacySettings] Exact user's status is hidden because the current
-  /// user enabled userPrivacySettingShowStatus privacy setting for the user and
-  /// has no Telegram Premium
+  /// [byMyPrivacySettings] The user's exact status is hidden because the
+  /// current user enabled the userPrivacySettingShowStatus privacy setting for
+  /// the user and has no Telegram Premium
   final bool byMyPrivacySettings;
 
   static const String constructor = 'userStatusRecently';

@@ -9,9 +9,8 @@ final class InputStoryAreas extends TdObject {
   InputStoryAreas({required this.areas});
 
   /// [areas] List of input story areas. Currently, a story can have up to 10
-  /// inputStoryAreaTypeLocation, inputStoryAreaTypeFoundVenue, and
-  /// inputStoryAreaTypePreviousVenue areas, up to
-  /// getOption("story_suggested_reaction_area_count_max")
+  /// inputStoryAreaTypeLocation and inputStoryAreaTypePreviousVenue areas, up
+  /// to getOption("story_suggested_reaction_area_count_max")
   /// inputStoryAreaTypeSuggestedReaction areas, up to 1
   /// inputStoryAreaTypeMessage area, up to
   /// getOption("story_link_area_count_max") inputStoryAreaTypeLink areas if the

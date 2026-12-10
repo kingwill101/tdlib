@@ -19,7 +19,7 @@ final class AnswerShippingQuery extends TdFunction {
   /// [shippingOptions] Available shipping options
   final List<ShippingOption> shippingOptions;
 
-  /// [errorMessage] An error message, empty on success
+  /// [errorMessage] An error message; empty on success
   final String errorMessage;
 
   static const String constructor = 'answerShippingQuery';

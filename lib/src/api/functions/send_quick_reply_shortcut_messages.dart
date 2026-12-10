@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sends messages from a quick reply shortcut. Requires Telegram Business
+/// Sends messages from a quick reply shortcut. Requires a Telegram Business
 /// subscription. Can't be used to send paid messages
 /// Returns [Messages]
 @immutable
@@ -21,7 +21,7 @@ final class SendQuickReplyShortcutMessages extends TdFunction {
   /// [shortcutId] Unique identifier of the quick reply shortcut
   final int shortcutId;
 
-  /// [sendingId] Non-persistent identifier, which will be returned back in
+  /// [sendingId] Non-persistent identifier, which will be returned in the
   /// messageSendingStatePending object and can be used to match sent messages
   /// and corresponding updateNewMessage updates
   final int sendingId;

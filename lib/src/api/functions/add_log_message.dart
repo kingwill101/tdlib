@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Adds a message to TDLib internal log. Can be called synchronously
+/// Adds a message to the TDLib internal log. Can be called synchronously
 /// Returns [Ok]
 @immutable
 final class AddLogMessage extends TdFunction {

@@ -9,9 +9,9 @@ import '../tdapi.dart';
 final class GetStarRevenueStatistics extends TdFunction {
   GetStarRevenueStatistics({this.ownerId, required this.isDark});
 
-  /// [ownerId] Identifier of the owner of the Telegram Stars; can be identifier
-  /// of the current user, an owned bot, or a supergroup or a channel chat with
-  /// supergroupFullInfo.can_get_star_revenue_statistics == true
+  /// [ownerId] Identifier of the owner of the Telegram Stars; can be an
+  /// identifier of the current user, an owned bot, or a supergroup or a channel
+  /// chat with supergroupFullInfo.can_get_star_revenue_statistics == true
   final MessageSender? ownerId;
 
   /// [isDark] Pass true if a dark theme is used by the application

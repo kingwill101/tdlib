@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about value of an upgraded gift
+/// Contains information about the value of an upgraded gift
 @immutable
 final class UpgradedGiftValueInfo extends TdObject {
   UpgradedGiftValueInfo({
@@ -16,7 +16,7 @@ final class UpgradedGiftValueInfo extends TdObject {
     required this.lastSaleDate,
     required this.lastSalePrice,
     required this.isLastSaleOnFragment,
-    required this.minimumPrice,
+    required this.minPrice,
     required this.averageSalePrice,
     required this.telegramListedGiftCount,
     required this.fragmentListedGiftCount,
@@ -27,10 +27,10 @@ final class UpgradedGiftValueInfo extends TdObject {
   /// represented
   final String currency;
 
-  /// [value] Estimated value of the gift; in the smallest units of the currency
+  /// [value] Estimated value of the gift, in the smallest units of the currency
   final int value;
 
-  /// [isValueAverage] True, if the value is calculated as average value of
+  /// [isValueAverage] True, if the value is calculated as the average value of
   /// similar sold gifts. Otherwise, it is based on the sale price of the gift
   final bool isValueAverage;
 
@@ -41,27 +41,27 @@ final class UpgradedGiftValueInfo extends TdObject {
   /// [initialSaleStarCount] The Telegram Star amount that was paid for the gift
   final int initialSaleStarCount;
 
-  /// [initialSalePrice] Initial price of the gift; in the smallest units of the
+  /// [initialSalePrice] Initial price of the gift, in the smallest units of the
   /// currency
   final int initialSalePrice;
 
   /// [lastSaleDate] Point in time (Unix timestamp) when the upgraded gift was
-  /// purchased last time; 0 if never
+  /// last purchased; 0 if never
   final int lastSaleDate;
 
-  /// [lastSalePrice] Last purchase price of the gift; in the smallest units of
+  /// [lastSalePrice] Last purchase price of the gift, in the smallest units of
   /// the currency; 0 if the gift has never been resold
   final int lastSalePrice;
 
   /// [isLastSaleOnFragment] True, if the last sale was completed on Fragment
   final bool isLastSaleOnFragment;
 
-  /// [minimumPrice] The current minimum price of gifts upgraded from the same
-  /// gift; in the smallest units of the currency; 0 if there are no such gifts
-  final int minimumPrice;
+  /// [minPrice] The current minimum price of gifts upgraded from the same gift,
+  /// in the smallest units of the currency; 0 if there are no such gifts
+  final int minPrice;
 
   /// [averageSalePrice] The average sale price in the last month of gifts
-  /// upgraded from the same gift; in the smallest units of the currency; 0 if
+  /// upgraded from the same gift, in the smallest units of the currency; 0 if
   /// there were no such sales
   final int averageSalePrice;
 
@@ -73,7 +73,7 @@ final class UpgradedGiftValueInfo extends TdObject {
   /// being resold on Fragment
   final int fragmentListedGiftCount;
 
-  /// [fragmentUrl] The HTTPS link to the Fragment for the gift; may be empty if
+  /// [fragmentUrl] The HTTPS link to Fragment for the gift; may be empty if
   /// there are no such gifts being sold on Fragment
   final String fragmentUrl;
 
@@ -93,7 +93,7 @@ final class UpgradedGiftValueInfo extends TdObject {
     'last_sale_date': lastSaleDate,
     'last_sale_price': lastSalePrice,
     'is_last_sale_on_fragment': isLastSaleOnFragment,
-    'minimum_price': minimumPrice,
+    'min_price': minPrice,
     'average_sale_price': averageSalePrice,
     'telegram_listed_gift_count': telegramListedGiftCount,
     'fragment_listed_gift_count': fragmentListedGiftCount,
@@ -117,7 +117,7 @@ final class UpgradedGiftValueInfo extends TdObject {
       lastSalePrice: (json['last_sale_price'] as int?) ?? 0,
       isLastSaleOnFragment:
           (json['is_last_sale_on_fragment'] as bool?) ?? false,
-      minimumPrice: (json['minimum_price'] as int?) ?? 0,
+      minPrice: (json['min_price'] as int?) ?? 0,
       averageSalePrice: (json['average_sale_price'] as int?) ?? 0,
       telegramListedGiftCount:
           (json['telegram_listed_gift_count'] as int?) ?? 0,

@@ -3,15 +3,17 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sells a gift for Telegram Stars; requires owner privileges for gifts owned
-/// by a chat
+/// Sells a gift for Telegram Stars. Use receivedGift.sell_star_count or
+/// messageGift.sell_star_count to check whether the gift is sellable. A gift
+/// can be sold if it is sellable and not more than
+/// getOption("gift_sell_period") seconds have passed since the gift was sent
 /// Returns [Ok]
 @immutable
 final class SellGift extends TdFunction {
   SellGift({this.businessConnectionId, required this.receivedGiftId});
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which to send the request; for bots only
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which to send the request; for bots only
   final String? businessConnectionId;
 
   /// [receivedGiftId] Identifier of the gift

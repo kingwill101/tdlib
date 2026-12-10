@@ -11,7 +11,7 @@ import '../tdapi.dart';
 final class CheckCreatedPublicChatsLimit extends TdFunction {
   CheckCreatedPublicChatsLimit({this.type});
 
-  /// [type] Type of the public chats, for which to check the limit
+  /// [type] Type of the public chats for which to check the limit
   final PublicChatType? type;
 
   static const String constructor = 'checkCreatedPublicChatsLimit';

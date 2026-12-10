@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Contains information about color scheme for user's name, background of
-/// empty chat photo, replies to messages and link previews
+/// empty chat photo, replies to messages, and link previews
 @immutable
 final class UpgradedGiftColors extends TdObject {
   UpgradedGiftColors({

@@ -48,8 +48,8 @@ final class AutoDownloadSettings extends TdObject {
   /// [preloadStories] True, if stories need to be preloaded
   final bool preloadStories;
 
-  /// [useLessDataForCalls] True, if "use less data for calls" option needs to
-  /// be enabled
+  /// [useLessDataForCalls] True, if the "use less data for calls" option needs
+  /// to be enabled
   final bool useLessDataForCalls;
 
   static const String constructor = 'autoDownloadSettings';

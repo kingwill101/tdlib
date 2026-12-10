@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns all website where the current user used Telegram to log in
+/// Returns all websites where the current user used Telegram to log in
 /// Returns [ConnectedWebsites]
 @immutable
 final class GetConnectedWebsites extends TdFunction {

@@ -49,24 +49,24 @@ final class ChatInviteLinkInfo extends TdObject {
   /// [memberCount] Number of members in the chat
   final int memberCount;
 
-  /// [memberUserIds] User identifiers of some chat members that may be known to
+  /// [memberUserIds] User identifiers of some chat members who may be known to
   /// the current user
   final List<int> memberUserIds;
 
-  /// [subscriptionInfo] Information about subscription plan that must be paid
-  /// by the user to use the link; may be null if the link doesn't require
-  /// subscription
+  /// [subscriptionInfo] Information about the subscription plan that must be
+  /// paid for by the user to use the link; may be null if the link doesn't
+  /// require a subscription
   final ChatInviteLinkSubscriptionInfo? subscriptionInfo;
 
-  /// [createsJoinRequest] True, if the link only creates join request
+  /// [createsJoinRequest] True, if the link only creates a join request
   final bool createsJoinRequest;
 
-  /// [isPublic] True, if the chat is a public supergroup or channel, i.e. it
+  /// [isPublic] True, if the chat is a public supergroup or channel, i.e., it
   /// has a username or it is a location-based supergroup
   final bool isPublic;
 
-  /// [verificationStatus] Information about verification status of the chat;
-  /// may be null if none
+  /// [verificationStatus] Information about the verification status of the
+  /// chat; may be null if none
   final VerificationStatus? verificationStatus;
 
   static const String constructor = 'chatInviteLinkInfo';

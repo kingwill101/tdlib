@@ -19,6 +19,7 @@ sealed class InlineKeyboardButtonType extends TdObject {
   /// [InlineKeyboardButtonTypeCallbackGame]
   /// [InlineKeyboardButtonTypeCallbackWithPassword]
   /// [InlineKeyboardButtonTypeCopyText]
+  /// [InlineKeyboardButtonTypeDisabled]
   /// [InlineKeyboardButtonTypeLoginUrl]
   /// [InlineKeyboardButtonTypeSwitchInline]
   /// [InlineKeyboardButtonTypeUrl]
@@ -44,6 +45,9 @@ sealed class InlineKeyboardButtonType extends TdObject {
 
       case InlineKeyboardButtonTypeCopyText.constructor:
         return InlineKeyboardButtonTypeCopyText.fromJson(json);
+
+      case InlineKeyboardButtonTypeDisabled.constructor:
+        return InlineKeyboardButtonTypeDisabled.fromJson(json);
 
       case InlineKeyboardButtonTypeLoginUrl.constructor:
         return InlineKeyboardButtonTypeLoginUrl.fromJson(json);
@@ -214,12 +218,12 @@ final class InlineKeyboardButtonTypeCallbackWithPassword
   int get hashCode => overriddenHashCode;
 }
 
-/// A button that copies specified text to clipboard
+/// A button that copies the specified text to the clipboard
 @immutable
 final class InlineKeyboardButtonTypeCopyText extends InlineKeyboardButtonType {
   InlineKeyboardButtonTypeCopyText({required this.text});
 
-  /// [text] The text to copy to clipboard
+  /// [text] The text to copy to the clipboard
   final String text;
 
   static const String constructor = 'inlineKeyboardButtonTypeCopyText';
@@ -252,8 +256,39 @@ final class InlineKeyboardButtonTypeCopyText extends InlineKeyboardButtonType {
   int get hashCode => overriddenHashCode;
 }
 
-/// A button that opens a specified URL and automatically authorize the
-/// current user by calling getLoginUrlInfo
+/// A disabled button
+@immutable
+final class InlineKeyboardButtonTypeDisabled extends InlineKeyboardButtonType {
+  const InlineKeyboardButtonTypeDisabled();
+
+  static const String constructor = 'inlineKeyboardButtonTypeDisabled';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{'@type': constructor};
+
+  static InlineKeyboardButtonTypeDisabled? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return const InlineKeyboardButtonTypeDisabled();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A button that opens a specified URL and automatically authorizes the
+/// current user by calling getLoginUrlInfo; not supported in ephemeral
+/// messages
 @immutable
 final class InlineKeyboardButtonTypeLoginUrl extends InlineKeyboardButtonType {
   InlineKeyboardButtonTypeLoginUrl({

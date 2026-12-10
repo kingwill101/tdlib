@@ -30,7 +30,8 @@ final class ChatRevenueAmount extends TdObject {
   /// in the smallest units of the cryptocurrency
   final int availableAmount;
 
-  /// [withdrawalEnabled] True, if Telegram Stars can be withdrawn now or later
+  /// [withdrawalEnabled] True, if the cryptocurrency can be withdrawn now or
+  /// later
   final bool withdrawalEnabled;
 
   static const String constructor = 'chatRevenueAmount';

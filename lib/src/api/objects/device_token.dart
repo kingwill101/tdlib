@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a data needed to subscribe for push notifications through
+/// Represents data needed to subscribe to push notifications through the
 /// registerDevice method.
 @immutable
 sealed class DeviceToken extends TdObject {
@@ -81,7 +81,7 @@ sealed class DeviceToken extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// A token for Apple Push Notification service
+/// A token for the Apple Push Notification service
 @immutable
 final class DeviceTokenApplePush extends DeviceToken {
   DeviceTokenApplePush({required this.deviceToken, required this.isAppSandbox});
@@ -122,7 +122,7 @@ final class DeviceTokenApplePush extends DeviceToken {
   int get hashCode => overriddenHashCode;
 }
 
-/// A token for Apple Push Notification service VoIP notifications
+/// A token for the Apple Push Notification service VoIP notifications
 @immutable
 final class DeviceTokenApplePushVoIP extends DeviceToken {
   DeviceTokenApplePushVoIP({
@@ -367,7 +367,7 @@ final class DeviceTokenMicrosoftPushVoIP extends DeviceToken {
   int get hashCode => overriddenHashCode;
 }
 
-/// A token for Simple Push API for Firefox OS
+/// A token for the Simple Push API for Firefox OS
 @immutable
 final class DeviceTokenSimplePush extends DeviceToken {
   DeviceTokenSimplePush({required this.endpoint});
@@ -437,7 +437,7 @@ final class DeviceTokenTizenPush extends DeviceToken {
   int get hashCode => overriddenHashCode;
 }
 
-/// A token for Ubuntu Push Client service
+/// A token for the Ubuntu Push Client service
 @immutable
 final class DeviceTokenUbuntuPush extends DeviceToken {
   DeviceTokenUbuntuPush({required this.token});
@@ -471,7 +471,7 @@ final class DeviceTokenUbuntuPush extends DeviceToken {
   int get hashCode => overriddenHashCode;
 }
 
-/// A token for web Push API
+/// A token for the web Push API
 @immutable
 final class DeviceTokenWebPush extends DeviceToken {
   DeviceTokenWebPush({

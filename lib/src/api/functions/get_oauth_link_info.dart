@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns information about an OAuth deep link. Use
-/// checkOauthRequestMatchCode, acceptOauthRequest or declineOauthRequest to
+/// checkOauthRequestMatchCode, acceptOauthRequest, or declineOauthRequest to
 /// process the link
 /// Returns [OauthLinkInfo]
 @immutable

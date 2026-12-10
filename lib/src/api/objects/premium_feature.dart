@@ -148,7 +148,7 @@ sealed class PremiumFeature extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to choose accent color for replies and user profile
+/// The ability to choose an accent color for replies and the user profile
 @immutable
 final class PremiumFeatureAccentColor extends PremiumFeature {
   const PremiumFeatureAccentColor();
@@ -176,9 +176,9 @@ final class PremiumFeatureAccentColor extends PremiumFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// Ability to change position of the main chat list, archive and mute all new
-/// chats from non-contacts, and completely disable notifications about the
-/// user's contacts joined Telegram
+/// Ability to change the position of the main chat list, archive and mute all
+/// new chats from non-contacts, and completely disable notifications about
+/// the user's contacts joining Telegram
 @immutable
 final class PremiumFeatureAdvancedChatManagement extends PremiumFeature {
   const PremiumFeatureAdvancedChatManagement();
@@ -238,7 +238,7 @@ final class PremiumFeatureAnimatedProfilePhoto extends PremiumFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// Allowed to set a premium application icons
+/// Allowed to set premium application icons
 @immutable
 final class PremiumFeatureAppIcons extends PremiumFeature {
   const PremiumFeatureAppIcons();
@@ -266,7 +266,7 @@ final class PremiumFeatureAppIcons extends PremiumFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to set private chat background for both users
+/// The ability to set a private chat background for both users
 @immutable
 final class PremiumFeatureBackgroundForBoth extends PremiumFeature {
   const PremiumFeatureBackgroundForBoth();
@@ -752,7 +752,7 @@ final class PremiumFeatureProtectPrivateChatContent extends PremiumFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// Allowed to translate chat messages real-time
+/// Allowed to translate chat messages in real time
 @immutable
 final class PremiumFeatureRealTimeChatTranslation extends PremiumFeature {
   const PremiumFeatureRealTimeChatTranslation();

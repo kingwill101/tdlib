@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about features, available to Premium users
+/// Returns information about features available to Premium users
 /// Returns [PremiumFeatures]
 @immutable
 final class GetPremiumFeatures extends TdFunction {

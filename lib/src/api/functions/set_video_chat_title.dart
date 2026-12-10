@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sets title of a video chat; requires groupCall.can_be_managed right
+/// Sets the title of a video chat; requires groupCall.can_be_managed right
 /// Returns [Ok]
 @immutable
 final class SetVideoChatTitle extends TdFunction {

@@ -12,7 +12,7 @@ final class StarGiveawayWinnerOption extends TdObject {
     required this.isDefault,
   });
 
-  /// [winnerCount] The number of users that will be chosen as winners
+  /// [winnerCount] The number of users who will be chosen as winners
   final int winnerCount;
 
   /// [wonStarCount] The number of Telegram Stars that will be won by the

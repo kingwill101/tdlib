@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Adds a custom server language pack to the list of installed language packs
-/// in current localization target. Can be called before authorization
+/// in the current localization target. Can be called before authorization
 /// Returns [Ok]
 @immutable
 final class AddCustomServerLanguagePack extends TdFunction {

@@ -4,10 +4,9 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Changes the message auto-delete or self-destruct (for secret chats) time
-/// in a chat. Requires change_info administrator right in basic groups,
-/// supergroups and channels. Message auto-delete time can't be changed in a
-/// chat with the current user (Saved Messages) and the chat 777000
-/// (Telegram).
+/// in a chat. Requires can_change_info administrator right in basic groups,
+/// supergroups, and channels. Message auto-delete time can't be changed in a
+/// chat with the current user (Saved Messages) and the chat 777000 (Telegram)
 /// Returns [Ok]
 @immutable
 final class SetChatMessageAutoDeleteTime extends TdFunction {

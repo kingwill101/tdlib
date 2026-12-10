@@ -22,10 +22,10 @@ final class AddStoryAlbumStories extends TdFunction {
   /// [storyAlbumId] Identifier of the story album
   final int storyAlbumId;
 
-  /// [storyIds] Identifier of the stories to add to the album;
+  /// [storyIds] Identifiers of the stories to add to the album;
   /// 1-getOption("story_album_size_max") identifiers. If after addition the
   /// album has more than getOption("story_album_size_max") stories, then the
-  /// last one are removed from the album
+  /// last ones are removed from the album
   final List<int> storyIds;
 
   static const String constructor = 'addStoryAlbumStories';

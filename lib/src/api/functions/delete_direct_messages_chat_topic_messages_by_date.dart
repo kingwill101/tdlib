@@ -19,7 +19,7 @@ final class DeleteDirectMessagesChatTopicMessagesByDate extends TdFunction {
   /// [chatId] Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// [topicId] Identifier of the topic which messages will be deleted
+  /// [topicId] Identifier of the topic whose messages will be deleted
   final int topicId;
 
   /// [minDate] The minimum date of the messages to delete

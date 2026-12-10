@@ -3,13 +3,13 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns reactions, which can be chosen for a story
+/// Returns reactions that can be chosen for a story
 /// Returns [AvailableReactions]
 @immutable
 final class GetStoryAvailableReactions extends TdFunction {
   GetStoryAvailableReactions({required this.rowSize});
 
-  /// [rowSize] Number of reaction per row, 5-25
+  /// [rowSize] Number of reactions per row; 5-25
   final int rowSize;
 
   static const String constructor = 'getStoryAvailableReactions';

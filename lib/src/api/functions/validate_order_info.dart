@@ -17,8 +17,7 @@ final class ValidateOrderInfo extends TdFunction {
   /// [inputInvoice] The invoice
   final InputInvoice? inputInvoice;
 
-  /// [orderInfo] The order information, provided by the user; pass null if
-  /// empty
+  /// [orderInfo] The order information provided by the user; pass null if empty
   final OrderInfo? orderInfo;
 
   /// [allowSave] Pass true to save the order information

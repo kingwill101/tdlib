@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes default participant identifier, on whose behalf a video chat in
+/// Changes the default participant identifier on whose behalf a video chat in
 /// the chat will be joined
 /// Returns [Ok]
 @immutable

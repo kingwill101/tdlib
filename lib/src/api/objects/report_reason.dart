@@ -72,7 +72,7 @@ sealed class ReportReason extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The chat has child abuse related content
+/// The chat has content related to child abuse
 @immutable
 final class ReportReasonChildAbuse extends ReportReason {
   const ReportReasonChildAbuse();
@@ -184,7 +184,7 @@ final class ReportReasonFake extends ReportReason {
   int get hashCode => overriddenHashCode;
 }
 
-/// The chat has illegal drugs related content
+/// The chat has content related to illegal drugs
 @immutable
 final class ReportReasonIllegalDrugs extends ReportReason {
   const ReportReasonIllegalDrugs();

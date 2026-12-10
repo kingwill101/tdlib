@@ -44,6 +44,7 @@ final class MessageProperties extends TdObject {
     required this.canReportReactions,
     required this.canReportSupergroupSpam,
     required this.canSetFactCheck,
+    required this.customEmojiIds,
     required this.hasProtectedContentByCurrentUser,
     required this.hasProtectedContentByOtherUser,
     required this.needShowStatistics,
@@ -53,20 +54,20 @@ final class MessageProperties extends TdObject {
   final bool canAddOffer;
 
   /// [canAddTasks] True, if tasks can be added to the message's checklist using
-  /// addChecklistTasks if the current user has Telegram Premium subscription
+  /// addChecklistTasks if the current user has a Telegram Premium subscription
   final bool canAddTasks;
 
   /// [canBeApproved] True, if the message is a suggested post that can be
   /// approved by the user using approveSuggestedPost
   final bool canBeApproved;
 
-  /// [canBeCopied] True, if content of the message can be copied using
+  /// [canBeCopied] True, if the content of the message can be copied using
   /// inputMessageForwarded or forwardMessages with copy options
   final bool canBeCopied;
 
-  /// [canBeCopiedToSecretChat] True, if content of the message can be copied to
-  /// a secret chat using inputMessageForwarded or forwardMessages with copy
-  /// options
+  /// [canBeCopiedToSecretChat] True, if the content of the message can be
+  /// copied to a secret chat using inputMessageForwarded or forwardMessages
+  /// with copy options
   final bool canBeCopiedToSecretChat;
 
   /// [canBeDeclined] True, if the message is a suggested post that can be
@@ -84,7 +85,7 @@ final class MessageProperties extends TdObject {
 
   /// [canBeEdited] True, if the message can be edited using the methods
   /// editMessageText, editMessageCaption, or editMessageReplyMarkup. For live
-  /// location, poll, and checklist messages this fields shows whether
+  /// location, poll, and checklist messages, this field shows whether
   /// editMessageLiveLocation, stopPoll, or editMessageChecklist respectively
   /// can be used with this message
   final bool canBeEdited;
@@ -93,23 +94,23 @@ final class MessageProperties extends TdObject {
   /// inputMessageForwarded or forwardMessages without copy options
   final bool canBeForwarded;
 
-  /// [canBePaid] True, if the message can be paid using inputInvoiceMessage
+  /// [canBePaid] True, if the message can be paid for using inputInvoiceMessage
   final bool canBePaid;
 
   /// [canBePinned] True, if the message can be pinned or unpinned in the chat
   /// using pinChatMessage or unpinChatMessage
   final bool canBePinned;
 
-  /// [canBeReplied] True, if the message can be replied in the same chat and
+  /// [canBeReplied] True, if the message can be replied to in the same chat and
   /// forum topic using inputMessageReplyToMessage. Ephemeral messages can be
-  /// replied only by other ephemeral messages
+  /// replied to only by other ephemeral messages
   final bool canBeReplied;
 
-  /// [canBeRepliedInAnotherChat] True, if the message can be replied in another
-  /// chat or forum topic using inputMessageReplyToExternalMessage
+  /// [canBeRepliedInAnotherChat] True, if the message can be replied to in
+  /// another chat or forum topic using inputMessageReplyToExternalMessage
   final bool canBeRepliedInAnotherChat;
 
-  /// [canBeSaved] True, if content of the message can be saved locally
+  /// [canBeSaved] True, if the content of the message can be saved locally
   final bool canBeSaved;
 
   /// [canBeSharedInStory] True, if the message can be shared in a story using
@@ -124,16 +125,16 @@ final class MessageProperties extends TdObject {
   /// editMessageMedia
   final bool canEditMedia;
 
-  /// [canEditSchedulingState] True, if scheduling state of the message can be
-  /// edited
+  /// [canEditSchedulingState] True, if the scheduling state of the message can
+  /// be edited
   final bool canEditSchedulingState;
 
   /// [canEditSuggestedPostInfo] True, if another price or post send time can be
   /// suggested using addOffer
   final bool canEditSuggestedPostInfo;
 
-  /// [canGetAuthor] True, if author of the message sent on behalf of a chat can
-  /// be received through getMessageAuthor
+  /// [canGetAuthor] True, if the author of the message sent on behalf of a chat
+  /// can be received through getMessageAuthor
   final bool canGetAuthor;
 
   /// [canGetEmbeddingCode] True, if code for message embedding can be received
@@ -145,7 +146,7 @@ final class MessageProperties extends TdObject {
   final bool canGetLink;
 
   /// [canGetMediaTimestampLinks] True, if media timestamp links can be
-  /// generated for media timestamp entities in the message text, caption or
+  /// generated for media timestamp entities in the message text, caption, or
   /// link preview description using getMessageLink
   final bool canGetMediaTimestampLinks;
 
@@ -157,8 +158,8 @@ final class MessageProperties extends TdObject {
   /// statistics are available through getPollVoteStatistics
   final bool canGetPollVoteStatistics;
 
-  /// [canGetReadDate] True, if read date of the message can be received through
-  /// getMessageReadDate
+  /// [canGetReadDate] True, if the read date of the message can be received
+  /// through getMessageReadDate
   final bool canGetReadDate;
 
   /// [canGetStatistics] True, if message statistics are available through
@@ -166,17 +167,17 @@ final class MessageProperties extends TdObject {
   /// getMessagePublicForwards
   final bool canGetStatistics;
 
-  /// [canGetVideoAdvertisements] True, if advertisements for video of the
+  /// [canGetVideoAdvertisements] True, if advertisements for the video of the
   /// message can be received through getVideoMessageAdvertisements
   final bool canGetVideoAdvertisements;
 
-  /// [canGetViewers] True, if chat members already viewed the message can be
-  /// received through getMessageViewers
+  /// [canGetViewers] True, if chat members who already viewed the message can
+  /// be received through getMessageViewers
   final bool canGetViewers;
 
   /// [canMarkTasksAsDone] True, if tasks can be marked as done or not done in
   /// the message's checklist using markChecklistTasksAsDone if the current user
-  /// has Telegram Premium subscription
+  /// has a Telegram Premium subscription
   final bool canMarkTasksAsDone;
 
   /// [canRecognizeSpeech] True, if speech can be recognized for the message
@@ -194,22 +195,25 @@ final class MessageProperties extends TdObject {
   /// reportSupergroupSpam
   final bool canReportSupergroupSpam;
 
-  /// [canSetFactCheck] True, if fact check for the message can be changed
+  /// [canSetFactCheck] True, if the fact-check for the message can be changed
   /// through setMessageFactCheck
   final bool canSetFactCheck;
 
-  /// [hasProtectedContentByCurrentUser] True, if content of the message can't
-  /// be saved locally, because it is protected by the current user; if true,
-  /// then can_be_saved is false
+  /// [customEmojiIds] Identifiers of custom emoji used in the message
+  final List<int> customEmojiIds;
+
+  /// [hasProtectedContentByCurrentUser] True, if the content of the message
+  /// can't be saved locally because it is protected by the current user; if
+  /// true, then can_be_saved is false
   final bool hasProtectedContentByCurrentUser;
 
-  /// [hasProtectedContentByOtherUser] True, if content of the message can't be
-  /// saved locally, because it is protected by the other user; if true, then
+  /// [hasProtectedContentByOtherUser] True, if the content of the message can't
+  /// be saved locally because it is protected by the other user; if true, then
   /// can_be_saved is false
   final bool hasProtectedContentByOtherUser;
 
   /// [needShowStatistics] True, if message statistics must be available from
-  /// context menu of the message
+  /// the context menu of the message
   final bool needShowStatistics;
 
   static const String constructor = 'messageProperties';
@@ -255,6 +259,7 @@ final class MessageProperties extends TdObject {
     'can_report_reactions': canReportReactions,
     'can_report_supergroup_spam': canReportSupergroupSpam,
     'can_set_fact_check': canSetFactCheck,
+    'custom_emoji_ids': customEmojiIds.map((item) => item).toList(),
     'has_protected_content_by_current_user': hasProtectedContentByCurrentUser,
     'has_protected_content_by_other_user': hasProtectedContentByOtherUser,
     'need_show_statistics': needShowStatistics,
@@ -313,6 +318,11 @@ final class MessageProperties extends TdObject {
       canReportSupergroupSpam:
           (json['can_report_supergroup_spam'] as bool?) ?? false,
       canSetFactCheck: (json['can_set_fact_check'] as bool?) ?? false,
+      customEmojiIds: List<int>.from(
+        tdListFromJson(
+          json['custom_emoji_ids'],
+        ).map((item) => int.tryParse((item as dynamic)?.toString() ?? '') ?? 0),
+      ),
       hasProtectedContentByCurrentUser:
           (json['has_protected_content_by_current_user'] as bool?) ?? false,
       hasProtectedContentByOtherUser:

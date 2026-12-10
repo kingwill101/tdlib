@@ -20,7 +20,7 @@ final class EditInlineMessageText extends TdFunction {
   /// [replyMarkup] The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// [inputMessageContent] New text content of the message. Must be of type
+  /// [inputMessageContent] New text content of the message. Must be of the type
   /// inputMessageText or inputMessageRichMessage; file upload isn't supported
   final InputMessageContent? inputMessageContent;
 

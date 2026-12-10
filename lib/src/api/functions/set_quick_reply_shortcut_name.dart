@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes name of a quick reply shortcut
+/// Changes the name of a quick reply shortcut
 /// Returns [Ok]
 @immutable
 final class SetQuickReplyShortcutName extends TdFunction {
@@ -13,7 +13,7 @@ final class SetQuickReplyShortcutName extends TdFunction {
   final int shortcutId;
 
   /// [name] New name for the shortcut. Use checkQuickReplyShortcutName to check
-  /// its validness
+  /// its validity
   final String name;
 
   static const String constructor = 'setQuickReplyShortcutName';

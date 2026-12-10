@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns an HTTP URL which can be used to automatically authorize the user
-/// on a website after clicking an inline button of type
+/// Returns an HTTP URL that can be used to automatically authorize the user
+/// on a website after clicking an inline button of the type
 /// inlineKeyboardButtonTypeLoginUrl. Use the method getLoginUrlInfo to find
 /// whether a prior user confirmation is needed. If an error is returned, then
 /// the button must be handled as an ordinary URL button

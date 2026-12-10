@@ -79,8 +79,8 @@ final class PaymentFormTypeRegular extends PaymentFormType {
   /// [canSaveCredentials] True, if the user can choose to save credentials
   final bool canSaveCredentials;
 
-  /// [needPassword] True, if the user will be able to save credentials, if sets
-  /// up a 2-step verification password
+  /// [needPassword] True, if the user will be able to save credentials if they
+  /// set up a 2-step verification password
   final bool needPassword;
 
   static const String constructor = 'paymentFormTypeRegular';
@@ -139,12 +139,12 @@ final class PaymentFormTypeRegular extends PaymentFormType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The payment form is for a payment in Telegram Stars for subscription
+/// The payment form is for a payment in Telegram Stars for a subscription
 @immutable
 final class PaymentFormTypeStarSubscription extends PaymentFormType {
   PaymentFormTypeStarSubscription({this.pricing});
 
-  /// [pricing] Information about subscription plan
+  /// [pricing] Information about the subscription plan
   final StarSubscriptionPricing? pricing;
 
   static const String constructor = 'paymentFormTypeStarSubscription';

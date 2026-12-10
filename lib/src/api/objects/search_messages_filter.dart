@@ -220,7 +220,7 @@ final class SearchMessagesFilterDocument extends SearchMessagesFilter {
   int get hashCode => overriddenHashCode;
 }
 
-/// Returns all found messages, no filter is applied
+/// Returns all found messages; no filter is applied
 @immutable
 final class SearchMessagesFilterEmpty extends SearchMessagesFilter {
   const SearchMessagesFilterEmpty();
@@ -248,8 +248,8 @@ final class SearchMessagesFilterEmpty extends SearchMessagesFilter {
   int get hashCode => overriddenHashCode;
 }
 
-/// Returns only failed to send messages. This filter can be used only if the
-/// message database is used
+/// Returns only messages that failed to send. This filter can be used only if
+/// the message database is used
 @immutable
 final class SearchMessagesFilterFailedToSend extends SearchMessagesFilter {
   const SearchMessagesFilterFailedToSend();
@@ -423,7 +423,7 @@ final class SearchMessagesFilterPoll extends SearchMessagesFilter {
 }
 
 /// Returns only messages with unread mentions of the current user, or
-/// messages that are replies to their messages. When using this filter the
+/// messages that are replies to their messages. When using this filter, the
 /// results can't be additionally filtered by a query or by the sending user
 @immutable
 final class SearchMessagesFilterUnreadMention extends SearchMessagesFilter {
@@ -455,8 +455,8 @@ final class SearchMessagesFilterUnreadMention extends SearchMessagesFilter {
 }
 
 /// Returns only messages with unread poll votes for the current user. When
-/// using this filter the results can't be additionally filtered by a query or
-/// by the sending user
+/// using this filter, the results can't be additionally filtered by a query
+/// or by the sending user
 @immutable
 final class SearchMessagesFilterUnreadPollVote extends SearchMessagesFilter {
   const SearchMessagesFilterUnreadPollVote();
@@ -487,8 +487,8 @@ final class SearchMessagesFilterUnreadPollVote extends SearchMessagesFilter {
 }
 
 /// Returns only messages with unread reactions for the current user. When
-/// using this filter the results can't be additionally filtered by a query or
-/// by the sending user
+/// using this filter, the results can't be additionally filtered by a query
+/// or by the sending user
 @immutable
 final class SearchMessagesFilterUnreadReaction extends SearchMessagesFilter {
   const SearchMessagesFilterUnreadReaction();

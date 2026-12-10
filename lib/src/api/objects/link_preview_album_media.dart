@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a media from a link preview album
+/// Describes media from a link preview album
 @immutable
 sealed class LinkPreviewAlbumMedia extends TdObject {
   const LinkPreviewAlbumMedia();

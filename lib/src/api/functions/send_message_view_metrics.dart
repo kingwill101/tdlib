@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Informs TDLib about details of a message view by the user from a chat, a
-/// message thread or a forum topic history. The method must be called if the
+/// message thread, or a forum topic history. The method must be called if the
 /// message wasn't seen for more than 300 milliseconds, the viewport was
 /// destroyed, or the total view duration exceeded 5 minutes
 /// Returns [Ok]
@@ -26,11 +26,11 @@ final class SendMessageViewMetrics extends TdFunction {
   final int messageId;
 
   /// [timeInViewMs] The amount of time the message was seen by at least 1
-  /// pixel; in milliseconds
+  /// pixel, in milliseconds
   final int timeInViewMs;
 
   /// [activeTimeInViewMs] The amount of time the message was seen by at least 1
-  /// pixel within 15 seconds after any action from the user; in milliseconds
+  /// pixel within 15 seconds after any action from the user, in milliseconds
   final int activeTimeInViewMs;
 
   /// [heightToViewportRatioPerMille] The ratio of the post height to the

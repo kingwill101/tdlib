@@ -4,8 +4,8 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Searches for the specified query in the title and username of already
-/// known chats via request to the server. Returns chats in the order seen in
-/// the main chat list
+/// known chats via a request to the server. Returns chats in the order seen
+/// in the main chat list
 /// Returns [Chats]
 @immutable
 final class SearchChatsOnServer extends TdFunction {
@@ -18,8 +18,8 @@ final class SearchChatsOnServer extends TdFunction {
   /// [query] Query to search for
   final String query;
 
-  /// [typeFilter] Additional filter for type of the chats to be returned; pass
-  /// null to search for chats of all types
+  /// [typeFilter] Additional filter for the type of the chats to be returned;
+  /// pass null to search for chats of all types
   final SearchChatTypeFilter? typeFilter;
 
   /// [limit] The maximum number of chats to be returned

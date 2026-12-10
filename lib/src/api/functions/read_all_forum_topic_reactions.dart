@@ -16,8 +16,8 @@ final class ReadAllForumTopicReactions extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [forumTopicId] Forum topic identifier in which reactions are marked as
-  /// read
+  /// [forumTopicId] Identifier of the forum topic in which reactions are marked
+  /// as read
   final int forumTopicId;
 
   static const String constructor = 'readAllForumTopicReactions';

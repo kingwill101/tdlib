@@ -127,7 +127,7 @@ final class StoryContentPhoto extends StoryContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A story content that is not supported in the current TDLib version
+/// Story content that is not supported in the current TDLib version
 @immutable
 final class StoryContentUnsupported extends StoryContent {
   const StoryContentUnsupported();

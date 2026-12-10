@@ -37,7 +37,7 @@ final class Poll extends TdObject {
   /// [options] List of poll answer options
   final List<PollOption> options;
 
-  /// [totalVoterCount] Total number of voters, participating in the poll
+  /// [totalVoterCount] Total number of voters participating in the poll
   final int totalVoterCount;
 
   /// [recentVoterIds] Identifiers of recent voters, if the poll is
@@ -48,7 +48,7 @@ final class Poll extends TdObject {
   /// getPollVoters
   final bool canGetVoters;
 
-  /// [canSeeResults] True, if the current user can see results of the poll
+  /// [canSeeResults] True, if the current user can see the results of the poll
   final bool canSeeResults;
 
   /// [isAnonymous] True, if the poll is anonymous
@@ -61,17 +61,18 @@ final class Poll extends TdObject {
   /// [allowsRevoting] True, if the poll can be answered multiple times
   final bool allowsRevoting;
 
-  /// [membersOnly] True, if only the users that are members of the chat for
-  /// more than a day will be able to vote
+  /// [membersOnly] True, if only the users who have been members of the chat
+  /// for more than a day will be able to vote
   final bool membersOnly;
 
   /// [countryCodes] The list of two-letter ISO 3166-1 alpha-2 codes of
-  /// countries, users from which will be able to vote. If empty, then all users
-  /// can participate in the poll
+  /// countries whose users will be able to vote. If empty, then all users can
+  /// participate in the poll
   final List<String> countryCodes;
 
-  /// [optionOrder] The list of 0-based poll identifiers in which the options of
-  /// the poll must be shown; empty if the order of options must not be changed
+  /// [optionOrder] The list of 0-based poll option identifiers in the order in
+  /// which the options of the poll must be shown; empty if the order of options
+  /// must not be changed
   final List<int> optionOrder;
 
   /// [type] Type of the poll
@@ -88,7 +89,7 @@ final class Poll extends TdObject {
   /// [isClosed] True, if the poll is closed
   final bool isClosed;
 
-  /// [voteRestrictionReason] The reason describing, why the current user can't
+  /// [voteRestrictionReason] The reason describing why the current user can't
   /// vote in the poll; may be null if the user can vote in the poll
   final PollVoteRestrictionReason? voteRestrictionReason;
 
@@ -147,9 +148,8 @@ final class Poll extends TdObject {
       allowsRevoting: (json['allows_revoting'] as bool?) ?? false,
       membersOnly: (json['members_only'] as bool?) ?? false,
       countryCodes: List<String>.from(
-        tdListFromJson(
-          json['country_codes'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['country_codes'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
       optionOrder: List<int>.from(
         tdListFromJson(

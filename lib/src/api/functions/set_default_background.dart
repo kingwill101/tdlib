@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sets default background for chats; adds the background to the list of
+/// Sets the default background for chats; adds the background to the list of
 /// installed backgrounds
 /// Returns [Background]
 @immutable

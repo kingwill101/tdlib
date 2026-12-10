@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains a chat revenue transactions
+/// Contains a chat revenue transaction
 @immutable
 final class ChatRevenueTransaction extends TdObject {
   ChatRevenueTransaction({

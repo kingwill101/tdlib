@@ -13,8 +13,8 @@ final class SetStickerMaskPosition extends TdFunction {
   /// [sticker] Sticker
   final InputFile? sticker;
 
-  /// [maskPosition] Position where the mask is placed; pass null to remove mask
-  /// position
+  /// [maskPosition] Position where the mask is placed; pass null to remove the
+  /// mask position
   final MaskPosition? maskPosition;
 
   static const String constructor = 'setStickerMaskPosition';

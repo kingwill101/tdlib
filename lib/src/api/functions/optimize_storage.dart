@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Optimizes storage usage, i.e. deletes some files and returns new storage
+/// Optimizes storage usage, i.e., deletes some files and returns new storage
 /// usage statistics. Secret thumbnails can't be deleted
 /// Returns [StorageStatistics]
 @immutable
@@ -38,7 +38,7 @@ final class OptimizeStorage extends TdFunction {
   final int immunityDelay;
 
   /// [fileTypes] If non-empty, only files with the given types are considered.
-  /// By default, all types except thumbnails, profile photos, stickers and
+  /// By default, all types except thumbnails, profile photos, stickers, and
   /// wallpapers are deleted
   final List<FileType> fileTypes;
 

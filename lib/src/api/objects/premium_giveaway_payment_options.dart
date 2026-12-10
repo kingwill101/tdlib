@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains a list of options for creating of Telegram Premium giveaway or
+/// Contains a list of options for creating a Telegram Premium giveaway or
 /// manual distribution of Telegram Premium among chat members
 @immutable
 final class PremiumGiveawayPaymentOptions extends TdObject {

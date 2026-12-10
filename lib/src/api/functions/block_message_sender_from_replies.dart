@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Blocks an original sender of a message in the Replies chat
+/// Blocks the original sender of a message in the Replies chat
 /// Returns [Ok]
 @immutable
 final class BlockMessageSenderFromReplies extends TdFunction {

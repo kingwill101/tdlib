@@ -30,6 +30,7 @@ final class Supergroup extends TdObject {
     this.verificationStatus,
     required this.hasDirectMessagesGroup,
     required this.hasForumTabs,
+    required this.hasForumSidebar,
     this.restrictionInfo,
     required this.paidMessageStarCount,
     this.activeStoryState,
@@ -71,12 +72,12 @@ final class Supergroup extends TdObject {
   /// supergroup is the designated discussion group for a channel
   final bool hasLinkedChat;
 
-  /// [hasLocation] True, if the supergroup is connected to a location, i.e. the
-  /// supergroup is a location-based supergroup
+  /// [hasLocation] True, if the supergroup is connected to a location, i.e.,
+  /// the supergroup is a location-based supergroup
   final bool hasLocation;
 
-  /// [signMessages] True, if messages sent to the channel contains name of the
-  /// sender. This field is only applicable to channels
+  /// [signMessages] True, if messages sent to the channel contain the name of
+  /// the sender. This field is only applicable to channels
   final bool signMessages;
 
   /// [showMessageSender] True, if messages sent to the channel have information
@@ -100,15 +101,15 @@ final class Supergroup extends TdObject {
   /// and see the list of subscribers
   final bool isChannel;
 
-  /// [isBroadcastGroup] True, if the supergroup is a broadcast group, i.e. only
-  /// administrators can send messages and there is no limit on the number of
-  /// members
+  /// [isBroadcastGroup] True, if the supergroup is a broadcast group, i.e.,
+  /// only administrators can send messages and there is no limit on the number
+  /// of members
   final bool isBroadcastGroup;
 
   /// [isForum] True, if the supergroup is a forum with topics
   final bool isForum;
 
-  /// [isDirectMessagesGroup] True, if the supergroup is a direct message group
+  /// [isDirectMessagesGroup] True, if the supergroup is a direct messages group
   /// for a channel chat
   final bool isDirectMessagesGroup;
 
@@ -116,16 +117,20 @@ final class Supergroup extends TdObject {
   /// messages group for a channel chat that is administered by the current user
   final bool isAdministeredDirectMessagesGroup;
 
-  /// [verificationStatus] Information about verification status of the
+  /// [verificationStatus] Information about the verification status of the
   /// supergroup or channel; may be null if none
   final VerificationStatus? verificationStatus;
 
-  /// [hasDirectMessagesGroup] True, if the channel has direct messages group
+  /// [hasDirectMessagesGroup] True, if the channel has a direct messages group
   final bool hasDirectMessagesGroup;
 
-  /// [hasForumTabs] True, if the supergroup is a forum, which topics are shown
+  /// [hasForumTabs] True, if the supergroup is a forum whose topics are shown
   /// in the same way as in channel direct messages groups
   final bool hasForumTabs;
+
+  /// [hasForumSidebar] True, if the supergroup is a forum whose topics are
+  /// shown in a sidebar. If true, then has_forum_tabs is false
+  final bool hasForumSidebar;
 
   /// [restrictionInfo] Information about the restrictions that must be applied
   /// to the corresponding supergroup or channel chat; may be null if none
@@ -168,6 +173,7 @@ final class Supergroup extends TdObject {
     'verification_status': verificationStatus?.toJson(),
     'has_direct_messages_group': hasDirectMessagesGroup,
     'has_forum_tabs': hasForumTabs,
+    'has_forum_sidebar': hasForumSidebar,
     'restriction_info': restrictionInfo?.toJson(),
     'paid_message_star_count': paidMessageStarCount,
     'active_story_state': activeStoryState?.toJson(),
@@ -208,6 +214,7 @@ final class Supergroup extends TdObject {
       hasDirectMessagesGroup:
           (json['has_direct_messages_group'] as bool?) ?? false,
       hasForumTabs: (json['has_forum_tabs'] as bool?) ?? false,
+      hasForumSidebar: (json['has_forum_sidebar'] as bool?) ?? false,
       restrictionInfo: RestrictionInfo.fromJson(
         tdMapFromJson(json['restriction_info']),
       ),

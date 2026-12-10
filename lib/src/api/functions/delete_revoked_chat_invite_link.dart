@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Deletes revoked chat invite links. Requires administrator privileges and
+/// Deletes a revoked chat invite link. Requires administrator privileges and
 /// can_invite_users right in the chat for own links and owner privileges for
 /// other links
 /// Returns [Ok]
@@ -14,7 +14,7 @@ final class DeleteRevokedChatInviteLink extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [inviteLink] Invite link to revoke
+  /// [inviteLink] Invite link to delete
   final String inviteLink;
 
   static const String constructor = 'deleteRevokedChatInviteLink';

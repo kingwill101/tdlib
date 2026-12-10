@@ -13,7 +13,7 @@ final class VideoStoryboard extends TdObject {
     this.mapFile,
   });
 
-  /// [storyboardFile] A JPEG file that contains tiled previews of video
+  /// [storyboardFile] A JPEG file that contains tiled previews of the video
   final File? storyboardFile;
 
   /// [width] Width of a tile
@@ -22,8 +22,8 @@ final class VideoStoryboard extends TdObject {
   /// [height] Height of a tile
   final int height;
 
-  /// [mapFile] File that describes mapping of position in the video to a tile
-  /// in the JPEG file
+  /// [mapFile] File that describes the mapping of a position in the video to a
+  /// tile in the JPEG file
   final File? mapFile;
 
   static const String constructor = 'videoStoryboard';

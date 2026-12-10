@@ -19,13 +19,13 @@ final class ChatPhoto extends TdObject {
   /// [id] Unique photo identifier
   final int id;
 
-  /// [addedDate] Point in time (Unix timestamp) when the photo has been added
+  /// [addedDate] Point in time (Unix timestamp) when the photo was added
   final int addedDate;
 
   /// [minithumbnail] Photo minithumbnail; may be null
   final Minithumbnail? minithumbnail;
 
-  /// [sizes] Available variants of the photo in JPEG format, in different size
+  /// [sizes] Available variants of the photo in JPEG format, in different sizes
   final List<PhotoSize> sizes;
 
   /// [animation] A big (up to 1280x1280) animated variant of the photo in MPEG4

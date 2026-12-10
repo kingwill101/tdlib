@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Changes settings for automatic moving of chats to and from the Archive
-/// chat lists
+/// chat list
 /// Returns [Ok]
 @immutable
 final class SetArchiveChatListSettings extends TdFunction {

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Deletes specified quick reply messages
+/// Deletes the specified quick reply messages
 /// Returns [Ok]
 @immutable
 final class DeleteQuickReplyShortcutMessages extends TdFunction {

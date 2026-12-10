@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sends an ephemeral message which will be received only by one bot in a
+/// Sends an ephemeral message that will be received only by one bot in a
 /// chat. Currently, only ephemeral bot commands and replies to bot ephemeral
 /// messages can be sent using the method. The message is persistent across
 /// application restarts only if the message database is used. Returns the
@@ -16,7 +16,9 @@ final class SendEphemeralMessage extends TdFunction {
     this.topicId,
     required this.receiverUserId,
     this.callbackQueryId,
+    this.replaceCallbackQueryMessage,
     this.replyTo,
+    this.protectContent,
     required this.sendingId,
     required this.onlyPreview,
     this.replyMarkup,
@@ -32,21 +34,30 @@ final class SendEphemeralMessage extends TdFunction {
   /// [receiverUserId] Identifier of the user who will receive the message
   final int receiverUserId;
 
-  /// [callbackQueryId] Identifier of the callback query which triggered the
+  /// [callbackQueryId] Identifier of the callback query that triggered the
   /// message; for bots only
   final int? callbackQueryId;
 
-  /// [replyTo] Information about the message to be replied; pass null if none.
-  /// The message can be an incoming ephemeral message
+  /// [replaceCallbackQueryMessage] Pass true if the ephemeral message must
+  /// replace the message from which the callback query originated; for bots
+  /// only
+  final bool? replaceCallbackQueryMessage;
+
+  /// [replyTo] Information about the message to be replied to; pass null if
+  /// none. The message can be an incoming ephemeral message
   final InputMessageReplyTo? replyTo;
 
-  /// [sendingId] Non-persistent identifier, which will be returned back in
+  /// [protectContent] Pass true if the content of the message must be protected
+  /// from forwarding and saving; for bots only
+  final bool? protectContent;
+
+  /// [sendingId] Non-persistent identifier, which will be returned in the
   /// messageSendingStatePending object and can be used to match sent messages
   /// and corresponding updateNewMessage updates
   final int sendingId;
 
   /// [onlyPreview] Pass true to get a fake message instead of actually sending
-  /// them
+  /// it
   final bool onlyPreview;
 
   /// [replyMarkup] Markup for replying to the message; pass null if none; for
@@ -56,9 +67,9 @@ final class SendEphemeralMessage extends TdFunction {
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageAnimation,
   /// inputMessageAudio, inputMessageDocument, inputMessagePhoto,
-  /// inputMessageSticker, inputMessageVideo, inputMessageVideoNote,
-  /// inputMessageVoiceNote, inputMessageLocation, inputMessageVenue,
-  /// inputMessageContact
+  /// inputMessageRichMessage, inputMessageSticker, inputMessageVideo,
+  /// inputMessageVideoNote, inputMessageVoiceNote, inputMessageLocation,
+  /// inputMessageVenue, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'sendEphemeralMessage';
@@ -72,7 +83,9 @@ final class SendEphemeralMessage extends TdFunction {
     'topic_id': topicId?.toJson(),
     'receiver_user_id': receiverUserId,
     'callback_query_id': callbackQueryId,
+    'replace_callback_query_message': replaceCallbackQueryMessage,
     'reply_to': replyTo?.toJson(),
+    'protect_content': protectContent,
     'sending_id': sendingId,
     'only_preview': onlyPreview,
     'reply_markup': replyMarkup?.toJson(),

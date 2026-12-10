@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Changes the ability of users to save, forward, or copy chat content.
-/// Requires owner privileges in basic groups, supergroups and channels.
+/// Requires owner privileges in basic groups, supergroups, and channels.
 /// Requires Telegram Premium to enable protected content in private chats.
 /// Not available in Saved Messages and private chats with bots or support
 /// accounts

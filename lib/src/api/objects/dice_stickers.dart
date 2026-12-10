@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains animated stickers which must be used for dice animation rendering
+/// Contains animated stickers that must be used for dice animation rendering
 @immutable
 sealed class DiceStickers extends TdObject {
   const DiceStickers();

@@ -82,7 +82,7 @@ final class OptionValueBoolean extends OptionValue {
   int get hashCode => overriddenHashCode;
 }
 
-/// Represents an unknown option or an option which has a default value
+/// Represents an unknown option or an option that has a default value
 @immutable
 final class OptionValueEmpty extends OptionValue {
   const OptionValueEmpty();

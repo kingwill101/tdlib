@@ -14,6 +14,7 @@ sealed class DraftMessageContent extends TdObject {
   String getConstructor() => constructor;
 
   /// Inherited by:
+  /// [DraftMessageContentInputRichMessage]
   /// [DraftMessageContentRichMessage]
   /// [DraftMessageContentText]
   /// [DraftMessageContentVideoNote]
@@ -24,6 +25,9 @@ sealed class DraftMessageContent extends TdObject {
     }
 
     switch (json['@type']) {
+      case DraftMessageContentInputRichMessage.constructor:
+        return DraftMessageContentInputRichMessage.fromJson(json);
+
       case DraftMessageContentRichMessage.constructor:
         return DraftMessageContentRichMessage.fromJson(json);
 
@@ -48,13 +52,50 @@ sealed class DraftMessageContent extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
+/// A rich message draft; only for setChatDraftMessage
+@immutable
+final class DraftMessageContentInputRichMessage extends DraftMessageContent {
+  DraftMessageContentInputRichMessage({this.message});
+
+  /// [message] The rich message
+  final InputRichMessage? message;
+
+  static const String constructor = 'draftMessageContentInputRichMessage';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'message': message?.toJson(),
+    '@type': constructor,
+  };
+
+  static DraftMessageContentInputRichMessage? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return DraftMessageContentInputRichMessage(
+      message: InputRichMessage.fromJson(tdMapFromJson(json['message'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// A rich message draft; not supported in setChatDraftMessage
 @immutable
 final class DraftMessageContentRichMessage extends DraftMessageContent {
   DraftMessageContentRichMessage({this.message});
 
-  /// [message] The rich message; the message must not have not yet uploaded
-  /// media
+  /// [message] The rich message
   final RichMessage? message;
 
   static const String constructor = 'draftMessageContentRichMessage';

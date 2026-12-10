@@ -11,7 +11,7 @@ final class AdvertisementSponsor extends TdObject {
   /// [url] URL of the sponsor to be opened when the advertisement is clicked
   final String url;
 
-  /// [photo] Photo of the sponsor; may be null if must not be shown
+  /// [photo] Photo of the sponsor; may be null if it must not be shown
   final Photo? photo;
 
   /// [info] Additional optional information about the sponsor to be shown along

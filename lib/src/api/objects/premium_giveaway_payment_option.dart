@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes an option for creating of Telegram Premium giveaway or manual
+/// Describes an option for creating a Telegram Premium giveaway or manual
 /// distribution of Telegram Premium among chat members. Use
 /// telegramPaymentPurposePremiumGiftCodes or
 /// telegramPaymentPurposePremiumGiveaway for out-of-store payments
@@ -24,8 +24,7 @@ final class PremiumGiveawayPaymentOption extends TdObject {
   /// [amount] The amount to pay, in the smallest units of the currency
   final int amount;
 
-  /// [winnerCount] Number of users which will be able to activate the gift
-  /// codes
+  /// [winnerCount] Number of users who will be able to activate the gift codes
   final int winnerCount;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be
@@ -36,7 +35,7 @@ final class PremiumGiveawayPaymentOption extends TdObject {
   /// option; may be empty if none
   final String storeProductId;
 
-  /// [storeProductQuantity] Number of times the store product must be paid
+  /// [storeProductQuantity] Number of times the store product must be paid for
   final int storeProductQuantity;
 
   static const String constructor = 'premiumGiveawayPaymentOption';

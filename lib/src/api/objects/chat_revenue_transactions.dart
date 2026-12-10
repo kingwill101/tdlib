@@ -12,8 +12,7 @@ final class ChatRevenueTransactions extends TdObject {
     required this.nextOffset,
   });
 
-  /// [gramAmount] The amount of owned TON Grams; in the smallest units of the
-  /// cryptocurrency
+  /// [gramAmount] The owned amount, in the smallest units of TON Grams
   final int gramAmount;
 
   /// [transactions] List of transactions

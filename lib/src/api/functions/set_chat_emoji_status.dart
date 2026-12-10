@@ -14,7 +14,7 @@ final class SetChatEmojiStatus extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [emojiStatus] New emoji status; pass null to remove emoji status
+  /// [emojiStatus] New emoji status; pass null to remove the emoji status
   final EmojiStatus? emojiStatus;
 
   static const String constructor = 'setChatEmojiStatus';

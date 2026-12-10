@@ -4,8 +4,8 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns already available Telegram Passport elements suitable for
-/// completing a Telegram Passport authorization form. Result can be received
-/// only once for each authorization form
+/// completing a Telegram Passport authorization form. The result can be
+/// received only once for each authorization form
 /// Returns [PassportElementsWithErrors]
 @immutable
 final class GetPassportAuthorizationFormAvailableElements extends TdFunction {

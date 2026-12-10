@@ -20,7 +20,7 @@ final class EditInlineMessageCaption extends TdFunction {
   /// [replyMarkup] The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// [caption] New message content caption; pass null to remove caption;
+  /// [caption] New message content caption; pass null to remove the caption;
   /// 0-getOption("message_caption_length_max") characters
   final FormattedText? caption;
 

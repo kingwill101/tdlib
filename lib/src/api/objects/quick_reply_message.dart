@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a message that can be used for quick reply
+/// Describes a message that can be used for a quick reply
 @immutable
 final class QuickReplyMessage extends TdObject {
   QuickReplyMessage({

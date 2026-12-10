@@ -4,8 +4,8 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns a globally unique push notification subscription identifier for
-/// identification of an account, which has received a push notification. Can
-/// be called synchronously
+/// identification of an account that has received a push notification. Can be
+/// called synchronously
 /// Returns [PushReceiverId]
 @immutable
 final class GetPushReceiverId extends TdFunction {

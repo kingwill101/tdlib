@@ -78,7 +78,7 @@ final class Session extends TdObject {
   /// run or is running on, as provided by the application
   final String systemVersion;
 
-  /// [logInDate] Point in time (Unix timestamp) when the user has logged in
+  /// [logInDate] Point in time (Unix timestamp) when the user logged in
   final int logInDate;
 
   /// [lastActiveDate] Point in time (Unix timestamp) when the session was last

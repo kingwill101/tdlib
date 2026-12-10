@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns chat members joined a chat via an invite link. Requires
+/// Returns chat members who joined a chat via an invite link. Requires
 /// administrator privileges and can_invite_users right in the chat for own
 /// links and owner privileges for other links
 /// Returns [ChatInviteLinkMembers]
@@ -24,7 +24,7 @@ final class GetChatInviteLinkMembers extends TdFunction {
   final String inviteLink;
 
   /// [onlyWithExpiredSubscription] Pass true if the link is a subscription link
-  /// and only members with expired subscription must be returned
+  /// and only members with an expired subscription must be returned
   final bool onlyWithExpiredSubscription;
 
   /// [offsetMember] A chat member from which to return next chat members; pass

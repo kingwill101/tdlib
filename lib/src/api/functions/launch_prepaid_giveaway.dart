@@ -20,7 +20,7 @@ final class LaunchPrepaidGiveaway extends TdFunction {
   /// [parameters] Giveaway parameters
   final GiveawayParameters? parameters;
 
-  /// [winnerCount] The number of users to receive giveaway prize
+  /// [winnerCount] The number of users to receive a giveaway prize
   final int winnerCount;
 
   /// [starCount] The number of Telegram Stars to be distributed through the

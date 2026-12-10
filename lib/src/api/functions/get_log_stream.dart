@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about currently used log stream for internal logging
-/// of TDLib. Can be called synchronously
+/// Returns information about the currently used log stream for internal
+/// logging of TDLib. Can be called synchronously
 /// Returns [LogStream]
 @immutable
 final class GetLogStream extends TdFunction {

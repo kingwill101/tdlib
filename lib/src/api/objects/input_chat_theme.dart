@@ -79,9 +79,9 @@ final class InputChatThemeEmoji extends InputChatTheme {
 final class InputChatThemeGift extends InputChatTheme {
   InputChatThemeGift({required this.name});
 
-  /// [name] Name of the upgraded gift. A gift can be used only in one chat in a
-  /// time. When the same gift is used in another chat, theme in the previous
-  /// chat is reset to default
+  /// [name] Name of the upgraded gift. A gift can be used only in one chat at a
+  /// time. When the same gift is used in another chat, the theme in the
+  /// previous chat is reset to the default
   final String name;
 
   static const String constructor = 'inputChatThemeGift';

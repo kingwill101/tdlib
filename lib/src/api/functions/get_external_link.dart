@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns an HTTP URL which can be used to automatically authorize the
+/// Returns an HTTP URL that can be used to automatically authorize the
 /// current user on a website after clicking an HTTP link. Use the method
 /// getExternalLinkInfo to find whether a prior user confirmation is needed.
 /// May return an empty link if just a toast about successful login has to be
@@ -17,7 +17,7 @@ final class GetExternalLink extends TdFunction {
   final String link;
 
   /// [allowWriteAccess] Pass true if the current user allowed the bot that was
-  /// returned in getExternalLinkInfo, to send them messages
+  /// returned in getExternalLinkInfo to send them messages
   final bool allowWriteAccess;
 
   static const String constructor = 'getExternalLink';

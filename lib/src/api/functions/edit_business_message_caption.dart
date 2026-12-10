@@ -17,8 +17,8 @@ final class EditBusinessMessageCaption extends TdFunction {
     required this.showCaptionAboveMedia,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which the message was sent
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which the message was sent
   final String businessConnectionId;
 
   /// [chatId] The chat the message belongs to
@@ -30,7 +30,7 @@ final class EditBusinessMessageCaption extends TdFunction {
   /// [replyMarkup] The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// [caption] New message content caption; pass null to remove caption;
+  /// [caption] New message content caption; pass null to remove the caption;
   /// 0-getOption("message_caption_length_max") characters
   final FormattedText? caption;
 

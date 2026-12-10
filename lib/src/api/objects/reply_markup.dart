@@ -49,7 +49,7 @@ sealed class ReplyMarkup extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Instructs application to force a reply to this message
+/// Instructs the application to force a reply to this message
 @immutable
 final class ReplyMarkupForceReply extends ReplyMarkup {
   ReplyMarkupForceReply({
@@ -99,10 +99,14 @@ final class ReplyMarkupForceReply extends ReplyMarkup {
 /// Contains an inline keyboard layout
 @immutable
 final class ReplyMarkupInlineKeyboard extends ReplyMarkup {
-  ReplyMarkupInlineKeyboard({required this.rows});
+  ReplyMarkupInlineKeyboard({required this.rows, required this.forceReply});
 
   /// [rows] A list of rows of inline keyboard buttons
   final List<List<InlineKeyboardButton>> rows;
+
+  /// [forceReply] True, if a reply to the message must be forced when the
+  /// message is received
+  final bool forceReply;
 
   static const String constructor = 'replyMarkupInlineKeyboard';
 
@@ -114,6 +118,7 @@ final class ReplyMarkupInlineKeyboard extends ReplyMarkup {
     'rows': rows
         .map((item) => item.map((item) => item.toJson()).toList())
         .toList(),
+    'force_reply': forceReply,
     '@type': constructor,
   };
 
@@ -137,6 +142,7 @@ final class ReplyMarkupInlineKeyboard extends ReplyMarkup {
             )
             .whereType<List<InlineKeyboardButton>>(),
       ),
+      forceReply: (json['force_reply'] as bool?) ?? false,
     );
   }
 
@@ -147,10 +153,10 @@ final class ReplyMarkupInlineKeyboard extends ReplyMarkup {
   int get hashCode => overriddenHashCode;
 }
 
-/// Instructs application to remove the keyboard once this message has been
-/// received. This kind of keyboard can't be received in an incoming message;
-/// instead, updateChatReplyMarkup with reply_markup_message == null will be
-/// sent
+/// Instructs the application to remove the keyboard once this message has
+/// been received. This kind of keyboard can't be received in an incoming
+/// message; instead, updateChatReplyMarkup with reply_markup_message == null
+/// will be sent
 @immutable
 final class ReplyMarkupRemoveKeyboard extends ReplyMarkup {
   ReplyMarkupRemoveKeyboard({required this.isPersonal});
@@ -196,6 +202,7 @@ final class ReplyMarkupShowKeyboard extends ReplyMarkup {
     required this.resizeKeyboard,
     required this.oneTime,
     required this.isPersonal,
+    required this.forceReply,
     required this.inputFieldPlaceholder,
   });
 
@@ -218,6 +225,10 @@ final class ReplyMarkupShowKeyboard extends ReplyMarkup {
   /// only for the mentioned users and for the target user of a reply
   final bool isPersonal;
 
+  /// [forceReply] True, if the keyboard must force a reply to the message with
+  /// the keyboard
+  final bool forceReply;
+
   /// [inputFieldPlaceholder] If non-empty, the placeholder to be shown in the
   /// input field when the keyboard is active; 0-64 characters
   final String inputFieldPlaceholder;
@@ -236,6 +247,7 @@ final class ReplyMarkupShowKeyboard extends ReplyMarkup {
     'resize_keyboard': resizeKeyboard,
     'one_time': oneTime,
     'is_personal': isPersonal,
+    'force_reply': forceReply,
     'input_field_placeholder': inputFieldPlaceholder,
     '@type': constructor,
   };
@@ -261,6 +273,7 @@ final class ReplyMarkupShowKeyboard extends ReplyMarkup {
       resizeKeyboard: (json['resize_keyboard'] as bool?) ?? false,
       oneTime: (json['one_time'] as bool?) ?? false,
       isPersonal: (json['is_personal'] as bool?) ?? false,
+      forceReply: (json['force_reply'] as bool?) ?? false,
       inputFieldPlaceholder: (json['input_field_placeholder'] as String?) ?? '',
     );
   }

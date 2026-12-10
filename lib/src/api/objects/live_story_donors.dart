@@ -3,13 +3,13 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains a list of users and chats that spend most money on paid messages
-/// and reactions in a live story
+/// Contains a list of users and chats that spend the most money on paid
+/// messages and reactions in a live story
 @immutable
 final class LiveStoryDonors extends TdObject {
   LiveStoryDonors({required this.totalStarCount, required this.topDonors});
 
-  /// [totalStarCount] Total amount of spend Telegram Stars
+  /// [totalStarCount] Total amount of spent Telegram Stars
   final int totalStarCount;
 
   /// [topDonors] List of top donors in the live story

@@ -32,7 +32,7 @@ final class DirectMessagesChatTopic extends TdObject {
   /// topic
   final MessageSender? senderId;
 
-  /// [order] A parameter used to determine order of the topic in the topic
+  /// [order] A parameter used to determine the order of the topic in the topic
   /// list. Topics must be sorted by the order in descending order
   final int order;
 

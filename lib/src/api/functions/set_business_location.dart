@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the business location of the current user. Requires Telegram
+/// Changes the business location of the current user. Requires a Telegram
 /// Business subscription
 /// Returns [Ok]
 @immutable

@@ -381,6 +381,34 @@ extension TextEntitiesDataClassExtensions on TextEntities {
   ]);
 }
 
+extension TextRangeDataClassExtensions on TextRange {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TextRange &&
+          const DeepCollectionEquality().equals(other.offset, offset) &&
+          const DeepCollectionEquality().equals(other.length, length));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(offset),
+    const DeepCollectionEquality().hash(length),
+  ]);
+}
+
+extension TextRangesDataClassExtensions on TextRanges {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TextRanges &&
+          const DeepCollectionEquality().equals(other.ranges, ranges));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(ranges),
+  ]);
+}
+
 extension FormattedTextDataClassExtensions on FormattedText {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -602,6 +630,29 @@ extension TextCompositionStyleDataClassExtensions on TextCompositionStyle {
     const DeepCollectionEquality().hash(prompt),
     const DeepCollectionEquality().hash(creatorUserId),
     const DeepCollectionEquality().hash(englishExample),
+  ]);
+}
+
+extension TextCompositionParametersDataClassExtensions
+    on TextCompositionParameters {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TextCompositionParameters &&
+          const DeepCollectionEquality().equals(
+            other.translateToLanguageCode,
+            translateToLanguageCode,
+          ) &&
+          const DeepCollectionEquality().equals(other.styleName, styleName) &&
+          const DeepCollectionEquality().equals(other.addEmojis, addEmojis) &&
+          const DeepCollectionEquality().equals(other.fixText, fixText));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(translateToLanguageCode),
+    const DeepCollectionEquality().hash(styleName),
+    const DeepCollectionEquality().hash(addEmojis),
+    const DeepCollectionEquality().hash(fixText),
   ]);
 }
 
@@ -2115,7 +2166,11 @@ extension AnimatedEmojiDataClassExtensions on AnimatedEmoji {
             other.fitzpatrickType,
             fitzpatrickType,
           ) &&
-          const DeepCollectionEquality().equals(other.sound, sound));
+          const DeepCollectionEquality().equals(other.sound, sound) &&
+          const DeepCollectionEquality().equals(
+            other.isRegularEmoji,
+            isRegularEmoji,
+          ));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
@@ -2124,6 +2179,7 @@ extension AnimatedEmojiDataClassExtensions on AnimatedEmoji {
     const DeepCollectionEquality().hash(stickerHeight),
     const DeepCollectionEquality().hash(fitzpatrickType),
     const DeepCollectionEquality().hash(sound),
+    const DeepCollectionEquality().hash(isRegularEmoji),
   ]);
 }
 
@@ -2663,6 +2719,10 @@ extension UserTypeBotDataClassExtensions on UserTypeBot {
           ) &&
           const DeepCollectionEquality().equals(other.hasTopics, hasTopics) &&
           const DeepCollectionEquality().equals(
+            other.hasTopicSidebar,
+            hasTopicSidebar,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.allowsUsersToCreateTopics,
             allowsUsersToCreateTopics,
           ) &&
@@ -2704,6 +2764,7 @@ extension UserTypeBotDataClassExtensions on UserTypeBot {
     const DeepCollectionEquality().hash(canReadAllGroupMessages),
     const DeepCollectionEquality().hash(hasMainWebApp),
     const DeepCollectionEquality().hash(hasTopics),
+    const DeepCollectionEquality().hash(hasTopicSidebar),
     const DeepCollectionEquality().hash(allowsUsersToCreateTopics),
     const DeepCollectionEquality().hash(canManageBots),
     const DeepCollectionEquality().hash(isInline),
@@ -2797,6 +2858,287 @@ extension BotAccessSettingsDataClassExtensions on BotAccessSettings {
     const DeepCollectionEquality().hash(isRestricted),
     const DeepCollectionEquality().hash(addedUserIds),
   ]);
+}
+
+extension BotCallbackQueryModeDataClassExtensions on BotCallbackQueryMode {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is BotCallbackQueryMode);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension BotCallbackQueryModeDefaultDataClassExtensions
+    on BotCallbackQueryModeDefault {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotCallbackQueryModeDefault);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension BotCallbackQueryModeAutoDataClassExtensions
+    on BotCallbackQueryModeAuto {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is BotCallbackQueryModeAuto);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension BotCallbackQueryModeInlineDataClassExtensions
+    on BotCallbackQueryModeInline {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is BotCallbackQueryModeInline);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension BotSettingDataClassExtensions on BotSetting {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is BotSetting);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension BotSettingIsInlineDataClassExtensions on BotSettingIsInline {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingIsInline &&
+          const DeepCollectionEquality().equals(other.isInline, isInline));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(isInline),
+  ]);
+}
+
+extension BotSettingInlineQueryPlaceholderDataClassExtensions
+    on BotSettingInlineQueryPlaceholder {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingInlineQueryPlaceholder &&
+          const DeepCollectionEquality().equals(
+            other.placeholder,
+            placeholder,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(placeholder),
+  ]);
+}
+
+extension BotSettingNeedLocationDataClassExtensions on BotSettingNeedLocation {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingNeedLocation &&
+          const DeepCollectionEquality().equals(
+            other.needLocation,
+            needLocation,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(needLocation),
+  ]);
+}
+
+extension BotSettingInlineFeedbackDataClassExtensions
+    on BotSettingInlineFeedback {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingInlineFeedback &&
+          const DeepCollectionEquality().equals(
+            other.shareDenominator,
+            shareDenominator,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(shareDenominator),
+  ]);
+}
+
+extension BotSettingCanJoinGroupsDataClassExtensions
+    on BotSettingCanJoinGroups {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingCanJoinGroups &&
+          const DeepCollectionEquality().equals(
+            other.canJoinGroups,
+            canJoinGroups,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(canJoinGroups),
+  ]);
+}
+
+extension BotSettingCanReadAllGroupMessagesDataClassExtensions
+    on BotSettingCanReadAllGroupMessages {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingCanReadAllGroupMessages &&
+          const DeepCollectionEquality().equals(
+            other.canReadAllGroupMessages,
+            canReadAllGroupMessages,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(canReadAllGroupMessages),
+  ]);
+}
+
+extension BotSettingCanConnectToBusinessDataClassExtensions
+    on BotSettingCanConnectToBusiness {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingCanConnectToBusiness &&
+          const DeepCollectionEquality().equals(
+            other.canConnectToBusiness,
+            canConnectToBusiness,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(canConnectToBusiness),
+  ]);
+}
+
+extension BotSettingCanManageBotsDataClassExtensions
+    on BotSettingCanManageBots {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingCanManageBots &&
+          const DeepCollectionEquality().equals(
+            other.canManageBots,
+            canManageBots,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(canManageBots),
+  ]);
+}
+
+extension BotSettingSupportsGuestQueriesDataClassExtensions
+    on BotSettingSupportsGuestQueries {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingSupportsGuestQueries &&
+          const DeepCollectionEquality().equals(
+            other.supportsGuestQueries,
+            supportsGuestQueries,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(supportsGuestQueries),
+  ]);
+}
+
+extension BotSettingIsGuardDataClassExtensions on BotSettingIsGuard {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingIsGuard &&
+          const DeepCollectionEquality().equals(other.isGuard, isGuard));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(isGuard),
+  ]);
+}
+
+extension BotSettingHasTopicsDataClassExtensions on BotSettingHasTopics {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingHasTopics &&
+          const DeepCollectionEquality().equals(other.hasTopics, hasTopics));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(hasTopics),
+  ]);
+}
+
+extension BotSettingAllowsUsersToCreateTopicsDataClassExtensions
+    on BotSettingAllowsUsersToCreateTopics {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingAllowsUsersToCreateTopics &&
+          const DeepCollectionEquality().equals(
+            other.allowsUsersToCreateTopics,
+            allowsUsersToCreateTopics,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(allowsUsersToCreateTopics),
+  ]);
+}
+
+extension BotSettingHasTopicSidebarDataClassExtensions
+    on BotSettingHasTopicSidebar {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingHasTopicSidebar &&
+          const DeepCollectionEquality().equals(
+            other.hasTopicSidebar,
+            hasTopicSidebar,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(hasTopicSidebar),
+  ]);
+}
+
+extension BotSettingCanCommunicateWithBotsDataClassExtensions
+    on BotSettingCanCommunicateWithBots {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingCanCommunicateWithBots &&
+          const DeepCollectionEquality().equals(
+            other.canCommunicateWithBots,
+            canCommunicateWithBots,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(canCommunicateWithBots),
+  ]);
+}
+
+extension BotSettingCallbackQueryModeDataClassExtensions
+    on BotSettingCallbackQueryMode {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is BotSettingCallbackQueryMode &&
+          const DeepCollectionEquality().equals(other.mode, mode));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(mode)]);
 }
 
 extension BotVerificationParametersDataClassExtensions
@@ -3716,6 +4058,10 @@ extension ChatAdministratorRightsDataClassExtensions
             canManageTags,
           ) &&
           const DeepCollectionEquality().equals(
+            other.canSendWelcomeMessages,
+            canSendWelcomeMessages,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.isAnonymous,
             isAnonymous,
           ));
@@ -3738,6 +4084,7 @@ extension ChatAdministratorRightsDataClassExtensions
     const DeepCollectionEquality().hash(canDeleteStories),
     const DeepCollectionEquality().hash(canManageDirectMessages),
     const DeepCollectionEquality().hash(canManageTags),
+    const DeepCollectionEquality().hash(canSendWelcomeMessages),
     const DeepCollectionEquality().hash(isAnonymous),
   ]);
 }
@@ -3943,6 +4290,47 @@ extension WebAppOpenParametersDataClassExtensions on WebAppOpenParameters {
   ]);
 }
 
+extension AreaPositionDataClassExtensions on AreaPosition {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is AreaPosition &&
+          const DeepCollectionEquality().equals(
+            other.xPercentage,
+            xPercentage,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.yPercentage,
+            yPercentage,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.widthPercentage,
+            widthPercentage,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.heightPercentage,
+            heightPercentage,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.rotationAngle,
+            rotationAngle,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.cornerRadiusPercentage,
+            cornerRadiusPercentage,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(xPercentage),
+    const DeepCollectionEquality().hash(yPercentage),
+    const DeepCollectionEquality().hash(widthPercentage),
+    const DeepCollectionEquality().hash(heightPercentage),
+    const DeepCollectionEquality().hash(rotationAngle),
+    const DeepCollectionEquality().hash(cornerRadiusPercentage),
+  ]);
+}
+
 extension GiftResalePriceDataClassExtensions on GiftResalePrice {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -4016,6 +4404,109 @@ extension GiftPurchaseOfferStateRejectedDataClassExtensions
           other is GiftPurchaseOfferStateRejected);
 
   int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GiftOnChainPurchaseOfferStateDataClassExtensions
+    on GiftOnChainPurchaseOfferState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferState);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GiftOnChainPurchaseOfferStatePendingDataClassExtensions
+    on GiftOnChainPurchaseOfferStatePending {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferStatePending);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GiftOnChainPurchaseOfferStateSettledDataClassExtensions
+    on GiftOnChainPurchaseOfferStateSettled {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferStateSettled);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GiftOnChainPurchaseOfferStateAcceptedDataClassExtensions
+    on GiftOnChainPurchaseOfferStateAccepted {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferStateAccepted);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GiftOnChainPurchaseOfferStateCancelingDataClassExtensions
+    on GiftOnChainPurchaseOfferStateCanceling {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferStateCanceling);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GiftOnChainPurchaseOfferStateDeclinedDataClassExtensions
+    on GiftOnChainPurchaseOfferStateDeclined {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferStateDeclined &&
+          const DeepCollectionEquality().equals(
+            other.refundAmount,
+            refundAmount,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(refundAmount),
+  ]);
+}
+
+extension GiftOnChainPurchaseOfferStateCanceledDataClassExtensions
+    on GiftOnChainPurchaseOfferStateCanceled {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferStateCanceled &&
+          const DeepCollectionEquality().equals(
+            other.refundAmount,
+            refundAmount,
+          ) &&
+          const DeepCollectionEquality().equals(other.fineAmount, fineAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(refundAmount),
+    const DeepCollectionEquality().hash(fineAmount),
+  ]);
+}
+
+extension GiftOnChainPurchaseOfferStateExpiredDataClassExtensions
+    on GiftOnChainPurchaseOfferStateExpired {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferStateExpired &&
+          const DeepCollectionEquality().equals(
+            other.refundAmount,
+            refundAmount,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(refundAmount),
+  ]);
 }
 
 extension SuggestedPostPriceDataClassExtensions on SuggestedPostPrice {
@@ -4977,13 +5468,25 @@ extension GiftResaleParametersDataClassExtensions on GiftResaleParameters {
             other.gramCentCount,
             gramCentCount,
           ) &&
-          const DeepCollectionEquality().equals(other.gramOnly, gramOnly));
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(other.gramOnly, gramOnly) &&
+          const DeepCollectionEquality().equals(
+            other.isFixedOnChain,
+            isFixedOnChain,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.canBeManaged,
+            canBeManaged,
+          ));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(starCount),
     const DeepCollectionEquality().hash(gramCentCount),
+    const DeepCollectionEquality().hash(gramAmount),
     const DeepCollectionEquality().hash(gramOnly),
+    const DeepCollectionEquality().hash(isFixedOnChain),
+    const DeepCollectionEquality().hash(canBeManaged),
   ]);
 }
 
@@ -5136,6 +5639,34 @@ extension UpgradedGiftOriginCraftDataClassExtensions
       (other.runtimeType == runtimeType && other is UpgradedGiftOriginCraft);
 
   int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension UpgradedGiftOriginOnChainResaleDataClassExtensions
+    on UpgradedGiftOriginOnChainResale {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpgradedGiftOriginOnChainResale &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(gramAmount),
+  ]);
+}
+
+extension UpgradedGiftOriginOnChainOfferDataClassExtensions
+    on UpgradedGiftOriginOnChainOffer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpgradedGiftOriginOnChainOffer &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(gramAmount),
+  ]);
 }
 
 extension UpgradedGiftAttributeRarityDataClassExtensions
@@ -5468,6 +5999,10 @@ extension UpgradedGiftDataClassExtensions on UpgradedGift {
             other.giftAddress,
             giftAddress,
           ) &&
+          const DeepCollectionEquality().equals(
+            other.canBeTonWalletCardBackground,
+            canBeTonWalletCardBackground,
+          ) &&
           const DeepCollectionEquality().equals(other.model, model) &&
           const DeepCollectionEquality().equals(other.symbol, symbol) &&
           const DeepCollectionEquality().equals(other.backdrop, backdrop) &&
@@ -5477,12 +6012,24 @@ extension UpgradedGiftDataClassExtensions on UpgradedGift {
           ) &&
           const DeepCollectionEquality().equals(other.colors, colors) &&
           const DeepCollectionEquality().equals(
+            other.usesOnChainResale,
+            usesOnChainResale,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.resaleParameters,
             resaleParameters,
           ) &&
           const DeepCollectionEquality().equals(
+            other.feeBasisPoints,
+            feeBasisPoints,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.canSendPurchaseOffer,
             canSendPurchaseOffer,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.minOnChainPurchaseOfferGramAmount,
+            minOnChainPurchaseOfferGramAmount,
           ) &&
           const DeepCollectionEquality().equals(
             other.craftProbabilityPerMille,
@@ -5521,13 +6068,17 @@ extension UpgradedGiftDataClassExtensions on UpgradedGift {
     const DeepCollectionEquality().hash(ownerAddress),
     const DeepCollectionEquality().hash(ownerName),
     const DeepCollectionEquality().hash(giftAddress),
+    const DeepCollectionEquality().hash(canBeTonWalletCardBackground),
     const DeepCollectionEquality().hash(model),
     const DeepCollectionEquality().hash(symbol),
     const DeepCollectionEquality().hash(backdrop),
     const DeepCollectionEquality().hash(originalDetails),
     const DeepCollectionEquality().hash(colors),
+    const DeepCollectionEquality().hash(usesOnChainResale),
     const DeepCollectionEquality().hash(resaleParameters),
+    const DeepCollectionEquality().hash(feeBasisPoints),
     const DeepCollectionEquality().hash(canSendPurchaseOffer),
+    const DeepCollectionEquality().hash(minOnChainPurchaseOfferGramAmount),
     const DeepCollectionEquality().hash(craftProbabilityPerMille),
     const DeepCollectionEquality().hash(valueCurrency),
     const DeepCollectionEquality().hash(valueAmount),
@@ -5570,10 +6121,7 @@ extension UpgradedGiftValueInfoDataClassExtensions on UpgradedGiftValueInfo {
             other.isLastSaleOnFragment,
             isLastSaleOnFragment,
           ) &&
-          const DeepCollectionEquality().equals(
-            other.minimumPrice,
-            minimumPrice,
-          ) &&
+          const DeepCollectionEquality().equals(other.minPrice, minPrice) &&
           const DeepCollectionEquality().equals(
             other.averageSalePrice,
             averageSalePrice,
@@ -5602,11 +6150,174 @@ extension UpgradedGiftValueInfoDataClassExtensions on UpgradedGiftValueInfo {
     const DeepCollectionEquality().hash(lastSaleDate),
     const DeepCollectionEquality().hash(lastSalePrice),
     const DeepCollectionEquality().hash(isLastSaleOnFragment),
-    const DeepCollectionEquality().hash(minimumPrice),
+    const DeepCollectionEquality().hash(minPrice),
     const DeepCollectionEquality().hash(averageSalePrice),
     const DeepCollectionEquality().hash(telegramListedGiftCount),
     const DeepCollectionEquality().hash(fragmentListedGiftCount),
     const DeepCollectionEquality().hash(fragmentUrl),
+  ]);
+}
+
+extension UpgradedGiftDepositInfoDataClassExtensions
+    on UpgradedGiftDepositInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpgradedGiftDepositInfo &&
+          const DeepCollectionEquality().equals(other.nftAddress, nftAddress) &&
+          const DeepCollectionEquality().equals(other.payload, payload) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nftAddress),
+    const DeepCollectionEquality().hash(payload),
+    const DeepCollectionEquality().hash(gramAmount),
+  ]);
+}
+
+extension TonSmartContractInitialStateDataClassExtensions
+    on TonSmartContractInitialState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonSmartContractInitialState &&
+          const DeepCollectionEquality().equals(other.code, code) &&
+          const DeepCollectionEquality().equals(other.data, data));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(code),
+    const DeepCollectionEquality().hash(data),
+  ]);
+}
+
+extension TonWalletMessageDataClassExtensions on TonWalletMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletMessage &&
+          const DeepCollectionEquality().equals(
+            other.destinationAddress,
+            destinationAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(other.sendMode, sendMode) &&
+          const DeepCollectionEquality().equals(other.body, body) &&
+          const DeepCollectionEquality().equals(
+            other.initialState,
+            initialState,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(destinationAddress),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(sendMode),
+    const DeepCollectionEquality().hash(body),
+    const DeepCollectionEquality().hash(initialState),
+  ]);
+}
+
+extension GiftOnChainPurchaseOfferTransactionDataClassExtensions
+    on GiftOnChainPurchaseOfferTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainPurchaseOfferTransaction &&
+          const DeepCollectionEquality().equals(
+            other.offerAddress,
+            offerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.expirationDate,
+            expirationDate,
+          ) &&
+          const DeepCollectionEquality().equals(other.message, message) &&
+          const DeepCollectionEquality().equals(
+            other.gaslessMessage,
+            gaslessMessage,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.rentBudgetAmount,
+            rentBudgetAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.executionAllowanceAmount,
+            executionAllowanceAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.forwardAmount,
+            forwardAmount,
+          ) &&
+          const DeepCollectionEquality().equals(other.fineAmount, fineAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(offerAddress),
+    const DeepCollectionEquality().hash(expirationDate),
+    const DeepCollectionEquality().hash(message),
+    const DeepCollectionEquality().hash(gaslessMessage),
+    const DeepCollectionEquality().hash(rentBudgetAmount),
+    const DeepCollectionEquality().hash(executionAllowanceAmount),
+    const DeepCollectionEquality().hash(forwardAmount),
+    const DeepCollectionEquality().hash(fineAmount),
+  ]);
+}
+
+extension GiftOnChainSaleTransactionDataClassExtensions
+    on GiftOnChainSaleTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is GiftOnChainSaleTransaction);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GiftOnChainSaleTransactionFragmentDataClassExtensions
+    on GiftOnChainSaleTransactionFragment {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainSaleTransactionFragment &&
+          const DeepCollectionEquality().equals(other.nftAddress, nftAddress) &&
+          const DeepCollectionEquality().equals(other.payload, payload) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(
+            other.isGaslessTransferAvailable,
+            isGaslessTransferAvailable,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nftAddress),
+    const DeepCollectionEquality().hash(payload),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(isGaslessTransferAvailable),
+  ]);
+}
+
+extension GiftOnChainSaleTransactionFixedPriceDataClassExtensions
+    on GiftOnChainSaleTransactionFixedPrice {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GiftOnChainSaleTransactionFixedPrice &&
+          const DeepCollectionEquality().equals(
+            other.saleAddress,
+            saleAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.messages, messages) &&
+          const DeepCollectionEquality().equals(
+            other.gaslessMessages,
+            gaslessMessages,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(saleAddress),
+    const DeepCollectionEquality().hash(messages),
+    const DeepCollectionEquality().hash(gaslessMessages),
   ]);
 }
 
@@ -5641,7 +6352,7 @@ extension UpgradeGiftResultDataClassExtensions on UpgradeGiftResult {
             other.nextResaleDate,
             nextResaleDate,
           ) &&
-          const DeepCollectionEquality().equals(other.exportDate, exportDate));
+          const DeepCollectionEquality().equals(other.mintDate, mintDate));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
@@ -5653,7 +6364,7 @@ extension UpgradeGiftResultDataClassExtensions on UpgradeGiftResult {
     const DeepCollectionEquality().hash(dropOriginalDetailsStarCount),
     const DeepCollectionEquality().hash(nextTransferDate),
     const DeepCollectionEquality().hash(nextResaleDate),
-    const DeepCollectionEquality().hash(exportDate),
+    const DeepCollectionEquality().hash(mintDate),
   ]);
 }
 
@@ -6033,6 +6744,10 @@ extension ReceivedGiftDataClassExtensions on ReceivedGift {
             canBeTransferred,
           ) &&
           const DeepCollectionEquality().equals(
+            other.canBeDeleted,
+            canBeDeleted,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.wasRefunded,
             wasRefunded,
           ) &&
@@ -6070,7 +6785,7 @@ extension ReceivedGiftDataClassExtensions on ReceivedGift {
             other.nextResaleDate,
             nextResaleDate,
           ) &&
-          const DeepCollectionEquality().equals(other.exportDate, exportDate) &&
+          const DeepCollectionEquality().equals(other.mintDate, mintDate) &&
           const DeepCollectionEquality().equals(
             other.prepaidUpgradeHash,
             prepaidUpgradeHash,
@@ -6088,6 +6803,7 @@ extension ReceivedGiftDataClassExtensions on ReceivedGift {
     const DeepCollectionEquality().hash(isPinned),
     const DeepCollectionEquality().hash(canBeUpgraded),
     const DeepCollectionEquality().hash(canBeTransferred),
+    const DeepCollectionEquality().hash(canBeDeleted),
     const DeepCollectionEquality().hash(wasRefunded),
     const DeepCollectionEquality().hash(date),
     const DeepCollectionEquality().hash(gift),
@@ -6099,7 +6815,7 @@ extension ReceivedGiftDataClassExtensions on ReceivedGift {
     const DeepCollectionEquality().hash(dropOriginalDetailsStarCount),
     const DeepCollectionEquality().hash(nextTransferDate),
     const DeepCollectionEquality().hash(nextResaleDate),
-    const DeepCollectionEquality().hash(exportDate),
+    const DeepCollectionEquality().hash(mintDate),
     const DeepCollectionEquality().hash(prepaidUpgradeHash),
     const DeepCollectionEquality().hash(craftDate),
   ]);
@@ -7465,6 +8181,1417 @@ extension TonTransactionsDataClassExtensions on TonTransactions {
   ]);
 }
 
+extension TonCenterApiRequestTypeDataClassExtensions
+    on TonCenterApiRequestType {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonCenterApiRequestType);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonCenterApiRequestTypeGetDataClassExtensions
+    on TonCenterApiRequestTypeGet {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonCenterApiRequestTypeGet &&
+          const DeepCollectionEquality().equals(other.query, query));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(query)]);
+}
+
+extension TonCenterApiRequestTypePostDataClassExtensions
+    on TonCenterApiRequestTypePost {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonCenterApiRequestTypePost &&
+          const DeepCollectionEquality().equals(other.payload, payload));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(payload),
+  ]);
+}
+
+extension TonWalletTransferReceiverDataClassExtensions
+    on TonWalletTransferReceiver {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonWalletTransferReceiver);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonWalletTransferReceiverUserDataClassExtensions
+    on TonWalletTransferReceiverUser {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransferReceiverUser &&
+          const DeepCollectionEquality().equals(other.username, username));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(username),
+  ]);
+}
+
+extension TonWalletTransferReceiverAddressDataClassExtensions
+    on TonWalletTransferReceiverAddress {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransferReceiverAddress &&
+          const DeepCollectionEquality().equals(other.address, address));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(address),
+  ]);
+}
+
+extension TonCenterStreamingApiUrlDataClassExtensions
+    on TonCenterStreamingApiUrl {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonCenterStreamingApiUrl &&
+          const DeepCollectionEquality().equals(other.url, url) &&
+          const DeepCollectionEquality().equals(other.expiresIn, expiresIn));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(url),
+    const DeepCollectionEquality().hash(expiresIn),
+  ]);
+}
+
+extension WalletBotBalanceDataClassExtensions on WalletBotBalance {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WalletBotBalance &&
+          const DeepCollectionEquality().equals(other.hasBalance, hasBalance) &&
+          const DeepCollectionEquality().equals(other.url, url));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(hasBalance),
+    const DeepCollectionEquality().hash(url),
+  ]);
+}
+
+extension UserTonWalletAddressDataClassExtensions on UserTonWalletAddress {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UserTonWalletAddress &&
+          const DeepCollectionEquality().equals(other.userId, userId) &&
+          const DeepCollectionEquality().equals(
+            other.walletAddress,
+            walletAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.publicKey, publicKey));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(userId),
+    const DeepCollectionEquality().hash(walletAddress),
+    const DeepCollectionEquality().hash(publicKey),
+  ]);
+}
+
+extension UserTonWalletAddressesDataClassExtensions on UserTonWalletAddresses {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UserTonWalletAddresses &&
+          const DeepCollectionEquality().equals(other.addresses, addresses));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(addresses),
+  ]);
+}
+
+extension TonWalletOwnershipProofChallengeDataClassExtensions
+    on TonWalletOwnershipProofChallenge {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletOwnershipProofChallenge &&
+          const DeepCollectionEquality().equals(other.payload, payload) &&
+          const DeepCollectionEquality().equals(other.domain, domain));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(payload),
+    const DeepCollectionEquality().hash(domain),
+  ]);
+}
+
+extension TonWalletOwnershipProofDataClassExtensions
+    on TonWalletOwnershipProof {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletOwnershipProof &&
+          const DeepCollectionEquality().equals(other.publicKey, publicKey) &&
+          const DeepCollectionEquality().equals(other.timestamp, timestamp) &&
+          const DeepCollectionEquality().equals(other.signature, signature));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(publicKey),
+    const DeepCollectionEquality().hash(timestamp),
+    const DeepCollectionEquality().hash(signature),
+  ]);
+}
+
+extension TonWalletSecretPhraseDataClassExtensions on TonWalletSecretPhrase {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletSecretPhrase &&
+          const DeepCollectionEquality().equals(
+            other.secretPhrase,
+            secretPhrase,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(secretPhrase),
+  ]);
+}
+
+extension TonWalletGaslessTransfersInfoDataClassExtensions
+    on TonWalletGaslessTransfersInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletGaslessTransfersInfo &&
+          const DeepCollectionEquality().equals(other.leftCount, leftCount) &&
+          const DeepCollectionEquality().equals(other.resetDate, resetDate) &&
+          const DeepCollectionEquality().equals(
+            other.relayerAddress,
+            relayerAddress,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(leftCount),
+    const DeepCollectionEquality().hash(resetDate),
+    const DeepCollectionEquality().hash(relayerAddress),
+  ]);
+}
+
+extension CurrencyExchangeRateDataClassExtensions on CurrencyExchangeRate {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CurrencyExchangeRate &&
+          const DeepCollectionEquality().equals(other.currency, currency) &&
+          const DeepCollectionEquality().equals(other.rate, rate));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(currency),
+    const DeepCollectionEquality().hash(rate),
+  ]);
+}
+
+extension CurrencyExchangeRatesDataClassExtensions on CurrencyExchangeRates {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CurrencyExchangeRates &&
+          const DeepCollectionEquality().equals(other.rates, rates));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(rates)]);
+}
+
+extension OnRampProviderDataClassExtensions on OnRampProvider {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is OnRampProvider &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(other.name, name) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrencies,
+            cryptocurrencies,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.supportsBaseCurrencies,
+            supportsBaseCurrencies,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.supportsLimits,
+            supportsLimits,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.supportsQuote,
+            supportsQuote,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(name),
+    const DeepCollectionEquality().hash(cryptocurrencies),
+    const DeepCollectionEquality().hash(supportsBaseCurrencies),
+    const DeepCollectionEquality().hash(supportsLimits),
+    const DeepCollectionEquality().hash(supportsQuote),
+  ]);
+}
+
+extension OnRampProvidersDataClassExtensions on OnRampProviders {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is OnRampProviders &&
+          const DeepCollectionEquality().equals(other.providers, providers));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(providers),
+  ]);
+}
+
+extension CurrenciesDataClassExtensions on Currencies {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is Currencies &&
+          const DeepCollectionEquality().equals(other.currencies, currencies));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(currencies),
+  ]);
+}
+
+extension OnRampPaymentMethodDataClassExtensions on OnRampPaymentMethod {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is OnRampPaymentMethod &&
+          const DeepCollectionEquality().equals(other.name, name) &&
+          const DeepCollectionEquality().equals(
+            other.isAvailable,
+            isAvailable,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(name),
+    const DeepCollectionEquality().hash(isAvailable),
+  ]);
+}
+
+extension OnRampPaymentAvailabilityDataClassExtensions
+    on OnRampPaymentAvailability {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is OnRampPaymentAvailability &&
+          const DeepCollectionEquality().equals(other.isAllowed, isAllowed) &&
+          const DeepCollectionEquality().equals(
+            other.isPurchaseAllowed,
+            isPurchaseAllowed,
+          ) &&
+          const DeepCollectionEquality().equals(other.methods, methods) &&
+          const DeepCollectionEquality().equals(
+            other.countryCode,
+            countryCode,
+          ) &&
+          const DeepCollectionEquality().equals(other.state, state));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(isAllowed),
+    const DeepCollectionEquality().hash(isPurchaseAllowed),
+    const DeepCollectionEquality().hash(methods),
+    const DeepCollectionEquality().hash(countryCode),
+    const DeepCollectionEquality().hash(state),
+  ]);
+}
+
+extension OnRampPaymentLimitsDataClassExtensions on OnRampPaymentLimits {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is OnRampPaymentLimits &&
+          const DeepCollectionEquality().equals(
+            other.paymentMethod,
+            paymentMethod,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrencyMinAmount,
+            baseCurrencyMinAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrencyMaxAmount,
+            baseCurrencyMaxAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrencyMinAmount,
+            cryptocurrencyMinAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrencyMaxAmount,
+            cryptocurrencyMaxAmount,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(paymentMethod),
+    const DeepCollectionEquality().hash(baseCurrencyMinAmount),
+    const DeepCollectionEquality().hash(baseCurrencyMaxAmount),
+    const DeepCollectionEquality().hash(cryptocurrencyMinAmount),
+    const DeepCollectionEquality().hash(cryptocurrencyMaxAmount),
+  ]);
+}
+
+extension OnRampPaymentQuoteDataClassExtensions on OnRampPaymentQuote {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is OnRampPaymentQuote &&
+          const DeepCollectionEquality().equals(
+            other.paymentMethod,
+            paymentMethod,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.expirationDate,
+            expirationDate,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrencyAmount,
+            baseCurrencyAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrencyAmount,
+            cryptocurrencyAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrencyPrice,
+            cryptocurrencyPrice,
+          ) &&
+          const DeepCollectionEquality().equals(other.feeAmount, feeAmount) &&
+          const DeepCollectionEquality().equals(
+            other.extraFeeAmount,
+            extraFeeAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.networkFeeAmount,
+            networkFeeAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.totalAmount,
+            totalAmount,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(paymentMethod),
+    const DeepCollectionEquality().hash(expirationDate),
+    const DeepCollectionEquality().hash(baseCurrencyAmount),
+    const DeepCollectionEquality().hash(cryptocurrencyAmount),
+    const DeepCollectionEquality().hash(cryptocurrencyPrice),
+    const DeepCollectionEquality().hash(feeAmount),
+    const DeepCollectionEquality().hash(extraFeeAmount),
+    const DeepCollectionEquality().hash(networkFeeAmount),
+    const DeepCollectionEquality().hash(totalAmount),
+  ]);
+}
+
+extension OnRampPaymentSessionDataClassExtensions on OnRampPaymentSession {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is OnRampPaymentSession &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(
+            other.expirationDate,
+            expirationDate,
+          ) &&
+          const DeepCollectionEquality().equals(other.url, url));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(expirationDate),
+    const DeepCollectionEquality().hash(url),
+  ]);
+}
+
+extension TonWalletStateDataClassExtensions on TonWalletState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletState &&
+          const DeepCollectionEquality().equals(other.address, address) &&
+          const DeepCollectionEquality().equals(other.publicKey, publicKey) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(
+            other.isBeingCreated,
+            isBeingCreated,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.isBackupEnabled,
+            isBackupEnabled,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.canEnableBackup,
+            canEnableBackup,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.canExportPhrase,
+            canExportPhrase,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(address),
+    const DeepCollectionEquality().hash(publicKey),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(isBeingCreated),
+    const DeepCollectionEquality().hash(isBackupEnabled),
+    const DeepCollectionEquality().hash(canEnableBackup),
+    const DeepCollectionEquality().hash(canExportPhrase),
+  ]);
+}
+
+extension TonNftAttributeDataClassExtensions on TonNftAttribute {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonNftAttribute &&
+          const DeepCollectionEquality().equals(other.traitType, traitType) &&
+          const DeepCollectionEquality().equals(other.value, value));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(traitType),
+    const DeepCollectionEquality().hash(value),
+  ]);
+}
+
+extension TonNftDataClassExtensions on TonNft {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonNft &&
+          const DeepCollectionEquality().equals(
+            other.collectionAddress,
+            collectionAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.address, address) &&
+          const DeepCollectionEquality().equals(
+            other.ownerAddress,
+            ownerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.index, index) &&
+          const DeepCollectionEquality().equals(other.name, name) &&
+          const DeepCollectionEquality().equals(
+            other.description,
+            description,
+          ) &&
+          const DeepCollectionEquality().equals(other.image, image) &&
+          const DeepCollectionEquality().equals(other.thumbnail, thumbnail) &&
+          const DeepCollectionEquality().equals(other.content, content) &&
+          const DeepCollectionEquality().equals(other.sticker, sticker) &&
+          const DeepCollectionEquality().equals(other.attributes, attributes) &&
+          const DeepCollectionEquality().equals(other.extra, extra) &&
+          const DeepCollectionEquality().equals(other.gift, gift));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(collectionAddress),
+    const DeepCollectionEquality().hash(address),
+    const DeepCollectionEquality().hash(ownerAddress),
+    const DeepCollectionEquality().hash(index),
+    const DeepCollectionEquality().hash(name),
+    const DeepCollectionEquality().hash(description),
+    const DeepCollectionEquality().hash(image),
+    const DeepCollectionEquality().hash(thumbnail),
+    const DeepCollectionEquality().hash(content),
+    const DeepCollectionEquality().hash(sticker),
+    const DeepCollectionEquality().hash(attributes),
+    const DeepCollectionEquality().hash(extra),
+    const DeepCollectionEquality().hash(gift),
+  ]);
+}
+
+extension TonNftsDataClassExtensions on TonNfts {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonNfts &&
+          const DeepCollectionEquality().equals(other.nfts, nfts) &&
+          const DeepCollectionEquality().equals(other.nextOffset, nextOffset));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nfts),
+    const DeepCollectionEquality().hash(nextOffset),
+  ]);
+}
+
+extension TonWalletCardStickerDataClassExtensions on TonWalletCardSticker {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletCardSticker &&
+          const DeepCollectionEquality().equals(other.position, position) &&
+          const DeepCollectionEquality().equals(other.nft, nft));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(position),
+    const DeepCollectionEquality().hash(nft),
+  ]);
+}
+
+extension TonWalletCardDataClassExtensions on TonWalletCard {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletCard &&
+          const DeepCollectionEquality().equals(other.address, address) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(other.stickers, stickers) &&
+          const DeepCollectionEquality().equals(
+            other.backgroundNftAddress,
+            backgroundNftAddress,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(address),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(stickers),
+    const DeepCollectionEquality().hash(backgroundNftAddress),
+  ]);
+}
+
+extension InputTonWalletCardStickerDataClassExtensions
+    on InputTonWalletCardSticker {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputTonWalletCardSticker &&
+          const DeepCollectionEquality().equals(other.position, position) &&
+          const DeepCollectionEquality().equals(other.nftAddress, nftAddress));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(position),
+    const DeepCollectionEquality().hash(nftAddress),
+  ]);
+}
+
+extension UpgradedGiftCollectionNamesDataClassExtensions
+    on UpgradedGiftCollectionNames {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpgradedGiftCollectionNames &&
+          const DeepCollectionEquality().equals(other.names, names));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(names)]);
+}
+
+extension TonWalletTransactionStateDataClassExtensions
+    on TonWalletTransactionState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonWalletTransactionState);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonWalletTransactionStateSucceededDataClassExtensions
+    on TonWalletTransactionStateSucceeded {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionStateSucceeded &&
+          const DeepCollectionEquality().equals(other.txHash, txHash));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(txHash),
+  ]);
+}
+
+extension TonWalletTransactionStateFailedDataClassExtensions
+    on TonWalletTransactionStateFailed {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionStateFailed);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonWalletTransactionTypeDataClassExtensions
+    on TonWalletTransactionType {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonWalletTransactionType);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonWalletTransactionTypeOnRampDepositDataClassExtensions
+    on TonWalletTransactionTypeOnRampDeposit {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeOnRampDeposit &&
+          const DeepCollectionEquality().equals(other.amount, amount) &&
+          const DeepCollectionEquality().equals(
+            other.providerName,
+            providerName,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(amount),
+    const DeepCollectionEquality().hash(providerName),
+  ]);
+}
+
+extension TonWalletTransactionTypeTransferDataClassExtensions
+    on TonWalletTransactionTypeTransfer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTransfer &&
+          const DeepCollectionEquality().equals(other.amount, amount) &&
+          const DeepCollectionEquality().equals(other.isGasless, isGasless) &&
+          const DeepCollectionEquality().equals(other.comment, comment) &&
+          const DeepCollectionEquality().equals(
+            other.isCommentEncrypted,
+            isCommentEncrypted,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(amount),
+    const DeepCollectionEquality().hash(isGasless),
+    const DeepCollectionEquality().hash(comment),
+    const DeepCollectionEquality().hash(isCommentEncrypted),
+  ]);
+}
+
+extension TonWalletTransactionTypeNftTransferDataClassExtensions
+    on TonWalletTransactionTypeNftTransfer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeNftTransfer &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(other.isOutgoing, isOutgoing) &&
+          const DeepCollectionEquality().equals(other.comment, comment) &&
+          const DeepCollectionEquality().equals(
+            other.isCommentEncrypted,
+            isCommentEncrypted,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(isOutgoing),
+    const DeepCollectionEquality().hash(comment),
+    const DeepCollectionEquality().hash(isCommentEncrypted),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftTransferDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftTransfer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftTransfer &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(other.isOutgoing, isOutgoing) &&
+          const DeepCollectionEquality().equals(other.isSaved, isSaved));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(isOutgoing),
+    const DeepCollectionEquality().hash(isSaved),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftPurchaseDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftPurchase {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftPurchase &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(other.amount, amount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(amount),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftSaleDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftSale {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftSale &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(other.amount, amount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(amount),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftListingDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftListing {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftListing &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(other.oldPrice, oldPrice) &&
+          const DeepCollectionEquality().equals(other.price, price) &&
+          const DeepCollectionEquality().equals(other.amount, amount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(oldPrice),
+    const DeepCollectionEquality().hash(price),
+    const DeepCollectionEquality().hash(amount),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftDelistingDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftDelisting {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftDelisting &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(other.amount, amount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(amount),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferCreationDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferCreation {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftOfferCreation &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(
+            other.offerAddress,
+            offerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.counterpartyAddress,
+            counterpartyAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.price, price) &&
+          const DeepCollectionEquality().equals(other.amount, amount) &&
+          const DeepCollectionEquality().equals(
+            other.serviceFeeAmount,
+            serviceFeeAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.expirationDate,
+            expirationDate,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(offerAddress),
+    const DeepCollectionEquality().hash(counterpartyAddress),
+    const DeepCollectionEquality().hash(price),
+    const DeepCollectionEquality().hash(amount),
+    const DeepCollectionEquality().hash(serviceFeeAmount),
+    const DeepCollectionEquality().hash(expirationDate),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferAcceptanceDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferAcceptance {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftOfferAcceptance &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(other.isBuyer, isBuyer) &&
+          const DeepCollectionEquality().equals(
+            other.offerAddress,
+            offerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.counterpartyAddress,
+            counterpartyAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.price, price) &&
+          const DeepCollectionEquality().equals(
+            other.serviceFeeAmount,
+            serviceFeeAmount,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(isBuyer),
+    const DeepCollectionEquality().hash(offerAddress),
+    const DeepCollectionEquality().hash(counterpartyAddress),
+    const DeepCollectionEquality().hash(price),
+    const DeepCollectionEquality().hash(serviceFeeAmount),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferCancellationDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferCancellation {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftOfferCancellation &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(
+            other.offerAddress,
+            offerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.counterpartyAddress,
+            counterpartyAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.price, price) &&
+          const DeepCollectionEquality().equals(
+            other.refundAmount,
+            refundAmount,
+          ) &&
+          const DeepCollectionEquality().equals(other.fineAmount, fineAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(offerAddress),
+    const DeepCollectionEquality().hash(counterpartyAddress),
+    const DeepCollectionEquality().hash(price),
+    const DeepCollectionEquality().hash(refundAmount),
+    const DeepCollectionEquality().hash(fineAmount),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferDeclineDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferDecline {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftOfferDecline &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(
+            other.offerAddress,
+            offerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.counterpartyAddress,
+            counterpartyAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.price, price) &&
+          const DeepCollectionEquality().equals(
+            other.refundAmount,
+            refundAmount,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(offerAddress),
+    const DeepCollectionEquality().hash(counterpartyAddress),
+    const DeepCollectionEquality().hash(price),
+    const DeepCollectionEquality().hash(refundAmount),
+  ]);
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferExpirationDataClassExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferExpiration {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeTelegramGiftOfferExpiration &&
+          const DeepCollectionEquality().equals(other.nft, nft) &&
+          const DeepCollectionEquality().equals(
+            other.offerAddress,
+            offerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.counterpartyAddress,
+            counterpartyAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.price, price) &&
+          const DeepCollectionEquality().equals(
+            other.refundAmount,
+            refundAmount,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(nft),
+    const DeepCollectionEquality().hash(offerAddress),
+    const DeepCollectionEquality().hash(counterpartyAddress),
+    const DeepCollectionEquality().hash(price),
+    const DeepCollectionEquality().hash(refundAmount),
+  ]);
+}
+
+extension TonWalletTransactionTypeKeyChangeDataClassExtensions
+    on TonWalletTransactionTypeKeyChange {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactionTypeKeyChange);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonWalletTransactionDataClassExtensions on TonWalletTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransaction &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(
+            other.peerAddress,
+            peerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.peerUserId, peerUserId) &&
+          const DeepCollectionEquality().equals(other.peerDomain, peerDomain) &&
+          const DeepCollectionEquality().equals(other.date, date) &&
+          const DeepCollectionEquality().equals(other.feeAmount, feeAmount) &&
+          const DeepCollectionEquality().equals(
+            other.isSuspectedSpam,
+            isSuspectedSpam,
+          ) &&
+          const DeepCollectionEquality().equals(other.state, state) &&
+          const DeepCollectionEquality().equals(other.type, type));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(peerAddress),
+    const DeepCollectionEquality().hash(peerUserId),
+    const DeepCollectionEquality().hash(peerDomain),
+    const DeepCollectionEquality().hash(date),
+    const DeepCollectionEquality().hash(feeAmount),
+    const DeepCollectionEquality().hash(isSuspectedSpam),
+    const DeepCollectionEquality().hash(state),
+    const DeepCollectionEquality().hash(type),
+  ]);
+}
+
+extension TonWalletTransactionsDataClassExtensions on TonWalletTransactions {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransactions &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(
+            other.transactions,
+            transactions,
+          ) &&
+          const DeepCollectionEquality().equals(other.nextOffset, nextOffset));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(transactions),
+    const DeepCollectionEquality().hash(nextOffset),
+  ]);
+}
+
+extension TonConnectRequestStateDataClassExtensions on TonConnectRequestState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonConnectRequestState);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectRequestStatePendingDataClassExtensions
+    on TonConnectRequestStatePending {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectRequestStatePending &&
+          const DeepCollectionEquality().equals(
+            other.expirationDate,
+            expirationDate,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(expirationDate),
+  ]);
+}
+
+extension TonConnectRequestStateAcceptedDataClassExtensions
+    on TonConnectRequestStateAccepted {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectRequestStateAccepted);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectRequestStateRejectedDataClassExtensions
+    on TonConnectRequestStateRejected {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectRequestStateRejected);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectManifestDataClassExtensions on TonConnectManifest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonConnectManifest);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectManifestPendingDataClassExtensions
+    on TonConnectManifestPending {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonConnectManifestPending);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectManifestInfoDataClassExtensions on TonConnectManifestInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectManifestInfo &&
+          const DeepCollectionEquality().equals(other.url, url) &&
+          const DeepCollectionEquality().equals(other.name, name) &&
+          const DeepCollectionEquality().equals(other.icon, icon));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(url),
+    const DeepCollectionEquality().hash(name),
+    const DeepCollectionEquality().hash(icon),
+  ]);
+}
+
+extension TonConnectManifestFailedDataClassExtensions
+    on TonConnectManifestFailed {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonConnectManifestFailed);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectManifestInvalidDataClassExtensions
+    on TonConnectManifestInvalid {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonConnectManifestInvalid);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectSessionStateDataClassExtensions on TonConnectSessionState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonConnectSessionState);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectSessionStatePendingDataClassExtensions
+    on TonConnectSessionStatePending {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectSessionStatePending);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectSessionStateReadyDataClassExtensions
+    on TonConnectSessionStateReady {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectSessionStateReady);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectSessionStateClosingDataClassExtensions
+    on TonConnectSessionStateClosing {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectSessionStateClosing);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectSessionStateClosedDataClassExtensions
+    on TonConnectSessionStateClosed {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectSessionStateClosed);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectConnectItemDataClassExtensions on TonConnectConnectItem {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TonConnectConnectItem);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TonConnectConnectItemAddressDataClassExtensions
+    on TonConnectConnectItemAddress {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectConnectItemAddress &&
+          const DeepCollectionEquality().equals(other.network, network));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(network),
+  ]);
+}
+
+extension TonConnectConnectItemProofDataClassExtensions
+    on TonConnectConnectItemProof {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectConnectItemProof &&
+          const DeepCollectionEquality().equals(other.payload, payload));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(payload),
+  ]);
+}
+
+extension TonConnectConnectRequestDataClassExtensions
+    on TonConnectConnectRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectConnectRequest &&
+          const DeepCollectionEquality().equals(
+            other.manifestUrl,
+            manifestUrl,
+          ) &&
+          const DeepCollectionEquality().equals(other.items, items));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(manifestUrl),
+    const DeepCollectionEquality().hash(items),
+  ]);
+}
+
+extension TonConnectConnectDataDataClassExtensions on TonConnectConnectData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectConnectData &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(
+            other.challengeAnswer,
+            challengeAnswer,
+          ) &&
+          const DeepCollectionEquality().equals(other.body, body) &&
+          const DeepCollectionEquality().equals(other.proof, proof));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(challengeAnswer),
+    const DeepCollectionEquality().hash(body),
+    const DeepCollectionEquality().hash(proof),
+  ]);
+}
+
+extension TonConnectSessionDataClassExtensions on TonConnectSession {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectSession &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(
+            other.dappClientId,
+            dappClientId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.walletClientId,
+            walletClientId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.creationDate,
+            creationDate,
+          ) &&
+          const DeepCollectionEquality().equals(other.manifest, manifest) &&
+          const DeepCollectionEquality().equals(other.nonce, nonce) &&
+          const DeepCollectionEquality().equals(other.state, state));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(dappClientId),
+    const DeepCollectionEquality().hash(walletClientId),
+    const DeepCollectionEquality().hash(creationDate),
+    const DeepCollectionEquality().hash(manifest),
+    const DeepCollectionEquality().hash(nonce),
+    const DeepCollectionEquality().hash(state),
+  ]);
+}
+
+extension TonConnectSessionsDataClassExtensions on TonConnectSessions {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectSessions &&
+          const DeepCollectionEquality().equals(other.sessions, sessions));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessions),
+  ]);
+}
+
+extension TonConnectRequestDataClassExtensions on TonConnectRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectRequest &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId) &&
+          const DeepCollectionEquality().equals(other.body, body) &&
+          const DeepCollectionEquality().equals(
+            other.expirationDate,
+            expirationDate,
+          ) &&
+          const DeepCollectionEquality().equals(other.topic, topic) &&
+          const DeepCollectionEquality().equals(other.traceId, traceId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(messageId),
+    const DeepCollectionEquality().hash(body),
+    const DeepCollectionEquality().hash(expirationDate),
+    const DeepCollectionEquality().hash(topic),
+    const DeepCollectionEquality().hash(traceId),
+  ]);
+}
+
+extension TonConnectRequestsDataClassExtensions on TonConnectRequests {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectRequests &&
+          const DeepCollectionEquality().equals(other.session, session) &&
+          const DeepCollectionEquality().equals(other.requests, requests));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(session),
+    const DeepCollectionEquality().hash(requests),
+  ]);
+}
+
+extension TonConnectChallengeDataClassExtensions on TonConnectChallenge {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectChallenge &&
+          const DeepCollectionEquality().equals(other.challenge, challenge) &&
+          const DeepCollectionEquality().equals(other.eventId, eventId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(challenge),
+    const DeepCollectionEquality().hash(eventId),
+  ]);
+}
+
+extension TonConnectSessionEventIdDataClassExtensions
+    on TonConnectSessionEventId {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonConnectSessionEventId &&
+          const DeepCollectionEquality().equals(other.eventId, eventId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(eventId),
+  ]);
+}
+
+extension TonWalletTransferResultDataClassExtensions
+    on TonWalletTransferResult {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is TonWalletTransferResult &&
+          const DeepCollectionEquality().equals(other.isGasless, isGasless) &&
+          const DeepCollectionEquality().equals(other.msgHash, msgHash) &&
+          const DeepCollectionEquality().equals(
+            other.transaction,
+            transaction,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(isGasless),
+    const DeepCollectionEquality().hash(msgHash),
+    const DeepCollectionEquality().hash(transaction),
+  ]);
+}
+
 extension ActiveStoryStateDataClassExtensions on ActiveStoryState {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -7808,6 +9935,268 @@ extension ProfileAccentColorDataClassExtensions on ProfileAccentColor {
   ]);
 }
 
+extension NotificationSettingsScopeDataClassExtensions
+    on NotificationSettingsScope {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is NotificationSettingsScope);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension NotificationSettingsScopePrivateChatsDataClassExtensions
+    on NotificationSettingsScopePrivateChats {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is NotificationSettingsScopePrivateChats);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension NotificationSettingsScopeGroupChatsDataClassExtensions
+    on NotificationSettingsScopeGroupChats {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is NotificationSettingsScopeGroupChats);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension NotificationSettingsScopeChannelChatsDataClassExtensions
+    on NotificationSettingsScopeChannelChats {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is NotificationSettingsScopeChannelChats);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension ChatNotificationSettingsDataClassExtensions
+    on ChatNotificationSettings {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ChatNotificationSettings &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultMuteFor,
+            useDefaultMuteFor,
+          ) &&
+          const DeepCollectionEquality().equals(other.muteFor, muteFor) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultSound,
+            useDefaultSound,
+          ) &&
+          const DeepCollectionEquality().equals(other.soundId, soundId) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultShowPreview,
+            useDefaultShowPreview,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.showPreview,
+            showPreview,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultMuteStories,
+            useDefaultMuteStories,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.muteStories,
+            muteStories,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultStorySound,
+            useDefaultStorySound,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.storySoundId,
+            storySoundId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultShowStoryPoster,
+            useDefaultShowStoryPoster,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.showStoryPoster,
+            showStoryPoster,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultDisablePinnedMessageNotifications,
+            useDefaultDisablePinnedMessageNotifications,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.disablePinnedMessageNotifications,
+            disablePinnedMessageNotifications,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultDisableMentionNotifications,
+            useDefaultDisableMentionNotifications,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.disableMentionNotifications,
+            disableMentionNotifications,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(useDefaultMuteFor),
+    const DeepCollectionEquality().hash(muteFor),
+    const DeepCollectionEquality().hash(useDefaultSound),
+    const DeepCollectionEquality().hash(soundId),
+    const DeepCollectionEquality().hash(useDefaultShowPreview),
+    const DeepCollectionEquality().hash(showPreview),
+    const DeepCollectionEquality().hash(useDefaultMuteStories),
+    const DeepCollectionEquality().hash(muteStories),
+    const DeepCollectionEquality().hash(useDefaultStorySound),
+    const DeepCollectionEquality().hash(storySoundId),
+    const DeepCollectionEquality().hash(useDefaultShowStoryPoster),
+    const DeepCollectionEquality().hash(showStoryPoster),
+    const DeepCollectionEquality().hash(
+      useDefaultDisablePinnedMessageNotifications,
+    ),
+    const DeepCollectionEquality().hash(disablePinnedMessageNotifications),
+    const DeepCollectionEquality().hash(useDefaultDisableMentionNotifications),
+    const DeepCollectionEquality().hash(disableMentionNotifications),
+  ]);
+}
+
+extension ScopeNotificationSettingsDataClassExtensions
+    on ScopeNotificationSettings {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ScopeNotificationSettings &&
+          const DeepCollectionEquality().equals(other.muteFor, muteFor) &&
+          const DeepCollectionEquality().equals(other.soundId, soundId) &&
+          const DeepCollectionEquality().equals(
+            other.showPreview,
+            showPreview,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultMuteStories,
+            useDefaultMuteStories,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.muteStories,
+            muteStories,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.storySoundId,
+            storySoundId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.showStoryPoster,
+            showStoryPoster,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.disablePinnedMessageNotifications,
+            disablePinnedMessageNotifications,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.disableMentionNotifications,
+            disableMentionNotifications,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(muteFor),
+    const DeepCollectionEquality().hash(soundId),
+    const DeepCollectionEquality().hash(showPreview),
+    const DeepCollectionEquality().hash(useDefaultMuteStories),
+    const DeepCollectionEquality().hash(muteStories),
+    const DeepCollectionEquality().hash(storySoundId),
+    const DeepCollectionEquality().hash(showStoryPoster),
+    const DeepCollectionEquality().hash(disablePinnedMessageNotifications),
+    const DeepCollectionEquality().hash(disableMentionNotifications),
+  ]);
+}
+
+extension ReactionNotificationSourceDataClassExtensions
+    on ReactionNotificationSource {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is ReactionNotificationSource);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension ReactionNotificationSourceNoneDataClassExtensions
+    on ReactionNotificationSourceNone {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ReactionNotificationSourceNone);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension ReactionNotificationSourceContactsDataClassExtensions
+    on ReactionNotificationSourceContacts {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ReactionNotificationSourceContacts);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension ReactionNotificationSourceAllDataClassExtensions
+    on ReactionNotificationSourceAll {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ReactionNotificationSourceAll);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension ReactionNotificationSettingsDataClassExtensions
+    on ReactionNotificationSettings {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ReactionNotificationSettings &&
+          const DeepCollectionEquality().equals(
+            other.messageReactionSource,
+            messageReactionSource,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.storyReactionSource,
+            storyReactionSource,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.pollVoteSource,
+            pollVoteSource,
+          ) &&
+          const DeepCollectionEquality().equals(other.soundId, soundId) &&
+          const DeepCollectionEquality().equals(
+            other.showPreview,
+            showPreview,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(messageReactionSource),
+    const DeepCollectionEquality().hash(storyReactionSource),
+    const DeepCollectionEquality().hash(pollVoteSource),
+    const DeepCollectionEquality().hash(soundId),
+    const DeepCollectionEquality().hash(showPreview),
+  ]);
+}
+
+extension CommunityIdDataClassExtensions on CommunityId {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CommunityId &&
+          const DeepCollectionEquality().equals(other.id, id));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(id)]);
+}
+
 extension CommunityPermissionsDataClassExtensions on CommunityPermissions {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -7941,6 +10330,10 @@ extension CommunityDataClassExtensions on Community {
           const DeepCollectionEquality().equals(
             other.permissions,
             permissions,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.areChatsCollapsed,
+            areChatsCollapsed,
           ));
 
   int get overriddenHashCode => Object.hashAll([
@@ -7952,6 +10345,140 @@ extension CommunityDataClassExtensions on Community {
     const DeepCollectionEquality().hash(date),
     const DeepCollectionEquality().hash(status),
     const DeepCollectionEquality().hash(permissions),
+    const DeepCollectionEquality().hash(areChatsCollapsed),
+  ]);
+}
+
+extension CommunityChatDataClassExtensions on CommunityChat {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CommunityChat &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.canViewHistory,
+            canViewHistory,
+          ) &&
+          const DeepCollectionEquality().equals(other.isHidden, isHidden));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(canViewHistory),
+    const DeepCollectionEquality().hash(isHidden),
+  ]);
+}
+
+extension CommunityFullInfoDataClassExtensions on CommunityFullInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CommunityFullInfo &&
+          const DeepCollectionEquality().equals(other.photo, photo) &&
+          const DeepCollectionEquality().equals(other.chats, chats) &&
+          const DeepCollectionEquality().equals(
+            other.administratorCount,
+            administratorCount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.bannedCount,
+            bannedCount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.addChatRequestCount,
+            addChatRequestCount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.notificationSettings,
+            notificationSettings,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(photo),
+    const DeepCollectionEquality().hash(chats),
+    const DeepCollectionEquality().hash(administratorCount),
+    const DeepCollectionEquality().hash(bannedCount),
+    const DeepCollectionEquality().hash(addChatRequestCount),
+    const DeepCollectionEquality().hash(notificationSettings),
+  ]);
+}
+
+extension CommunitiesDataClassExtensions on Communities {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is Communities &&
+          const DeepCollectionEquality().equals(
+            other.communityIds,
+            communityIds,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityIds),
+  ]);
+}
+
+extension CommunityAddChatRequestDataClassExtensions
+    on CommunityAddChatRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CommunityAddChatRequest &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.isHidden, isHidden) &&
+          const DeepCollectionEquality().equals(
+            other.senderUserId,
+            senderUserId,
+          ) &&
+          const DeepCollectionEquality().equals(other.date, date));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(isHidden),
+    const DeepCollectionEquality().hash(senderUserId),
+    const DeepCollectionEquality().hash(date),
+  ]);
+}
+
+extension CommunityAddChatRequestsDataClassExtensions
+    on CommunityAddChatRequests {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CommunityAddChatRequests &&
+          const DeepCollectionEquality().equals(other.totalCount, totalCount) &&
+          const DeepCollectionEquality().equals(other.requests, requests) &&
+          const DeepCollectionEquality().equals(other.nextOffset, nextOffset));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(totalCount),
+    const DeepCollectionEquality().hash(requests),
+    const DeepCollectionEquality().hash(nextOffset),
+  ]);
+}
+
+extension CommunityMemberChatsDataClassExtensions on CommunityMemberChats {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CommunityMemberChats &&
+          const DeepCollectionEquality().equals(
+            other.ownedChatIds,
+            ownedChatIds,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.joinedChatIds,
+            joinedChatIds,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(ownedChatIds),
+    const DeepCollectionEquality().hash(joinedChatIds),
   ]);
 }
 
@@ -8138,6 +10665,10 @@ extension UsernamesDataClassExtensions on Usernames {
           const DeepCollectionEquality().equals(
             other.collectibleUsernames,
             collectibleUsernames,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.secondaryUsername,
+            secondaryUsername,
           ));
 
   int get overriddenHashCode => Object.hashAll([
@@ -8146,6 +10677,7 @@ extension UsernamesDataClassExtensions on Usernames {
     const DeepCollectionEquality().hash(disabledUsernames),
     const DeepCollectionEquality().hash(editableUsername),
     const DeepCollectionEquality().hash(collectibleUsernames),
+    const DeepCollectionEquality().hash(secondaryUsername),
   ]);
 }
 
@@ -8484,6 +11016,11 @@ extension UserFullInfoDataClassExtensions on UserFullInfo {
           ) &&
           const DeepCollectionEquality().equals(other.note, note) &&
           const DeepCollectionEquality().equals(
+            other.tonWalletCard,
+            tonWalletCard,
+          ) &&
+          const DeepCollectionEquality().equals(other.shareTheme, shareTheme) &&
+          const DeepCollectionEquality().equals(
             other.businessInfo,
             businessInfo,
           ) &&
@@ -8521,6 +11058,8 @@ extension UserFullInfoDataClassExtensions on UserFullInfo {
     const DeepCollectionEquality().hash(pendingRating),
     const DeepCollectionEquality().hash(pendingRatingDate),
     const DeepCollectionEquality().hash(note),
+    const DeepCollectionEquality().hash(tonWalletCard),
+    const DeepCollectionEquality().hash(shareTheme),
     const DeepCollectionEquality().hash(businessInfo),
     const DeepCollectionEquality().hash(botInfo),
   ]);
@@ -9489,6 +12028,10 @@ extension SupergroupDataClassExtensions on Supergroup {
             hasForumTabs,
           ) &&
           const DeepCollectionEquality().equals(
+            other.hasForumSidebar,
+            hasForumSidebar,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.restrictionInfo,
             restrictionInfo,
           ) &&
@@ -9525,6 +12068,7 @@ extension SupergroupDataClassExtensions on Supergroup {
     const DeepCollectionEquality().hash(verificationStatus),
     const DeepCollectionEquality().hash(hasDirectMessagesGroup),
     const DeepCollectionEquality().hash(hasForumTabs),
+    const DeepCollectionEquality().hash(hasForumSidebar),
     const DeepCollectionEquality().hash(restrictionInfo),
     const DeepCollectionEquality().hash(paidMessageStarCount),
     const DeepCollectionEquality().hash(activeStoryState),
@@ -9684,6 +12228,7 @@ extension SupergroupFullInfoDataClassExtensions on SupergroupFullInfo {
             other.mainProfileTab,
             mainProfileTab,
           ) &&
+          const DeepCollectionEquality().equals(other.shareTheme, shareTheme) &&
           const DeepCollectionEquality().equals(
             other.upgradedFromBasicGroupId,
             upgradedFromBasicGroupId,
@@ -9735,6 +12280,7 @@ extension SupergroupFullInfoDataClassExtensions on SupergroupFullInfo {
     const DeepCollectionEquality().hash(botCommands),
     const DeepCollectionEquality().hash(botVerification),
     const DeepCollectionEquality().hash(mainProfileTab),
+    const DeepCollectionEquality().hash(shareTheme),
     const DeepCollectionEquality().hash(upgradedFromBasicGroupId),
     const DeepCollectionEquality().hash(upgradedFromMaxMessageId),
   ]);
@@ -10616,12 +13162,14 @@ extension TextQuoteDataClassExtensions on TextQuote {
       (other.runtimeType == runtimeType &&
           other is TextQuote &&
           const DeepCollectionEquality().equals(other.text, text) &&
+          const DeepCollectionEquality().equals(other.richTexts, richTexts) &&
           const DeepCollectionEquality().equals(other.position, position) &&
           const DeepCollectionEquality().equals(other.isManual, isManual));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(text),
+    const DeepCollectionEquality().hash(richTexts),
     const DeepCollectionEquality().hash(position),
     const DeepCollectionEquality().hash(isManual),
   ]);
@@ -10633,11 +13181,13 @@ extension InputTextQuoteDataClassExtensions on InputTextQuote {
       (other.runtimeType == runtimeType &&
           other is InputTextQuote &&
           const DeepCollectionEquality().equals(other.text, text) &&
+          const DeepCollectionEquality().equals(other.richTexts, richTexts) &&
           const DeepCollectionEquality().equals(other.position, position));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(text),
+    const DeepCollectionEquality().hash(richTexts),
     const DeepCollectionEquality().hash(position),
   ]);
 }
@@ -10820,6 +13370,32 @@ extension FactCheckDataClassExtensions on FactCheck {
   ]);
 }
 
+extension EphemeralMessageContentDataClassExtensions
+    on EphemeralMessageContent {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EphemeralMessageContent &&
+          const DeepCollectionEquality().equals(other.canBeSaved, canBeSaved) &&
+          const DeepCollectionEquality().equals(
+            other.hasTimestampedMedia,
+            hasTimestampedMedia,
+          ) &&
+          const DeepCollectionEquality().equals(other.content, content) &&
+          const DeepCollectionEquality().equals(
+            other.replyMarkup,
+            replyMarkup,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(canBeSaved),
+    const DeepCollectionEquality().hash(hasTimestampedMedia),
+    const DeepCollectionEquality().hash(content),
+    const DeepCollectionEquality().hash(replyMarkup),
+  ]);
+}
+
 extension MessageDataClassExtensions on Message {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -10942,12 +13518,20 @@ extension MessageDataClassExtensions on Message {
           ) &&
           const DeepCollectionEquality().equals(other.content, content) &&
           const DeepCollectionEquality().equals(
+            other.ephemeralContent,
+            ephemeralContent,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.replyMarkup,
             replyMarkup,
           ) &&
           const DeepCollectionEquality().equals(
             other.ephemeralMessageId,
             ephemeralMessageId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.chatInstance,
+            chatInstance,
           ));
 
   int get overriddenHashCode => Object.hashAll([
@@ -10993,8 +13577,10 @@ extension MessageDataClassExtensions on Message {
     const DeepCollectionEquality().hash(restrictionInfo),
     const DeepCollectionEquality().hash(summaryLanguageCode),
     const DeepCollectionEquality().hash(content),
+    const DeepCollectionEquality().hash(ephemeralContent),
     const DeepCollectionEquality().hash(replyMarkup),
     const DeepCollectionEquality().hash(ephemeralMessageId),
+    const DeepCollectionEquality().hash(chatInstance),
   ]);
 }
 
@@ -11134,6 +13720,19 @@ extension MessageCalendarDataClassExtensions on MessageCalendar {
     runtimeType,
     const DeepCollectionEquality().hash(totalCount),
     const DeepCollectionEquality().hash(days),
+  ]);
+}
+
+extension ChatMessageCountsDataClassExtensions on ChatMessageCounts {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ChatMessageCounts &&
+          const DeepCollectionEquality().equals(other.counts, counts));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(counts),
   ]);
 }
 
@@ -11605,257 +14204,6 @@ extension FoundFileDownloadsDataClassExtensions on FoundFileDownloads {
   ]);
 }
 
-extension NotificationSettingsScopeDataClassExtensions
-    on NotificationSettingsScope {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType && other is NotificationSettingsScope);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension NotificationSettingsScopePrivateChatsDataClassExtensions
-    on NotificationSettingsScopePrivateChats {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is NotificationSettingsScopePrivateChats);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension NotificationSettingsScopeGroupChatsDataClassExtensions
-    on NotificationSettingsScopeGroupChats {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is NotificationSettingsScopeGroupChats);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension NotificationSettingsScopeChannelChatsDataClassExtensions
-    on NotificationSettingsScopeChannelChats {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is NotificationSettingsScopeChannelChats);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension ChatNotificationSettingsDataClassExtensions
-    on ChatNotificationSettings {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is ChatNotificationSettings &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultMuteFor,
-            useDefaultMuteFor,
-          ) &&
-          const DeepCollectionEquality().equals(other.muteFor, muteFor) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultSound,
-            useDefaultSound,
-          ) &&
-          const DeepCollectionEquality().equals(other.soundId, soundId) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultShowPreview,
-            useDefaultShowPreview,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.showPreview,
-            showPreview,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultMuteStories,
-            useDefaultMuteStories,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.muteStories,
-            muteStories,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultStorySound,
-            useDefaultStorySound,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.storySoundId,
-            storySoundId,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultShowStoryPoster,
-            useDefaultShowStoryPoster,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.showStoryPoster,
-            showStoryPoster,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultDisablePinnedMessageNotifications,
-            useDefaultDisablePinnedMessageNotifications,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.disablePinnedMessageNotifications,
-            disablePinnedMessageNotifications,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultDisableMentionNotifications,
-            useDefaultDisableMentionNotifications,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.disableMentionNotifications,
-            disableMentionNotifications,
-          ));
-
-  int get overriddenHashCode => Object.hashAll([
-    runtimeType,
-    const DeepCollectionEquality().hash(useDefaultMuteFor),
-    const DeepCollectionEquality().hash(muteFor),
-    const DeepCollectionEquality().hash(useDefaultSound),
-    const DeepCollectionEquality().hash(soundId),
-    const DeepCollectionEquality().hash(useDefaultShowPreview),
-    const DeepCollectionEquality().hash(showPreview),
-    const DeepCollectionEquality().hash(useDefaultMuteStories),
-    const DeepCollectionEquality().hash(muteStories),
-    const DeepCollectionEquality().hash(useDefaultStorySound),
-    const DeepCollectionEquality().hash(storySoundId),
-    const DeepCollectionEquality().hash(useDefaultShowStoryPoster),
-    const DeepCollectionEquality().hash(showStoryPoster),
-    const DeepCollectionEquality().hash(
-      useDefaultDisablePinnedMessageNotifications,
-    ),
-    const DeepCollectionEquality().hash(disablePinnedMessageNotifications),
-    const DeepCollectionEquality().hash(useDefaultDisableMentionNotifications),
-    const DeepCollectionEquality().hash(disableMentionNotifications),
-  ]);
-}
-
-extension ScopeNotificationSettingsDataClassExtensions
-    on ScopeNotificationSettings {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is ScopeNotificationSettings &&
-          const DeepCollectionEquality().equals(other.muteFor, muteFor) &&
-          const DeepCollectionEquality().equals(other.soundId, soundId) &&
-          const DeepCollectionEquality().equals(
-            other.showPreview,
-            showPreview,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.useDefaultMuteStories,
-            useDefaultMuteStories,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.muteStories,
-            muteStories,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.storySoundId,
-            storySoundId,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.showStoryPoster,
-            showStoryPoster,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.disablePinnedMessageNotifications,
-            disablePinnedMessageNotifications,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.disableMentionNotifications,
-            disableMentionNotifications,
-          ));
-
-  int get overriddenHashCode => Object.hashAll([
-    runtimeType,
-    const DeepCollectionEquality().hash(muteFor),
-    const DeepCollectionEquality().hash(soundId),
-    const DeepCollectionEquality().hash(showPreview),
-    const DeepCollectionEquality().hash(useDefaultMuteStories),
-    const DeepCollectionEquality().hash(muteStories),
-    const DeepCollectionEquality().hash(storySoundId),
-    const DeepCollectionEquality().hash(showStoryPoster),
-    const DeepCollectionEquality().hash(disablePinnedMessageNotifications),
-    const DeepCollectionEquality().hash(disableMentionNotifications),
-  ]);
-}
-
-extension ReactionNotificationSourceDataClassExtensions
-    on ReactionNotificationSource {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType && other is ReactionNotificationSource);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension ReactionNotificationSourceNoneDataClassExtensions
-    on ReactionNotificationSourceNone {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is ReactionNotificationSourceNone);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension ReactionNotificationSourceContactsDataClassExtensions
-    on ReactionNotificationSourceContacts {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is ReactionNotificationSourceContacts);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension ReactionNotificationSourceAllDataClassExtensions
-    on ReactionNotificationSourceAll {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is ReactionNotificationSourceAll);
-
-  int get overriddenHashCode => runtimeType.hashCode;
-}
-
-extension ReactionNotificationSettingsDataClassExtensions
-    on ReactionNotificationSettings {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is ReactionNotificationSettings &&
-          const DeepCollectionEquality().equals(
-            other.messageReactionSource,
-            messageReactionSource,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.storyReactionSource,
-            storyReactionSource,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.pollVoteSource,
-            pollVoteSource,
-          ) &&
-          const DeepCollectionEquality().equals(other.soundId, soundId) &&
-          const DeepCollectionEquality().equals(
-            other.showPreview,
-            showPreview,
-          ));
-
-  int get overriddenHashCode => Object.hashAll([
-    runtimeType,
-    const DeepCollectionEquality().hash(messageReactionSource),
-    const DeepCollectionEquality().hash(storyReactionSource),
-    const DeepCollectionEquality().hash(pollVoteSource),
-    const DeepCollectionEquality().hash(soundId),
-    const DeepCollectionEquality().hash(showPreview),
-  ]);
-}
-
 extension DraftMessageContentDataClassExtensions on DraftMessageContent {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -11889,6 +14237,20 @@ extension DraftMessageContentRichMessageDataClassExtensions
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
           other is DraftMessageContentRichMessage &&
+          const DeepCollectionEquality().equals(other.message, message));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(message),
+  ]);
+}
+
+extension DraftMessageContentInputRichMessageDataClassExtensions
+    on DraftMessageContentInputRichMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DraftMessageContentInputRichMessage &&
           const DeepCollectionEquality().equals(other.message, message));
 
   int get overriddenHashCode => Object.hashAll([
@@ -12588,6 +14950,10 @@ extension ChatDataClassExtensions on Chat {
             hasScheduledMessages,
           ) &&
           const DeepCollectionEquality().equals(
+            other.hasWelcomeMessages,
+            hasWelcomeMessages,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.canBeDeletedOnlyForSelf,
             canBeDeletedOnlyForSelf,
           ) &&
@@ -12663,6 +15029,10 @@ extension ChatDataClassExtensions on Chat {
             other.draftMessage,
             draftMessage,
           ) &&
+          const DeepCollectionEquality().equals(
+            other.textCompositionParameters,
+            textCompositionParameters,
+          ) &&
           const DeepCollectionEquality().equals(other.clientData, clientData));
 
   int get overriddenHashCode => Object.hashAll([
@@ -12687,6 +15057,7 @@ extension ChatDataClassExtensions on Chat {
     const DeepCollectionEquality().hash(isMarkedAsUnread),
     const DeepCollectionEquality().hash(viewAsTopics),
     const DeepCollectionEquality().hash(hasScheduledMessages),
+    const DeepCollectionEquality().hash(hasWelcomeMessages),
     const DeepCollectionEquality().hash(canBeDeletedOnlyForSelf),
     const DeepCollectionEquality().hash(canBeDeletedForAllUsers),
     const DeepCollectionEquality().hash(canBeReported),
@@ -12709,6 +15080,7 @@ extension ChatDataClassExtensions on Chat {
     const DeepCollectionEquality().hash(pendingJoinRequests),
     const DeepCollectionEquality().hash(replyMarkupMessageId),
     const DeepCollectionEquality().hash(draftMessage),
+    const DeepCollectionEquality().hash(textCompositionParameters),
     const DeepCollectionEquality().hash(clientData),
   ]);
 }
@@ -12944,6 +15316,32 @@ extension ChatActionBarJoinRequestDataClassExtensions
   ]);
 }
 
+extension ChatActionBarBotInviteDataClassExtensions on ChatActionBarBotInvite {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ChatActionBarBotInvite &&
+          const DeepCollectionEquality().equals(
+            other.canUnarchive,
+            canUnarchive,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.inviterUserId,
+            inviterUserId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.ownerUserId,
+            ownerUserId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(canUnarchive),
+    const DeepCollectionEquality().hash(inviterUserId),
+    const DeepCollectionEquality().hash(ownerUserId),
+  ]);
+}
+
 extension ButtonStyleDataClassExtensions on ButtonStyle {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -12980,6 +15378,14 @@ extension ButtonStyleSuccessDataClassExtensions on ButtonStyleSuccess {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
       (other.runtimeType == runtimeType && other is ButtonStyleSuccess);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension ButtonStyleLinkDataClassExtensions on ButtonStyleLink {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is ButtonStyleLink);
 
   int get overriddenHashCode => runtimeType.hashCode;
 }
@@ -13362,6 +15768,16 @@ extension InlineKeyboardButtonTypeCopyTextDataClassExtensions
       Object.hashAll([runtimeType, const DeepCollectionEquality().hash(text)]);
 }
 
+extension InlineKeyboardButtonTypeDisabledDataClassExtensions
+    on InlineKeyboardButtonTypeDisabled {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InlineKeyboardButtonTypeDisabled);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
 extension KeyboardButtonSourceDataClassExtensions on KeyboardButtonSource {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -13484,6 +15900,7 @@ extension ReplyMarkupShowKeyboardDataClassExtensions
           ) &&
           const DeepCollectionEquality().equals(other.oneTime, oneTime) &&
           const DeepCollectionEquality().equals(other.isPersonal, isPersonal) &&
+          const DeepCollectionEquality().equals(other.forceReply, forceReply) &&
           const DeepCollectionEquality().equals(
             other.inputFieldPlaceholder,
             inputFieldPlaceholder,
@@ -13496,6 +15913,7 @@ extension ReplyMarkupShowKeyboardDataClassExtensions
     const DeepCollectionEquality().hash(resizeKeyboard),
     const DeepCollectionEquality().hash(oneTime),
     const DeepCollectionEquality().hash(isPersonal),
+    const DeepCollectionEquality().hash(forceReply),
     const DeepCollectionEquality().hash(inputFieldPlaceholder),
   ]);
 }
@@ -13506,10 +15924,14 @@ extension ReplyMarkupInlineKeyboardDataClassExtensions
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
           other is ReplyMarkupInlineKeyboard &&
-          const DeepCollectionEquality().equals(other.rows, rows));
+          const DeepCollectionEquality().equals(other.rows, rows) &&
+          const DeepCollectionEquality().equals(other.forceReply, forceReply));
 
-  int get overriddenHashCode =>
-      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(rows)]);
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(rows),
+    const DeepCollectionEquality().hash(forceReply),
+  ]);
 }
 
 extension LoginUrlInfoDataClassExtensions on LoginUrlInfo {
@@ -13583,6 +16005,22 @@ extension OauthLinkInfoDataClassExtensions on OauthLinkInfo {
             other.requestPhoneNumberAccess,
             requestPhoneNumberAccess,
           ) &&
+          const DeepCollectionEquality().equals(
+            other.requestTonWalletAccess,
+            requestTonWalletAccess,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.dappClientId,
+            dappClientId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.tonConnectManifestUrl,
+            tonConnectManifestUrl,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.tonProofPayload,
+            tonProofPayload,
+          ) &&
           const DeepCollectionEquality().equals(other.browser, browser) &&
           const DeepCollectionEquality().equals(other.platform, platform) &&
           const DeepCollectionEquality().equals(other.ipAddress, ipAddress) &&
@@ -13603,6 +16041,10 @@ extension OauthLinkInfoDataClassExtensions on OauthLinkInfo {
     const DeepCollectionEquality().hash(botUserId),
     const DeepCollectionEquality().hash(requestWriteAccess),
     const DeepCollectionEquality().hash(requestPhoneNumberAccess),
+    const DeepCollectionEquality().hash(requestTonWalletAccess),
+    const DeepCollectionEquality().hash(dappClientId),
+    const DeepCollectionEquality().hash(tonConnectManifestUrl),
+    const DeepCollectionEquality().hash(tonProofPayload),
     const DeepCollectionEquality().hash(browser),
     const DeepCollectionEquality().hash(platform),
     const DeepCollectionEquality().hash(ipAddress),
@@ -14035,6 +16477,10 @@ extension ThemeSettingsDataClassExtensions on ThemeSettings {
             animateOutgoingMessageFill,
           ) &&
           const DeepCollectionEquality().equals(
+            other.hasOutgoingMessageAccentColor,
+            hasOutgoingMessageAccentColor,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.outgoingMessageAccentColor,
             outgoingMessageAccentColor,
           ));
@@ -14046,7 +16492,184 @@ extension ThemeSettingsDataClassExtensions on ThemeSettings {
     const DeepCollectionEquality().hash(background),
     const DeepCollectionEquality().hash(outgoingMessageFill),
     const DeepCollectionEquality().hash(animateOutgoingMessageFill),
+    const DeepCollectionEquality().hash(hasOutgoingMessageAccentColor),
     const DeepCollectionEquality().hash(outgoingMessageAccentColor),
+  ]);
+}
+
+extension ProfileShareThemeBackdropDataClassExtensions
+    on ProfileShareThemeBackdrop {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProfileShareThemeBackdrop &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(other.name, name) &&
+          const DeepCollectionEquality().equals(other.colors, colors));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(name),
+    const DeepCollectionEquality().hash(colors),
+  ]);
+}
+
+extension ProfileShareThemeBackdropsDataClassExtensions
+    on ProfileShareThemeBackdrops {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProfileShareThemeBackdrops &&
+          const DeepCollectionEquality().equals(other.backdrops, backdrops));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(backdrops),
+  ]);
+}
+
+extension EmojiTypeDataClassExtensions on EmojiType {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is EmojiType);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension EmojiTypeRegularDataClassExtensions on EmojiTypeRegular {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EmojiTypeRegular &&
+          const DeepCollectionEquality().equals(other.emoji, emoji));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(emoji)]);
+}
+
+extension EmojiTypeCustomEmojiDataClassExtensions on EmojiTypeCustomEmoji {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EmojiTypeCustomEmoji &&
+          const DeepCollectionEquality().equals(
+            other.customEmojiId,
+            customEmojiId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(customEmojiId),
+  ]);
+}
+
+extension ProfileShareThemeDataClassExtensions on ProfileShareTheme {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is ProfileShareTheme);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension ProfileShareThemeEmojiDataClassExtensions on ProfileShareThemeEmoji {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProfileShareThemeEmoji &&
+          const DeepCollectionEquality().equals(other.emojis, emojis) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultBackground,
+            useDefaultBackground,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.backgroundBackdropId,
+            backgroundBackdropId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(emojis),
+    const DeepCollectionEquality().hash(useDefaultBackground),
+    const DeepCollectionEquality().hash(backgroundBackdropId),
+  ]);
+}
+
+extension ProfileShareThemeUpgradedGiftDataClassExtensions
+    on ProfileShareThemeUpgradedGift {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProfileShareThemeUpgradedGift &&
+          const DeepCollectionEquality().equals(other.gift, gift));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(gift)]);
+}
+
+extension InputProfileShareThemeDataClassExtensions on InputProfileShareTheme {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is InputProfileShareTheme);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension InputProfileShareThemeEmojiDataClassExtensions
+    on InputProfileShareThemeEmoji {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputProfileShareThemeEmoji &&
+          const DeepCollectionEquality().equals(other.emojis, emojis) &&
+          const DeepCollectionEquality().equals(
+            other.useDefaultBackground,
+            useDefaultBackground,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.backgroundBackdropId,
+            backgroundBackdropId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(emojis),
+    const DeepCollectionEquality().hash(useDefaultBackground),
+    const DeepCollectionEquality().hash(backgroundBackdropId),
+  ]);
+}
+
+extension InputProfileShareThemeUpgradedGiftDataClassExtensions
+    on InputProfileShareThemeUpgradedGift {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputProfileShareThemeUpgradedGift &&
+          const DeepCollectionEquality().equals(
+            other.receivedGiftId,
+            receivedGiftId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(receivedGiftId),
+  ]);
+}
+
+extension InlineButtonDataClassExtensions on InlineButton {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InlineButton &&
+          const DeepCollectionEquality().equals(other.text, text) &&
+          const DeepCollectionEquality().equals(other.style, style) &&
+          const DeepCollectionEquality().equals(other.type, type));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(text),
+    const DeepCollectionEquality().hash(style),
+    const DeepCollectionEquality().hash(type),
   ]);
 }
 
@@ -14240,6 +16863,21 @@ extension RichTextBankCardNumberDataClassExtensions on RichTextBankCardNumber {
   ]);
 }
 
+extension RichTextTonAddressDataClassExtensions on RichTextTonAddress {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is RichTextTonAddress &&
+          const DeepCollectionEquality().equals(other.text, text) &&
+          const DeepCollectionEquality().equals(other.address, address));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(text),
+    const DeepCollectionEquality().hash(address),
+  ]);
+}
+
 extension RichTextBotCommandDataClassExtensions on RichTextBotCommand {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -14383,6 +17021,19 @@ extension RichTextMathematicalExpressionDataClassExtensions
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(expression),
+  ]);
+}
+
+extension RichTextButtonDataClassExtensions on RichTextButton {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is RichTextButton &&
+          const DeepCollectionEquality().equals(other.button, button));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(button),
   ]);
 }
 
@@ -14886,6 +17537,22 @@ extension PageBlockBlockQuoteDataClassExtensions on PageBlockBlockQuote {
   ]);
 }
 
+extension PageBlockExpandableBlockQuoteDataClassExtensions
+    on PageBlockExpandableBlockQuote {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is PageBlockExpandableBlockQuote &&
+          const DeepCollectionEquality().equals(other.blocks, blocks) &&
+          const DeepCollectionEquality().equals(other.credit, credit));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(blocks),
+    const DeepCollectionEquality().hash(credit),
+  ]);
+}
+
 extension PageBlockPullQuoteDataClassExtensions on PageBlockPullQuote {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -14934,6 +17601,21 @@ extension PageBlockAudioDataClassExtensions on PageBlockAudio {
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(audio),
+    const DeepCollectionEquality().hash(caption),
+  ]);
+}
+
+extension PageBlockDocumentDataClassExtensions on PageBlockDocument {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is PageBlockDocument &&
+          const DeepCollectionEquality().equals(other.document, document) &&
+          const DeepCollectionEquality().equals(other.caption, caption));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(document),
     const DeepCollectionEquality().hash(caption),
   ]);
 }
@@ -15129,7 +17811,8 @@ extension PageBlockTableDataClassExtensions on PageBlockTable {
           const DeepCollectionEquality().equals(other.caption, caption) &&
           const DeepCollectionEquality().equals(other.cells, cells) &&
           const DeepCollectionEquality().equals(other.isBordered, isBordered) &&
-          const DeepCollectionEquality().equals(other.isStriped, isStriped));
+          const DeepCollectionEquality().equals(other.isStriped, isStriped) &&
+          const DeepCollectionEquality().equals(other.isCompact, isCompact));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
@@ -15137,6 +17820,7 @@ extension PageBlockTableDataClassExtensions on PageBlockTable {
     const DeepCollectionEquality().hash(cells),
     const DeepCollectionEquality().hash(isBordered),
     const DeepCollectionEquality().hash(isStriped),
+    const DeepCollectionEquality().hash(isCompact),
   ]);
 }
 
@@ -15192,6 +17876,29 @@ extension PageBlockMapDataClassExtensions on PageBlockMap {
     const DeepCollectionEquality().hash(height),
     const DeepCollectionEquality().hash(caption),
   ]);
+}
+
+extension PageBlockButtonRowDataClassExtensions on PageBlockButtonRow {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is PageBlockButtonRow &&
+          const DeepCollectionEquality().equals(other.buttons, buttons) &&
+          const DeepCollectionEquality().equals(other.align, align));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(buttons),
+    const DeepCollectionEquality().hash(align),
+  ]);
+}
+
+extension PageBlockUnsupportedDataClassExtensions on PageBlockUnsupported {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is PageBlockUnsupported);
+
+  int get overriddenHashCode => runtimeType.hashCode;
 }
 
 extension WebPageInstantViewDataClassExtensions on WebPageInstantView {
@@ -15339,6 +18046,15 @@ extension LinkPreviewTypeBackgroundDataClassExtensions
     const DeepCollectionEquality().hash(document),
     const DeepCollectionEquality().hash(backgroundType),
   ]);
+}
+
+extension LinkPreviewTypeBotInviteDataClassExtensions
+    on LinkPreviewTypeBotInvite {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is LinkPreviewTypeBotInvite);
+
+  int get overriddenHashCode => runtimeType.hashCode;
 }
 
 extension LinkPreviewTypeChannelBoostDataClassExtensions
@@ -18628,6 +21344,48 @@ extension MessageStoryDataClassExtensions on MessageStory {
   ]);
 }
 
+extension MessageWidgetDataClassExtensions on MessageWidget {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MessageWidget &&
+          const DeepCollectionEquality().equals(other.width, width) &&
+          const DeepCollectionEquality().equals(other.height, height) &&
+          const DeepCollectionEquality().equals(other.html, html) &&
+          const DeepCollectionEquality().equals(other.publicData, publicData) &&
+          const DeepCollectionEquality().equals(other.chatData, chatData) &&
+          const DeepCollectionEquality().equals(other.widgetId, widgetId) &&
+          const DeepCollectionEquality().equals(other.caption, caption) &&
+          const DeepCollectionEquality().equals(
+            other.showCaptionAboveMedia,
+            showCaptionAboveMedia,
+          ) &&
+          const DeepCollectionEquality().equals(other.isCopy, isCopy) &&
+          const DeepCollectionEquality().equals(
+            other.canSendQueries,
+            canSendQueries,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.canSendBackgroundQueries,
+            canSendBackgroundQueries,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(width),
+    const DeepCollectionEquality().hash(height),
+    const DeepCollectionEquality().hash(html),
+    const DeepCollectionEquality().hash(publicData),
+    const DeepCollectionEquality().hash(chatData),
+    const DeepCollectionEquality().hash(widgetId),
+    const DeepCollectionEquality().hash(caption),
+    const DeepCollectionEquality().hash(showCaptionAboveMedia),
+    const DeepCollectionEquality().hash(isCopy),
+    const DeepCollectionEquality().hash(canSendQueries),
+    const DeepCollectionEquality().hash(canSendBackgroundQueries),
+  ]);
+}
+
 extension MessageChecklistDataClassExtensions on MessageChecklist {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -19011,6 +21769,23 @@ extension MessageChatJoinByRequestDataClassExtensions
   int get overriddenHashCode => runtimeType.hashCode;
 }
 
+extension MessageChatJoinFromCommunityDataClassExtensions
+    on MessageChatJoinFromCommunity {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MessageChatJoinFromCommunity &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+  ]);
+}
+
 extension MessageChatDeleteMemberDataClassExtensions
     on MessageChatDeleteMember {
   bool overriddenEquality(Object other) =>
@@ -19311,11 +22086,32 @@ extension MessageManagedBotCreatedDataClassExtensions
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
           other is MessageManagedBotCreated &&
-          const DeepCollectionEquality().equals(other.botUserId, botUserId));
+          const DeepCollectionEquality().equals(other.botUserId, botUserId) &&
+          const DeepCollectionEquality().equals(
+            other.managerBotUserId,
+            managerBotUserId,
+          ));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(botUserId),
+    const DeepCollectionEquality().hash(managerBotUserId),
+  ]);
+}
+
+extension MessageBotInviteDataClassExtensions on MessageBotInvite {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MessageBotInvite &&
+          const DeepCollectionEquality().equals(
+            other.inviterUserId,
+            inviterUserId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(inviterUserId),
   ]);
 }
 
@@ -19723,11 +22519,11 @@ extension MessageGiftedStarsDataClassExtensions on MessageGiftedStars {
   ]);
 }
 
-extension MessageGiftedTonDataClassExtensions on MessageGiftedTon {
+extension MessageGiftedGramsDataClassExtensions on MessageGiftedGrams {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
-          other is MessageGiftedTon &&
+          other is MessageGiftedGrams &&
           const DeepCollectionEquality().equals(
             other.gifterUserId,
             gifterUserId,
@@ -19789,6 +22585,69 @@ extension MessageGiveawayPrizeStarsDataClassExtensions
   ]);
 }
 
+extension MessageTonWalletTransferDataClassExtensions
+    on MessageTonWalletTransfer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MessageTonWalletTransfer &&
+          const DeepCollectionEquality().equals(
+            other.senderUserId,
+            senderUserId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.transactionId,
+            transactionId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.peerAddress,
+            peerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.amount, amount) &&
+          const DeepCollectionEquality().equals(other.comment, comment) &&
+          const DeepCollectionEquality().equals(
+            other.isCommentEncrypted,
+            isCommentEncrypted,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.onRampProviderName,
+            onRampProviderName,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(senderUserId),
+    const DeepCollectionEquality().hash(transactionId),
+    const DeepCollectionEquality().hash(peerAddress),
+    const DeepCollectionEquality().hash(amount),
+    const DeepCollectionEquality().hash(comment),
+    const DeepCollectionEquality().hash(isCommentEncrypted),
+    const DeepCollectionEquality().hash(onRampProviderName),
+  ]);
+}
+
+extension MessageTonConnectRequestDataClassExtensions
+    on MessageTonConnectRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MessageTonConnectRequest &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(other.state, state) &&
+          const DeepCollectionEquality().equals(other.dappName, dappName) &&
+          const DeepCollectionEquality().equals(other.topic, topic) &&
+          const DeepCollectionEquality().equals(other.traceId, traceId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(state),
+    const DeepCollectionEquality().hash(dappName),
+    const DeepCollectionEquality().hash(topic),
+    const DeepCollectionEquality().hash(traceId),
+  ]);
+}
+
 extension MessageGiftDataClassExtensions on MessageGift {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -19833,6 +22692,10 @@ extension MessageGiftDataClassExtensions on MessageGift {
             canBeUpgraded,
           ) &&
           const DeepCollectionEquality().equals(
+            other.canBeDeleted,
+            canBeDeleted,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.wasConverted,
             wasConverted,
           ) &&
@@ -19869,6 +22732,7 @@ extension MessageGiftDataClassExtensions on MessageGift {
     const DeepCollectionEquality().hash(isSaved),
     const DeepCollectionEquality().hash(isPrepaidUpgrade),
     const DeepCollectionEquality().hash(canBeUpgraded),
+    const DeepCollectionEquality().hash(canBeDeleted),
     const DeepCollectionEquality().hash(wasConverted),
     const DeepCollectionEquality().hash(wasUpgraded),
     const DeepCollectionEquality().hash(wasRefunded),
@@ -19890,6 +22754,8 @@ extension MessageUpgradedGiftDataClassExtensions on MessageUpgradedGift {
             other.receivedGiftId,
             receivedGiftId,
           ) &&
+          const DeepCollectionEquality().equals(other.text, text) &&
+          const DeepCollectionEquality().equals(other.isPrivate, isPrivate) &&
           const DeepCollectionEquality().equals(other.isSaved, isSaved) &&
           const DeepCollectionEquality().equals(
             other.canBeTransferred,
@@ -19915,7 +22781,7 @@ extension MessageUpgradedGiftDataClassExtensions on MessageUpgradedGift {
             other.nextResaleDate,
             nextResaleDate,
           ) &&
-          const DeepCollectionEquality().equals(other.exportDate, exportDate) &&
+          const DeepCollectionEquality().equals(other.mintDate, mintDate) &&
           const DeepCollectionEquality().equals(other.craftDate, craftDate));
 
   int get overriddenHashCode => Object.hashAll([
@@ -19925,6 +22791,8 @@ extension MessageUpgradedGiftDataClassExtensions on MessageUpgradedGift {
     const DeepCollectionEquality().hash(receiverId),
     const DeepCollectionEquality().hash(origin),
     const DeepCollectionEquality().hash(receivedGiftId),
+    const DeepCollectionEquality().hash(text),
+    const DeepCollectionEquality().hash(isPrivate),
     const DeepCollectionEquality().hash(isSaved),
     const DeepCollectionEquality().hash(canBeTransferred),
     const DeepCollectionEquality().hash(wasTransferred),
@@ -19932,7 +22800,7 @@ extension MessageUpgradedGiftDataClassExtensions on MessageUpgradedGift {
     const DeepCollectionEquality().hash(dropOriginalDetailsStarCount),
     const DeepCollectionEquality().hash(nextTransferDate),
     const DeepCollectionEquality().hash(nextResaleDate),
-    const DeepCollectionEquality().hash(exportDate),
+    const DeepCollectionEquality().hash(mintDate),
     const DeepCollectionEquality().hash(craftDate),
   ]);
 }
@@ -20003,6 +22871,46 @@ extension MessageUpgradedGiftPurchaseOfferRejectedDataClassExtensions
   ]);
 }
 
+extension MessageUpgradedGiftOnChainPurchaseOfferDataClassExtensions
+    on MessageUpgradedGiftOnChainPurchaseOffer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MessageUpgradedGiftOnChainPurchaseOffer &&
+          const DeepCollectionEquality().equals(other.gift, gift) &&
+          const DeepCollectionEquality().equals(other.isBuyer, isBuyer) &&
+          const DeepCollectionEquality().equals(other.state, state) &&
+          const DeepCollectionEquality().equals(
+            other.offerAddress,
+            offerAddress,
+          ) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(
+            other.feeBasisPoints,
+            feeBasisPoints,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.expirationDate,
+            expirationDate,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.offerMessageId,
+            offerMessageId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(gift),
+    const DeepCollectionEquality().hash(isBuyer),
+    const DeepCollectionEquality().hash(state),
+    const DeepCollectionEquality().hash(offerAddress),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(feeBasisPoints),
+    const DeepCollectionEquality().hash(expirationDate),
+    const DeepCollectionEquality().hash(offerMessageId),
+  ]);
+}
+
 extension MessagePaidMessagesRefundedDataClassExtensions
     on MessagePaidMessagesRefunded {
   bool overriddenEquality(Object other) =>
@@ -20056,6 +22964,16 @@ extension MessageDirectMessagePriceChangedDataClassExtensions
     const DeepCollectionEquality().hash(isEnabled),
     const DeepCollectionEquality().hash(paidMessageStarCount),
   ]);
+}
+
+extension MessageUnpaidMessagesAllowedByLinkDataClassExtensions
+    on MessageUnpaidMessagesAllowedByLink {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MessageUnpaidMessagesAllowedByLink);
+
+  int get overriddenHashCode => runtimeType.hashCode;
 }
 
 extension MessageChecklistTasksDoneDataClassExtensions
@@ -20495,6 +23413,15 @@ extension TextEntityTypeBankCardNumberDataClassExtensions
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
           other is TextEntityTypeBankCardNumber);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension TextEntityTypeTonAddressDataClassExtensions
+    on TextEntityTypeTonAddress {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is TextEntityTypeTonAddress);
 
   int get overriddenHashCode => runtimeType.hashCode;
 }
@@ -21406,6 +24333,22 @@ extension InputPageBlockBlockQuoteDataClassExtensions
   ]);
 }
 
+extension InputPageBlockExpandableBlockQuoteDataClassExtensions
+    on InputPageBlockExpandableBlockQuote {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputPageBlockExpandableBlockQuote &&
+          const DeepCollectionEquality().equals(other.blocks, blocks) &&
+          const DeepCollectionEquality().equals(other.credit, credit));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(blocks),
+    const DeepCollectionEquality().hash(credit),
+  ]);
+}
+
 extension InputPageBlockPullQuoteDataClassExtensions
     on InputPageBlockPullQuote {
   bool overriddenEquality(Object other) =>
@@ -21451,6 +24394,21 @@ extension InputPageBlockAudioDataClassExtensions on InputPageBlockAudio {
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(audio),
+    const DeepCollectionEquality().hash(caption),
+  ]);
+}
+
+extension InputPageBlockDocumentDataClassExtensions on InputPageBlockDocument {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputPageBlockDocument &&
+          const DeepCollectionEquality().equals(other.document, document) &&
+          const DeepCollectionEquality().equals(other.caption, caption));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(document),
     const DeepCollectionEquality().hash(caption),
   ]);
 }
@@ -21544,7 +24502,8 @@ extension InputPageBlockTableDataClassExtensions on InputPageBlockTable {
           const DeepCollectionEquality().equals(other.caption, caption) &&
           const DeepCollectionEquality().equals(other.cells, cells) &&
           const DeepCollectionEquality().equals(other.isBordered, isBordered) &&
-          const DeepCollectionEquality().equals(other.isStriped, isStriped));
+          const DeepCollectionEquality().equals(other.isStriped, isStriped) &&
+          const DeepCollectionEquality().equals(other.isCompact, isCompact));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
@@ -21552,6 +24511,7 @@ extension InputPageBlockTableDataClassExtensions on InputPageBlockTable {
     const DeepCollectionEquality().hash(cells),
     const DeepCollectionEquality().hash(isBordered),
     const DeepCollectionEquality().hash(isStriped),
+    const DeepCollectionEquality().hash(isCompact),
   ]);
 }
 
@@ -21590,6 +24550,22 @@ extension InputPageBlockMapDataClassExtensions on InputPageBlockMap {
     const DeepCollectionEquality().hash(width),
     const DeepCollectionEquality().hash(height),
     const DeepCollectionEquality().hash(caption),
+  ]);
+}
+
+extension InputPageBlockButtonRowDataClassExtensions
+    on InputPageBlockButtonRow {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputPageBlockButtonRow &&
+          const DeepCollectionEquality().equals(other.buttons, buttons) &&
+          const DeepCollectionEquality().equals(other.align, align));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(buttons),
+    const DeepCollectionEquality().hash(align),
   ]);
 }
 
@@ -22075,6 +25051,64 @@ extension InputMessageChecklistDataClassExtensions on InputMessageChecklist {
   ]);
 }
 
+extension InputMessageWidgetDataClassExtensions on InputMessageWidget {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputMessageWidget &&
+          const DeepCollectionEquality().equals(other.width, width) &&
+          const DeepCollectionEquality().equals(other.height, height) &&
+          const DeepCollectionEquality().equals(other.html, html) &&
+          const DeepCollectionEquality().equals(other.publicData, publicData) &&
+          const DeepCollectionEquality().equals(other.chatData, chatData) &&
+          const DeepCollectionEquality().equals(other.caption, caption) &&
+          const DeepCollectionEquality().equals(
+            other.showCaptionAboveMedia,
+            showCaptionAboveMedia,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.allowQueries,
+            allowQueries,
+          ) &&
+          const DeepCollectionEquality().equals(other.isShared, isShared));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(width),
+    const DeepCollectionEquality().hash(height),
+    const DeepCollectionEquality().hash(html),
+    const DeepCollectionEquality().hash(publicData),
+    const DeepCollectionEquality().hash(chatData),
+    const DeepCollectionEquality().hash(caption),
+    const DeepCollectionEquality().hash(showCaptionAboveMedia),
+    const DeepCollectionEquality().hash(allowQueries),
+    const DeepCollectionEquality().hash(isShared),
+  ]);
+}
+
+extension InputMessageSharedWidgetDataClassExtensions
+    on InputMessageSharedWidget {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InputMessageSharedWidget &&
+          const DeepCollectionEquality().equals(other.widgetId, widgetId) &&
+          const DeepCollectionEquality().equals(other.chatData, chatData) &&
+          const DeepCollectionEquality().equals(other.caption, caption) &&
+          const DeepCollectionEquality().equals(
+            other.showCaptionAboveMedia,
+            showCaptionAboveMedia,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(widgetId),
+    const DeepCollectionEquality().hash(chatData),
+    const DeepCollectionEquality().hash(caption),
+    const DeepCollectionEquality().hash(showCaptionAboveMedia),
+  ]);
+}
+
 extension InputMessageForwardedDataClassExtensions on InputMessageForwarded {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -22251,6 +25285,10 @@ extension MessagePropertiesDataClassExtensions on MessageProperties {
             canSetFactCheck,
           ) &&
           const DeepCollectionEquality().equals(
+            other.customEmojiIds,
+            customEmojiIds,
+          ) &&
+          const DeepCollectionEquality().equals(
             other.hasProtectedContentByCurrentUser,
             hasProtectedContentByCurrentUser,
           ) &&
@@ -22301,6 +25339,7 @@ extension MessagePropertiesDataClassExtensions on MessageProperties {
     const DeepCollectionEquality().hash(canReportReactions),
     const DeepCollectionEquality().hash(canReportSupergroupSpam),
     const DeepCollectionEquality().hash(canSetFactCheck),
+    const DeepCollectionEquality().hash(customEmojiIds),
     const DeepCollectionEquality().hash(hasProtectedContentByCurrentUser),
     const DeepCollectionEquality().hash(hasProtectedContentByOtherUser),
     const DeepCollectionEquality().hash(needShowStatistics),
@@ -22564,6 +25603,23 @@ extension SearchMessagesChatTypeFilterChannelDataClassExtensions
           other is SearchMessagesChatTypeFilterChannel);
 
   int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension SearchMessagesChatTypeFilterCommunityDataClassExtensions
+    on SearchMessagesChatTypeFilterCommunity {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SearchMessagesChatTypeFilterCommunity &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+  ]);
 }
 
 extension SearchChatTypeFilterDataClassExtensions on SearchChatTypeFilter {
@@ -23182,47 +26238,6 @@ extension CurrentWeatherDataClassExtensions on CurrentWeather {
   ]);
 }
 
-extension StoryAreaPositionDataClassExtensions on StoryAreaPosition {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is StoryAreaPosition &&
-          const DeepCollectionEquality().equals(
-            other.xPercentage,
-            xPercentage,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.yPercentage,
-            yPercentage,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.widthPercentage,
-            widthPercentage,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.heightPercentage,
-            heightPercentage,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.rotationAngle,
-            rotationAngle,
-          ) &&
-          const DeepCollectionEquality().equals(
-            other.cornerRadiusPercentage,
-            cornerRadiusPercentage,
-          ));
-
-  int get overriddenHashCode => Object.hashAll([
-    runtimeType,
-    const DeepCollectionEquality().hash(xPercentage),
-    const DeepCollectionEquality().hash(yPercentage),
-    const DeepCollectionEquality().hash(widthPercentage),
-    const DeepCollectionEquality().hash(heightPercentage),
-    const DeepCollectionEquality().hash(rotationAngle),
-    const DeepCollectionEquality().hash(cornerRadiusPercentage),
-  ]);
-}
-
 extension StoryAreaTypeDataClassExtensions on StoryAreaType {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -23379,22 +26394,6 @@ extension InputStoryAreaTypeLocationDataClassExtensions
     runtimeType,
     const DeepCollectionEquality().hash(location),
     const DeepCollectionEquality().hash(address),
-  ]);
-}
-
-extension InputStoryAreaTypeFoundVenueDataClassExtensions
-    on InputStoryAreaTypeFoundVenue {
-  bool overriddenEquality(Object other) =>
-      identical(this, other) ||
-      (other.runtimeType == runtimeType &&
-          other is InputStoryAreaTypeFoundVenue &&
-          const DeepCollectionEquality().equals(other.queryId, queryId) &&
-          const DeepCollectionEquality().equals(other.resultId, resultId));
-
-  int get overriddenHashCode => Object.hashAll([
-    runtimeType,
-    const DeepCollectionEquality().hash(queryId),
-    const DeepCollectionEquality().hash(resultId),
   ]);
 }
 
@@ -23931,6 +26930,7 @@ extension StoryDataClassExtensions on Story {
           const DeepCollectionEquality().equals(other.content, content) &&
           const DeepCollectionEquality().equals(other.areas, areas) &&
           const DeepCollectionEquality().equals(other.caption, caption) &&
+          const DeepCollectionEquality().equals(other.music, music) &&
           const DeepCollectionEquality().equals(other.albumIds, albumIds));
 
   int get overriddenHashCode => Object.hashAll([
@@ -23961,6 +26961,7 @@ extension StoryDataClassExtensions on Story {
     const DeepCollectionEquality().hash(content),
     const DeepCollectionEquality().hash(areas),
     const DeepCollectionEquality().hash(caption),
+    const DeepCollectionEquality().hash(music),
     const DeepCollectionEquality().hash(albumIds),
   ]);
 }
@@ -24286,6 +27287,21 @@ extension QuickReplyShortcutDataClassExtensions on QuickReplyShortcut {
     const DeepCollectionEquality().hash(name),
     const DeepCollectionEquality().hash(firstMessage),
     const DeepCollectionEquality().hash(messageCount),
+  ]);
+}
+
+extension WelcomeMessageDataClassExtensions on WelcomeMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WelcomeMessage &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(other.content, content));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(content),
   ]);
 }
 
@@ -26275,6 +29291,67 @@ extension SpeechRecognitionResultErrorDataClassExtensions
       Object.hashAll([runtimeType, const DeepCollectionEquality().hash(error)]);
 }
 
+extension SpeechRecognitionLanguagesDataClassExtensions
+    on SpeechRecognitionLanguages {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SpeechRecognitionLanguages &&
+          const DeepCollectionEquality().equals(
+            other.languageCodes,
+            languageCodes,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(languageCodes),
+  ]);
+}
+
+extension SpeechRecognitionModelDataClassExtensions on SpeechRecognitionModel {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SpeechRecognitionModel &&
+          const DeepCollectionEquality().equals(other.document, document) &&
+          const DeepCollectionEquality().equals(
+            other.languageCodes,
+            languageCodes,
+          ) &&
+          const DeepCollectionEquality().equals(other.version, version));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(document),
+    const DeepCollectionEquality().hash(languageCodes),
+    const DeepCollectionEquality().hash(version),
+  ]);
+}
+
+extension SpeechRecognitionModelsDataClassExtensions
+    on SpeechRecognitionModels {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SpeechRecognitionModels &&
+          const DeepCollectionEquality().equals(other.models, models) &&
+          const DeepCollectionEquality().equals(
+            other.languageDetectionModel,
+            languageDetectionModel,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.voiceActivityDetectionModel,
+            voiceActivityDetectionModel,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(models),
+    const DeepCollectionEquality().hash(languageDetectionModel),
+    const DeepCollectionEquality().hash(voiceActivityDetectionModel),
+  ]);
+}
+
 extension BusinessConnectionDataClassExtensions on BusinessConnection {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -26495,12 +29572,17 @@ extension UserLinkDataClassExtensions on UserLink {
       (other.runtimeType == runtimeType &&
           other is UserLink &&
           const DeepCollectionEquality().equals(other.url, url) &&
-          const DeepCollectionEquality().equals(other.expiresIn, expiresIn));
+          const DeepCollectionEquality().equals(other.expiresIn, expiresIn) &&
+          const DeepCollectionEquality().equals(
+            other.canGetPermanentLink,
+            canGetPermanentLink,
+          ));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(url),
     const DeepCollectionEquality().hash(expiresIn),
+    const DeepCollectionEquality().hash(canGetPermanentLink),
   ]);
 }
 
@@ -27525,6 +30607,104 @@ extension CallbackQueryAnswerDataClassExtensions on CallbackQueryAnswer {
     const DeepCollectionEquality().hash(text),
     const DeepCollectionEquality().hash(showAlert),
     const DeepCollectionEquality().hash(url),
+  ]);
+}
+
+extension WidgetQueryWalletDataClassExtensions on WidgetQueryWallet {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WidgetQueryWallet &&
+          const DeepCollectionEquality().equals(other.address, address) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(other.publicKey, publicKey) &&
+          const DeepCollectionEquality().equals(other.stateInit, stateInit));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(address),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(publicKey),
+    const DeepCollectionEquality().hash(stateInit),
+  ]);
+}
+
+extension WidgetQueryTypeDataClassExtensions on WidgetQueryType {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is WidgetQueryType);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension WidgetQueryTypeDataDataClassExtensions on WidgetQueryTypeData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WidgetQueryTypeData &&
+          const DeepCollectionEquality().equals(other.withWallet, withWallet));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(withWallet),
+  ]);
+}
+
+extension WidgetQueryTypeSignDataDataClassExtensions
+    on WidgetQueryTypeSignData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WidgetQueryTypeSignData &&
+          const DeepCollectionEquality().equals(other.wallet, wallet) &&
+          const DeepCollectionEquality().equals(other.signData, signData));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(wallet),
+    const DeepCollectionEquality().hash(signData),
+  ]);
+}
+
+extension WidgetQueryTypeSentTransactionDataClassExtensions
+    on WidgetQueryTypeSentTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WidgetQueryTypeSentTransaction &&
+          const DeepCollectionEquality().equals(other.wallet, wallet) &&
+          const DeepCollectionEquality().equals(other.msgHash, msgHash));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(wallet),
+    const DeepCollectionEquality().hash(msgHash),
+  ]);
+}
+
+extension WidgetQueryAnswerDataClassExtensions on WidgetQueryAnswer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WidgetQueryAnswer &&
+          const DeepCollectionEquality().equals(other.data, data));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(data)]);
+}
+
+extension WidgetPublicDataDataClassExtensions on WidgetPublicData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WidgetPublicData &&
+          const DeepCollectionEquality().equals(other.data, data) &&
+          const DeepCollectionEquality().equals(other.pollPeriod, pollPeriod));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(data),
+    const DeepCollectionEquality().hash(pollPeriod),
   ]);
 }
 
@@ -31268,6 +34448,41 @@ extension PushMessageContentGiveawayDataClassExtensions
   ]);
 }
 
+extension PushMessageContentTonWalletTransferDataClassExtensions
+    on PushMessageContentTonWalletTransfer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is PushMessageContentTonWalletTransfer &&
+          const DeepCollectionEquality().equals(
+            other.senderUserId,
+            senderUserId,
+          ) &&
+          const DeepCollectionEquality().equals(other.amount, amount) &&
+          const DeepCollectionEquality().equals(other.comment, comment));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(senderUserId),
+    const DeepCollectionEquality().hash(amount),
+    const DeepCollectionEquality().hash(comment),
+  ]);
+}
+
+extension PushMessageContentTonConnectRequestDataClassExtensions
+    on PushMessageContentTonConnectRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is PushMessageContentTonConnectRequest &&
+          const DeepCollectionEquality().equals(other.dappName, dappName));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(dappName),
+  ]);
+}
+
 extension PushMessageContentGiftDataClassExtensions on PushMessageContentGift {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -33440,6 +36655,23 @@ extension InternalLinkTypeBotAddToChannelDataClassExtensions
   ]);
 }
 
+extension InternalLinkTypeBotInviteDataClassExtensions
+    on InternalLinkTypeBotInvite {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InternalLinkTypeBotInvite &&
+          const DeepCollectionEquality().equals(
+            other.botUsername,
+            botUsername,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(botUsername),
+  ]);
+}
+
 extension InternalLinkTypeBotStartDataClassExtensions
     on InternalLinkTypeBotStart {
   bool overriddenEquality(Object other) =>
@@ -33993,6 +37225,10 @@ extension InternalLinkTypePublicChatDataClassExtensions
           const DeepCollectionEquality().equals(
             other.openProfile,
             openProfile,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.unpaidMessagesToken,
+            unpaidMessagesToken,
           ));
 
   int get overriddenHashCode => Object.hashAll([
@@ -34000,6 +37236,7 @@ extension InternalLinkTypePublicChatDataClassExtensions
     const DeepCollectionEquality().hash(chatUsername),
     const DeepCollectionEquality().hash(draftText),
     const DeepCollectionEquality().hash(openProfile),
+    const DeepCollectionEquality().hash(unpaidMessagesToken),
   ]);
 }
 
@@ -34187,6 +37424,55 @@ extension InternalLinkTypeThemeDataClassExtensions on InternalLinkTypeTheme {
   ]);
 }
 
+extension InternalLinkTypeTonConnectDataClassExtensions
+    on InternalLinkTypeTonConnect {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InternalLinkTypeTonConnect &&
+          const DeepCollectionEquality().equals(other.version, version) &&
+          const DeepCollectionEquality().equals(
+            other.dappClientId,
+            dappClientId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.connectRequest,
+            connectRequest,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.returnStrategy,
+            returnStrategy,
+          ) &&
+          const DeepCollectionEquality().equals(other.rpcRequest, rpcRequest) &&
+          const DeepCollectionEquality().equals(other.traceId, traceId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(version),
+    const DeepCollectionEquality().hash(dappClientId),
+    const DeepCollectionEquality().hash(connectRequest),
+    const DeepCollectionEquality().hash(returnStrategy),
+    const DeepCollectionEquality().hash(rpcRequest),
+    const DeepCollectionEquality().hash(traceId),
+  ]);
+}
+
+extension InternalLinkTypeTonWalletTransferDataClassExtensions
+    on InternalLinkTypeTonWalletTransfer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InternalLinkTypeTonWalletTransfer &&
+          const DeepCollectionEquality().equals(other.receiver, receiver) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(receiver),
+    const DeepCollectionEquality().hash(gramAmount),
+  ]);
+}
+
 extension InternalLinkTypeUnknownDeepLinkDataClassExtensions
     on InternalLinkTypeUnknownDeepLink {
   bool overriddenEquality(Object other) =>
@@ -34225,6 +37511,10 @@ extension InternalLinkTypeUserPhoneNumberDataClassExtensions
           const DeepCollectionEquality().equals(
             other.openProfile,
             openProfile,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.unpaidMessagesToken,
+            unpaidMessagesToken,
           ));
 
   int get overriddenHashCode => Object.hashAll([
@@ -34232,6 +37522,7 @@ extension InternalLinkTypeUserPhoneNumberDataClassExtensions
     const DeepCollectionEquality().hash(phoneNumber),
     const DeepCollectionEquality().hash(draftText),
     const DeepCollectionEquality().hash(openProfile),
+    const DeepCollectionEquality().hash(unpaidMessagesToken),
   ]);
 }
 
@@ -34241,10 +37532,17 @@ extension InternalLinkTypeUserTokenDataClassExtensions
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
           other is InternalLinkTypeUserToken &&
-          const DeepCollectionEquality().equals(other.token, token));
+          const DeepCollectionEquality().equals(other.token, token) &&
+          const DeepCollectionEquality().equals(
+            other.unpaidMessagesToken,
+            unpaidMessagesToken,
+          ));
 
-  int get overriddenHashCode =>
-      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(token)]);
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(token),
+    const DeepCollectionEquality().hash(unpaidMessagesToken),
+  ]);
 }
 
 extension InternalLinkTypeVideoChatDataClassExtensions
@@ -35443,6 +38741,16 @@ extension SuggestedActionViewChecksHintDataClassExtensions
   int get overriddenHashCode => runtimeType.hashCode;
 }
 
+extension SuggestedActionViewFirstTonWalletTransferHintDataClassExtensions
+    on SuggestedActionViewFirstTonWalletTransferHint {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SuggestedActionViewFirstTonWalletTransferHint);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
 extension SuggestedActionConvertToBroadcastGroupDataClassExtensions
     on SuggestedActionConvertToBroadcastGroup {
   bool overriddenEquality(Object other) =>
@@ -35784,6 +39092,21 @@ extension ProxyTypeMtprotoDataClassExtensions on ProxyTypeMtproto {
   ]);
 }
 
+extension ProxyTypeWebDataClassExtensions on ProxyTypeWeb {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProxyTypeWeb &&
+          const DeepCollectionEquality().equals(other.path, path) &&
+          const DeepCollectionEquality().equals(other.secret, secret));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(path),
+    const DeepCollectionEquality().hash(secret),
+  ]);
+}
+
 extension AddedProxyDataClassExtensions on AddedProxy {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -35819,6 +39142,130 @@ extension AddedProxiesDataClassExtensions on AddedProxies {
     runtimeType,
     const DeepCollectionEquality().hash(proxies),
   ]);
+}
+
+extension WebProxyCarrierDataClassExtensions on WebProxyCarrier {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WebProxyCarrier &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(other.proxyId, proxyId) &&
+          const DeepCollectionEquality().equals(other.url, url) &&
+          const DeepCollectionEquality().equals(other.origin, origin) &&
+          const DeepCollectionEquality().equals(other.pathPrefix, pathPrefix) &&
+          const DeepCollectionEquality().equals(
+            other.bridgeObjectName,
+            bridgeObjectName,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.isTemporary,
+            isTemporary,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(proxyId),
+    const DeepCollectionEquality().hash(url),
+    const DeepCollectionEquality().hash(origin),
+    const DeepCollectionEquality().hash(pathPrefix),
+    const DeepCollectionEquality().hash(bridgeObjectName),
+    const DeepCollectionEquality().hash(isTemporary),
+  ]);
+}
+
+extension WebProxyCarrierMessageDataClassExtensions on WebProxyCarrierMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is WebProxyCarrierMessage);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension WebProxyCarrierMessageTextDataClassExtensions
+    on WebProxyCarrierMessageText {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WebProxyCarrierMessageText &&
+          const DeepCollectionEquality().equals(other.text, text));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(text)]);
+}
+
+extension WebProxyCarrierMessageBinaryDataClassExtensions
+    on WebProxyCarrierMessageBinary {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WebProxyCarrierMessageBinary &&
+          const DeepCollectionEquality().equals(other.data, data));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(data)]);
+}
+
+extension WebProxyCarrierErrorDataClassExtensions on WebProxyCarrierError {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is WebProxyCarrierError);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension WebProxyCarrierErrorUnsupportedDataClassExtensions
+    on WebProxyCarrierErrorUnsupported {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WebProxyCarrierErrorUnsupported);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension WebProxyCarrierErrorPausedDataClassExtensions
+    on WebProxyCarrierErrorPaused {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is WebProxyCarrierErrorPaused);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension WebProxyCarrierErrorLoadFailedDataClassExtensions
+    on WebProxyCarrierErrorLoadFailed {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WebProxyCarrierErrorLoadFailed &&
+          const DeepCollectionEquality().equals(other.message, message));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(message),
+  ]);
+}
+
+extension WebProxyCarrierErrorTerminatedDataClassExtensions
+    on WebProxyCarrierErrorTerminated {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WebProxyCarrierErrorTerminated);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension WebProxyCarrierErrorRefusedDataClassExtensions
+    on WebProxyCarrierErrorRefused {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is WebProxyCarrierErrorRefused);
+
+  int get overriddenHashCode => runtimeType.hashCode;
 }
 
 extension NewStickerDataClassExtensions on NewSticker {
@@ -36959,6 +40406,27 @@ extension UpdateMessageContentDataClassExtensions on UpdateMessageContent {
   ]);
 }
 
+extension UpdateMessageEphemeralContentDataClassExtensions
+    on UpdateMessageEphemeralContent {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateMessageEphemeralContent &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId) &&
+          const DeepCollectionEquality().equals(
+            other.ephemeralContent,
+            ephemeralContent,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(messageId),
+    const DeepCollectionEquality().hash(ephemeralContent),
+  ]);
+}
+
 extension UpdateMessageEditedDataClassExtensions on UpdateMessageEdited {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -37454,6 +40922,25 @@ extension UpdateChatDraftMessageDataClassExtensions on UpdateChatDraftMessage {
   ]);
 }
 
+extension UpdateChatTextCompositionParametersDataClassExtensions
+    on UpdateChatTextCompositionParameters {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateChatTextCompositionParameters &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.textCompositionParameters,
+            textCompositionParameters,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(textCompositionParameters),
+  ]);
+}
+
 extension UpdateChatEmojiStatusDataClassExtensions on UpdateChatEmojiStatus {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -37796,6 +41283,25 @@ extension UpdateChatHasScheduledMessagesDataClassExtensions
   ]);
 }
 
+extension UpdateChatHasWelcomeMessagesDataClassExtensions
+    on UpdateChatHasWelcomeMessages {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateChatHasWelcomeMessages &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.hasWelcomeMessages,
+            hasWelcomeMessages,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(hasWelcomeMessages),
+  ]);
+}
+
 extension UpdateChatFoldersDataClassExtensions on UpdateChatFolders {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -37957,6 +41463,22 @@ extension UpdateQuickReplyShortcutMessagesDataClassExtensions
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(shortcutId),
+    const DeepCollectionEquality().hash(messages),
+  ]);
+}
+
+extension UpdateChatWelcomeMessagesDataClassExtensions
+    on UpdateChatWelcomeMessages {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateChatWelcomeMessages &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.messages, messages));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(messages),
   ]);
 }
@@ -38215,6 +41737,8 @@ extension UpdatePendingMessageDataClassExtensions on UpdatePendingMessage {
             forumTopicId,
           ) &&
           const DeepCollectionEquality().equals(other.draftId, draftId) &&
+          const DeepCollectionEquality().equals(other.canStop, canStop) &&
+          const DeepCollectionEquality().equals(other.keepOnStop, keepOnStop) &&
           const DeepCollectionEquality().equals(other.content, content));
 
   int get overriddenHashCode => Object.hashAll([
@@ -38222,7 +41746,29 @@ extension UpdatePendingMessageDataClassExtensions on UpdatePendingMessage {
     const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(forumTopicId),
     const DeepCollectionEquality().hash(draftId),
+    const DeepCollectionEquality().hash(canStop),
+    const DeepCollectionEquality().hash(keepOnStop),
     const DeepCollectionEquality().hash(content),
+  ]);
+}
+
+extension UpdateStopMessageDraftDataClassExtensions on UpdateStopMessageDraft {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateStopMessageDraft &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.forumTopicId,
+            forumTopicId,
+          ) &&
+          const DeepCollectionEquality().equals(other.draftId, draftId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(forumTopicId),
+    const DeepCollectionEquality().hash(draftId),
   ]);
 }
 
@@ -38363,6 +41909,28 @@ extension UpdateSupergroupFullInfoDataClassExtensions
     runtimeType,
     const DeepCollectionEquality().hash(supergroupId),
     const DeepCollectionEquality().hash(supergroupFullInfo),
+  ]);
+}
+
+extension UpdateCommunityFullInfoDataClassExtensions
+    on UpdateCommunityFullInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateCommunityFullInfo &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.communityFullInfo,
+            communityFullInfo,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(communityFullInfo),
   ]);
 }
 
@@ -39018,6 +42586,20 @@ extension UpdateStoryStealthModeDataClassExtensions on UpdateStoryStealthMode {
   ]);
 }
 
+extension UpdateAllowedBotUsernamePremiumSuffixesDataClassExtensions
+    on UpdateAllowedBotUsernamePremiumSuffixes {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateAllowedBotUsernamePremiumSuffixes &&
+          const DeepCollectionEquality().equals(other.suffixes, suffixes));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(suffixes),
+  ]);
+}
+
 extension UpdateTrustedMiniAppBotsDataClassExtensions
     on UpdateTrustedMiniAppBots {
   bool overriddenEquality(Object other) =>
@@ -39283,6 +42865,50 @@ extension UpdateConnectionStateDataClassExtensions on UpdateConnectionState {
       Object.hashAll([runtimeType, const DeepCollectionEquality().hash(state)]);
 }
 
+extension UpdateWebProxyCarrierOpenedDataClassExtensions
+    on UpdateWebProxyCarrierOpened {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateWebProxyCarrierOpened &&
+          const DeepCollectionEquality().equals(other.carrier, carrier));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(carrier),
+  ]);
+}
+
+extension UpdateWebProxyCarrierDataDataClassExtensions
+    on UpdateWebProxyCarrierData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateWebProxyCarrierData &&
+          const DeepCollectionEquality().equals(other.carrierId, carrierId) &&
+          const DeepCollectionEquality().equals(other.data, data));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(carrierId),
+    const DeepCollectionEquality().hash(data),
+  ]);
+}
+
+extension UpdateWebProxyCarrierClosedDataClassExtensions
+    on UpdateWebProxyCarrierClosed {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateWebProxyCarrierClosed &&
+          const DeepCollectionEquality().equals(other.carrierId, carrierId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(carrierId),
+  ]);
+}
+
 extension UpdateFreezeStateDataClassExtensions on UpdateFreezeState {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -39515,6 +43141,57 @@ extension UpdateOwnedGramCountDataClassExtensions on UpdateOwnedGramCount {
   ]);
 }
 
+extension UpdateTonWalletStateDataClassExtensions on UpdateTonWalletState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateTonWalletState &&
+          const DeepCollectionEquality().equals(other.state, state));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(state)]);
+}
+
+extension UpdateTonWalletGaslessTransfersInfoDataClassExtensions
+    on UpdateTonWalletGaslessTransfersInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateTonWalletGaslessTransfersInfo &&
+          const DeepCollectionEquality().equals(other.info, info));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(info)]);
+}
+
+extension UpdateTonWalletTonConnectSessionDataClassExtensions
+    on UpdateTonWalletTonConnectSession {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateTonWalletTonConnectSession &&
+          const DeepCollectionEquality().equals(other.session, session));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(session),
+  ]);
+}
+
+extension UpdateTonWalletTonConnectSessionDisconnectRequiredDataClassExtensions
+    on UpdateTonWalletTonConnectSessionDisconnectRequired {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateTonWalletTonConnectSessionDisconnectRequired &&
+          const DeepCollectionEquality().equals(other.sessionIds, sessionIds));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionIds),
+  ]);
+}
+
 extension UpdateChatRevenueAmountDataClassExtensions
     on UpdateChatRevenueAmount {
   bool overriddenEquality(Object other) =>
@@ -39590,6 +43267,28 @@ extension UpdateSpeechRecognitionTrialDataClassExtensions
     const DeepCollectionEquality().hash(weeklyCount),
     const DeepCollectionEquality().hash(leftCount),
     const DeepCollectionEquality().hash(nextResetDate),
+  ]);
+}
+
+extension UpdateSpeechRecognitionInFileDataClassExtensions
+    on UpdateSpeechRecognitionInFile {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateSpeechRecognitionInFile &&
+          const DeepCollectionEquality().equals(
+            other.recognitionId,
+            recognitionId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.partialText,
+            partialText,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(recognitionId),
+    const DeepCollectionEquality().hash(partialText),
   ]);
 }
 
@@ -39989,6 +43688,109 @@ extension UpdateNewBusinessCallbackQueryDataClassExtensions
     const DeepCollectionEquality().hash(message),
     const DeepCollectionEquality().hash(chatInstance),
     const DeepCollectionEquality().hash(payload),
+  ]);
+}
+
+extension UpdateNewWidgetQueryDataClassExtensions on UpdateNewWidgetQuery {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateNewWidgetQuery &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(
+            other.senderUserId,
+            senderUserId,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId) &&
+          const DeepCollectionEquality().equals(
+            other.chatInstance,
+            chatInstance,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatType, chatType) &&
+          const DeepCollectionEquality().equals(other.queryType, queryType) &&
+          const DeepCollectionEquality().equals(other.data, data) &&
+          const DeepCollectionEquality().equals(other.widgetId, widgetId) &&
+          const DeepCollectionEquality().equals(other.walletCard, walletCard));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(senderUserId),
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(messageId),
+    const DeepCollectionEquality().hash(chatInstance),
+    const DeepCollectionEquality().hash(chatType),
+    const DeepCollectionEquality().hash(queryType),
+    const DeepCollectionEquality().hash(data),
+    const DeepCollectionEquality().hash(widgetId),
+    const DeepCollectionEquality().hash(walletCard),
+  ]);
+}
+
+extension UpdateNewInlineWidgetQueryDataClassExtensions
+    on UpdateNewInlineWidgetQuery {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateNewInlineWidgetQuery &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(
+            other.senderUserId,
+            senderUserId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.inlineMessageId,
+            inlineMessageId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.chatInstance,
+            chatInstance,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatType, chatType) &&
+          const DeepCollectionEquality().equals(other.queryType, queryType) &&
+          const DeepCollectionEquality().equals(other.data, data) &&
+          const DeepCollectionEquality().equals(other.widgetId, widgetId) &&
+          const DeepCollectionEquality().equals(other.walletCard, walletCard));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(senderUserId),
+    const DeepCollectionEquality().hash(inlineMessageId),
+    const DeepCollectionEquality().hash(chatInstance),
+    const DeepCollectionEquality().hash(chatType),
+    const DeepCollectionEquality().hash(queryType),
+    const DeepCollectionEquality().hash(data),
+    const DeepCollectionEquality().hash(widgetId),
+    const DeepCollectionEquality().hash(walletCard),
+  ]);
+}
+
+extension UpdateNewWidgetCopyQueryDataClassExtensions
+    on UpdateNewWidgetCopyQuery {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is UpdateNewWidgetCopyQuery &&
+          const DeepCollectionEquality().equals(other.id, id) &&
+          const DeepCollectionEquality().equals(
+            other.senderUserId,
+            senderUserId,
+          ) &&
+          const DeepCollectionEquality().equals(other.queryType, queryType) &&
+          const DeepCollectionEquality().equals(other.data, data) &&
+          const DeepCollectionEquality().equals(other.widgetId, widgetId) &&
+          const DeepCollectionEquality().equals(other.walletCard, walletCard));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(id),
+    const DeepCollectionEquality().hash(senderUserId),
+    const DeepCollectionEquality().hash(queryType),
+    const DeepCollectionEquality().hash(data),
+    const DeepCollectionEquality().hash(widgetId),
+    const DeepCollectionEquality().hash(walletCard),
   ]);
 }
 
@@ -41919,6 +45721,15 @@ extension GetSuitablePersonalChatsDataClassExtensions
   int get overriddenHashCode => runtimeType.hashCode;
 }
 
+extension GetSuitableCommunityChatsDataClassExtensions
+    on GetSuitableCommunityChats {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is GetSuitableCommunityChats);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
 extension LoadDirectMessagesChatTopicsDataClassExtensions
     on LoadDirectMessagesChatTopics {
   bool overriddenEquality(Object other) =>
@@ -42253,6 +46064,307 @@ extension SetPinnedSavedMessagesTopicsDataClassExtensions
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(savedMessagesTopicIds),
+  ]);
+}
+
+extension GetCommunityFullInfoDataClassExtensions on GetCommunityFullInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetCommunityFullInfo &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+  ]);
+}
+
+extension GetJoinedCommunitiesDataClassExtensions on GetJoinedCommunities {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is GetJoinedCommunities);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension CreateCommunityDataClassExtensions on CreateCommunity {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CreateCommunity &&
+          const DeepCollectionEquality().equals(other.name, name) &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.isChatHidden,
+            isChatHidden,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(name),
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(isChatHidden),
+  ]);
+}
+
+extension SetCommunityNameDataClassExtensions on SetCommunityName {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetCommunityName &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.name, name));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(name),
+  ]);
+}
+
+extension SetCommunityPhotoDataClassExtensions on SetCommunityPhoto {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetCommunityPhoto &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.photo, photo));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(photo),
+  ]);
+}
+
+extension SetCommunityPermissionsDataClassExtensions
+    on SetCommunityPermissions {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetCommunityPermissions &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.permissions,
+            permissions,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(permissions),
+  ]);
+}
+
+extension SetCommunityNotificationSettingsDataClassExtensions
+    on SetCommunityNotificationSettings {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetCommunityNotificationSettings &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.notificationSettings,
+            notificationSettings,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(notificationSettings),
+  ]);
+}
+
+extension AddCommunityChatDataClassExtensions on AddCommunityChat {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is AddCommunityChat &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.isHidden, isHidden));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(isHidden),
+  ]);
+}
+
+extension RemoveCommunityChatDataClassExtensions on RemoveCommunityChat {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is RemoveCommunityChat &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatId, chatId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(chatId),
+  ]);
+}
+
+extension GetCommunityAddChatRequestsDataClassExtensions
+    on GetCommunityAddChatRequests {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetCommunityAddChatRequests &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.offset, offset) &&
+          const DeepCollectionEquality().equals(other.limit, limit));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(offset),
+    const DeepCollectionEquality().hash(limit),
+  ]);
+}
+
+extension ProcessCommunityAddChatRequestDataClassExtensions
+    on ProcessCommunityAddChatRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProcessCommunityAddChatRequest &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.approve, approve));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(approve),
+  ]);
+}
+
+extension ProcessCommunityAddChatRequestsDataClassExtensions
+    on ProcessCommunityAddChatRequests {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProcessCommunityAddChatRequests &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.approve, approve));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(approve),
+  ]);
+}
+
+extension ToggleCommunityAreChatsCollapsedDataClassExtensions
+    on ToggleCommunityAreChatsCollapsed {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ToggleCommunityAreChatsCollapsed &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.areChatsCollapsed,
+            areChatsCollapsed,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(areChatsCollapsed),
+  ]);
+}
+
+extension ToggleCommunityMemberIsBannedDataClassExtensions
+    on ToggleCommunityMemberIsBanned {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ToggleCommunityMemberIsBanned &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.memberId, memberId) &&
+          const DeepCollectionEquality().equals(other.isBanned, isBanned));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(memberId),
+    const DeepCollectionEquality().hash(isBanned),
+  ]);
+}
+
+extension GetCommunityMemberChatsDataClassExtensions
+    on GetCommunityMemberChats {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetCommunityMemberChats &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ) &&
+          const DeepCollectionEquality().equals(other.memberId, memberId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
+    const DeepCollectionEquality().hash(memberId),
+  ]);
+}
+
+extension DeleteCommunityDataClassExtensions on DeleteCommunity {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeleteCommunity &&
+          const DeepCollectionEquality().equals(
+            other.communityId,
+            communityId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(communityId),
   ]);
 }
 
@@ -42768,6 +46880,28 @@ extension GetChatMessageCountDataClassExtensions on GetChatMessageCount {
     const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(topicId),
     const DeepCollectionEquality().hash(filter),
+    const DeepCollectionEquality().hash(returnLocal),
+  ]);
+}
+
+extension GetChatMessageCountsDataClassExtensions on GetChatMessageCounts {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetChatMessageCounts &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.topicId, topicId) &&
+          const DeepCollectionEquality().equals(other.filters, filters) &&
+          const DeepCollectionEquality().equals(
+            other.returnLocal,
+            returnLocal,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(topicId),
+    const DeepCollectionEquality().hash(filters),
     const DeepCollectionEquality().hash(returnLocal),
   ]);
 }
@@ -43426,6 +47560,32 @@ extension FixRichMessageWithAiDataClassExtensions on FixRichMessageWithAi {
   ]);
 }
 
+extension FixRecognizedTextWithAiDataClassExtensions
+    on FixRecognizedTextWithAi {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is FixRecognizedTextWithAi &&
+          const DeepCollectionEquality().equals(other.text, text));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(text)]);
+}
+
+extension FixRecognizedRichMessageWithAiDataClassExtensions
+    on FixRecognizedRichMessageWithAi {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is FixRecognizedRichMessageWithAi &&
+          const DeepCollectionEquality().equals(other.message, message));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(message),
+  ]);
+}
+
 extension RecognizeSpeechDataClassExtensions on RecognizeSpeech {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -43455,6 +47615,52 @@ extension RateSpeechRecognitionDataClassExtensions on RateSpeechRecognition {
     const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(messageId),
     const DeepCollectionEquality().hash(isGood),
+  ]);
+}
+
+extension RecognizeSpeechInFileDataClassExtensions on RecognizeSpeechInFile {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is RecognizeSpeechInFile &&
+          const DeepCollectionEquality().equals(other.audioFile, audioFile) &&
+          const DeepCollectionEquality().equals(
+            other.recognitionId,
+            recognitionId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(audioFile),
+    const DeepCollectionEquality().hash(recognitionId),
+  ]);
+}
+
+extension GetSpeechRecognitionLanguagesDataClassExtensions
+    on GetSpeechRecognitionLanguages {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetSpeechRecognitionLanguages &&
+          const DeepCollectionEquality().equals(other.chatId, chatId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+  ]);
+}
+
+extension GetSpeechRecognitionModelsDataClassExtensions
+    on GetSpeechRecognitionModels {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetSpeechRecognitionModels &&
+          const DeepCollectionEquality().equals(other.version, version));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(version),
   ]);
 }
 
@@ -43669,7 +47875,15 @@ extension SendEphemeralMessageDataClassExtensions on SendEphemeralMessage {
             other.callbackQueryId,
             callbackQueryId,
           ) &&
+          const DeepCollectionEquality().equals(
+            other.replaceCallbackQueryMessage,
+            replaceCallbackQueryMessage,
+          ) &&
           const DeepCollectionEquality().equals(other.replyTo, replyTo) &&
+          const DeepCollectionEquality().equals(
+            other.protectContent,
+            protectContent,
+          ) &&
           const DeepCollectionEquality().equals(other.sendingId, sendingId) &&
           const DeepCollectionEquality().equals(
             other.onlyPreview,
@@ -43690,7 +47904,9 @@ extension SendEphemeralMessageDataClassExtensions on SendEphemeralMessage {
     const DeepCollectionEquality().hash(topicId),
     const DeepCollectionEquality().hash(receiverUserId),
     const DeepCollectionEquality().hash(callbackQueryId),
+    const DeepCollectionEquality().hash(replaceCallbackQueryMessage),
     const DeepCollectionEquality().hash(replyTo),
+    const DeepCollectionEquality().hash(protectContent),
     const DeepCollectionEquality().hash(sendingId),
     const DeepCollectionEquality().hash(onlyPreview),
     const DeepCollectionEquality().hash(replyMarkup),
@@ -43943,6 +48159,35 @@ extension EditMessageReplyMarkupDataClassExtensions on EditMessageReplyMarkup {
   ]);
 }
 
+extension EditMessageWidgetDataDataClassExtensions on EditMessageWidgetData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EditMessageWidgetData &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId) &&
+          const DeepCollectionEquality().equals(
+            other.editPublicData,
+            editPublicData,
+          ) &&
+          const DeepCollectionEquality().equals(other.publicData, publicData) &&
+          const DeepCollectionEquality().equals(
+            other.editChatData,
+            editChatData,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatData, chatData));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(messageId),
+    const DeepCollectionEquality().hash(editPublicData),
+    const DeepCollectionEquality().hash(publicData),
+    const DeepCollectionEquality().hash(editChatData),
+    const DeepCollectionEquality().hash(chatData),
+  ]);
+}
+
 extension EditInlineMessageTextDataClassExtensions on EditInlineMessageText {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -44070,6 +48315,54 @@ extension EditInlineMessageReplyMarkupDataClassExtensions
   ]);
 }
 
+extension EditInlineMessageWidgetDataDataClassExtensions
+    on EditInlineMessageWidgetData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EditInlineMessageWidgetData &&
+          const DeepCollectionEquality().equals(
+            other.inlineMessageId,
+            inlineMessageId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.editPublicData,
+            editPublicData,
+          ) &&
+          const DeepCollectionEquality().equals(other.publicData, publicData) &&
+          const DeepCollectionEquality().equals(
+            other.editChatData,
+            editChatData,
+          ) &&
+          const DeepCollectionEquality().equals(other.chatData, chatData));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(inlineMessageId),
+    const DeepCollectionEquality().hash(editPublicData),
+    const DeepCollectionEquality().hash(publicData),
+    const DeepCollectionEquality().hash(editChatData),
+    const DeepCollectionEquality().hash(chatData),
+  ]);
+}
+
+extension EditWidgetDataDataClassExtensions on EditWidgetData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EditWidgetData &&
+          const DeepCollectionEquality().equals(other.widgetId, widgetId) &&
+          const DeepCollectionEquality().equals(other.publicData, publicData) &&
+          const DeepCollectionEquality().equals(other.cacheTime, cacheTime));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(widgetId),
+    const DeepCollectionEquality().hash(publicData),
+    const DeepCollectionEquality().hash(cacheTime),
+  ]);
+}
+
 extension EditEphemeralMessageDataClassExtensions on EditEphemeralMessage {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -44103,6 +48396,79 @@ extension EditEphemeralMessageDataClassExtensions on EditEphemeralMessage {
   ]);
 }
 
+extension EditEphemeralMessageCaptionDataClassExtensions
+    on EditEphemeralMessageCaption {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EditEphemeralMessageCaption &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.receiverUserId,
+            receiverUserId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.ephemeralMessageId,
+            ephemeralMessageId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.replyMarkup,
+            replyMarkup,
+          ) &&
+          const DeepCollectionEquality().equals(other.caption, caption) &&
+          const DeepCollectionEquality().equals(
+            other.showCaptionAboveMedia,
+            showCaptionAboveMedia,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(receiverUserId),
+    const DeepCollectionEquality().hash(ephemeralMessageId),
+    const DeepCollectionEquality().hash(replyMarkup),
+    const DeepCollectionEquality().hash(caption),
+    const DeepCollectionEquality().hash(showCaptionAboveMedia),
+  ]);
+}
+
+extension ReplyToCallbackQueryWithEphemeralMessageDataClassExtensions
+    on ReplyToCallbackQueryWithEphemeralMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ReplyToCallbackQueryWithEphemeralMessage &&
+          const DeepCollectionEquality().equals(
+            other.callbackQueryId,
+            callbackQueryId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.replaceCallbackQueryMessage,
+            replaceCallbackQueryMessage,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.protectContent,
+            protectContent,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.replyMarkup,
+            replyMarkup,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.inputMessageContent,
+            inputMessageContent,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(callbackQueryId),
+    const DeepCollectionEquality().hash(replaceCallbackQueryMessage),
+    const DeepCollectionEquality().hash(protectContent),
+    const DeepCollectionEquality().hash(replyMarkup),
+    const DeepCollectionEquality().hash(inputMessageContent),
+  ]);
+}
+
 extension EditMessageSchedulingStateDataClassExtensions
     on EditMessageSchedulingState {
   bool overriddenEquality(Object other) =>
@@ -44121,6 +48487,22 @@ extension EditMessageSchedulingStateDataClassExtensions
     const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(messageId),
     const DeepCollectionEquality().hash(schedulingState),
+  ]);
+}
+
+extension DeleteMessageEphemeralContentDataClassExtensions
+    on DeleteMessageEphemeralContent {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeleteMessageEphemeralContent &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(messageId),
   ]);
 }
 
@@ -44883,6 +49265,94 @@ extension EditQuickReplyMessageDataClassExtensions on EditQuickReplyMessage {
   ]);
 }
 
+extension LoadChatWelcomeMessagesDataClassExtensions
+    on LoadChatWelcomeMessages {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is LoadChatWelcomeMessages &&
+          const DeepCollectionEquality().equals(other.chatId, chatId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+  ]);
+}
+
+extension AddChatWelcomeMessageDataClassExtensions on AddChatWelcomeMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is AddChatWelcomeMessage &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.inputMessageContent,
+            inputMessageContent,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(inputMessageContent),
+  ]);
+}
+
+extension EditChatWelcomeMessageDataClassExtensions on EditChatWelcomeMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EditChatWelcomeMessage &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.welcomeMessageId,
+            welcomeMessageId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.inputMessageContent,
+            inputMessageContent,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(welcomeMessageId),
+    const DeepCollectionEquality().hash(inputMessageContent),
+  ]);
+}
+
+extension DeleteChatWelcomeMessageDataClassExtensions
+    on DeleteChatWelcomeMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeleteChatWelcomeMessage &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.welcomeMessageId,
+            welcomeMessageId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(welcomeMessageId),
+  ]);
+}
+
+extension DeleteAllChatWelcomeMessagesDataClassExtensions
+    on DeleteAllChatWelcomeMessages {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeleteAllChatWelcomeMessages &&
+          const DeepCollectionEquality().equals(other.chatId, chatId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+  ]);
+}
+
 extension GetForumTopicDefaultIconsDataClassExtensions
     on GetForumTopicDefaultIcons {
   bool overriddenEquality(Object other) =>
@@ -45014,6 +49484,18 @@ extension GetForumTopicsDataClassExtensions on GetForumTopics {
           other is GetForumTopics &&
           const DeepCollectionEquality().equals(other.chatId, chatId) &&
           const DeepCollectionEquality().equals(other.query, query) &&
+          const DeepCollectionEquality().equals(
+            other.iconCustomEmojiId,
+            iconCustomEmojiId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.excludeOpen,
+            excludeOpen,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.excludeClosed,
+            excludeClosed,
+          ) &&
           const DeepCollectionEquality().equals(other.offsetDate, offsetDate) &&
           const DeepCollectionEquality().equals(
             other.offsetMessageId,
@@ -45029,10 +49511,27 @@ extension GetForumTopicsDataClassExtensions on GetForumTopics {
     runtimeType,
     const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(query),
+    const DeepCollectionEquality().hash(iconCustomEmojiId),
+    const DeepCollectionEquality().hash(excludeOpen),
+    const DeepCollectionEquality().hash(excludeClosed),
     const DeepCollectionEquality().hash(offsetDate),
     const DeepCollectionEquality().hash(offsetMessageId),
     const DeepCollectionEquality().hash(offsetForumTopicId),
     const DeepCollectionEquality().hash(limit),
+  ]);
+}
+
+extension GetForumTopicPopularIconsDataClassExtensions
+    on GetForumTopicPopularIcons {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetForumTopicPopularIcons &&
+          const DeepCollectionEquality().equals(other.chatId, chatId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
   ]);
 }
 
@@ -45622,6 +50121,17 @@ extension GetTextEntitiesDataClassExtensions on GetTextEntities {
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
           other is GetTextEntities &&
+          const DeepCollectionEquality().equals(other.text, text));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(text)]);
+}
+
+extension GetTextEmojiRangesDataClassExtensions on GetTextEmojiRanges {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTextEmojiRanges &&
           const DeepCollectionEquality().equals(other.text, text));
 
   int get overriddenHashCode =>
@@ -46480,6 +50990,58 @@ extension AnswerCallbackQueryDataClassExtensions on AnswerCallbackQuery {
   ]);
 }
 
+extension AnswerWidgetQueryDataClassExtensions on AnswerWidgetQuery {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is AnswerWidgetQuery &&
+          const DeepCollectionEquality().equals(
+            other.widgetQueryId,
+            widgetQueryId,
+          ) &&
+          const DeepCollectionEquality().equals(other.data, data));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(widgetQueryId),
+    const DeepCollectionEquality().hash(data),
+  ]);
+}
+
+extension GetWidgetQueryAnswerDataClassExtensions on GetWidgetQueryAnswer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetWidgetQueryAnswer &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId) &&
+          const DeepCollectionEquality().equals(other.queryType, queryType) &&
+          const DeepCollectionEquality().equals(other.data, data));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(messageId),
+    const DeepCollectionEquality().hash(queryType),
+    const DeepCollectionEquality().hash(data),
+  ]);
+}
+
+extension GetWidgetPublicDataDataClassExtensions on GetWidgetPublicData {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetWidgetPublicData &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(messageId),
+  ]);
+}
+
 extension AnswerShippingQueryDataClassExtensions on AnswerShippingQuery {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -46664,6 +51226,8 @@ extension SendTextMessageDraftDataClassExtensions on SendTextMessageDraft {
             forumTopicId,
           ) &&
           const DeepCollectionEquality().equals(other.draftId, draftId) &&
+          const DeepCollectionEquality().equals(other.canStop, canStop) &&
+          const DeepCollectionEquality().equals(other.keepOnStop, keepOnStop) &&
           const DeepCollectionEquality().equals(other.text, text));
 
   int get overriddenHashCode => Object.hashAll([
@@ -46671,6 +51235,8 @@ extension SendTextMessageDraftDataClassExtensions on SendTextMessageDraft {
     const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(forumTopicId),
     const DeepCollectionEquality().hash(draftId),
+    const DeepCollectionEquality().hash(canStop),
+    const DeepCollectionEquality().hash(keepOnStop),
     const DeepCollectionEquality().hash(text),
   ]);
 }
@@ -46686,6 +51252,8 @@ extension SendRichMessageDraftDataClassExtensions on SendRichMessageDraft {
             forumTopicId,
           ) &&
           const DeepCollectionEquality().equals(other.draftId, draftId) &&
+          const DeepCollectionEquality().equals(other.canStop, canStop) &&
+          const DeepCollectionEquality().equals(other.keepOnStop, keepOnStop) &&
           const DeepCollectionEquality().equals(other.message, message));
 
   int get overriddenHashCode => Object.hashAll([
@@ -46693,7 +51261,26 @@ extension SendRichMessageDraftDataClassExtensions on SendRichMessageDraft {
     const DeepCollectionEquality().hash(chatId),
     const DeepCollectionEquality().hash(forumTopicId),
     const DeepCollectionEquality().hash(draftId),
+    const DeepCollectionEquality().hash(canStop),
+    const DeepCollectionEquality().hash(keepOnStop),
     const DeepCollectionEquality().hash(message),
+  ]);
+}
+
+extension StopPendingMessageDataClassExtensions on StopPendingMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is StopPendingMessage &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.topicId, topicId) &&
+          const DeepCollectionEquality().equals(other.draftId, draftId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(topicId),
+    const DeepCollectionEquality().hash(draftId),
   ]);
 }
 
@@ -46940,6 +51527,10 @@ extension AcceptOauthRequestDataClassExtensions on AcceptOauthRequest {
           const DeepCollectionEquality().equals(
             other.allowPhoneNumberAccess,
             allowPhoneNumberAccess,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.tonConnectConnectData,
+            tonConnectConnectData,
           ));
 
   int get overriddenHashCode => Object.hashAll([
@@ -46948,6 +51539,7 @@ extension AcceptOauthRequestDataClassExtensions on AcceptOauthRequest {
     const DeepCollectionEquality().hash(matchCode),
     const DeepCollectionEquality().hash(allowWriteAccess),
     const DeepCollectionEquality().hash(allowPhoneNumberAccess),
+    const DeepCollectionEquality().hash(tonConnectConnectData),
   ]);
 }
 
@@ -47749,6 +52341,25 @@ extension SetChatDraftMessageDataClassExtensions on SetChatDraftMessage {
   ]);
 }
 
+extension SetChatTextCompositionParametersDataClassExtensions
+    on SetChatTextCompositionParameters {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetChatTextCompositionParameters &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(
+            other.textCompositionParameters,
+            textCompositionParameters,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(textCompositionParameters),
+  ]);
+}
+
 extension SetChatNotificationSettingsDataClassExtensions
     on SetChatNotificationSettings {
   bool overriddenEquality(Object other) =>
@@ -48530,6 +53141,7 @@ extension PostStoryDataClassExtensions on PostStory {
           const DeepCollectionEquality().equals(other.content, content) &&
           const DeepCollectionEquality().equals(other.areas, areas) &&
           const DeepCollectionEquality().equals(other.caption, caption) &&
+          const DeepCollectionEquality().equals(other.music, music) &&
           const DeepCollectionEquality().equals(
             other.privacySettings,
             privacySettings,
@@ -48558,6 +53170,7 @@ extension PostStoryDataClassExtensions on PostStory {
     const DeepCollectionEquality().hash(content),
     const DeepCollectionEquality().hash(areas),
     const DeepCollectionEquality().hash(caption),
+    const DeepCollectionEquality().hash(music),
     const DeepCollectionEquality().hash(privacySettings),
     const DeepCollectionEquality().hash(albumIds),
     const DeepCollectionEquality().hash(activePeriod),
@@ -48649,6 +53262,26 @@ extension EditStoryCoverDataClassExtensions on EditStoryCover {
     const DeepCollectionEquality().hash(storyPosterChatId),
     const DeepCollectionEquality().hash(storyId),
     const DeepCollectionEquality().hash(coverFrameTimestamp),
+  ]);
+}
+
+extension EditStoryMusicDataClassExtensions on EditStoryMusic {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EditStoryMusic &&
+          const DeepCollectionEquality().equals(
+            other.storyPosterChatId,
+            storyPosterChatId,
+          ) &&
+          const DeepCollectionEquality().equals(other.storyId, storyId) &&
+          const DeepCollectionEquality().equals(other.music, music));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(storyPosterChatId),
+    const DeepCollectionEquality().hash(storyId),
+    const DeepCollectionEquality().hash(music),
   ]);
 }
 
@@ -53018,9 +57651,27 @@ extension GetBusinessChatLinkInfoDataClassExtensions
 extension GetUserLinkDataClassExtensions on GetUserLink {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
-      (other.runtimeType == runtimeType && other is GetUserLink);
+      (other.runtimeType == runtimeType &&
+          other is GetUserLink &&
+          const DeepCollectionEquality().equals(
+            other.removeMessagesFee,
+            removeMessagesFee,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.returnPermanentLink,
+            returnPermanentLink,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.revokePreviousLinks,
+            revokePreviousLinks,
+          ));
 
-  int get overriddenHashCode => runtimeType.hashCode;
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(removeMessagesFee),
+    const DeepCollectionEquality().hash(returnPermanentLink),
+    const DeepCollectionEquality().hash(revokePreviousLinks),
+  ]);
 }
 
 extension SearchUserByTokenDataClassExtensions on SearchUserByToken {
@@ -53032,6 +57683,22 @@ extension SearchUserByTokenDataClassExtensions on SearchUserByToken {
 
   int get overriddenHashCode =>
       Object.hashAll([runtimeType, const DeepCollectionEquality().hash(token)]);
+}
+
+extension ApplyUnpaidMessagesTokenDataClassExtensions
+    on ApplyUnpaidMessagesToken {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ApplyUnpaidMessagesToken &&
+          const DeepCollectionEquality().equals(other.userId, userId) &&
+          const DeepCollectionEquality().equals(other.token, token));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(userId),
+    const DeepCollectionEquality().hash(token),
+  ]);
 }
 
 extension SetCommandsDataClassExtensions on SetCommands {
@@ -53315,11 +57982,16 @@ extension CheckBotUsernameDataClassExtensions on CheckBotUsername {
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
           other is CheckBotUsername &&
-          const DeepCollectionEquality().equals(other.username, username));
+          const DeepCollectionEquality().equals(other.username, username) &&
+          const DeepCollectionEquality().equals(
+            other.isSecondary,
+            isSecondary,
+          ));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(username),
+    const DeepCollectionEquality().hash(isSecondary),
   ]);
 }
 
@@ -53390,6 +58062,36 @@ extension SetManagedBotAccessSettingsDataClassExtensions
   ]);
 }
 
+extension InviteUsersToBotDataClassExtensions on InviteUsersToBot {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is InviteUsersToBot &&
+          const DeepCollectionEquality().equals(other.botUserId, botUserId) &&
+          const DeepCollectionEquality().equals(other.userIds, userIds));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(botUserId),
+    const DeepCollectionEquality().hash(userIds),
+  ]);
+}
+
+extension SetBotSettingsDataClassExtensions on SetBotSettings {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetBotSettings &&
+          const DeepCollectionEquality().equals(other.botUserId, botUserId) &&
+          const DeepCollectionEquality().equals(other.settings, settings));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(botUserId),
+    const DeepCollectionEquality().hash(settings),
+  ]);
+}
+
 extension SetBotNameDataClassExtensions on SetBotName {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -53440,6 +58142,36 @@ extension SetBotProfilePhotoDataClassExtensions on SetBotProfilePhoto {
     runtimeType,
     const DeepCollectionEquality().hash(botUserId),
     const DeepCollectionEquality().hash(photo),
+  ]);
+}
+
+extension AddBotSecondaryUsernameDataClassExtensions
+    on AddBotSecondaryUsername {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is AddBotSecondaryUsername &&
+          const DeepCollectionEquality().equals(other.botUserId, botUserId) &&
+          const DeepCollectionEquality().equals(other.username, username));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(botUserId),
+    const DeepCollectionEquality().hash(username),
+  ]);
+}
+
+extension DeleteBotSecondaryUsernameDataClassExtensions
+    on DeleteBotSecondaryUsername {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeleteBotSecondaryUsername &&
+          const DeepCollectionEquality().equals(other.botUserId, botUserId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(botUserId),
   ]);
 }
 
@@ -54092,6 +58824,10 @@ extension ToggleSupergroupIsForumDataClassExtensions
           const DeepCollectionEquality().equals(
             other.hasForumTabs,
             hasForumTabs,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.hasForumSidebar,
+            hasForumSidebar,
           ));
 
   int get overriddenHashCode => Object.hashAll([
@@ -54099,6 +58835,7 @@ extension ToggleSupergroupIsForumDataClassExtensions
     const DeepCollectionEquality().hash(supergroupId),
     const DeepCollectionEquality().hash(isForum),
     const DeepCollectionEquality().hash(hasForumTabs),
+    const DeepCollectionEquality().hash(hasForumSidebar),
   ]);
 }
 
@@ -54511,6 +59248,27 @@ extension SellGiftDataClassExtensions on SellGift {
   ]);
 }
 
+extension DeleteGiftDataClassExtensions on DeleteGift {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeleteGift &&
+          const DeepCollectionEquality().equals(
+            other.businessConnectionId,
+            businessConnectionId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.receivedGiftId,
+            receivedGiftId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(businessConnectionId),
+    const DeepCollectionEquality().hash(receivedGiftId),
+  ]);
+}
+
 extension ToggleGiftIsSavedDataClassExtensions on ToggleGiftIsSaved {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -54721,13 +59479,17 @@ extension SendResoldGiftDataClassExtensions on SendResoldGift {
           other is SendResoldGift &&
           const DeepCollectionEquality().equals(other.giftName, giftName) &&
           const DeepCollectionEquality().equals(other.ownerId, ownerId) &&
-          const DeepCollectionEquality().equals(other.price, price));
+          const DeepCollectionEquality().equals(other.price, price) &&
+          const DeepCollectionEquality().equals(other.text, text) &&
+          const DeepCollectionEquality().equals(other.isPrivate, isPrivate));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(giftName),
     const DeepCollectionEquality().hash(ownerId),
     const DeepCollectionEquality().hash(price),
+    const DeepCollectionEquality().hash(text),
+    const DeepCollectionEquality().hash(isPrivate),
   ]);
 }
 
@@ -54768,6 +59530,118 @@ extension ProcessGiftPurchaseOfferDataClassExtensions
     runtimeType,
     const DeepCollectionEquality().hash(messageId),
     const DeepCollectionEquality().hash(accept),
+  ]);
+}
+
+extension SendGiftOnChainPurchaseOfferDataClassExtensions
+    on SendGiftOnChainPurchaseOffer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SendGiftOnChainPurchaseOffer &&
+          const DeepCollectionEquality().equals(other.giftName, giftName) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(other.duration, duration));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(giftName),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(duration),
+  ]);
+}
+
+extension CancelGiftOnChainPurchaseOfferDataClassExtensions
+    on CancelGiftOnChainPurchaseOffer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CancelGiftOnChainPurchaseOffer &&
+          const DeepCollectionEquality().equals(other.messageId, messageId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(messageId),
+  ]);
+}
+
+extension AcceptGiftOnChainPurchaseOfferDataClassExtensions
+    on AcceptGiftOnChainPurchaseOffer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is AcceptGiftOnChainPurchaseOffer &&
+          const DeepCollectionEquality().equals(other.messageId, messageId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(messageId),
+  ]);
+}
+
+extension DeclineGiftOnChainPurchaseOfferDataClassExtensions
+    on DeclineGiftOnChainPurchaseOffer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeclineGiftOnChainPurchaseOffer &&
+          const DeepCollectionEquality().equals(other.messageId, messageId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(messageId),
+  ]);
+}
+
+extension GetGiftOnChainPurchaseTransactionDataClassExtensions
+    on GetGiftOnChainPurchaseTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetGiftOnChainPurchaseTransaction &&
+          const DeepCollectionEquality().equals(other.giftName, giftName) &&
+          const DeepCollectionEquality().equals(other.ownerId, ownerId) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount) &&
+          const DeepCollectionEquality().equals(other.text, text) &&
+          const DeepCollectionEquality().equals(other.isPrivate, isPrivate));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(giftName),
+    const DeepCollectionEquality().hash(ownerId),
+    const DeepCollectionEquality().hash(gramAmount),
+    const DeepCollectionEquality().hash(text),
+    const DeepCollectionEquality().hash(isPrivate),
+  ]);
+}
+
+extension GetGiftOnChainListingTransactionDataClassExtensions
+    on GetGiftOnChainListingTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetGiftOnChainListingTransaction &&
+          const DeepCollectionEquality().equals(other.giftName, giftName) &&
+          const DeepCollectionEquality().equals(other.gramAmount, gramAmount));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(giftName),
+    const DeepCollectionEquality().hash(gramAmount),
+  ]);
+}
+
+extension GetGiftOnChainDelistingTransactionDataClassExtensions
+    on GetGiftOnChainDelistingTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetGiftOnChainDelistingTransaction &&
+          const DeepCollectionEquality().equals(other.giftName, giftName));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(giftName),
   ]);
 }
 
@@ -54902,22 +59776,73 @@ extension GetUpgradedGiftValueInfoDataClassExtensions
       Object.hashAll([runtimeType, const DeepCollectionEquality().hash(name)]);
 }
 
-extension GetUpgradedGiftWithdrawalUrlDataClassExtensions
-    on GetUpgradedGiftWithdrawalUrl {
+extension GetGiftMintingUrlDataClassExtensions on GetGiftMintingUrl {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
       (other.runtimeType == runtimeType &&
-          other is GetUpgradedGiftWithdrawalUrl &&
+          other is GetGiftMintingUrl &&
           const DeepCollectionEquality().equals(
             other.receivedGiftId,
             receivedGiftId,
-          ) &&
-          const DeepCollectionEquality().equals(other.password, password));
+          ));
 
   int get overriddenHashCode => Object.hashAll([
     runtimeType,
     const DeepCollectionEquality().hash(receivedGiftId),
-    const DeepCollectionEquality().hash(password),
+  ]);
+}
+
+extension MintGiftDataClassExtensions on MintGift {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is MintGift &&
+          const DeepCollectionEquality().equals(
+            other.receivedGiftId,
+            receivedGiftId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.keepOnProfile,
+            keepOnProfile,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(receivedGiftId),
+    const DeepCollectionEquality().hash(keepOnProfile),
+  ]);
+}
+
+extension GetUpgradedGiftDepositInfoDataClassExtensions
+    on GetUpgradedGiftDepositInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetUpgradedGiftDepositInfo &&
+          const DeepCollectionEquality().equals(other.ownerId, ownerId) &&
+          const DeepCollectionEquality().equals(other.name, name) &&
+          const DeepCollectionEquality().equals(other.hideSender, hideSender));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(ownerId),
+    const DeepCollectionEquality().hash(name),
+    const DeepCollectionEquality().hash(hideSender),
+  ]);
+}
+
+extension DisplayUpgradedGiftDataClassExtensions on DisplayUpgradedGift {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DisplayUpgradedGift &&
+          const DeepCollectionEquality().equals(other.ownerId, ownerId) &&
+          const DeepCollectionEquality().equals(other.name, name));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(ownerId),
+    const DeepCollectionEquality().hash(name),
   ]);
 }
 
@@ -54961,6 +59886,11 @@ extension SearchGiftsForResaleDataClassExtensions on SearchGiftsForResale {
             forCrafting,
           ) &&
           const DeepCollectionEquality().equals(other.forStars, forStars) &&
+          const DeepCollectionEquality().equals(other.forGrams, forGrams) &&
+          const DeepCollectionEquality().equals(
+            other.forFragment,
+            forFragment,
+          ) &&
           const DeepCollectionEquality().equals(other.attributes, attributes) &&
           const DeepCollectionEquality().equals(other.offset, offset) &&
           const DeepCollectionEquality().equals(other.limit, limit));
@@ -54971,6 +59901,8 @@ extension SearchGiftsForResaleDataClassExtensions on SearchGiftsForResale {
     const DeepCollectionEquality().hash(order),
     const DeepCollectionEquality().hash(forCrafting),
     const DeepCollectionEquality().hash(forStars),
+    const DeepCollectionEquality().hash(forGrams),
+    const DeepCollectionEquality().hash(forFragment),
     const DeepCollectionEquality().hash(attributes),
     const DeepCollectionEquality().hash(offset),
     const DeepCollectionEquality().hash(limit),
@@ -55285,6 +60217,31 @@ extension ResetInstalledBackgroundsDataClassExtensions
       (other.runtimeType == runtimeType && other is ResetInstalledBackgrounds);
 
   int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GetProfileShareThemeBackdropsDataClassExtensions
+    on GetProfileShareThemeBackdrops {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetProfileShareThemeBackdrops);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension SetProfileShareThemeDataClassExtensions on SetProfileShareTheme {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetProfileShareTheme &&
+          const DeepCollectionEquality().equals(other.chatId, chatId) &&
+          const DeepCollectionEquality().equals(other.theme, theme));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(chatId),
+    const DeepCollectionEquality().hash(theme),
+  ]);
 }
 
 extension GetLocalizationTargetInfoDataClassExtensions
@@ -55857,6 +60814,715 @@ extension GetTonTransactionsDataClassExtensions on GetTonTransactions {
   ]);
 }
 
+extension GetTonWalletTransactionsDataClassExtensions
+    on GetTonWalletTransactions {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonWalletTransactions &&
+          const DeepCollectionEquality().equals(other.direction, direction) &&
+          const DeepCollectionEquality().equals(other.offset, offset) &&
+          const DeepCollectionEquality().equals(other.limit, limit));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(direction),
+    const DeepCollectionEquality().hash(offset),
+    const DeepCollectionEquality().hash(limit),
+  ]);
+}
+
+extension GetTonWalletTransactionDataClassExtensions
+    on GetTonWalletTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonWalletTransaction &&
+          const DeepCollectionEquality().equals(
+            other.transactionId,
+            transactionId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(transactionId),
+  ]);
+}
+
+extension GetTonWalletTransactionByMsgHashDataClassExtensions
+    on GetTonWalletTransactionByMsgHash {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonWalletTransactionByMsgHash &&
+          const DeepCollectionEquality().equals(other.msgHash, msgHash));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(msgHash),
+  ]);
+}
+
+extension LoadTonWalletStateDataClassExtensions on LoadTonWalletState {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is LoadTonWalletState);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension LoadTonWalletGaslessTransfersInfoDataClassExtensions
+    on LoadTonWalletGaslessTransfersInfo {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is LoadTonWalletGaslessTransfersInfo);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension CheckWalletBotBalanceDataClassExtensions on CheckWalletBotBalance {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is CheckWalletBotBalance);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GetUserTonWalletAddressesDataClassExtensions
+    on GetUserTonWalletAddresses {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetUserTonWalletAddresses &&
+          const DeepCollectionEquality().equals(other.userIds, userIds));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(userIds),
+  ]);
+}
+
+extension CreateUserTonWalletDataClassExtensions on CreateUserTonWallet {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CreateUserTonWallet &&
+          const DeepCollectionEquality().equals(other.userId, userId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(userId),
+  ]);
+}
+
+extension GetAddressTonWalletDataClassExtensions on GetAddressTonWallet {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetAddressTonWallet &&
+          const DeepCollectionEquality().equals(other.address, address));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(address),
+  ]);
+}
+
+extension GetTonWalletSecretPhraseDataClassExtensions
+    on GetTonWalletSecretPhrase {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonWalletSecretPhrase &&
+          const DeepCollectionEquality().equals(other.password, password));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(password),
+  ]);
+}
+
+extension GetTonWalletOwnershipProofChallengeDataClassExtensions
+    on GetTonWalletOwnershipProofChallenge {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonWalletOwnershipProofChallenge);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension EnableTonWalletBackupDataClassExtensions on EnableTonWalletBackup {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is EnableTonWalletBackup &&
+          const DeepCollectionEquality().equals(
+            other.secretPhrase,
+            secretPhrase,
+          ) &&
+          const DeepCollectionEquality().equals(other.proof, proof));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(secretPhrase),
+    const DeepCollectionEquality().hash(proof),
+  ]);
+}
+
+extension DisableTonWalletBackupDataClassExtensions on DisableTonWalletBackup {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DisableTonWalletBackup &&
+          const DeepCollectionEquality().equals(other.password, password));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(password),
+  ]);
+}
+
+extension DisableTonWalletBackupWithProofDataClassExtensions
+    on DisableTonWalletBackupWithProof {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DisableTonWalletBackupWithProof &&
+          const DeepCollectionEquality().equals(other.proof, proof));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(proof)]);
+}
+
+extension SendTonWalletTransferDataClassExtensions on SendTonWalletTransfer {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SendTonWalletTransfer &&
+          const DeepCollectionEquality().equals(other.userId, userId) &&
+          const DeepCollectionEquality().equals(other.address, address) &&
+          const DeepCollectionEquality().equals(other.amount, amount) &&
+          const DeepCollectionEquality().equals(other.comment, comment) &&
+          const DeepCollectionEquality().equals(
+            other.isCommentEncrypted,
+            isCommentEncrypted,
+          ) &&
+          const DeepCollectionEquality().equals(other.sendingId, sendingId) &&
+          const DeepCollectionEquality().equals(
+            other.regularTransferData,
+            regularTransferData,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.gaslessTransferData,
+            gaslessTransferData,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(userId),
+    const DeepCollectionEquality().hash(address),
+    const DeepCollectionEquality().hash(amount),
+    const DeepCollectionEquality().hash(comment),
+    const DeepCollectionEquality().hash(isCommentEncrypted),
+    const DeepCollectionEquality().hash(sendingId),
+    const DeepCollectionEquality().hash(regularTransferData),
+    const DeepCollectionEquality().hash(gaslessTransferData),
+  ]);
+}
+
+extension SendTonWalletTransactionDataClassExtensions
+    on SendTonWalletTransaction {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SendTonWalletTransaction &&
+          const DeepCollectionEquality().equals(
+            other.regularTransactionData,
+            regularTransactionData,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.gaslessTransactionData,
+            gaslessTransactionData,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(regularTransactionData),
+    const DeepCollectionEquality().hash(gaslessTransactionData),
+  ]);
+}
+
+extension DeleteTonWalletDataClassExtensions on DeleteTonWallet {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DeleteTonWallet &&
+          const DeepCollectionEquality().equals(other.password, password));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(password),
+  ]);
+}
+
+extension ReplaceTonWalletDataClassExtensions on ReplaceTonWallet {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ReplaceTonWallet &&
+          const DeepCollectionEquality().equals(other.password, password) &&
+          const DeepCollectionEquality().equals(
+            other.anchorPublicKey,
+            anchorPublicKey,
+          ) &&
+          const DeepCollectionEquality().equals(other.proof, proof));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(password),
+    const DeepCollectionEquality().hash(anchorPublicKey),
+    const DeepCollectionEquality().hash(proof),
+  ]);
+}
+
+extension GetCurrencyExchangeRatesDataClassExtensions
+    on GetCurrencyExchangeRates {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is GetCurrencyExchangeRates);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension GetTonWalletNftsDataClassExtensions on GetTonWalletNfts {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonWalletNfts &&
+          const DeepCollectionEquality().equals(other.offset, offset) &&
+          const DeepCollectionEquality().equals(other.limit, limit));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(offset),
+    const DeepCollectionEquality().hash(limit),
+  ]);
+}
+
+extension GetTonWalletCardBackgroundGiftCollectionNamesDataClassExtensions
+    on GetTonWalletCardBackgroundGiftCollectionNames {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonWalletCardBackgroundGiftCollectionNames);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension SetTonWalletCardStickersDataClassExtensions
+    on SetTonWalletCardStickers {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetTonWalletCardStickers &&
+          const DeepCollectionEquality().equals(other.stickers, stickers) &&
+          const DeepCollectionEquality().equals(
+            other.backgroundNftAddress,
+            backgroundNftAddress,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(stickers),
+    const DeepCollectionEquality().hash(backgroundNftAddress),
+  ]);
+}
+
+extension GetTonConnectSessionsDataClassExtensions on GetTonConnectSessions {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is GetTonConnectSessions);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
+extension CreateTonConnectSessionDataClassExtensions
+    on CreateTonConnectSession {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CreateTonConnectSession &&
+          const DeepCollectionEquality().equals(
+            other.dappClientId,
+            dappClientId,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.manifestUrl,
+            manifestUrl,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(dappClientId),
+    const DeepCollectionEquality().hash(manifestUrl),
+  ]);
+}
+
+extension SetTonConnectSessionWalletClientIdDataClassExtensions
+    on SetTonConnectSessionWalletClientId {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SetTonConnectSessionWalletClientId &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(
+            other.walletClientId,
+            walletClientId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(walletClientId),
+  ]);
+}
+
+extension SendTonConnectSessionConnectResultDataClassExtensions
+    on SendTonConnectSessionConnectResult {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SendTonConnectSessionConnectResult &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(
+            other.challengeAnswer,
+            challengeAnswer,
+          ) &&
+          const DeepCollectionEquality().equals(other.isError, isError) &&
+          const DeepCollectionEquality().equals(other.body, body) &&
+          const DeepCollectionEquality().equals(other.traceId, traceId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(challengeAnswer),
+    const DeepCollectionEquality().hash(isError),
+    const DeepCollectionEquality().hash(body),
+    const DeepCollectionEquality().hash(traceId),
+  ]);
+}
+
+extension GetTonConnectSessionPendingRequestsDataClassExtensions
+    on GetTonConnectSessionPendingRequests {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonConnectSessionPendingRequests &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+  ]);
+}
+
+extension GetTonConnectDAppPendingRequestsDataClassExtensions
+    on GetTonConnectDAppPendingRequests {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonConnectDAppPendingRequests &&
+          const DeepCollectionEquality().equals(
+            other.dappClientId,
+            dappClientId,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(dappClientId),
+  ]);
+}
+
+extension ClaimTonConnectRequestDataClassExtensions on ClaimTonConnectRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ClaimTonConnectRequest &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId) &&
+          const DeepCollectionEquality().equals(
+            other.dappRequestId,
+            dappRequestId,
+          ) &&
+          const DeepCollectionEquality().equals(other.isRejected, isRejected));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(messageId),
+    const DeepCollectionEquality().hash(dappRequestId),
+    const DeepCollectionEquality().hash(isRejected),
+  ]);
+}
+
+extension AnswerTonConnectRequestDataClassExtensions
+    on AnswerTonConnectRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is AnswerTonConnectRequest &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(other.messageId, messageId) &&
+          const DeepCollectionEquality().equals(other.traceId, traceId) &&
+          const DeepCollectionEquality().equals(other.body, body));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(messageId),
+    const DeepCollectionEquality().hash(traceId),
+    const DeepCollectionEquality().hash(body),
+  ]);
+}
+
+extension GetTonConnectSessionNextEventIdDataClassExtensions
+    on GetTonConnectSessionNextEventId {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonConnectSessionNextEventId &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+  ]);
+}
+
+extension DisconnectTonConnectSessionDataClassExtensions
+    on DisconnectTonConnectSession {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DisconnectTonConnectSession &&
+          const DeepCollectionEquality().equals(other.sessionId, sessionId) &&
+          const DeepCollectionEquality().equals(other.body, body));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(sessionId),
+    const DeepCollectionEquality().hash(body),
+  ]);
+}
+
+extension GetOnRampProvidersDataClassExtensions on GetOnRampProviders {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetOnRampProviders &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrency,
+            cryptocurrency,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(cryptocurrency),
+  ]);
+}
+
+extension GetOnRampProviderBaseCurrenciesDataClassExtensions
+    on GetOnRampProviderBaseCurrencies {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetOnRampProviderBaseCurrencies &&
+          const DeepCollectionEquality().equals(other.providerId, providerId) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrency,
+            cryptocurrency,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(providerId),
+    const DeepCollectionEquality().hash(cryptocurrency),
+  ]);
+}
+
+extension GetOnRampPaymentAvailabilityDataClassExtensions
+    on GetOnRampPaymentAvailability {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetOnRampPaymentAvailability &&
+          const DeepCollectionEquality().equals(other.providerId, providerId) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrency,
+            cryptocurrency,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrency,
+            baseCurrency,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(providerId),
+    const DeepCollectionEquality().hash(cryptocurrency),
+    const DeepCollectionEquality().hash(baseCurrency),
+  ]);
+}
+
+extension GetOnRampPaymentLimitsDataClassExtensions on GetOnRampPaymentLimits {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetOnRampPaymentLimits &&
+          const DeepCollectionEquality().equals(other.providerId, providerId) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrency,
+            cryptocurrency,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrency,
+            baseCurrency,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.paymentMethodName,
+            paymentMethodName,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(providerId),
+    const DeepCollectionEquality().hash(cryptocurrency),
+    const DeepCollectionEquality().hash(baseCurrency),
+    const DeepCollectionEquality().hash(paymentMethodName),
+  ]);
+}
+
+extension GetOnRampPaymentQuoteDataClassExtensions on GetOnRampPaymentQuote {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetOnRampPaymentQuote &&
+          const DeepCollectionEquality().equals(other.providerId, providerId) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrency,
+            cryptocurrency,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrency,
+            baseCurrency,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrencyAmount,
+            cryptocurrencyAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrencyAmount,
+            baseCurrencyAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.paymentMethodName,
+            paymentMethodName,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(providerId),
+    const DeepCollectionEquality().hash(cryptocurrency),
+    const DeepCollectionEquality().hash(baseCurrency),
+    const DeepCollectionEquality().hash(cryptocurrencyAmount),
+    const DeepCollectionEquality().hash(baseCurrencyAmount),
+    const DeepCollectionEquality().hash(paymentMethodName),
+  ]);
+}
+
+extension CreateOnRampPaymentSessionDataClassExtensions
+    on CreateOnRampPaymentSession {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is CreateOnRampPaymentSession &&
+          const DeepCollectionEquality().equals(other.providerId, providerId) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrency,
+            cryptocurrency,
+          ) &&
+          const DeepCollectionEquality().equals(other.address, address) &&
+          const DeepCollectionEquality().equals(
+            other.paymentMethodName,
+            paymentMethodName,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrency,
+            baseCurrency,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.cryptocurrencyAmount,
+            cryptocurrencyAmount,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.baseCurrencyAmount,
+            baseCurrencyAmount,
+          ) &&
+          const DeepCollectionEquality().equals(other.memo, memo) &&
+          const DeepCollectionEquality().equals(other.theme, theme) &&
+          const DeepCollectionEquality().equals(
+            other.successReturnUrl,
+            successReturnUrl,
+          ) &&
+          const DeepCollectionEquality().equals(
+            other.failReturnUrl,
+            failReturnUrl,
+          ));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(providerId),
+    const DeepCollectionEquality().hash(cryptocurrency),
+    const DeepCollectionEquality().hash(address),
+    const DeepCollectionEquality().hash(paymentMethodName),
+    const DeepCollectionEquality().hash(baseCurrency),
+    const DeepCollectionEquality().hash(cryptocurrencyAmount),
+    const DeepCollectionEquality().hash(baseCurrencyAmount),
+    const DeepCollectionEquality().hash(memo),
+    const DeepCollectionEquality().hash(theme),
+    const DeepCollectionEquality().hash(successReturnUrl),
+    const DeepCollectionEquality().hash(failReturnUrl),
+  ]);
+}
+
+extension SendTonCenterApiRequestDataClassExtensions
+    on SendTonCenterApiRequest {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is SendTonCenterApiRequest &&
+          const DeepCollectionEquality().equals(other.endpoint, endpoint) &&
+          const DeepCollectionEquality().equals(other.type, type));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(endpoint),
+    const DeepCollectionEquality().hash(type),
+  ]);
+}
+
+extension GetTonCenterStreamingApiUrlDataClassExtensions
+    on GetTonCenterStreamingApiUrl {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is GetTonCenterStreamingApiUrl);
+
+  int get overriddenHashCode => runtimeType.hashCode;
+}
+
 extension GetStarRevenueStatisticsDataClassExtensions
     on GetStarRevenueStatistics {
   bool overriddenEquality(Object other) =>
@@ -55928,6 +61594,14 @@ extension GetGramWithdrawalUrlDataClassExtensions on GetGramWithdrawalUrl {
     runtimeType,
     const DeepCollectionEquality().hash(password),
   ]);
+}
+
+extension WithdrawGramsDataClassExtensions on WithdrawGrams {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType && other is WithdrawGrams);
+
+  int get overriddenHashCode => runtimeType.hashCode;
 }
 
 extension GetChatStatisticsDataClassExtensions on GetChatStatistics {
@@ -57415,6 +63089,17 @@ extension GetDeepLinkInfoDataClassExtensions on GetDeepLinkInfo {
       Object.hashAll([runtimeType, const DeepCollectionEquality().hash(link)]);
 }
 
+extension DismissWebTokenDataClassExtensions on DismissWebToken {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is DismissWebToken &&
+          const DeepCollectionEquality().equals(other.token, token));
+
+  int get overriddenHashCode =>
+      Object.hashAll([runtimeType, const DeepCollectionEquality().hash(token)]);
+}
+
 extension GetApplicationConfigDataClassExtensions on GetApplicationConfig {
   bool overriddenEquality(Object other) =>
       identical(this, other) ||
@@ -57537,6 +63222,38 @@ extension PingProxyDataClassExtensions on PingProxy {
 
   int get overriddenHashCode =>
       Object.hashAll([runtimeType, const DeepCollectionEquality().hash(proxy)]);
+}
+
+extension ProcessWebProxyCarrierMessageDataClassExtensions
+    on ProcessWebProxyCarrierMessage {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ProcessWebProxyCarrierMessage &&
+          const DeepCollectionEquality().equals(other.carrierId, carrierId) &&
+          const DeepCollectionEquality().equals(other.message, message));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(carrierId),
+    const DeepCollectionEquality().hash(message),
+  ]);
+}
+
+extension ReportWebProxyCarrierErrorDataClassExtensions
+    on ReportWebProxyCarrierError {
+  bool overriddenEquality(Object other) =>
+      identical(this, other) ||
+      (other.runtimeType == runtimeType &&
+          other is ReportWebProxyCarrierError &&
+          const DeepCollectionEquality().equals(other.carrierId, carrierId) &&
+          const DeepCollectionEquality().equals(other.error, error));
+
+  int get overriddenHashCode => Object.hashAll([
+    runtimeType,
+    const DeepCollectionEquality().hash(carrierId),
+    const DeepCollectionEquality().hash(error),
+  ]);
 }
 
 extension SetLogStreamDataClassExtensions on SetLogStream {

@@ -40,7 +40,7 @@ sealed class GiftResaleResult extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Operation was successfully completed
+/// The operation was successfully completed
 @immutable
 final class GiftResaleResultOk extends GiftResaleResult {
   GiftResaleResultOk({required this.receivedGiftId});
@@ -77,7 +77,7 @@ final class GiftResaleResultOk extends GiftResaleResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// Operation has failed, because price has increased. If the price has
+/// The operation has failed because the price has increased. If the price has
 /// decreased, then the buying will succeed anyway
 @immutable
 final class GiftResaleResultPriceIncreased extends GiftResaleResult {

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes order of media previews in the list of media previews of a bot
+/// Changes the order of media previews in the list of media previews of a bot
 /// Returns [Ok]
 @immutable
 final class ReorderBotMediaPreviews extends TdFunction {

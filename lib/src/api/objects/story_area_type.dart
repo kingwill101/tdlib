@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes type of clickable area on a story media
+/// Describes type of clickable area on story media
 @immutable
 sealed class StoryAreaType extends TdObject {
   const StoryAreaType();
@@ -60,7 +60,7 @@ sealed class StoryAreaType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// An area pointing to a HTTP or tg:// link
+/// An area pointing to an HTTP or tg:// link
 @immutable
 final class StoryAreaTypeLink extends StoryAreaType {
   StoryAreaTypeLink({required this.url});
@@ -176,8 +176,9 @@ final class StoryAreaTypeMessage extends StoryAreaType {
   int get hashCode => overriddenHashCode;
 }
 
-/// An area pointing to a suggested reaction. App needs to show a clickable
-/// reaction on the area and call setStoryReaction when the area is clicked
+/// An area pointing to a suggested reaction. The app needs to show a
+/// clickable reaction on the area and call setStoryReaction when the area is
+/// clicked
 @immutable
 final class StoryAreaTypeSuggestedReaction extends StoryAreaType {
   StoryAreaTypeSuggestedReaction({
@@ -193,10 +194,10 @@ final class StoryAreaTypeSuggestedReaction extends StoryAreaType {
   /// [totalCount] Number of times the reaction was added
   final int totalCount;
 
-  /// [isDark] True, if reaction has a dark background
+  /// [isDark] True, if the reaction has a dark background
   final bool isDark;
 
-  /// [isFlipped] True, if reaction corner is flipped
+  /// [isFlipped] True, if the reaction corner is flipped
   final bool isFlipped;
 
   static const String constructor = 'storyAreaTypeSuggestedReaction';
@@ -314,7 +315,7 @@ final class StoryAreaTypeWeather extends StoryAreaType {
     required this.backgroundColor,
   });
 
-  /// [temperature] Temperature, in degree Celsius
+  /// [temperature] Temperature, in degrees Celsius
   final double temperature;
 
   /// [emoji] Emoji representing the weather

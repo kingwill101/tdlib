@@ -22,21 +22,21 @@ final class Checklist extends TdObject {
   /// [tasks] List of tasks in the checklist
   final List<ChecklistTask> tasks;
 
-  /// [othersCanAddTasks] True, if users other than creator of the list can add
-  /// tasks to the list
+  /// [othersCanAddTasks] True, if users other than the creator of the list can
+  /// add tasks to the list
   final bool othersCanAddTasks;
 
   /// [canAddTasks] True, if the current user can add tasks to the list if they
-  /// have Telegram Premium subscription
+  /// have a Telegram Premium subscription
   final bool canAddTasks;
 
-  /// [othersCanMarkTasksAsDone] True, if users other than creator of the list
-  /// can mark tasks as done or not done. If true, then the checklist is called
-  /// "group checklist"
+  /// [othersCanMarkTasksAsDone] True, if users other than the creator of the
+  /// list can mark tasks as done or not done. If true, then the checklist is
+  /// called "group checklist"
   final bool othersCanMarkTasksAsDone;
 
   /// [canMarkTasksAsDone] True, if the current user can mark tasks as done or
-  /// not done if they have Telegram Premium subscription
+  /// not done if they have a Telegram Premium subscription
   final bool canMarkTasksAsDone;
 
   static const String constructor = 'checklist';

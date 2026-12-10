@@ -14,6 +14,7 @@ final class PostStory extends TdFunction {
     this.content,
     this.areas,
     this.caption,
+    this.music,
     this.privacySettings,
     required this.albumIds,
     required this.activePeriod,
@@ -22,7 +23,7 @@ final class PostStory extends TdFunction {
     required this.protectContent,
   });
 
-  /// [chatId] Identifier of the chat that will post the story. Pass Saved
+  /// [chatId] Identifier of the chat that will post the story. Pass the Saved
   /// Messages chat identifier when posting a story on behalf of the current
   /// user
   final int chatId;
@@ -30,7 +31,7 @@ final class PostStory extends TdFunction {
   /// [content] Content of the story
   final InputStoryContent? content;
 
-  /// [areas] Clickable rectangle areas to be shown on the story media; pass
+  /// [areas] Clickable rectangular areas to be shown on the story media; pass
   /// null if none
   final InputStoryAreas? areas;
 
@@ -38,6 +39,11 @@ final class PostStory extends TdFunction {
   /// 0-getOption("story_caption_length_max") characters; can have entities only
   /// if getOption("can_use_text_entities_in_story_caption")
   final FormattedText? caption;
+
+  /// [music] Music to be attached to the story; pass null if none. The music
+  /// can be up to 60 seconds long. The bot
+  /// getOption("audio_search_bot_username") can be used to find the music files
+  final InputAudio? music;
 
   /// [privacySettings] The privacy settings for the story; ignored for stories
   /// posted on behalf of supergroup and channel chats
@@ -48,13 +54,13 @@ final class PostStory extends TdFunction {
   /// stories
   final List<int> albumIds;
 
-  /// [activePeriod] Period after which the story is moved to archive, in
+  /// [activePeriod] Period after which the story is moved to the archive, in
   /// seconds; must be one of 6 * 3600, 12 * 3600, 86400, or 2 * 86400 for
   /// Telegram Premium users, and 86400 otherwise
   final int activePeriod;
 
-  /// [fromStoryFullId] Full identifier of the original story, which content was
-  /// used to create the story; pass null if the story isn't repost of another
+  /// [fromStoryFullId] Full identifier of the original story whose content was
+  /// used to create the story; pass null if the story isn't a repost of another
   /// story
   final StoryFullId? fromStoryFullId;
 
@@ -77,6 +83,7 @@ final class PostStory extends TdFunction {
     'content': content?.toJson(),
     'areas': areas?.toJson(),
     'caption': caption?.toJson(),
+    'music': music?.toJson(),
     'privacy_settings': privacySettings?.toJson(),
     'album_ids': albumIds.map((item) => item).toList(),
     'active_period': activePeriod,

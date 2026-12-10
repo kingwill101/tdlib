@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Contains information about the last message from which a new message was
-/// forwarded last time
+/// last forwarded
 @immutable
 final class ForwardSource extends TdObject {
   ForwardSource({
@@ -24,19 +24,19 @@ final class ForwardSource extends TdObject {
   final int messageId;
 
   /// [senderId] Identifier of the sender of the message; may be null if unknown
-  /// or the new message was forwarded not to Saved Messages
+  /// or the new message wasn't forwarded to Saved Messages
   final MessageSender? senderId;
 
   /// [senderName] Name of the sender of the message if the sender is hidden by
   /// their privacy settings
   final String senderName;
 
-  /// [date] Point in time (Unix timestamp) when the message is sent; 0 if
+  /// [date] Point in time (Unix timestamp) when the message was sent; 0 if
   /// unknown
   final int date;
 
   /// [isOutgoing] True, if the message that was forwarded is outgoing; always
-  /// false if sender is unknown
+  /// false if the sender is unknown
   final bool isOutgoing;
 
   static const String constructor = 'forwardSource';

@@ -5,7 +5,7 @@ import '../tdapi.dart';
 
 /// Returns messages in the topic in a channel direct messages chat
 /// administered by the current user. The messages are returned in reverse
-/// chronological order (i.e., in order of decreasing message_id)
+/// chronological order (i.e., in order of decreasing message.id)
 /// Returns [Messages]
 @immutable
 final class GetDirectMessagesChatTopicHistory extends TdFunction {
@@ -20,7 +20,7 @@ final class GetDirectMessagesChatTopicHistory extends TdFunction {
   /// [chatId] Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// [topicId] Identifier of the topic which messages will be fetched
+  /// [topicId] Identifier of the topic whose messages will be fetched
   final int topicId;
 
   /// [fromMessageId] Identifier of the message starting from which messages

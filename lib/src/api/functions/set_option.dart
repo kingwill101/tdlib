@@ -14,8 +14,8 @@ final class SetOption extends TdFunction {
   /// [name] The name of the option
   final String name;
 
-  /// [value] The new value of the option; pass null to reset option value to a
-  /// default value
+  /// [value] The new value of the option; pass null to reset the option value
+  /// to the default value
   final OptionValue? value;
 
   static const String constructor = 'setOption';

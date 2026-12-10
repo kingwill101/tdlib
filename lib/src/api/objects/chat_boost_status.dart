@@ -19,7 +19,7 @@ final class ChatBoostStatus extends TdObject {
     required this.prepaidGiveaways,
   });
 
-  /// [boostUrl] An HTTP URL, which can be used to boost the chat
+  /// [boostUrl] An HTTP URL that can be used to boost the chat
   final String boostUrl;
 
   /// [appliedSlotIds] Identifiers of boost slots of the current user applied to
@@ -46,11 +46,11 @@ final class ChatBoostStatus extends TdObject {
   final int nextLevelBoostCount;
 
   /// [premiumMemberCount] Approximate number of Telegram Premium subscribers
-  /// joined the chat; always 0 if the current user isn't an administrator in
-  /// the chat
+  /// who joined the chat; always 0 if the current user isn't an administrator
+  /// in the chat
   final int premiumMemberCount;
 
-  /// [premiumMemberPercentage] A percentage of Telegram Premium subscribers
+  /// [premiumMemberPercentage] A percentage of Telegram Premium subscribers who
   /// joined the chat; always 0 if the current user isn't an administrator in
   /// the chat
   final double premiumMemberPercentage;

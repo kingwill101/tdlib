@@ -56,7 +56,7 @@ final class DateTimeFormattingTypeAbsolute extends DateTimeFormattingType {
   /// [datePrecision] The precision with which the date is shown
   final DateTimePartPrecision? datePrecision;
 
-  /// [showDayOfWeek] True, if the day of week must be shown
+  /// [showDayOfWeek] True, if the day of the week must be shown
   final bool showDayOfWeek;
 
   static const String constructor = 'dateTimeFormattingTypeAbsolute';

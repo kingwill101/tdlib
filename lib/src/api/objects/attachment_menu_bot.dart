@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a bot, which can be added to attachment or side menu
+/// Represents a bot that can be added to the attachment or side menu
 @immutable
 final class AttachmentMenuBot extends TdObject {
   AttachmentMenuBot({
@@ -35,24 +35,24 @@ final class AttachmentMenuBot extends TdObject {
   /// [botUserId] User identifier of the bot
   final int botUserId;
 
-  /// [supportsSelfChat] True, if the bot supports opening from attachment menu
-  /// in the chat with the bot
+  /// [supportsSelfChat] True, if the bot supports opening from the attachment
+  /// menu in the chat with the bot
   final bool supportsSelfChat;
 
-  /// [supportsUserChats] True, if the bot supports opening from attachment menu
-  /// in private chats with ordinary users
+  /// [supportsUserChats] True, if the bot supports opening from the attachment
+  /// menu in private chats with ordinary users
   final bool supportsUserChats;
 
-  /// [supportsBotChats] True, if the bot supports opening from attachment menu
-  /// in private chats with other bots
+  /// [supportsBotChats] True, if the bot supports opening from the attachment
+  /// menu in private chats with other bots
   final bool supportsBotChats;
 
-  /// [supportsGroupChats] True, if the bot supports opening from attachment
+  /// [supportsGroupChats] True, if the bot supports opening from the attachment
   /// menu in basic group and supergroup chats
   final bool supportsGroupChats;
 
-  /// [supportsChannelChats] True, if the bot supports opening from attachment
-  /// menu in channel chats
+  /// [supportsChannelChats] True, if the bot supports opening from the
+  /// attachment menu in channel chats
   final bool supportsChannelChats;
 
   /// [requestWriteAccess] True, if the user must be asked for the permission to
@@ -60,8 +60,9 @@ final class AttachmentMenuBot extends TdObject {
   final bool requestWriteAccess;
 
   /// [isAdded] True, if the bot was explicitly added by the user. If the bot
-  /// isn't added, then on the first bot launch toggleBotIsAddedToAttachmentMenu
-  /// must be called and the bot must be added or removed
+  /// isn't added, then, on the first bot launch,
+  /// toggleBotIsAddedToAttachmentMenu must be called and the bot must be added
+  /// or removed
   final bool isAdded;
 
   /// [showInAttachmentMenu] True, if the bot must be shown in the attachment
@@ -71,15 +72,15 @@ final class AttachmentMenuBot extends TdObject {
   /// [showInSideMenu] True, if the bot must be shown in the side menu
   final bool showInSideMenu;
 
-  /// [showDisclaimerInSideMenu] True, if a disclaimer, why the bot is shown in
-  /// the side menu, is needed
+  /// [showDisclaimerInSideMenu] True, if a disclaimer explaining why the bot is
+  /// shown in the side menu is needed
   final bool showDisclaimerInSideMenu;
 
-  /// [name] Name for the bot in attachment menu
+  /// [name] Name for the bot in the attachment menu
   final String name;
 
-  /// [nameColor] Color to highlight selected name of the bot if appropriate;
-  /// may be null
+  /// [nameColor] Color to highlight the selected name of the bot if
+  /// appropriate; may be null
   final AttachmentMenuBotColor? nameColor;
 
   /// [defaultIcon] Default icon for the bot in SVG format; may be null
@@ -113,8 +114,8 @@ final class AttachmentMenuBot extends TdObject {
   /// app side menu; may be null
   final File? macosSideMenuIcon;
 
-  /// [iconColor] Color to highlight selected icon of the bot if appropriate;
-  /// may be null
+  /// [iconColor] Color to highlight the selected icon of the bot if
+  /// appropriate; may be null
   final AttachmentMenuBotColor? iconColor;
 
   /// [webAppPlaceholder] Default placeholder for opened Web Apps in SVG format;

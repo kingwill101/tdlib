@@ -31,7 +31,7 @@ final class MessageThreadInfo extends TdObject {
 
   /// [messages] The messages from which the thread starts. The messages are
   /// returned in reverse chronological order (i.e., in order of decreasing
-  /// message_id)
+  /// message.id)
   final List<Message> messages;
 
   /// [draftMessage] A draft of a message in the message thread; may be null if

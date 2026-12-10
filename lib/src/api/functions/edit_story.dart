@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes content and caption of a story. Can be called only if
+/// Changes the content and caption of a story. Can be called only if
 /// story.can_be_edited == true
 /// Returns [Ok]
 @immutable
@@ -25,9 +25,9 @@ final class EditStory extends TdFunction {
   /// [content] New content of the story; pass null to keep the current content
   final InputStoryContent? content;
 
-  /// [areas] New clickable rectangle areas to be shown on the story media; pass
-  /// null to keep the current areas. Areas can't be edited if story content
-  /// isn't changed
+  /// [areas] New clickable rectangular areas to be shown on the story media;
+  /// pass null to keep the current areas. Areas can't be edited if the story
+  /// content isn't changed
   final InputStoryAreas? areas;
 
   /// [caption] New story caption; pass null to keep the current caption

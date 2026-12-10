@@ -28,7 +28,7 @@ final class InputAudio extends TdObject {
   /// [title] Title of the audio; 0-64 characters; may be replaced by the server
   final String title;
 
-  /// [performer] Performer of the audio; 0-64 characters, may be replaced by
+  /// [performer] Performer of the audio; 0-64 characters; may be replaced by
   /// the server
   final String performer;
 

@@ -28,15 +28,16 @@ final class DownloadFile extends TdFunction {
   /// [offset] The starting position from which the file needs to be downloaded
   final int offset;
 
-  /// [limit] Number of bytes which need to be downloaded starting from the
+  /// [limit] Number of bytes that need to be downloaded starting from the
   /// "offset" position before the download will automatically be canceled; use
   /// 0 to download without a limit
   final int limit;
 
-  /// [synchronous] Pass true to return response only after the file download
-  /// has succeeded, has failed, has been canceled, or a new downloadFile
-  /// request with different offset/limit parameters was sent; pass false to
-  /// return file state immediately, just after the download has been started
+  /// [synchronous] Pass true to return the response only after the file
+  /// download has succeeded, has failed, has been canceled, or a new
+  /// downloadFile request with different offset/limit parameters was sent; pass
+  /// false to return the file state immediately, just after the download has
+  /// been started
   final bool synchronous;
 
   static const String constructor = 'downloadFile';

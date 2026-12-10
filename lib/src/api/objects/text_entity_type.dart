@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a part of the text which must be formatted differently
+/// Represents a part of the text that must be formatted differently
 @immutable
 sealed class TextEntityType extends TdObject {
   const TextEntityType();
@@ -35,6 +35,7 @@ sealed class TextEntityType extends TdObject {
   /// [TextEntityTypeSpoiler]
   /// [TextEntityTypeStrikethrough]
   /// [TextEntityTypeTextUrl]
+  /// [TextEntityTypeTonAddress]
   /// [TextEntityTypeUnderline]
   /// [TextEntityTypeUrl]
   static TextEntityType? fromJson(Map<String, dynamic>? json) {
@@ -105,6 +106,9 @@ sealed class TextEntityType extends TdObject {
 
       case TextEntityTypeTextUrl.constructor:
         return TextEntityTypeTextUrl.fromJson(json);
+
+      case TextEntityTypeTonAddress.constructor:
+        return TextEntityTypeTonAddress.fromJson(json);
 
       case TextEntityTypeUnderline.constructor:
         return TextEntityTypeUnderline.fromJson(json);
@@ -409,8 +413,8 @@ final class TextEntityTypeEmailAddress extends TextEntityType {
 }
 
 /// Text that must be formatted as if inside a blockquote HTML tag and
-/// collapsed by default to 3 lines with the ability to show full text; not
-/// supported in secret chats
+/// collapsed by default to 3 lines with the ability to show the full text;
+/// not supported in secret chats
 @immutable
 final class TextEntityTypeExpandableBlockQuote extends TextEntityType {
   const TextEntityTypeExpandableBlockQuote();
@@ -505,7 +509,7 @@ final class TextEntityTypeMediaTimestamp extends TextEntityType {
   /// [mediaTimestamp] Timestamp from which a video/audio/video note/voice
   /// note/story playing must start, in seconds. The media can be in the content
   /// or the link preview of the current message, or in the same places in the
-  /// replied message
+  /// replied-to message
   final int mediaTimestamp;
 
   static const String constructor = 'textEntityTypeMediaTimestamp';
@@ -564,7 +568,7 @@ final class TextEntityTypeMention extends TextEntityType {
   int get hashCode => overriddenHashCode;
 }
 
-/// A text shows instead of a raw mention of the user (e.g., when the user has
+/// A text shown instead of a raw mention of the user (e.g., when the user has
 /// no username)
 @immutable
 final class TextEntityTypeMentionName extends TextEntityType {
@@ -655,7 +659,7 @@ final class TextEntityTypePre extends TextEntityType {
   int get hashCode => overriddenHashCode;
 }
 
-/// Text that must be formatted as if inside pre, and code HTML tags
+/// Text that must be formatted as if inside pre and code HTML tags
 @immutable
 final class TextEntityTypePreCode extends TextEntityType {
   TextEntityTypePreCode({required this.language});
@@ -770,6 +774,34 @@ final class TextEntityTypeTextUrl extends TextEntityType {
     }
 
     return TextEntityTypeTextUrl(url: (json['url'] as String?) ?? '');
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// An address on the TON blockchain
+@immutable
+final class TextEntityTypeTonAddress extends TextEntityType {
+  const TextEntityTypeTonAddress();
+
+  static const String constructor = 'textEntityTypeTonAddress';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{'@type': constructor};
+
+  static TextEntityTypeTonAddress? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return const TextEntityTypeTonAddress();
   }
 
   @override

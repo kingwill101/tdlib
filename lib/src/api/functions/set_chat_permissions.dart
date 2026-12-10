@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the chat members permissions. Supported only for basic groups and
+/// Changes the chat members' permissions. Supported only for basic groups and
 /// supergroups. Requires can_restrict_members administrator right
 /// Returns [Ok]
 @immutable
@@ -13,7 +13,7 @@ final class SetChatPermissions extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [permissions] New non-administrator members permissions in the chat
+  /// [permissions] New non-administrator members' permissions in the chat
   final ChatPermissions? permissions;
 
   static const String constructor = 'setChatPermissions';

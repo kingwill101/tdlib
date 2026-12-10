@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents type of button in results of inline query
+/// Represents type of button in the results of an inline query
 @immutable
 sealed class InlineQueryResultsButtonType extends TdObject {
   const InlineQueryResultsButtonType();

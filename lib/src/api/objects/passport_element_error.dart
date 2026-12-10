@@ -8,7 +8,7 @@ import '../tdapi.dart';
 final class PassportElementError extends TdObject {
   PassportElementError({this.type, required this.message, this.source});
 
-  /// [type] Type of the Telegram Passport element which has the error
+  /// [type] Type of the Telegram Passport element that has the error
   final PassportElementType? type;
 
   /// [message] Error message

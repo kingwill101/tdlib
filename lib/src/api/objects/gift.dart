@@ -40,8 +40,8 @@ final class Gift extends TdObject {
   final int starCount;
 
   /// [defaultSellStarCount] Number of Telegram Stars that can be claimed by the
-  /// receiver instead of the regular gift by default. If the gift was paid with
-  /// just bought Telegram Stars, then full value can be claimed
+  /// receiver instead of the regular gift by default. If the gift was paid for
+  /// with just bought Telegram Stars, then the full value can be claimed
   final int defaultSellStarCount;
 
   /// [upgradeStarCount] Number of Telegram Stars that must be paid to upgrade
@@ -63,14 +63,14 @@ final class Gift extends TdObject {
   /// subscribers
   final bool isPremium;
 
-  /// [auctionInfo] Information about the auction on which the gift can be
+  /// [auctionInfo] Information about the auction at which the gift can be
   /// purchased; may be null if the gift can be purchased directly
   final GiftAuction? auctionInfo;
 
-  /// [nextSendDate] Point in time (Unix timestamp) when the gift can be sent
-  /// next time by the current user; may be 0 or a date in the past. If the date
-  /// is in the future, then call canSendGift to get the reason, why the gift
-  /// can't be sent now
+  /// [nextSendDate] Point in time (Unix timestamp) when the gift can next be
+  /// sent by the current user; may be 0 or a date in the past. If the date is
+  /// in the future, then call canSendGift to get the reason why the gift can't
+  /// be sent now
   final int nextSendDate;
 
   /// [userLimits] Number of times the gift can be purchased by the current
@@ -81,15 +81,16 @@ final class Gift extends TdObject {
   /// may be null if not limited
   final GiftPurchaseLimits? overallLimits;
 
-  /// [background] Background of the gift
+  /// [background] Background of the gift; may be null if the gift has no
+  /// background
   final GiftBackground? background;
 
   /// [firstSendDate] Point in time (Unix timestamp) when the gift was sent for
-  /// the first time; for sold out gifts only
+  /// the first time; for sold-out gifts only
   final int firstSendDate;
 
   /// [lastSendDate] Point in time (Unix timestamp) when the gift was sent for
-  /// the last time; for sold out gifts only
+  /// the last time; for sold-out gifts only
   final int lastSendDate;
 
   static const String constructor = 'gift';

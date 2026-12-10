@@ -24,8 +24,8 @@ final class GetChatJoinRequests extends TdFunction {
   /// other links
   final String inviteLink;
 
-  /// [query] A query to search for in the first names, last names and usernames
-  /// of the users to return
+  /// [query] A query to search for in the first names, last names, and
+  /// usernames of the users to return
   final String query;
 
   /// [offsetRequest] A chat join request from which to return next requests;

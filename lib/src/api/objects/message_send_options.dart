@@ -21,7 +21,7 @@ final class MessageSendOptions extends TdObject {
   });
 
   /// [suggestedPostInfo] Information about the suggested post; pass null if
-  /// none. For messages to channel direct messages chat only. Applicable only
+  /// none. For messages to a channel direct messages chat only. Applicable only
   /// to sendMessage and addOffer
   final InputSuggestedPostInfo? suggestedPostInfo;
 
@@ -43,12 +43,12 @@ final class MessageSendOptions extends TdObject {
   /// to send the messages
   final int paidMessageStarCount;
 
-  /// [updateOrderOfInstalledStickerSets] Pass true if the user explicitly
+  /// [updateOrderOfInstalledStickerSets] Pass true if the user has explicitly
   /// chosen a sticker or a custom emoji from an installed sticker set;
   /// applicable only to sendMessage and sendMessageAlbum
   final bool updateOrderOfInstalledStickerSets;
 
-  /// [schedulingState] Message scheduling state; pass null to send message
+  /// [schedulingState] Message scheduling state; pass null to send the message
   /// immediately. Messages sent to a secret chat, to a chat with paid messages,
   /// to a channel direct messages chat, live location messages and
   /// self-destructing messages can't be scheduled
@@ -59,12 +59,12 @@ final class MessageSendOptions extends TdObject {
   /// and forwardMessages with one message to private chats
   final int effectId;
 
-  /// [sendingId] Non-persistent identifier, which will be returned back in
+  /// [sendingId] Non-persistent identifier, which will be returned in the
   /// messageSendingStatePending object and can be used to match sent messages
   /// and corresponding updateNewMessage updates
   final int sendingId;
 
-  /// [onlyPreview] Pass true to get a fake message instead of actually sending
+  /// [onlyPreview] Pass true to get fake messages instead of actually sending
   /// them
   final bool onlyPreview;
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Adds tasks of a checklist in a message as done or not done
+/// Marks tasks of a checklist in a message as done or not done
 /// Returns [Ok]
 @immutable
 final class MarkChecklistTasksAsDone extends TdFunction {

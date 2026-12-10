@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns saved notification sound by its identifier. Returns a 404 error if
-/// there is no saved notification sound with the specified identifier
+/// Returns a saved notification sound by its identifier. Returns a 404 error
+/// if there is no saved notification sound with the specified identifier
 /// Returns [NotificationSound]
 @immutable
 final class GetSavedNotificationSound extends TdFunction {

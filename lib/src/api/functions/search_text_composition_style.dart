@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches a custom text composition style by its name
+/// Searches for a custom text composition style by its name
 /// Returns [TextCompositionStyle]
 @immutable
 final class SearchTextCompositionStyle extends TdFunction {

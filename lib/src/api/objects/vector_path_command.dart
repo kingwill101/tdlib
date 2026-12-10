@@ -49,10 +49,13 @@ final class VectorPathCommandCubicBezierCurve extends VectorPathCommand {
     this.endPoint,
   });
 
+  /// [startControlPoint] The start control point of the curve
   final Point? startControlPoint;
 
+  /// [endControlPoint] The end control point of the curve
   final Point? endControlPoint;
 
+  /// [endPoint] The end point of the curve
   final Point? endPoint;
 
   static const String constructor = 'vectorPathCommandCubicBezierCurve';

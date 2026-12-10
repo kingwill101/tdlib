@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Creates a video chat (a group call bound to a chat); for basic groups,
-/// supergroups and channels only; requires can_manage_video_chats
+/// supergroups, and channels only; requires can_manage_video_chats
 /// administrator right
 /// Returns [GroupCallId]
 @immutable
@@ -19,7 +19,7 @@ final class CreateVideoChat extends TdFunction {
   /// [chatId] Identifier of a chat in which the video chat will be created
   final int chatId;
 
-  /// [title] Group call title; if empty, chat title will be used
+  /// [title] Group call title; if empty, the chat title will be used
   final String title;
 
   /// [startDate] Point in time (Unix timestamp) when the group call is expected

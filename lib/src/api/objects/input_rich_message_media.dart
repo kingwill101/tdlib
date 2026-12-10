@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a media to be used in a sent rich message
+/// Describes media to be used in a sent rich message
 @immutable
 final class InputRichMessageMedia extends TdObject {
   InputRichMessageMedia({required this.id, this.media});

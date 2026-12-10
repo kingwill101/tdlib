@@ -9,7 +9,7 @@ import '../tdapi.dart';
 final class OpenBotSimilarBot extends TdFunction {
   OpenBotSimilarBot({required this.botUserId, required this.openedBotUserId});
 
-  /// [botUserId] Identifier of the original bot, which similar bots were
+  /// [botUserId] Identifier of the original bot for which similar bots were
   /// requested
   final int botUserId;
 

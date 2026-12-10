@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about background to set
+/// Contains information about the background to set
 @immutable
 sealed class InputBackground extends TdObject {
   const InputBackground();

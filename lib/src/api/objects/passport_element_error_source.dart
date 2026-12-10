@@ -270,8 +270,8 @@ final class PassportElementErrorSourceSelfie
   int get hashCode => overriddenHashCode;
 }
 
-/// One of files with the translation of the document contains an error. The
-/// error will be considered resolved when the file changes
+/// One of the files with the translation of the document contains an error.
+/// The error will be considered resolved when the file changes
 @immutable
 final class PassportElementErrorSourceTranslationFile
     extends PassportElementErrorSource {

@@ -4,13 +4,13 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns an affiliate program that was connected to the given affiliate by
-/// identifier of the bot that created the program
+/// the identifier of the bot that created the program
 /// Returns [ConnectedAffiliateProgram]
 @immutable
 final class GetConnectedAffiliateProgram extends TdFunction {
   GetConnectedAffiliateProgram({this.affiliate, required this.botUserId});
 
-  /// [affiliate] The affiliate to which the affiliate program will be connected
+  /// [affiliate] The affiliate to which the affiliate program is connected
   final AffiliateType? affiliate;
 
   /// [botUserId] Identifier of the bot that created the program

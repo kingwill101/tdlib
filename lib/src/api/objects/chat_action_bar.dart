@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes actions which must be possible to do through a chat action bar
+/// Describes actions that must be possible to do through a chat action bar
 @immutable
 sealed class ChatActionBar extends TdObject {
   const ChatActionBar();
@@ -15,6 +15,7 @@ sealed class ChatActionBar extends TdObject {
 
   /// Inherited by:
   /// [ChatActionBarAddContact]
+  /// [ChatActionBarBotInvite]
   /// [ChatActionBarInviteMembers]
   /// [ChatActionBarJoinRequest]
   /// [ChatActionBarReportAddBlock]
@@ -28,6 +29,9 @@ sealed class ChatActionBar extends TdObject {
     switch (json['@type']) {
       case ChatActionBarAddContact.constructor:
         return ChatActionBarAddContact.fromJson(json);
+
+      case ChatActionBarBotInvite.constructor:
+        return ChatActionBarBotInvite.fromJson(json);
 
       case ChatActionBarInviteMembers.constructor:
         return ChatActionBarInviteMembers.fromJson(json);
@@ -85,6 +89,64 @@ final class ChatActionBarAddContact extends ChatActionBar {
   int get hashCode => overriddenHashCode;
 }
 
+/// The chat is a private chat with a bot to which the current user was
+/// invited by another user. The chat can be reported as spam using the method
+/// reportChat with an empty option_id and message_ids; the user who sent the
+/// invitation will be reported. The bot can be blocked using the method
+/// setMessageSenderBlockList
+@immutable
+final class ChatActionBarBotInvite extends ChatActionBar {
+  ChatActionBarBotInvite({
+    required this.canUnarchive,
+    required this.inviterUserId,
+    required this.ownerUserId,
+  });
+
+  /// [canUnarchive] If true, the chat was automatically archived and can be
+  /// moved back to the main chat list using addChatToList simultaneously with
+  /// setting chat notification settings to default using
+  /// setChatNotificationSettings
+  final bool canUnarchive;
+
+  /// [inviterUserId] Identifier of the user who invited the current user to the
+  /// bot
+  final int inviterUserId;
+
+  /// [ownerUserId] Identifier of the current owner of the bot; 0 if unknown
+  final int ownerUserId;
+
+  static const String constructor = 'chatActionBarBotInvite';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'can_unarchive': canUnarchive,
+    'inviter_user_id': inviterUserId,
+    'owner_user_id': ownerUserId,
+    '@type': constructor,
+  };
+
+  static ChatActionBarBotInvite? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return ChatActionBarBotInvite(
+      canUnarchive: (json['can_unarchive'] as bool?) ?? false,
+      inviterUserId: (json['inviter_user_id'] as int?) ?? 0,
+      ownerUserId: (json['owner_user_id'] as int?) ?? 0,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// The chat is a recently created group chat to which new members can be
 /// invited
 @immutable
@@ -115,7 +177,7 @@ final class ChatActionBarInviteMembers extends ChatActionBar {
 }
 
 /// The chat is a private chat with an administrator of a chat to which the
-/// user sent join request
+/// user sent a join request
 @immutable
 final class ChatActionBarJoinRequest extends ChatActionBar {
   ChatActionBarJoinRequest({

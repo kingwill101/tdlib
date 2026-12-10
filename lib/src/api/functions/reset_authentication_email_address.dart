@@ -4,9 +4,9 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Resets the login email address. May return an error with a message
-/// "TASK_ALREADY_EXISTS" if reset is still pending. Works only when the
+/// "TASK_ALREADY_EXISTS" if the reset is still pending. Works only when the
 /// current authorization state is authorizationStateWaitEmailCode and
-/// authorization_state.can_reset_email_address == true
+/// authorization_state.email_address_reset_state != null
 /// Returns [Ok]
 @immutable
 final class ResetAuthenticationEmailAddress extends TdFunction {

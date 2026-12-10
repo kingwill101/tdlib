@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes type of paid message reaction of the current user on a message.
-/// The message must have paid reaction added by the current user
+/// Changes the type of the paid message reaction of the current user on a
+/// message. The message must have a paid reaction added by the current user
 /// Returns [Ok]
 @immutable
 final class SetPaidMessageReactionType extends TdFunction {

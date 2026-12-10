@@ -3,12 +3,12 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A detailed statistics about poll votes
+/// Detailed statistics about poll votes
 @immutable
 final class PollVoteStatistics extends TdObject {
   PollVoteStatistics({this.voteGraph});
 
-  /// [voteGraph] A graph containing distribution of votes in the poll
+  /// [voteGraph] A graph containing the distribution of votes in the poll
   final StatisticalGraph? voteGraph;
 
   static const String constructor = 'pollVoteStatistics';

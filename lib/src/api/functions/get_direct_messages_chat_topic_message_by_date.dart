@@ -17,7 +17,7 @@ final class GetDirectMessagesChatTopicMessageByDate extends TdFunction {
   /// [chatId] Chat identifier of the channel direct messages chat
   final int chatId;
 
-  /// [topicId] Identifier of the topic which messages will be fetched
+  /// [topicId] Identifier of the topic whose messages will be fetched
   final int topicId;
 
   /// [date] Point in time (Unix timestamp) relative to which to search for

@@ -13,7 +13,7 @@ final class ImportedContacts extends TdObject {
   /// registered user
   final List<int> userIds;
 
-  /// [importerCount] The number of users that imported the corresponding
+  /// [importerCount] The number of users who imported the corresponding
   /// contact; 0 for already registered users or if unavailable
   final List<int> importerCount;
 

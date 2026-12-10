@@ -3,9 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the location of a chat. Available only for some location-based
-/// supergroups, use supergroupFullInfo.can_set_location to check whether the
-/// method is allowed to use
+/// Changes the location of a chat. Use supergroupFullInfo.can_set_location to
+/// check whether the method can be used
 /// Returns [Ok]
 @immutable
 final class SetChatLocation extends TdFunction {

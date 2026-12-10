@@ -13,8 +13,8 @@ final class GetSavedMessagesTopicMessageByDate extends TdFunction {
     required this.date,
   });
 
-  /// [savedMessagesTopicId] Identifier of Saved Messages topic which message
-  /// will be returned
+  /// [savedMessagesTopicId] Identifier of the Saved Messages topic whose
+  /// message will be returned
   final int savedMessagesTopicId;
 
   /// [date] Point in time (Unix timestamp) relative to which to search for

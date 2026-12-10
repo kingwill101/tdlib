@@ -23,11 +23,12 @@ final class ChatAdministratorRights extends TdObject {
     required this.canDeleteStories,
     required this.canManageDirectMessages,
     required this.canManageTags,
+    required this.canSendWelcomeMessages,
     required this.isAnonymous,
   });
 
   /// [canManageChat] True, if the administrator can access the chat event log,
-  /// get boost list, see hidden supergroup and channel members, report
+  /// get the boost list, see hidden supergroup and channel members, report
   /// supergroup spam messages, ignore slow mode, and send messages to the chat
   /// without paying Telegram Stars. Implied by any other privilege; applicable
   /// to supergroups and channels only
@@ -68,7 +69,7 @@ final class ChatAdministratorRights extends TdObject {
   final bool canManageTopics;
 
   /// [canPromoteMembers] True, if the administrator can add new administrators
-  /// with a subset of their own privileges or demote administrators that were
+  /// with a subset of their own privileges or demote administrators who were
   /// directly or indirectly promoted by them; applicable to supergroups and
   /// channels only
   final bool canPromoteMembers;
@@ -83,20 +84,24 @@ final class ChatAdministratorRights extends TdObject {
 
   /// [canEditStories] True, if the administrator can edit stories posted by
   /// other users, post stories to the chat page, pin chat stories, and access
-  /// story archive; applicable to supergroups and channels only
+  /// the story archive; applicable to supergroups and channels only
   final bool canEditStories;
 
   /// [canDeleteStories] True, if the administrator can delete stories posted by
   /// other users; applicable to supergroups and channels only
   final bool canDeleteStories;
 
-  /// [canManageDirectMessages] True, if the administrator can answer to channel
+  /// [canManageDirectMessages] True, if the administrator can answer channel
   /// direct messages; applicable to channels only
   final bool canManageDirectMessages;
 
   /// [canManageTags] True, if the administrator can change tags of other users;
   /// applicable to basic groups and supergroups only
   final bool canManageTags;
+
+  /// [canSendWelcomeMessages] True, if the administrator can manage and send
+  /// welcome messages
+  final bool canSendWelcomeMessages;
 
   /// [isAnonymous] True, if the administrator isn't shown in the chat member
   /// list and sends messages anonymously; applicable to supergroups only
@@ -125,6 +130,7 @@ final class ChatAdministratorRights extends TdObject {
     'can_delete_stories': canDeleteStories,
     'can_manage_direct_messages': canManageDirectMessages,
     'can_manage_tags': canManageTags,
+    'can_send_welcome_messages': canSendWelcomeMessages,
     'is_anonymous': isAnonymous,
     '@type': constructor,
   };
@@ -152,6 +158,8 @@ final class ChatAdministratorRights extends TdObject {
       canManageDirectMessages:
           (json['can_manage_direct_messages'] as bool?) ?? false,
       canManageTags: (json['can_manage_tags'] as bool?) ?? false,
+      canSendWelcomeMessages:
+          (json['can_send_welcome_messages'] as bool?) ?? false,
       isAnonymous: (json['is_anonymous'] as bool?) ?? false,
     );
   }

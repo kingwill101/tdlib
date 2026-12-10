@@ -201,7 +201,7 @@ final class ChatMembersFilterMembers extends ChatMembersFilter {
   int get hashCode => overriddenHashCode;
 }
 
-/// Returns users which can be mentioned in the chat
+/// Returns users who can be mentioned in the chat
 @immutable
 final class ChatMembersFilterMention extends ChatMembersFilter {
   ChatMembersFilterMention({this.topicId});

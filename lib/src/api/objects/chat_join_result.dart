@@ -125,7 +125,7 @@ final class ChatJoinResultGuardBotApprovalRequired extends ChatJoinResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// The join request was sent and have to be approved by administrators of the
+/// The join request was sent and has to be approved by administrators of the
 /// chat
 @immutable
 final class ChatJoinResultRequestSent extends ChatJoinResult {

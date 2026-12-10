@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches a public chat by its username. Currently, only private chats,
-/// supergroups and channels can be public. Returns the chat if found;
+/// Searches for a public chat by its username. Currently, only private chats,
+/// supergroups, and channels can be public. Returns the chat if found;
 /// otherwise, an error is returned
 /// Returns [Chat]
 @immutable

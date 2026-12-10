@@ -40,7 +40,7 @@ final class GroupCallMessageLevel extends TdObject {
   /// format
   final int secondColor;
 
-  /// [backgroundColor] Background color for the message the RGB format
+  /// [backgroundColor] Background color for the message in the RGB format
   final int backgroundColor;
 
   static const String constructor = 'groupCallMessageLevel';

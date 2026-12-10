@@ -29,6 +29,7 @@ sealed class InputMessageContent extends TdObject {
   /// [InputMessagePhoto]
   /// [InputMessagePoll]
   /// [InputMessageRichMessage]
+  /// [InputMessageSharedWidget]
   /// [InputMessageStakeDice]
   /// [InputMessageSticker]
   /// [InputMessageStory]
@@ -37,6 +38,7 @@ sealed class InputMessageContent extends TdObject {
   /// [InputMessageVideo]
   /// [InputMessageVideoNote]
   /// [InputMessageVoiceNote]
+  /// [InputMessageWidget]
   static InputMessageContent? fromJson(Map<String, dynamic>? json) {
     if (json == null) {
       return null;
@@ -88,6 +90,9 @@ sealed class InputMessageContent extends TdObject {
       case InputMessageRichMessage.constructor:
         return InputMessageRichMessage.fromJson(json);
 
+      case InputMessageSharedWidget.constructor:
+        return InputMessageSharedWidget.fromJson(json);
+
       case InputMessageStakeDice.constructor:
         return InputMessageStakeDice.fromJson(json);
 
@@ -112,6 +117,9 @@ sealed class InputMessageContent extends TdObject {
       case InputMessageVoiceNote.constructor:
         return InputMessageVoiceNote.fromJson(json);
 
+      case InputMessageWidget.constructor:
+        return InputMessageWidget.fromJson(json);
+
       default:
         return null;
     }
@@ -124,7 +132,7 @@ sealed class InputMessageContent extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// An animation message (GIF-style).
+/// An animation message (GIF-style)
 @immutable
 final class InputMessageAnimation extends InputMessageContent {
   InputMessageAnimation({
@@ -309,7 +317,7 @@ final class InputMessageDice extends InputMessageContent {
   /// [emoji] Emoji on which the dice throw animation is based
   final String emoji;
 
-  /// [clearDraft] Pass true to delete message draft in the chat
+  /// [clearDraft] Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   static const String constructor = 'inputMessageDice';
@@ -407,17 +415,17 @@ final class InputMessageForwarded extends InputMessageContent {
   /// game; applies only to game messages
   final bool inGameShare;
 
-  /// [replaceVideoStartTimestamp] Pass true to replace video start timestamp in
-  /// the forwarded message
+  /// [replaceVideoStartTimestamp] Pass true to replace the video start
+  /// timestamp in the forwarded message
   final bool replaceVideoStartTimestamp;
 
   /// [newVideoStartTimestamp] The new video start timestamp; ignored if
   /// replace_video_start_timestamp == false
   final int newVideoStartTimestamp;
 
-  /// [copyOptions] Options to be used to copy content of the message without
-  /// reference to the original sender; pass null to forward the message as
-  /// usual
+  /// [copyOptions] Options to be used to copy the content of the message
+  /// without reference to the original sender; pass null to forward the message
+  /// as usual
   final MessageCopyOptions? copyOptions;
 
   static const String constructor = 'inputMessageForwarded';
@@ -625,9 +633,9 @@ final class InputMessageInvoice extends InputMessageContent {
 final class InputMessageLiveLocation extends InputMessageContent {
   InputMessageLiveLocation({this.location});
 
-  /// [location] Initial state of the live location to be sent. Live period must
-  /// be equal to 0x7FFFFFFF for permanent live locations, or between 60 and
-  /// 86400
+  /// [location] Initial state of the live location to be sent. The live period
+  /// must be equal to 0x7FFFFFFF for permanent live locations, or between 60
+  /// and 86400
   final LiveLocation? location;
 
   static const String constructor = 'inputMessageLiveLocation';
@@ -889,13 +897,13 @@ final class InputMessagePoll extends InputMessageContent {
   /// [allowsRevoting] True, if the poll can be answered multiple times
   final bool allowsRevoting;
 
-  /// [membersOnly] True, if only the users that are members of the chat for
-  /// more than a day will be able to vote; for channel chats only
+  /// [membersOnly] True, if only the users who have been members of the chat
+  /// for more than a day will be able to vote; for channel chats only
   final bool membersOnly;
 
   /// [countryCodes] The list of two-letter ISO 3166-1 alpha-2 codes of
-  /// countries, users from which will be able to vote; for channel chats only.
-  /// If empty, then all users can participate in the poll. There can be up to
+  /// countries whose users will be able to vote; for channel chats only. If
+  /// empty, then all users can participate in the poll. There can be up to
   /// getOption("poll_country_count_max") chosen countries
   final List<String> countryCodes;
 
@@ -968,9 +976,8 @@ final class InputMessagePoll extends InputMessageContent {
       allowsRevoting: (json['allows_revoting'] as bool?) ?? false,
       membersOnly: (json['members_only'] as bool?) ?? false,
       countryCodes: List<String>.from(
-        tdListFromJson(
-          json['country_codes'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['country_codes'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
       shuffleOptions: (json['shuffle_options'] as bool?) ?? false,
       hideResultsUntilCloses:
@@ -997,7 +1004,7 @@ final class InputMessageRichMessage extends InputMessageContent {
   /// [message] The rich message to send
   final InputRichMessage? message;
 
-  /// [clearDraft] Pass true to delete message draft in the chat
+  /// [clearDraft] Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   static const String constructor = 'inputMessageRichMessage';
@@ -1030,6 +1037,66 @@ final class InputMessageRichMessage extends InputMessageContent {
   int get hashCode => overriddenHashCode;
 }
 
+/// A message with an existing shared widget; for bots only
+@immutable
+final class InputMessageSharedWidget extends InputMessageContent {
+  InputMessageSharedWidget({
+    required this.widgetId,
+    required this.chatData,
+    this.caption,
+    required this.showCaptionAboveMedia,
+  });
+
+  /// [widgetId] Identifier of the shared widget
+  final int widgetId;
+
+  /// [chatData] Data of the widget that is specific to the chat
+  final String chatData;
+
+  /// [caption] Widget caption; pass null to use an empty caption;
+  /// 0-getOption("message_caption_length_max") characters
+  final FormattedText? caption;
+
+  /// [showCaptionAboveMedia] True, if the caption must be shown above the
+  /// widget; otherwise, the caption must be shown below the widget
+  final bool showCaptionAboveMedia;
+
+  static const String constructor = 'inputMessageSharedWidget';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'widget_id': widgetId.toString(),
+    'chat_data': chatData,
+    'caption': caption?.toJson(),
+    'show_caption_above_media': showCaptionAboveMedia,
+    '@type': constructor,
+  };
+
+  static InputMessageSharedWidget? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return InputMessageSharedWidget(
+      widgetId:
+          int.tryParse((json['widget_id'] as dynamic)?.toString() ?? '') ?? 0,
+      chatData: (json['chat_data'] as String?) ?? '',
+      caption: FormattedText.fromJson(tdMapFromJson(json['caption'])),
+      showCaptionAboveMedia:
+          (json['show_caption_above_media'] as bool?) ?? false,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// A stake dice message
 @immutable
 final class InputMessageStakeDice extends InputMessageContent {
@@ -1044,12 +1111,12 @@ final class InputMessageStakeDice extends InputMessageContent {
   /// requested using getStakeDiceState
   final String stateHash;
 
-  /// [stakeGramAmount] The TON Gram amount that will be staked; in the smallest
+  /// [stakeGramAmount] The TON Gram amount that will be staked, in the smallest
   /// units of the currency. Must be in the range
   /// getOption("stake_dice_stake_amount_min")-getOption("stake_dice_stake_amount_max")
   final int stakeGramAmount;
 
-  /// [clearDraft] Pass true to delete message draft in the chat
+  /// [clearDraft] Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   static const String constructor = 'inputMessageStakeDice';
@@ -1187,7 +1254,7 @@ final class InputMessageText extends InputMessageContent {
   /// may be null if none; pass null to use default link preview options
   final LinkPreviewOptions? linkPreviewOptions;
 
-  /// [clearDraft] Pass true to delete message draft in the chat
+  /// [clearDraft] Pass true to delete the message draft in the chat
   final bool clearDraft;
 
   static const String constructor = 'inputMessageText';
@@ -1414,6 +1481,99 @@ final class InputMessageVoiceNote extends InputMessageContent {
       selfDestructType: MessageSelfDestructType.fromJson(
         tdMapFromJson(json['self_destruct_type']),
       ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A message with an HTML widget; for bots only
+@immutable
+final class InputMessageWidget extends InputMessageContent {
+  InputMessageWidget({
+    required this.width,
+    required this.height,
+    required this.html,
+    required this.publicData,
+    required this.chatData,
+    this.caption,
+    required this.showCaptionAboveMedia,
+    required this.allowQueries,
+    required this.isShared,
+  });
+
+  /// [width] Width of the widget; 0 if the widget must occupy the whole width
+  /// of the message bubble
+  final int width;
+
+  /// [height] Height of the widget; 0 if the height of the widget isn't fixed
+  final int height;
+
+  /// [html] HTML code of the widget; 1-32768 bytes; must not exceed 4096 bytes
+  /// when compressed by zlib with the maximal compression level
+  final String html;
+
+  /// [publicData] Public data of the widget, which will be available in copies
+  /// and forwards of the message
+  final String publicData;
+
+  /// [chatData] Data of the widget that is specific to the chat
+  final String chatData;
+
+  /// [caption] Widget caption; pass null to use an empty caption;
+  /// 0-getOption("message_caption_length_max") characters
+  final FormattedText? caption;
+
+  /// [showCaptionAboveMedia] True, if the caption must be shown above the
+  /// widget; otherwise, the caption must be shown below the widget
+  final bool showCaptionAboveMedia;
+
+  /// [allowQueries] Pass true to allow the widget to send queries to the bot
+  final bool allowQueries;
+
+  /// [isShared] Pass true to create a shared widget, which can be sent again by
+  /// its identifier
+  final bool isShared;
+
+  static const String constructor = 'inputMessageWidget';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'width': width,
+    'height': height,
+    'html': html,
+    'public_data': publicData,
+    'chat_data': chatData,
+    'caption': caption?.toJson(),
+    'show_caption_above_media': showCaptionAboveMedia,
+    'allow_queries': allowQueries,
+    'is_shared': isShared,
+    '@type': constructor,
+  };
+
+  static InputMessageWidget? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return InputMessageWidget(
+      width: (json['width'] as int?) ?? 0,
+      height: (json['height'] as int?) ?? 0,
+      html: (json['html'] as String?) ?? '',
+      publicData: (json['public_data'] as String?) ?? '',
+      chatData: (json['chat_data'] as String?) ?? '',
+      caption: FormattedText.fromJson(tdMapFromJson(json['caption'])),
+      showCaptionAboveMedia:
+          (json['show_caption_above_media'] as bool?) ?? false,
+      allowQueries: (json['allow_queries'] as bool?) ?? false,
+      isShared: (json['is_shared'] as bool?) ?? false,
     );
   }
 

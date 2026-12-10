@@ -26,14 +26,13 @@ final class SendGiftPurchaseOffer extends TdFunction {
   final GiftResalePrice? price;
 
   /// [duration] Duration of the offer, in seconds; must be one of 21600, 43200,
-  /// 86400, 129600, 172800, or 259200. Can also be 120 if Telegram test
+  /// 86400, 129600, 172800, or 259200. Can also be 120 if the Telegram test
   /// environment is used
   final int duration;
 
   /// [paidMessageStarCount] The number of Telegram Stars the user agreed to pay
-  /// additionally for sending of the offer message to the current gift owner;
-  /// pass userFullInfo.outgoing_paid_message_star_count for users and 0
-  /// otherwise
+  /// additionally for sending the offer message to the current gift owner; pass
+  /// userFullInfo.outgoing_paid_message_star_count for users and 0 otherwise
   final int paidMessageStarCount;
 
   static const String constructor = 'sendGiftPurchaseOffer';

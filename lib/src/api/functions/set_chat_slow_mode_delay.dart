@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the slow mode delay of a chat. Available only for supergroups;
+/// Changes the slow mode delay of a chat. Available only in supergroups;
 /// requires can_restrict_members administrator right
 /// Returns [Ok]
 @immutable
@@ -14,7 +14,7 @@ final class SetChatSlowModeDelay extends TdFunction {
   final int chatId;
 
   /// [slowModeDelay] New slow mode delay for the chat, in seconds; must be one
-  /// of 0, 5, 10, 30, 60, 300, 900, 3600
+  /// of 0, 5, 10, 30, 60, 300, 900, or 3600
   final int slowModeDelay;
 
   static const String constructor = 'setChatSlowModeDelay';

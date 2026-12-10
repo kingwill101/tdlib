@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the business opening hours of the current user. Requires Telegram
-/// Business subscription
+/// Changes the business opening hours of the current user. Requires a
+/// Telegram Business subscription
 /// Returns [Ok]
 @immutable
 final class SetBusinessOpeningHours extends TdFunction {

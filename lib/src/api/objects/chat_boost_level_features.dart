@@ -41,31 +41,31 @@ final class ChatBoostLevelFeatures extends TdObject {
   /// background
   final int profileAccentColorCount;
 
-  /// [canSetProfileBackgroundCustomEmoji] True, if custom emoji for profile
-  /// background can be set
+  /// [canSetProfileBackgroundCustomEmoji] True, if a custom emoji for the
+  /// profile background can be set
   final bool canSetProfileBackgroundCustomEmoji;
 
   /// [accentColorCount] Number of custom colors for background of empty chat
-  /// photo, replies to messages and link previews
+  /// photo, replies to messages, and link previews
   final int accentColorCount;
 
-  /// [canSetBackgroundCustomEmoji] True, if custom emoji for reply header and
-  /// link preview background can be set
+  /// [canSetBackgroundCustomEmoji] True, if a custom emoji for the reply header
+  /// and link preview background can be set
   final bool canSetBackgroundCustomEmoji;
 
-  /// [canSetEmojiStatus] True, if emoji status can be set
+  /// [canSetEmojiStatus] True, if an emoji status can be set
   final bool canSetEmojiStatus;
 
   /// [chatThemeBackgroundCount] Number of chat theme backgrounds that can be
   /// set as chat background
   final int chatThemeBackgroundCount;
 
-  /// [canSetCustomBackground] True, if custom background can be set in the chat
-  /// for all users
+  /// [canSetCustomBackground] True, if a custom background can be set in the
+  /// chat for all users
   final bool canSetCustomBackground;
 
-  /// [canSetCustomEmojiStickerSet] True, if custom emoji sticker set can be set
-  /// for the chat
+  /// [canSetCustomEmojiStickerSet] True, if a custom emoji sticker set can be
+  /// set for the chat
   final bool canSetCustomEmojiStickerSet;
 
   /// [canEnableAutomaticTranslation] True, if automatic translation of messages

@@ -10,7 +10,7 @@ link_mode: dynamic_library
 source:
   type: git
   repository: https://github.com/tdlib/td.git
-  revision: e0943d068ce90b5010f1aea946e6901e25b43bf6
+  revision: b04fce43724cbbe58646f8a1966bb8fc9c3c2a6d
 
 release:
   provider: github

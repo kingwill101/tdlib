@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches a user by a token from the user's link
+/// Searches for a user by a token from the user's link
 /// Returns [User]
 @immutable
 final class SearchUserByToken extends TdFunction {

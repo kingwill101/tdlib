@@ -78,7 +78,7 @@ final class CallbackQueryPayloadData extends CallbackQueryPayload {
   int get hashCode => overriddenHashCode;
 }
 
-/// The payload for a callback button requiring password
+/// The payload for a callback button requiring a password
 @immutable
 final class CallbackQueryPayloadDataWithPassword extends CallbackQueryPayload {
   CallbackQueryPayloadDataWithPassword({

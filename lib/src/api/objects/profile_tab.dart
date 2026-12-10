@@ -232,7 +232,7 @@ final class ProfileTabMusic extends ProfileTab {
   int get hashCode => overriddenHashCode;
 }
 
-/// A tab with stories posted by the user or the channel chat and saved to
+/// A tab with stories posted by the user or the channel chat and saved to the
 /// profile
 @immutable
 final class ProfileTabPosts extends ProfileTab {

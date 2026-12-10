@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns reactions, which can be added to a message. The list can change
+/// Returns reactions that can be added to a message. The list can change
 /// after updateActiveEmojiReactions, updateChatAvailableReactions for the
 /// chat, or updateMessageInteractionInfo for the message
 /// Returns [AvailableReactions]
@@ -21,7 +21,7 @@ final class GetMessageAvailableReactions extends TdFunction {
   /// [messageId] Identifier of the message
   final int messageId;
 
-  /// [rowSize] Number of reaction per row, 5-25
+  /// [rowSize] Number of reactions per row; 5-25
   final int rowSize;
 
   static const String constructor = 'getMessageAvailableReactions';

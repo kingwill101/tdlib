@@ -12,7 +12,8 @@ final class ReadAllForumTopicMentions extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [forumTopicId] Forum topic identifier in which mentions are marked as read
+  /// [forumTopicId] Identifier of the forum topic in which mentions are marked
+  /// as read
   final int forumTopicId;
 
   static const String constructor = 'readAllForumTopicMentions';

@@ -19,9 +19,9 @@ final class BotVerification extends TdObject {
   /// verification sign
   final int iconCustomEmojiId;
 
-  /// [customDescription] Custom description of verification reason set by the
-  /// bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber,
-  /// BankCardNumber, Url, and EmailAddress entities
+  /// [customDescription] Custom description of the verification reason set by
+  /// the bot. Can contain only Mention, Hashtag, Cashtag, PhoneNumber,
+  /// BankCardNumber, TonAddress, Url, and EmailAddress entities
   final FormattedText? customDescription;
 
   static const String constructor = 'botVerification';

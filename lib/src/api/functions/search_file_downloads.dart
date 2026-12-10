@@ -27,7 +27,7 @@ final class SearchFileDownloads extends TdFunction {
   final bool onlyCompleted;
 
   /// [offset] Offset of the first entry to return as received from the previous
-  /// request; use empty string to get the first chunk of results
+  /// request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of files to be returned

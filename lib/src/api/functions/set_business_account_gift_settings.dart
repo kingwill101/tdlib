@@ -12,7 +12,7 @@ final class SetBusinessAccountGiftSettings extends TdFunction {
     this.settings,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection
+  /// [businessConnectionId] Unique identifier of the business connection
   final String businessConnectionId;
 
   /// [settings] The new settings

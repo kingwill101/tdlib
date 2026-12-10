@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about a language pack. Returned language pack
-/// identifier may be different from a provided one. Can be called before
+/// Returns information about a language pack. The returned language pack
+/// identifier may be different from the provided one. Can be called before
 /// authorization
 /// Returns [LanguagePackInfo]
 @immutable

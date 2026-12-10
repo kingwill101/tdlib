@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns default message auto-delete time setting for new chats
+/// Returns the default message auto-delete time setting for new chats
 /// Returns [MessageAutoDeleteTime]
 @immutable
 final class GetDefaultMessageAutoDeleteTime extends TdFunction {

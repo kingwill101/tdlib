@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sets new log stream for internal logging of TDLib. Can be called
+/// Sets a new log stream for internal logging of TDLib. Can be called
 /// synchronously
 /// Returns [Ok]
 @immutable

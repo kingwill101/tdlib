@@ -44,7 +44,7 @@ sealed class LanguagePackStringValue extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// A deleted language pack string, the value must be taken from the built-in
+/// A deleted language pack string; the value must be taken from the built-in
 /// English language pack
 @immutable
 final class LanguagePackStringValueDeleted extends LanguagePackStringValue {
@@ -109,7 +109,7 @@ final class LanguagePackStringValueOrdinary extends LanguagePackStringValue {
   int get hashCode => overriddenHashCode;
 }
 
-/// A language pack string which has different forms based on the number of
+/// A language pack string that has different forms based on the number of
 /// some object it mentions. See
 /// https://www.unicode.org/cldr/charts/latest/supplemental/language_plural_rules.html
 /// for more information

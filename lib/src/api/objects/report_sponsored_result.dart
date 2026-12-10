@@ -136,8 +136,8 @@ final class ReportSponsoredResultOk extends ReportSponsoredResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user must choose an option to report the message and repeat request
-/// with the chosen option
+/// The user must choose an option to report the message and repeat the
+/// request with the chosen option
 @immutable
 final class ReportSponsoredResultOptionRequired extends ReportSponsoredResult {
   ReportSponsoredResultOptionRequired({

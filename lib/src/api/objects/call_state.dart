@@ -277,7 +277,7 @@ final class CallStateReady extends CallState {
   /// [emojis] Encryption key fingerprint represented as 4 emoji
   final List<String> emojis;
 
-  /// [allowP2p] True, if peer-to-peer connection is allowed by users privacy
+  /// [allowP2p] True, if a peer-to-peer connection is allowed by users' privacy
   /// settings
   final bool allowP2p;
 
@@ -322,9 +322,8 @@ final class CallStateReady extends CallState {
       config: (json['config'] as String?) ?? '',
       encryptionKey: (json['encryption_key'] as String?) ?? '',
       emojis: List<String>.from(
-        tdListFromJson(
-          json['emojis'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['emojis'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
       allowP2p: (json['allow_p2p'] as bool?) ?? false,
       isGroupCallSupported: (json['is_group_call_supported'] as bool?) ?? false,

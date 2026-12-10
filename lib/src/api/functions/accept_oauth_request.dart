@@ -14,6 +14,7 @@ final class AcceptOauthRequest extends TdFunction {
     required this.matchCode,
     required this.allowWriteAccess,
     required this.allowPhoneNumberAccess,
+    this.tonConnectConnectData,
   });
 
   /// [url] URL of the OAuth deep link
@@ -23,12 +24,17 @@ final class AcceptOauthRequest extends TdFunction {
   final String matchCode;
 
   /// [allowWriteAccess] Pass true if the current user allowed the bot that was
-  /// returned in getOauthLinkInfo, to send them messages
+  /// returned in getOauthLinkInfo to send them messages
   final bool allowWriteAccess;
 
   /// [allowPhoneNumberAccess] Pass true if the current user allowed the bot
-  /// that was returned in getOauthLinkInfo, to access their phone number
+  /// that was returned in getOauthLinkInfo to access their phone number
   final bool allowPhoneNumberAccess;
+
+  /// [tonConnectConnectData] Pass data required to access the user's TON wallet
+  /// via TON Connect if the current user allowed this; pass null if the access
+  /// wasn't requested or the user declined access
+  final TonConnectConnectData? tonConnectConnectData;
 
   static const String constructor = 'acceptOauthRequest';
 
@@ -41,6 +47,7 @@ final class AcceptOauthRequest extends TdFunction {
     'match_code': matchCode,
     'allow_write_access': allowWriteAccess,
     'allow_phone_number_access': allowPhoneNumberAccess,
+    'ton_connect_connect_data': tonConnectConnectData?.toJson(),
     '@type': constructor,
   };
 

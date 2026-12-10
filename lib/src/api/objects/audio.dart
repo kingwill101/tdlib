@@ -38,7 +38,7 @@ final class Audio extends TdObject {
   final Minithumbnail? albumCoverMinithumbnail;
 
   /// [albumCoverThumbnail] The thumbnail of the album cover in JPEG format; as
-  /// defined by the sender. The full size thumbnail is expected to be extracted
+  /// defined by the sender. The full-size thumbnail is expected to be extracted
   /// from the downloaded audio file; may be null
   final Thumbnail? albumCoverThumbnail;
 

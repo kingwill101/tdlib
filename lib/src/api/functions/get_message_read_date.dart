@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns read date of a recent outgoing message in a private chat. The
+/// Returns the read date of a recent outgoing message in a private chat. The
 /// method can be called if messageProperties.can_get_read_date == true
 /// Returns [MessageReadDate]
 @immutable

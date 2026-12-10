@@ -49,7 +49,7 @@ sealed class InputChatPhoto extends TdObject {
 }
 
 /// An animation in MPEG4 format; must be square, at most 10 seconds long,
-/// have width between 160 and 1280 and be at most 2MB in size
+/// have a width between 160 and 1280 and be at most 2 MB in size
 @immutable
 final class InputChatPhotoAnimation extends InputChatPhoto {
   InputChatPhotoAnimation({this.animation, required this.mainFrameTimestamp});
@@ -58,7 +58,7 @@ final class InputChatPhotoAnimation extends InputChatPhoto {
   /// inputFileGenerated are allowed
   final InputFile? animation;
 
-  /// [mainFrameTimestamp] Timestamp of the frame, which will be used as static
+  /// [mainFrameTimestamp] Timestamp of the frame that will be used as a static
   /// chat photo
   final double mainFrameTimestamp;
 

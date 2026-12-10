@@ -3,10 +3,10 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Reads a part of a file from the TDLib file cache and returns read bytes.
-/// This method is intended to be used only if the application has no direct
-/// access to TDLib's file system, because it is usually slower than a direct
-/// read from the file
+/// Reads a part of a file from the TDLib file cache and returns the read
+/// bytes. This method is intended to be used only if the application has no
+/// direct access to TDLib's file system, because it is usually slower than a
+/// direct read from the file
 /// Returns [Data]
 @immutable
 final class ReadFilePart extends TdFunction {

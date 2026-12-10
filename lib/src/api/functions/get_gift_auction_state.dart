@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns auction state for a gift
+/// Returns the auction state for a gift
 /// Returns [GiftAuctionState]
 @immutable
 final class GetGiftAuctionState extends TdFunction {

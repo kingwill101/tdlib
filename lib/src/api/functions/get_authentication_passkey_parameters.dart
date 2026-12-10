@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns parameters for authentication using a passkey as JSON-serialized
+/// Returns parameters for authentication using a passkey as a JSON-serialized
 /// string
 /// Returns [Text]
 @immutable

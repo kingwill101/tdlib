@@ -61,7 +61,7 @@ sealed class CanPostStoryResult extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The limit for the number of active stories exceeded. The user can buy
+/// The limit for the number of active stories was exceeded. The user can buy
 /// Telegram Premium, delete an active story, or wait for the oldest story to
 /// expire
 @immutable
@@ -96,8 +96,8 @@ final class CanPostStoryResultActiveStoryLimitExceeded
 }
 
 /// The chat must be boosted first by Telegram Premium subscribers to post
-/// more stories. Call getChatBoostStatus to get current boost status of the
-/// chat
+/// more stories. Call getChatBoostStatus to get the current boost status of
+/// the chat
 @immutable
 final class CanPostStoryResultBoostNeeded extends CanPostStoryResult {
   const CanPostStoryResultBoostNeeded();
@@ -164,8 +164,8 @@ final class CanPostStoryResultLiveStoryIsActive extends CanPostStoryResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// The monthly limit for the number of posted stories exceeded. The user
-/// needs to buy Telegram Premium or wait specified time
+/// The monthly limit for the number of posted stories was exceeded. The user
+/// needs to buy Telegram Premium or wait for the specified time
 @immutable
 final class CanPostStoryResultMonthlyLimitExceeded extends CanPostStoryResult {
   CanPostStoryResultMonthlyLimitExceeded({required this.retryAfter});
@@ -265,8 +265,8 @@ final class CanPostStoryResultPremiumNeeded extends CanPostStoryResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// The weekly limit for the number of posted stories exceeded. The user needs
-/// to buy Telegram Premium or wait specified time
+/// The weekly limit for the number of posted stories was exceeded. The user
+/// needs to buy Telegram Premium or wait for the specified time
 @immutable
 final class CanPostStoryResultWeeklyLimitExceeded extends CanPostStoryResult {
   CanPostStoryResultWeeklyLimitExceeded({required this.retryAfter});

@@ -15,7 +15,7 @@ final class ReorderChatFolders extends TdFunction {
   /// [chatFolderIds] Identifiers of chat folders in the new correct order
   final List<int> chatFolderIds;
 
-  /// [mainChatListPosition] Position of the main chat list among chat folders,
+  /// [mainChatListPosition] Position of the main chat list among chat folders;
   /// 0-based. Can be non-zero only for Premium users
   final int mainChatListPosition;
 

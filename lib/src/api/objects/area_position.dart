@@ -3,10 +3,11 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes position of a clickable rectangle area on a story media
+/// Describes position of a rectangular area on story media or a TON wallet
+/// card
 @immutable
-final class StoryAreaPosition extends TdObject {
-  StoryAreaPosition({
+final class AreaPosition extends TdObject {
+  AreaPosition({
     required this.xPercentage,
     required this.yPercentage,
     required this.widthPercentage,
@@ -16,19 +17,19 @@ final class StoryAreaPosition extends TdObject {
   });
 
   /// [xPercentage] The abscissa of the rectangle's center, as a percentage of
-  /// the media width
+  /// the media or the card width
   final double xPercentage;
 
   /// [yPercentage] The ordinate of the rectangle's center, as a percentage of
-  /// the media height
+  /// the media or the card height
   final double yPercentage;
 
   /// [widthPercentage] The width of the rectangle, as a percentage of the media
-  /// width
+  /// or the card width
   final double widthPercentage;
 
   /// [heightPercentage] The height of the rectangle, as a percentage of the
-  /// media height
+  /// media or the card height
   final double heightPercentage;
 
   /// [rotationAngle] Clockwise rotation angle of the rectangle, in degrees;
@@ -36,10 +37,10 @@ final class StoryAreaPosition extends TdObject {
   final double rotationAngle;
 
   /// [cornerRadiusPercentage] The radius of the rectangle corner rounding, as a
-  /// percentage of the media width
+  /// percentage of the media or the card width
   final double cornerRadiusPercentage;
 
-  static const String constructor = 'storyAreaPosition';
+  static const String constructor = 'areaPosition';
 
   @override
   String getConstructor() => constructor;
@@ -55,12 +56,12 @@ final class StoryAreaPosition extends TdObject {
     '@type': constructor,
   };
 
-  static StoryAreaPosition? fromJson(Map<String, dynamic>? json) {
+  static AreaPosition? fromJson(Map<String, dynamic>? json) {
     if (json == null) {
       return null;
     }
 
-    return StoryAreaPosition(
+    return AreaPosition(
       xPercentage: ((json['x_percentage'] as num?) ?? 0.0).toDouble(),
       yPercentage: ((json['y_percentage'] as num?) ?? 0.0).toDouble(),
       widthPercentage: ((json['width_percentage'] as num?) ?? 0.0).toDouble(),

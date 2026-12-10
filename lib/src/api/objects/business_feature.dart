@@ -245,7 +245,7 @@ final class BusinessFeatureGreetingMessage extends BusinessFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to set location
+/// The ability to set the location
 @immutable
 final class BusinessFeatureLocation extends BusinessFeature {
   const BusinessFeatureLocation();
@@ -329,7 +329,7 @@ final class BusinessFeatureQuickReplies extends BusinessFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to customize start page
+/// The ability to customize the start page
 @immutable
 final class BusinessFeatureStartPage extends BusinessFeature {
   const BusinessFeatureStartPage();

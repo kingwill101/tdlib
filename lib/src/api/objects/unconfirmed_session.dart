@@ -16,7 +16,7 @@ final class UnconfirmedSession extends TdObject {
   /// [type] Session type
   final SessionType? type;
 
-  /// [date] Point in time (Unix timestamp) when the user has logged in or the
+  /// [date] Point in time (Unix timestamp) when the user logged in or the
   /// business bot was connected
   final int date;
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the gifts that were acquired by the current user on a gift auction
+/// Returns the gifts that were acquired by the current user at a gift auction
 /// Returns [GiftAuctionAcquiredGifts]
 @immutable
 final class GetGiftAuctionAcquiredGifts extends TdFunction {

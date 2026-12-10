@@ -3,7 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Summarizes content of the message with non-empty summary_language_code
+/// Summarizes the content of the message with a non-empty
+/// summary_language_code
 /// Returns [FormattedText]
 @immutable
 final class SummarizeMessage extends TdFunction {

@@ -63,7 +63,7 @@ final class AuctionStateActive extends AuctionState {
   /// will start
   final int startDate;
 
-  /// [endDate] Point in time (Unix timestamp) when the auction will be ended
+  /// [endDate] Point in time (Unix timestamp) when the auction will end
   final int endDate;
 
   /// [minBid] The minimum possible bid in the auction in Telegram Stars
@@ -72,7 +72,7 @@ final class AuctionStateActive extends AuctionState {
   /// [bidLevels] A sparse list of bids that were made in the auction
   final List<AuctionBid> bidLevels;
 
-  /// [topBidderUserIds] User identifiers of at most 3 users with the biggest
+  /// [topBidderUserIds] User identifiers of at most 3 users with the largest
   /// bids
   final List<int> topBidderUserIds;
 
@@ -90,16 +90,16 @@ final class AuctionStateActive extends AuctionState {
   /// [totalRoundCount] The total number of rounds
   final int totalRoundCount;
 
-  /// [distributedItemCount] The number of items that were purchased on the
+  /// [distributedItemCount] The number of items that were purchased at the
   /// auction by all users
   final int distributedItemCount;
 
-  /// [leftItemCount] The number of items that have to be distributed on the
+  /// [leftItemCount] The number of items that have to be distributed at the
   /// auction
   final int leftItemCount;
 
   /// [acquiredItemCount] The number of items that were purchased by the current
-  /// user on the auction
+  /// user at the auction
   final int acquiredItemCount;
 
   /// [userBid] Bid of the current user in the auction; may be null if none
@@ -185,14 +185,14 @@ final class AuctionStateFinished extends AuctionState {
   /// [startDate] Point in time (Unix timestamp) when the auction started
   final int startDate;
 
-  /// [endDate] Point in time (Unix timestamp) when the auction will be ended
+  /// [endDate] Point in time (Unix timestamp) when the auction will end
   final int endDate;
 
   /// [averagePrice] Average price of bought items in Telegram Stars
   final int averagePrice;
 
   /// [acquiredItemCount] The number of items that were purchased by the current
-  /// user on the auction
+  /// user at the auction
   final int acquiredItemCount;
 
   /// [telegramListedItemCount] Number of items from the auction being resold on
@@ -203,7 +203,7 @@ final class AuctionStateFinished extends AuctionState {
   /// Fragment
   final int fragmentListedItemCount;
 
-  /// [fragmentUrl] The HTTPS link to the Fragment for the resold items; may be
+  /// [fragmentUrl] The HTTPS link to Fragment for the resold items; may be
   /// empty if there are no such items being sold on Fragment
   final String fragmentUrl;
 

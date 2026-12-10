@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes pause state of a file in the file download list
+/// Changes the pause state of a file in the file download list
 /// Returns [Ok]
 @immutable
 final class ToggleDownloadIsPaused extends TdFunction {

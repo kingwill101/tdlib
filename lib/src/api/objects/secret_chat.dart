@@ -39,8 +39,8 @@ final class SecretChat extends TdObject {
 
   /// [layer] Secret chat layer; determines features supported by the chat
   /// partner's application. Nested text entities and underline and
-  /// strikethrough entities are supported if the layer files bigger than 2000MB
-  /// are supported if the layer
+  /// strikethrough entities are supported if the layer files larger than 2000
+  /// MB are supported if the layer
   final int layer;
 
   static const String constructor = 'secretChat';

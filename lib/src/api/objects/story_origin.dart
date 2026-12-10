@@ -81,7 +81,7 @@ final class StoryOriginHiddenUser extends StoryOrigin {
 final class StoryOriginPublicStory extends StoryOrigin {
   StoryOriginPublicStory({required this.chatId, required this.storyId});
 
-  /// [chatId] Identifier of the chat that posted original story
+  /// [chatId] Identifier of the chat that posted the original story
   final int chatId;
 
   /// [storyId] Story identifier of the original story

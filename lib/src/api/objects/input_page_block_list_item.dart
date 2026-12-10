@@ -26,10 +26,10 @@ final class InputPageBlockListItem extends TdObject {
   /// [value] Value of the item; pass 0 for unordered lists
   final int value;
 
-  /// [type] Type of the item numbering type; must be one of "a" for a lowercase
-  /// letter, "A" for an uppercase letter, "i" for lowercase Roman numerals, "I"
-  /// for uppercase Roman numerals, "1" for decimal numbers, or empty for
-  /// unordered lists
+  /// [type] Type of item numbering; pass "a" for lowercase letters, "A" for
+  /// uppercase letters, "i" for lowercase Roman numerals, "I" for uppercase
+  /// Roman numerals, "1" for decimal numbers, or an empty string for unordered
+  /// lists
   final String type;
 
   static const String constructor = 'inputPageBlockListItem';

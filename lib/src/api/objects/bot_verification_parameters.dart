@@ -25,7 +25,7 @@ final class BotVerificationParameters extends TdObject {
   /// be null if none
   final FormattedText? defaultCustomDescription;
 
-  /// [canSetCustomDescription] True, if the bot is allowed to provide custom
+  /// [canSetCustomDescription] True, if the bot is allowed to provide a custom
   /// description for verified entities
   final bool canSetCustomDescription;
 

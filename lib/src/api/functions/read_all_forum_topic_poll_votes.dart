@@ -15,8 +15,8 @@ final class ReadAllForumTopicPollVotes extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [forumTopicId] Forum topic identifier in which poll votes are marked as
-  /// read
+  /// [forumTopicId] Identifier of the forum topic in which poll votes are
+  /// marked as read
   final int forumTopicId;
 
   static const String constructor = 'readAllForumTopicPollVotes';

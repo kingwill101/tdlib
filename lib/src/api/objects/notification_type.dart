@@ -48,7 +48,7 @@ sealed class NotificationType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// New call was received
+/// A new call was received
 @immutable
 final class NotificationTypeNewCall extends NotificationType {
   NotificationTypeNewCall({required this.callId});
@@ -82,7 +82,7 @@ final class NotificationTypeNewCall extends NotificationType {
   int get hashCode => overriddenHashCode;
 }
 
-/// New message was received
+/// A new message was received
 @immutable
 final class NotificationTypeNewMessage extends NotificationType {
   NotificationTypeNewMessage({this.message, required this.showPreview});
@@ -123,7 +123,7 @@ final class NotificationTypeNewMessage extends NotificationType {
   int get hashCode => overriddenHashCode;
 }
 
-/// New message was received through a push notification
+/// A new message was received through a push notification
 @immutable
 final class NotificationTypeNewPushMessage extends NotificationType {
   NotificationTypeNewPushMessage({
@@ -136,11 +136,11 @@ final class NotificationTypeNewPushMessage extends NotificationType {
 
   /// [messageId] The message identifier. The message will not be available in
   /// the chat history, but the identifier can be used in viewMessages, or as a
-  /// message to be replied in the same chat
+  /// message to be replied to in the same chat
   final int messageId;
 
-  /// [senderId] Identifier of the sender of the message. Corresponding user or
-  /// chat may be inaccessible
+  /// [senderId] Identifier of the sender of the message. The corresponding user
+  /// or chat may be inaccessible
   final MessageSender? senderId;
 
   /// [senderName] Name of the sender
@@ -188,7 +188,7 @@ final class NotificationTypeNewPushMessage extends NotificationType {
   int get hashCode => overriddenHashCode;
 }
 
-/// New secret chat was created
+/// A new secret chat was created
 @immutable
 final class NotificationTypeNewSecretChat extends NotificationType {
   const NotificationTypeNewSecretChat();

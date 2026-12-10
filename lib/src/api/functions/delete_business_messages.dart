@@ -12,11 +12,11 @@ final class DeleteBusinessMessages extends TdFunction {
     required this.messageIds,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection through
-  /// which the messages were received
+  /// [businessConnectionId] Unique identifier of the business connection
+  /// through which the messages were received
   final String businessConnectionId;
 
-  /// [messageIds] Identifier of the messages
+  /// [messageIds] Identifiers of the messages
   final List<int> messageIds;
 
   static const String constructor = 'deleteBusinessMessages';

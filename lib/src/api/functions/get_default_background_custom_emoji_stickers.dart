@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns default list of custom emoji stickers for reply background
+/// Returns the default list of custom emoji stickers for reply background
 /// Returns [Stickers]
 @immutable
 final class GetDefaultBackgroundCustomEmojiStickers extends TdFunction {

@@ -26,8 +26,8 @@ final class LanguagePackInfo extends TdObject {
   final String id;
 
   /// [baseLanguagePackId] Identifier of a base language pack; may be empty. If
-  /// a string is missed in the language pack, then it must be fetched from base
-  /// language pack. Unsupported in custom language packs
+  /// a string is missing in the language pack, then it must be fetched from the
+  /// base language pack. Unsupported in custom language packs
   final String baseLanguagePackId;
 
   /// [name] Language name
@@ -65,8 +65,8 @@ final class LanguagePackInfo extends TdObject {
   /// pack available locally
   final int localStringCount;
 
-  /// [translationUrl] Link to language translation interface; empty for custom
-  /// local language packs
+  /// [translationUrl] Link to the language translation interface; empty for
+  /// custom local language packs
   final String translationUrl;
 
   static const String constructor = 'languagePackInfo';

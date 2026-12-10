@@ -98,8 +98,8 @@ final class CommunityMemberStatusAdministrator extends CommunityMemberStatus {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user or the chat was banned in the community; implies ban in all chats
-/// in the community
+/// The user or the chat was banned in the community; implies a ban in all
+/// chats in the community
 @immutable
 final class CommunityMemberStatusBanned extends CommunityMemberStatus {
   const CommunityMemberStatusBanned();

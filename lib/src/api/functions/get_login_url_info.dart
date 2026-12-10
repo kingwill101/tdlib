@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about a button of type
+/// Returns information about a button of the type
 /// inlineKeyboardButtonTypeLoginUrl. The method needs to be called when the
 /// user presses the button
 /// Returns [LoginUrlInfo]

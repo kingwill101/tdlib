@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Checks validness of a name for a quick reply shortcut. Can be called
+/// Checks the validity of a name for a quick reply shortcut. Can be called
 /// synchronously
 /// Returns [Ok]
 @immutable

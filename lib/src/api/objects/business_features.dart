@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about features, available to Business user accounts
+/// Contains information about features available to Business user accounts
 @immutable
 final class BusinessFeatures extends TdObject {
   BusinessFeatures({required this.features});

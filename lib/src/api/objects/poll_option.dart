@@ -27,12 +27,12 @@ final class PollOption extends TdObject {
   /// entities
   final FormattedText? text;
 
-  /// [media] Option media; may be null if none. If present, currently, can be
-  /// only of the types pollMediaAnimation, pollMediaLink, pollMediaLocation,
+  /// [media] Option media; may be null if none. If present, currently, can only
+  /// be of the types pollMediaAnimation, pollMediaLink, pollMediaLocation,
   /// pollMediaPhoto, pollMediaSticker, pollMediaVenue, or pollMediaVideo
   final PollMedia? media;
 
-  /// [voterCount] Number of voters for this option, available only for closed
+  /// [voterCount] Number of voters for this option; available only for closed
   /// or voted polls, or if the current user is the creator of the poll
   final int voterCount;
 
@@ -50,7 +50,7 @@ final class PollOption extends TdObject {
   /// setPollAnswer request
   final bool isBeingChosen;
 
-  /// [author] Identifier of the user or chat who added the option; may be null
+  /// [author] Identifier of the user or chat that added the option; may be null
   /// if the option existed from creation of the poll
   final MessageSender? author;
 

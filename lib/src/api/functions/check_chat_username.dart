@@ -9,7 +9,7 @@ import '../tdapi.dart';
 final class CheckChatUsername extends TdFunction {
   CheckChatUsername({required this.chatId, required this.username});
 
-  /// [chatId] Chat identifier; must be identifier of a supergroup chat, or a
+  /// [chatId] Chat identifier; must be an identifier of a supergroup chat, or a
   /// channel chat, or a private chat with self, or 0 if the chat is being
   /// created
   final int chatId;

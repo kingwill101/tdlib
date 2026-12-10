@@ -24,7 +24,7 @@ final class SetStickerSetThumbnail extends TdFunction {
   /// thumbnail
   final InputFile? thumbnail;
 
-  /// [format] Format of the thumbnail; pass null if thumbnail is removed
+  /// [format] Format of the thumbnail; pass null if the thumbnail is removed
   final StickerFormat? format;
 
   static const String constructor = 'setStickerSetThumbnail';

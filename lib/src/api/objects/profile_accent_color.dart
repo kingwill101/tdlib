@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about supported accent color for user profile photo
+/// Contains information about a supported accent color for user profile photo
 /// background
 @immutable
 final class ProfileAccentColor extends TdObject {

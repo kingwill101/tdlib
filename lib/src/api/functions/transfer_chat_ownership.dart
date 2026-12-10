@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the owner of a chat; for basic groups, supergroups and channel
+/// Changes the owner of a chat; for basic groups, supergroups, and channel
 /// chats only; requires owner privileges in the chat. Use the method
 /// canTransferOwnership to check whether the ownership can be transferred
 /// from the current session
@@ -19,7 +19,7 @@ final class TransferChatOwnership extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [userId] Identifier of the user to which transfer the ownership. The
+  /// [userId] Identifier of the user to whom to transfer the ownership. The
   /// ownership can't be transferred to a bot or to a deleted user
   final int userId;
 

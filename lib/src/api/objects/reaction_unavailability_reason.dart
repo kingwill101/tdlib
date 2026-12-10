@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes why the current user can't add reactions to the message, despite
-/// some other users can
+/// Describes why the current user can't add reactions to the message, even
+/// though some other users can
 @immutable
 sealed class ReactionUnavailabilityReason extends TdObject {
   const ReactionUnavailabilityReason();

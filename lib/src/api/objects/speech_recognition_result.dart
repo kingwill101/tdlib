@@ -50,7 +50,7 @@ final class SpeechRecognitionResultError extends SpeechRecognitionResult {
   SpeechRecognitionResultError({this.error});
 
   /// [error] Recognition error. An error with a message "MSG_VOICE_TOO_LONG" is
-  /// returned when media duration is too big to be recognized
+  /// returned when the media duration is too long to be recognized
   final TdError? error;
 
   static const String constructor = 'speechRecognitionResultError';

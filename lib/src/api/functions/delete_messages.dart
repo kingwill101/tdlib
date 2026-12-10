@@ -22,7 +22,7 @@ final class DeleteMessages extends TdFunction {
   final List<int> messageIds;
 
   /// [revoke] Pass true to delete messages for all chat members. Always true
-  /// for supergroups, channels and secret chats
+  /// for supergroups, channels, and secret chats
   final bool revoke;
 
   static const String constructor = 'deleteMessages';

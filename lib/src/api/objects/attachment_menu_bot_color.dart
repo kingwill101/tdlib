@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a color to highlight a bot added to attachment menu
+/// Describes a color to highlight a bot added to the attachment menu
 @immutable
 final class AttachmentMenuBotColor extends TdObject {
   AttachmentMenuBotColor({required this.lightColor, required this.darkColor});

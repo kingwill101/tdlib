@@ -4,13 +4,13 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Informs TDLib that a chat was opened from the list of similar chats. The
-/// method is independent of openChat and closeChat methods
+/// method is independent of the openChat and closeChat methods
 /// Returns [Ok]
 @immutable
 final class OpenChatSimilarChat extends TdFunction {
   OpenChatSimilarChat({required this.chatId, required this.openedChatId});
 
-  /// [chatId] Identifier of the original chat, which similar chats were
+  /// [chatId] Identifier of the original chat for which similar chats were
   /// requested
   final int chatId;
 

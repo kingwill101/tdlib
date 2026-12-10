@@ -26,31 +26,31 @@ final class BusinessInfo extends TdObject {
 
   /// [localOpeningHours] Opening hours of the business in the local time; may
   /// be null if none. The hours are guaranteed to be valid and have already
-  /// been split by week days. Local time zone identifier will be empty. An
-  /// updateUserFullInfo update is not triggered when value of this field
+  /// been split by week days. The local time zone identifier will be empty. An
+  /// updateUserFullInfo update is not triggered when the value of this field
   /// changes
   final BusinessOpeningHours? localOpeningHours;
 
   /// [nextOpenIn] Time left before the business will open the next time, in
   /// seconds; 0 if unknown. An updateUserFullInfo update is not triggered when
-  /// value of this field changes
+  /// the value of this field changes
   final int nextOpenIn;
 
   /// [nextCloseIn] Time left before the business will close the next time, in
   /// seconds; 0 if unknown. An updateUserFullInfo update is not triggered when
-  /// value of this field changes
+  /// the value of this field changes
   final int nextCloseIn;
 
   /// [greetingMessageSettings] The greeting message; may be null if none or the
-  /// Business account is not of the current user
+  /// business account doesn't belong to the current user
   final BusinessGreetingMessageSettings? greetingMessageSettings;
 
   /// [awayMessageSettings] The away message; may be null if none or the
-  /// Business account is not of the current user
+  /// business account doesn't belong to the current user
   final BusinessAwayMessageSettings? awayMessageSettings;
 
-  /// [startPage] Information about start page of the account; may be null if
-  /// none
+  /// [startPage] Information about the start page of the account; may be null
+  /// if none
   final BusinessStartPage? startPage;
 
   static const String constructor = 'businessInfo';

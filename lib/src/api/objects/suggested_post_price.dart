@@ -45,7 +45,7 @@ sealed class SuggestedPostPrice extends TdObject {
 final class SuggestedPostPriceGram extends SuggestedPostPrice {
   SuggestedPostPriceGram({required this.gramCentCount});
 
-  /// [gramCentCount] The amount of 1/100 of Gram expected to be paid for the
+  /// [gramCentCount] The amount of 1/100 of a Gram expected to be paid for the
   /// post;
   /// getOption("suggested_post_gram_cent_count_min")-getOption("suggested_post_gram_cent_count_max")
   final int gramCentCount;

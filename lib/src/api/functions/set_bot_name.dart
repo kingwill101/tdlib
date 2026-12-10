@@ -21,8 +21,8 @@ final class SetBotName extends TdFunction {
   /// will be shown to all users for whose languages there is no dedicated name
   final String languageCode;
 
-  /// [name] New bot's name on the specified language; 0-64 characters; must be
-  /// non-empty if language code is empty
+  /// [name] New bot's name in the specified language; 0-64 characters; must be
+  /// non-empty if the language code is empty
   final String name;
 
   static const String constructor = 'setBotName';

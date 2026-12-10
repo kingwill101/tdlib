@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Edits the media content of a message with a text, an animation, an audio,
-/// a document, a photo or a video in a message sent on behalf of a business
+/// a document, a photo, or a video in a message sent on behalf of a business
 /// account; for bots only
 /// Returns [BusinessMessage]
 @immutable
@@ -17,8 +17,8 @@ final class EditBusinessMessageMedia extends TdFunction {
     this.inputMessageContent,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which the message was sent
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which the message was sent
   final String businessConnectionId;
 
   /// [chatId] The chat the message belongs to
@@ -33,7 +33,7 @@ final class EditBusinessMessageMedia extends TdFunction {
 
   /// [inputMessageContent] New content of the message. Must be one of the
   /// following types: inputMessageAnimation, inputMessageAudio,
-  /// inputMessageDocument, inputMessagePhoto or inputMessageVideo
+  /// inputMessageDocument, inputMessagePhoto, or inputMessageVideo
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'editBusinessMessageMedia';

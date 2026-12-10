@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sets the result of interaction with a Web App and sends corresponding
+/// Sets the result of interaction with a Web App and sends the corresponding
 /// message on behalf of the user to the chat from which the query originated;
 /// for bots only
 /// Returns [InlineMessageId]

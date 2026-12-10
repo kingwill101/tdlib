@@ -3,13 +3,12 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a list of users that has failed to be added to a chat
+/// Represents a list of users who have failed to be added to a chat
 @immutable
 final class FailedToAddMembers extends TdObject {
   FailedToAddMembers({required this.failedToAddMembers});
 
-  /// [failedToAddMembers] Information about users that weren't added to the
-  /// chat
+  /// [failedToAddMembers] Information about users who weren't added to the chat
   final List<FailedToAddMember> failedToAddMembers;
 
   static const String constructor = 'failedToAddMembers';

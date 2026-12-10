@@ -16,6 +16,7 @@ sealed class ButtonStyle extends TdObject {
   /// Inherited by:
   /// [ButtonStyleDanger]
   /// [ButtonStyleDefault]
+  /// [ButtonStyleLink]
   /// [ButtonStylePrimary]
   /// [ButtonStyleSuccess]
   static ButtonStyle? fromJson(Map<String, dynamic>? json) {
@@ -29,6 +30,9 @@ sealed class ButtonStyle extends TdObject {
 
       case ButtonStyleDefault.constructor:
         return ButtonStyleDefault.fromJson(json);
+
+      case ButtonStyleLink.constructor:
+        return ButtonStyleLink.fromJson(json);
 
       case ButtonStylePrimary.constructor:
         return ButtonStylePrimary.fromJson(json);
@@ -48,7 +52,7 @@ sealed class ButtonStyle extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The button has red color
+/// The button has a red color
 @immutable
 final class ButtonStyleDanger extends ButtonStyle {
   const ButtonStyleDanger();
@@ -76,7 +80,7 @@ final class ButtonStyleDanger extends ButtonStyle {
   int get hashCode => overriddenHashCode;
 }
 
-/// The button has default style
+/// The button has the default style
 @immutable
 final class ButtonStyleDefault extends ButtonStyle {
   const ButtonStyleDefault();
@@ -104,7 +108,36 @@ final class ButtonStyleDefault extends ButtonStyle {
   int get hashCode => overriddenHashCode;
 }
 
-/// The button has dark blue color
+/// The button must be shown as a link. The style is allowed only for callback
+/// buttons in inlineButton
+@immutable
+final class ButtonStyleLink extends ButtonStyle {
+  const ButtonStyleLink();
+
+  static const String constructor = 'buttonStyleLink';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{'@type': constructor};
+
+  static ButtonStyleLink? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return const ButtonStyleLink();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The button has a dark blue color
 @immutable
 final class ButtonStylePrimary extends ButtonStyle {
   const ButtonStylePrimary();
@@ -132,7 +165,7 @@ final class ButtonStylePrimary extends ButtonStyle {
   int get hashCode => overriddenHashCode;
 }
 
-/// The button has green color
+/// The button has a green color
 @immutable
 final class ButtonStyleSuccess extends ButtonStyle {
   const ButtonStyleSuccess();

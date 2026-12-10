@@ -54,6 +54,8 @@ sealed class PushMessageContent extends TdObject {
   /// [PushMessageContentSuggestBirthdate]
   /// [PushMessageContentSuggestProfilePhoto]
   /// [PushMessageContentText]
+  /// [PushMessageContentTonConnectRequest]
+  /// [PushMessageContentTonWalletTransfer]
   /// [PushMessageContentUpgradedGift]
   /// [PushMessageContentVideo]
   /// [PushMessageContentVideoChatEnded]
@@ -186,6 +188,12 @@ sealed class PushMessageContent extends TdObject {
       case PushMessageContentText.constructor:
         return PushMessageContentText.fromJson(json);
 
+      case PushMessageContentTonConnectRequest.constructor:
+        return PushMessageContentTonConnectRequest.fromJson(json);
+
+      case PushMessageContentTonWalletTransfer.constructor:
+        return PushMessageContentTonWalletTransfer.fromJson(json);
+
       case PushMessageContentUpgradedGift.constructor:
         return PushMessageContentUpgradedGift.fromJson(json);
 
@@ -216,7 +224,7 @@ sealed class PushMessageContent extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// An animation message (GIF-style).
+/// An animation message (GIF-style)
 @immutable
 final class PushMessageContentAnimation extends PushMessageContent {
   PushMessageContentAnimation({
@@ -893,7 +901,7 @@ final class PushMessageContentDocument extends PushMessageContent {
 final class PushMessageContentGame extends PushMessageContent {
   PushMessageContentGame({required this.title, required this.isPinned});
 
-  /// [title] Game title, empty for pinned game message
+  /// [title] Game title; empty for a pinned game message
   final String title;
 
   /// [isPinned] True, if the message is a pinned message with the specified
@@ -939,10 +947,10 @@ final class PushMessageContentGameScore extends PushMessageContent {
     required this.isPinned,
   });
 
-  /// [title] Game title, empty for pinned message
+  /// [title] Game title; empty for a pinned message
   final String title;
 
-  /// [score] New score, 0 for pinned message
+  /// [score] New score; 0 for a pinned message
   final int score;
 
   /// [isPinned] True, if the message is a pinned message with the specified
@@ -989,11 +997,11 @@ final class PushMessageContentGift extends PushMessageContent {
     required this.isPrepaidUpgrade,
   });
 
-  /// [starCount] Number of Telegram Stars that sender paid for the gift
+  /// [starCount] Number of Telegram Stars that the sender paid for the gift
   final int starCount;
 
-  /// [isPrepaidUpgrade] True, if the message is about prepaid upgrade of the
-  /// gift by another user instead of actual receiving of a new gift
+  /// [isPrepaidUpgrade] True, if the message is about a prepaid upgrade of the
+  /// gift by another user instead of the actual receipt of a new gift
   final bool isPrepaidUpgrade;
 
   static const String constructor = 'pushMessageContentGift';
@@ -1035,11 +1043,11 @@ final class PushMessageContentGiveaway extends PushMessageContent {
     required this.isPinned,
   });
 
-  /// [winnerCount] Number of users which will receive giveaway prizes; 0 for
+  /// [winnerCount] Number of users who will receive giveaway prizes; 0 for a
   /// pinned message
   final int winnerCount;
 
-  /// [prize] Prize of the giveaway; may be null for pinned message
+  /// [prize] Prize of the giveaway; may be null for a pinned message
   final GiveawayPrize? prize;
 
   /// [isPinned] True, if the message is a pinned message with the specified
@@ -1302,7 +1310,7 @@ final class PushMessageContentMediaAlbum extends PushMessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A forwarded messages
+/// Forwarded messages
 @immutable
 final class PushMessageContentMessageForwards extends PushMessageContent {
   PushMessageContentMessageForwards({required this.totalCount});
@@ -1349,7 +1357,7 @@ final class PushMessageContentPaidMedia extends PushMessageContent {
   });
 
   /// [starCount] Number of Telegram Stars needed to buy access to the media in
-  /// the message; 0 for pinned message
+  /// the message; 0 for a pinned message
   final int starCount;
 
   /// [isPinned] True, if the message is a pinned message with the specified
@@ -1571,7 +1579,8 @@ final class PushMessageContentPremiumGiftCode extends PushMessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A user in the chat came within proximity alert range from the current user
+/// A user in the chat came within the proximity alert range from the current
+/// user
 @immutable
 final class PushMessageContentProximityAlertTriggered
     extends PushMessageContent {
@@ -1873,6 +1882,96 @@ final class PushMessageContentText extends PushMessageContent {
   int get hashCode => overriddenHashCode;
 }
 
+/// A message with a request from a dApp was received through TON Connect
+@immutable
+final class PushMessageContentTonConnectRequest extends PushMessageContent {
+  PushMessageContentTonConnectRequest({required this.dappName});
+
+  /// [dappName] Name of the dApp; may be empty if unknown
+  final String dappName;
+
+  static const String constructor = 'pushMessageContentTonConnectRequest';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'dapp_name': dappName,
+    '@type': constructor,
+  };
+
+  static PushMessageContentTonConnectRequest? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return PushMessageContentTonConnectRequest(
+      dappName: (json['dapp_name'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A message with a TON wallet transfer
+@immutable
+final class PushMessageContentTonWalletTransfer extends PushMessageContent {
+  PushMessageContentTonWalletTransfer({
+    required this.senderUserId,
+    required this.amount,
+    required this.comment,
+  });
+
+  /// [senderUserId] Sender of the transfer; 0 if unknown
+  final int senderUserId;
+
+  /// [amount] String representation of the received amount
+  final String amount;
+
+  /// [comment] Comment added to the transaction if it is public
+  final String comment;
+
+  static const String constructor = 'pushMessageContentTonWalletTransfer';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'sender_user_id': senderUserId,
+    'amount': amount,
+    'comment': comment,
+    '@type': constructor,
+  };
+
+  static PushMessageContentTonWalletTransfer? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return PushMessageContentTonWalletTransfer(
+      senderUserId: (json['sender_user_id'] as int?) ?? 0,
+      amount: (json['amount'] as String?) ?? '',
+      comment: (json['comment'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// A message with an upgraded gift
 @immutable
 final class PushMessageContentUpgradedGift extends PushMessageContent {
@@ -1881,13 +1980,13 @@ final class PushMessageContentUpgradedGift extends PushMessageContent {
     required this.isPrepaidUpgrade,
   });
 
-  /// [isUpgrade] True, if the gift was obtained by upgrading of a previously
+  /// [isUpgrade] True, if the gift was obtained by upgrading a previously
   /// received gift; otherwise, if is_prepaid_upgrade == false, then this is a
   /// transferred or resold gift
   final bool isUpgrade;
 
-  /// [isPrepaidUpgrade] True, if the message is about completion of prepaid
-  /// upgrade of the gift instead of actual receiving of a new gift
+  /// [isPrepaidUpgrade] True, if the message is about the completion of a
+  /// prepaid upgrade of the gift instead of the actual receipt of a new gift
   final bool isPrepaidUpgrade;
 
   static const String constructor = 'pushMessageContentUpgradedGift';

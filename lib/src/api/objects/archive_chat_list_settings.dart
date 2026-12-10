@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Contains settings for automatic moving of chats to and from the Archive
-/// chat lists
+/// chat list
 @immutable
 final class ArchiveChatListSettings extends TdObject {
   ArchiveChatListSettings({
@@ -23,8 +23,8 @@ final class ArchiveChatListSettings extends TdObject {
   /// Archive chat list when they get a new message
   final bool keepUnmutedChatsArchived;
 
-  /// [keepChatsFromFoldersArchived] True, if unmuted chats, that are always
-  /// included or pinned in a folder, will be kept in the Archive chat list when
+  /// [keepChatsFromFoldersArchived] True, if unmuted chats that are always
+  /// included or pinned in a folder will be kept in the Archive chat list when
   /// they get a new message. Ignored if keep_unmuted_chats_archived == true
   final bool keepChatsFromFoldersArchived;
 

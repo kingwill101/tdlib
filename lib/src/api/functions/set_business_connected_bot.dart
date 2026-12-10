@@ -3,7 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Adds or changes business bot that is connected to the current user account
+/// Adds or changes the business bot that is connected to the current user
+/// account
 /// Returns [Ok]
 @immutable
 final class SetBusinessConnectedBot extends TdFunction {

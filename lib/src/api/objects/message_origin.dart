@@ -144,8 +144,8 @@ final class MessageOriginChat extends MessageOrigin {
   int get hashCode => overriddenHashCode;
 }
 
-/// The message was originally sent by a user, which is hidden by their
-/// privacy settings
+/// The message was originally sent by a user who is hidden by their privacy
+/// settings
 @immutable
 final class MessageOriginHiddenUser extends MessageOrigin {
   MessageOriginHiddenUser({required this.senderName});

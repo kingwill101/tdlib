@@ -3,8 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A detailed statistics about revenue earned from sponsored messages in a
-/// chat
+/// Detailed statistics about revenue earned from sponsored messages in a chat
 @immutable
 final class ChatRevenueStatistics extends TdObject {
   ChatRevenueStatistics({
@@ -14,17 +13,18 @@ final class ChatRevenueStatistics extends TdObject {
     required this.usdRate,
   });
 
-  /// [revenueByHourGraph] A graph containing amount of revenue in a given hour
+  /// [revenueByHourGraph] A graph containing the amount of revenue in a given
+  /// hour
   final StatisticalGraph? revenueByHourGraph;
 
-  /// [revenueGraph] A graph containing amount of revenue
+  /// [revenueGraph] A graph containing the amount of revenue
   final StatisticalGraph? revenueGraph;
 
   /// [revenueAmount] Amount of earned revenue
   final ChatRevenueAmount? revenueAmount;
 
-  /// [usdRate] Current conversion rate of the cryptocurrency in which revenue
-  /// is calculated to USD
+  /// [usdRate] Current exchange rate of the cryptocurrency in which revenue is
+  /// calculated to USD
   final double usdRate;
 
   static const String constructor = 'chatRevenueStatistics';

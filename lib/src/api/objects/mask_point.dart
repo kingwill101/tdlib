@@ -48,7 +48,7 @@ sealed class MaskPoint extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The mask is placed relatively to the chin
+/// The mask is placed relative to the chin
 @immutable
 final class MaskPointChin extends MaskPoint {
   const MaskPointChin();
@@ -76,7 +76,7 @@ final class MaskPointChin extends MaskPoint {
   int get hashCode => overriddenHashCode;
 }
 
-/// The mask is placed relatively to the eyes
+/// The mask is placed relative to the eyes
 @immutable
 final class MaskPointEyes extends MaskPoint {
   const MaskPointEyes();
@@ -104,7 +104,7 @@ final class MaskPointEyes extends MaskPoint {
   int get hashCode => overriddenHashCode;
 }
 
-/// The mask is placed relatively to the forehead
+/// The mask is placed relative to the forehead
 @immutable
 final class MaskPointForehead extends MaskPoint {
   const MaskPointForehead();
@@ -132,7 +132,7 @@ final class MaskPointForehead extends MaskPoint {
   int get hashCode => overriddenHashCode;
 }
 
-/// The mask is placed relatively to the mouth
+/// The mask is placed relative to the mouth
 @immutable
 final class MaskPointMouth extends MaskPoint {
   const MaskPointMouth();

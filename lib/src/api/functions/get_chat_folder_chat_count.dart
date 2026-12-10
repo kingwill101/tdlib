@@ -3,9 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns approximate number of chats in a being created chat folder. Main
-/// and archive chat lists must be fully preloaded for this function to work
-/// correctly
+/// Returns the approximate number of chats in a chat folder being created.
+/// Main and archive chat lists must be fully preloaded for this function to
+/// work correctly
 /// Returns [Count]
 @immutable
 final class GetChatFolderChatCount extends TdFunction {

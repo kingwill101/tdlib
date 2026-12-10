@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Deletes existing chat folder
+/// Deletes an existing chat folder
 /// Returns [Ok]
 @immutable
 final class DeleteChatFolder extends TdFunction {

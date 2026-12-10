@@ -22,7 +22,7 @@ final class ProfileAccentColors extends TdObject {
   final List<int> backgroundColors;
 
   /// [storyColors] The list of 2 colors in RGB format, describing the colors of
-  /// the gradient to be used for the unread active story indicator around
+  /// the gradient to be used for the unread active story indicator around the
   /// profile photo
   final List<int> storyColors;
 

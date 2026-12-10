@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about verification status of a chat or a user
+/// Contains information about the verification status of a chat or a user
 @immutable
 final class VerificationStatus extends TdObject {
   VerificationStatus({

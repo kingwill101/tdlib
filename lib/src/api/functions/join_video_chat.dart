@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Joins an active video chat. Returns join response payload for tgcalls
+/// Joins an active video chat. Returns the join response payload for tgcalls
 /// Returns [Text]
 @immutable
 final class JoinVideoChat extends TdFunction {
@@ -17,7 +17,7 @@ final class JoinVideoChat extends TdFunction {
   /// [groupCallId] Group call identifier
   final int groupCallId;
 
-  /// [participantId] Identifier of a group call participant, which will be used
+  /// [participantId] Identifier of a group call participant that will be used
   /// to join the call; pass null to join as self
   final MessageSender? participantId;
 

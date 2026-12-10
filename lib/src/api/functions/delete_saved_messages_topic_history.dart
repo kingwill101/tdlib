@@ -9,8 +9,8 @@ import '../tdapi.dart';
 final class DeleteSavedMessagesTopicHistory extends TdFunction {
   DeleteSavedMessagesTopicHistory({required this.savedMessagesTopicId});
 
-  /// [savedMessagesTopicId] Identifier of Saved Messages topic which messages
-  /// will be deleted
+  /// [savedMessagesTopicId] Identifier of the Saved Messages topic whose
+  /// messages will be deleted
   final int savedMessagesTopicId;
 
   static const String constructor = 'deleteSavedMessagesTopicHistory';

@@ -8,7 +8,7 @@ import '../tdapi.dart';
 final class FoundAffiliateProgram extends TdObject {
   FoundAffiliateProgram({required this.botUserId, this.info});
 
-  /// [botUserId] User identifier of the bot created the program
+  /// [botUserId] User identifier of the bot that created the program
   final int botUserId;
 
   /// [info] Information about the affiliate program

@@ -22,7 +22,7 @@ final class RemoveGiftCollectionGifts extends TdFunction {
   /// [collectionId] Identifier of the gift collection
   final int collectionId;
 
-  /// [receivedGiftIds] Identifier of the gifts to remove from the collection
+  /// [receivedGiftIds] Identifiers of the gifts to remove from the collection
   final List<String> receivedGiftIds;
 
   static const String constructor = 'removeGiftCollectionGifts';

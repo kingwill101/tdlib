@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Removes an active notification from notification list. Needs to be called
-/// only if the notification is removed by the current user
+/// Removes an active notification from the notification list. Needs to be
+/// called only if the notification is removed by the current user
 /// Returns [Ok]
 @immutable
 final class RemoveNotification extends TdFunction {
@@ -13,11 +13,11 @@ final class RemoveNotification extends TdFunction {
     required this.notificationId,
   });
 
-  /// [notificationGroupId] Identifier of notification group to which the
+  /// [notificationGroupId] Identifier of the notification group to which the
   /// notification belongs
   final int notificationGroupId;
 
-  /// [notificationId] Identifier of removed notification
+  /// [notificationId] Identifier of the removed notification
   final int notificationId;
 
   static const String constructor = 'removeNotification';

@@ -3,14 +3,14 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes position of an audio file in the profile audio files of the
+/// Changes the position of an audio file in the profile audio files of the
 /// current user
 /// Returns [Ok]
 @immutable
 final class SetProfileAudioPosition extends TdFunction {
   SetProfileAudioPosition({required this.fileId, required this.afterFileId});
 
-  /// [fileId] Identifier of the file from profile audio files, which position
+  /// [fileId] Identifier of the file from profile audio files whose position
   /// will be changed
   final int fileId;
 

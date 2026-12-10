@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns all scheduled messages in a chat. The messages are returned in
-/// reverse chronological order (i.e., in order of decreasing message_id)
+/// reverse chronological order (i.e., in order of decreasing message.id)
 /// Returns [Messages]
 @immutable
 final class GetChatScheduledMessages extends TdFunction {

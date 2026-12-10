@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns default icon name for a folder. Can be called synchronously
+/// Returns the default icon name for a folder. Can be called synchronously
 /// Returns [ChatFolderIcon]
 @immutable
 final class GetChatFolderDefaultIconName extends TdFunction {

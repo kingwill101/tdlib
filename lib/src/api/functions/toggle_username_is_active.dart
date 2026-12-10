@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes active state for a username of the current user. The editable
+/// Changes the active state for a username of the current user. The editable
 /// username can't be disabled. May return an error with a message
 /// "USERNAMES_ACTIVE_TOO_MUCH" if the maximum number of active usernames has
 /// been reached

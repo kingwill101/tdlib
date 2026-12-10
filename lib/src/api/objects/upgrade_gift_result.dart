@@ -15,10 +15,10 @@ final class UpgradeGiftResult extends TdObject {
     required this.dropOriginalDetailsStarCount,
     required this.nextTransferDate,
     required this.nextResaleDate,
-    required this.exportDate,
+    required this.mintDate,
   });
 
-  /// [gift] The upgraded gift
+  /// [gift] The upgraded gift; may be null for bots
   final UpgradedGift? gift;
 
   /// [receivedGiftId] Unique identifier of the received gift for the current
@@ -37,7 +37,7 @@ final class UpgradeGiftResult extends TdObject {
   final int transferStarCount;
 
   /// [dropOriginalDetailsStarCount] Number of Telegram Stars that must be paid
-  /// to drop original details of the upgraded gift; 0 if not available
+  /// to drop the original details of the upgraded gift; 0 if not available
   final int dropOriginalDetailsStarCount;
 
   /// [nextTransferDate] Point in time (Unix timestamp) when the gift can be
@@ -50,9 +50,9 @@ final class UpgradeGiftResult extends TdObject {
   /// only for the receiver of the gift
   final int nextResaleDate;
 
-  /// [exportDate] Point in time (Unix timestamp) when the gift can be
-  /// transferred to the TON blockchain as an NFT; can be in the past
-  final int exportDate;
+  /// [mintDate] Point in time (Unix timestamp) when the gift can be minted as
+  /// an NFT; can be in the past
+  final int mintDate;
 
   static const String constructor = 'upgradeGiftResult';
 
@@ -69,7 +69,7 @@ final class UpgradeGiftResult extends TdObject {
     'drop_original_details_star_count': dropOriginalDetailsStarCount,
     'next_transfer_date': nextTransferDate,
     'next_resale_date': nextResaleDate,
-    'export_date': exportDate,
+    'mint_date': mintDate,
     '@type': constructor,
   };
 
@@ -88,7 +88,7 @@ final class UpgradeGiftResult extends TdObject {
           (json['drop_original_details_star_count'] as int?) ?? 0,
       nextTransferDate: (json['next_transfer_date'] as int?) ?? 0,
       nextResaleDate: (json['next_resale_date'] as int?) ?? 0,
-      exportDate: (json['export_date'] as int?) ?? 0,
+      mintDate: (json['mint_date'] as int?) ?? 0,
     );
   }
 

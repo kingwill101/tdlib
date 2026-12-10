@@ -125,13 +125,13 @@ final class KeyboardButtonTypeRequestChat extends KeyboardButtonType {
   /// group and supergroup chats only
   final bool botIsMember;
 
-  /// [requestTitle] Pass true to request title of the chat; bots only
+  /// [requestTitle] Pass true to request the title of the chat; bots only
   final bool requestTitle;
 
-  /// [requestUsername] Pass true to request username of the chat; bots only
+  /// [requestUsername] Pass true to request the username of the chat; bots only
   final bool requestUsername;
 
-  /// [requestPhoto] Pass true to request photo of the chat; bots only
+  /// [requestPhoto] Pass true to request the photo of the chat; bots only
   final bool requestPhoto;
 
   static const String constructor = 'keyboardButtonTypeRequestChat';
@@ -317,10 +317,10 @@ final class KeyboardButtonTypeRequestPoll extends KeyboardButtonType {
     required this.forceQuiz,
   });
 
-  /// [forceRegular] If true, only regular polls must be allowed to create
+  /// [forceRegular] If true, only regular polls must be allowed to be created
   final bool forceRegular;
 
-  /// [forceQuiz] If true, only polls in quiz mode must be allowed to create
+  /// [forceQuiz] If true, only polls in quiz mode must be allowed to be created
   final bool forceQuiz;
 
   static const String constructor = 'keyboardButtonTypeRequestPoll';
@@ -392,13 +392,14 @@ final class KeyboardButtonTypeRequestUsers extends KeyboardButtonType {
   /// [maxQuantity] The maximum number of users to share
   final int maxQuantity;
 
-  /// [requestName] Pass true to request name of the users; bots only
+  /// [requestName] Pass true to request the names of the users; bots only
   final bool requestName;
 
-  /// [requestUsername] Pass true to request username of the users; bots only
+  /// [requestUsername] Pass true to request the usernames of the users; bots
+  /// only
   final bool requestUsername;
 
-  /// [requestPhoto] Pass true to request photo of the users; bots only
+  /// [requestPhoto] Pass true to request the photos of the users; bots only
   final bool requestPhoto;
 
   static const String constructor = 'keyboardButtonTypeRequestUsers';

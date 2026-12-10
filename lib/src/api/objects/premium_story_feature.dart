@@ -60,7 +60,7 @@ sealed class PremiumStoryFeature extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to set custom expiration duration for stories
+/// The ability to set a custom expiration duration for stories
 @immutable
 final class PremiumStoryFeatureCustomExpirationDuration
     extends PremiumStoryFeature {
@@ -92,7 +92,7 @@ final class PremiumStoryFeatureCustomExpirationDuration
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to use links and formatting in story caption, and use
+/// The ability to use links and formatting in story captions and to use
 /// inputStoryAreaTypeLink areas
 @immutable
 final class PremiumStoryFeatureLinksAndFormatting extends PremiumStoryFeature {
@@ -186,7 +186,7 @@ final class PremiumStoryFeaturePriorityOrder extends PremiumStoryFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to save other's unprotected stories
+/// The ability to save others' unprotected stories
 @immutable
 final class PremiumStoryFeatureSaveStories extends PremiumStoryFeature {
   const PremiumStoryFeatureSaveStories();
@@ -214,7 +214,7 @@ final class PremiumStoryFeatureSaveStories extends PremiumStoryFeature {
   int get hashCode => overriddenHashCode;
 }
 
-/// The ability to hide the fact that the user viewed other's stories
+/// The ability to hide the fact that the user viewed others' stories
 @immutable
 final class PremiumStoryFeatureStealthMode extends PremiumStoryFeature {
   const PremiumStoryFeatureStealthMode();

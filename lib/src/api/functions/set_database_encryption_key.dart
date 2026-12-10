@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the database encryption key. Usually the encryption key is never
+/// Changes the database encryption key. Usually, the encryption key is never
 /// changed and is stored in some OS keychain
 /// Returns [Ok]
 @immutable

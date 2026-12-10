@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a list of message senders, which can be used to send messages
-/// in a chat
+/// Represents a list of message senders that can be used to send messages in
+/// a chat
 @immutable
 final class ChatMessageSenders extends TdObject {
   ChatMessageSenders({required this.senders});

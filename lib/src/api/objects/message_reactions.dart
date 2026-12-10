@@ -20,7 +20,7 @@ final class MessageReactions extends TdObject {
   /// filter messages by them
   final bool areTags;
 
-  /// [paidReactors] Information about top users that added the paid reaction
+  /// [paidReactors] Information about top users who added the paid reaction
   final List<PaidReactor> paidReactors;
 
   /// [canGetAddedReactions] True, if the list of added reactions is available

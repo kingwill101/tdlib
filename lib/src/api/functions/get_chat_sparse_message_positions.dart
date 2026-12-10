@@ -6,8 +6,9 @@ import '../tdapi.dart';
 /// Returns sparse positions of messages of the specified type in the chat to
 /// be used for Shared Media scroll implementation. Returns the results in
 /// reverse chronological order (i.e., in order of decreasing message_id).
-/// Cannot be used in secret chats or with searchMessagesFilterFailedToSend
-/// filter without an enabled message database
+/// Cannot be used in secret chats or with the
+/// searchMessagesFilterFailedToSend filter without an enabled message
+/// database
 /// Returns [MessagePositions]
 @immutable
 final class GetChatSparseMessagePositions extends TdFunction {
@@ -34,7 +35,7 @@ final class GetChatSparseMessagePositions extends TdFunction {
   final int fromMessageId;
 
   /// [limit] The expected number of message positions to be returned; 50-2000.
-  /// A smaller number of positions can be returned, if there are not enough
+  /// A smaller number of positions can be returned if there are not enough
   /// appropriate messages
   final int limit;
 

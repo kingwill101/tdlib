@@ -23,8 +23,8 @@ final class Contact extends TdObject {
   /// [lastName] Last name of the user; 0-64 characters
   final String lastName;
 
-  /// [vcard] Additional data about the user in a form of vCard; 0-2048 bytes in
-  /// length
+  /// [vcard] Additional data about the user in the form of a vCard; 0-2048
+  /// bytes in length
   final String vcard;
 
   /// [userId] Identifier of the user, if known; 0 otherwise

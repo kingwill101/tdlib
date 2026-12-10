@@ -10,7 +10,7 @@ import '../tdapi.dart';
 final class GetBusinessAccountStarAmount extends TdFunction {
   GetBusinessAccountStarAmount({required this.businessConnectionId});
 
-  /// [businessConnectionId] Unique identifier of business connection
+  /// [businessConnectionId] Unique identifier of the business connection
   final String businessConnectionId;
 
   static const String constructor = 'getBusinessAccountStarAmount';

@@ -110,8 +110,8 @@ final class InputStoryContentVideo extends InputStoryContent {
   /// [duration] Precise duration of the video, in seconds; 0-60
   final double duration;
 
-  /// [coverFrameTimestamp] Timestamp of the frame, which will be used as video
-  /// thumbnail
+  /// [coverFrameTimestamp] Timestamp of the frame that will be used as the
+  /// video thumbnail
   final double coverFrameTimestamp;
 
   /// [isAnimation] True, if the video has no sound

@@ -160,7 +160,7 @@ final class SupergroupMembersFilterBots extends SupergroupMembersFilter {
   int get hashCode => overriddenHashCode;
 }
 
-/// Returns contacts of the user, which are members of the supergroup or
+/// Returns contacts of the current user who are members of the supergroup or
 /// channel
 @immutable
 final class SupergroupMembersFilterContacts extends SupergroupMembersFilter {
@@ -197,7 +197,7 @@ final class SupergroupMembersFilterContacts extends SupergroupMembersFilter {
   int get hashCode => overriddenHashCode;
 }
 
-/// Returns users which can be mentioned in the supergroup
+/// Returns users who can be mentioned in the supergroup
 @immutable
 final class SupergroupMembersFilterMention extends SupergroupMembersFilter {
   SupergroupMembersFilterMention({required this.query, this.topicId});

@@ -15,7 +15,7 @@ final class NewSticker extends TdObject {
   });
 
   /// [sticker] File with the sticker; must fit in a 512x512 square. For WEBP
-  /// stickers the file must be in WEBP or PNG format, which will be converted
+  /// stickers, the file must be in WEBP or PNG format, which will be converted
   /// to WEBP server-side. See
   /// https://core.telegram.org/animated_stickers#technical-requirements for
   /// technical requirements
@@ -31,7 +31,7 @@ final class NewSticker extends TdObject {
   /// specified
   final MaskPosition? maskPosition;
 
-  /// [keywords] List of up to 20 keywords with total length up to 64
+  /// [keywords] List of up to 20 keywords with a total length of up to 64
   /// characters, which can be used to find the sticker
   final List<String> keywords;
 
@@ -61,9 +61,8 @@ final class NewSticker extends TdObject {
       emojis: (json['emojis'] as String?) ?? '',
       maskPosition: MaskPosition.fromJson(tdMapFromJson(json['mask_position'])),
       keywords: List<String>.from(
-        tdListFromJson(
-          json['keywords'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['keywords'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

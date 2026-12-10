@@ -49,7 +49,7 @@ sealed class BotWriteAccessAllowReason extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user accepted bot's request to send messages with
+/// The user accepted the bot's request to send messages with
 /// allowBotToSendMessages
 @immutable
 final class BotWriteAccessAllowReasonAcceptedRequest
@@ -81,7 +81,7 @@ final class BotWriteAccessAllowReasonAcceptedRequest
   int get hashCode => overriddenHashCode;
 }
 
-/// The user added the bot to attachment or side menu using
+/// The user added the bot to the attachment or side menu using
 /// toggleBotIsAddedToAttachmentMenu
 @immutable
 final class BotWriteAccessAllowReasonAddedToAttachmentMenu
@@ -114,8 +114,8 @@ final class BotWriteAccessAllowReasonAddedToAttachmentMenu
   int get hashCode => overriddenHashCode;
 }
 
-/// The user connected a website by logging in using Telegram Login Widget on
-/// it
+/// The user connected a website by logging in using the Telegram Login Widget
+/// on it
 @immutable
 final class BotWriteAccessAllowReasonConnectedWebsite
     extends BotWriteAccessAllowReason {

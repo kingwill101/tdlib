@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about an inline button of type
+/// Contains information about an inline button of the type
 /// inlineKeyboardButtonTypeLoginUrl or an external link
 @immutable
 sealed class LoginUrlInfo extends TdObject {
@@ -41,7 +41,7 @@ sealed class LoginUrlInfo extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// An HTTP URL needs to be open
+/// An HTTP URL needs to be opened
 @immutable
 final class LoginUrlInfoOpen extends LoginUrlInfo {
   LoginUrlInfoOpen({required this.url, required this.skipConfirmation});
@@ -102,8 +102,8 @@ final class LoginUrlInfoRequestConfirmation extends LoginUrlInfo {
   /// [botUserId] User identifier of a bot linked with the website
   final int botUserId;
 
-  /// [requestWriteAccess] True, if the user must be asked for the permission to
-  /// the bot to send them messages
+  /// [requestWriteAccess] True, if the user must be asked for the permission
+  /// for the bot to send them messages
   final bool requestWriteAccess;
 
   static const String constructor = 'loginUrlInfoRequestConfirmation';

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents interaction with a story
+/// Represents an interaction with a story
 @immutable
 final class StoryInteraction extends TdObject {
   StoryInteraction({

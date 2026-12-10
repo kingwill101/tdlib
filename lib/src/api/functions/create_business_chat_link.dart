@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Creates a business chat link for the current account. Requires Telegram
+/// Creates a business chat link for the current account. Requires a Telegram
 /// Business subscription. There can be up to
 /// getOption("business_chat_link_count_max") links created. Returns the
 /// created link

@@ -15,14 +15,15 @@ final class Community extends TdObject {
     required this.date,
     this.status,
     this.permissions,
+    required this.areChatsCollapsed,
   });
 
   /// [id] Community identifier
   final int id;
 
   /// [haveAccess] If false, the community is inaccessible, and the only
-  /// information known about the community is inside this class. Identifier of
-  /// the community can't be passed to any method
+  /// information known about the community is inside this class. The identifier
+  /// of the community can't be passed to any method
   final bool haveAccess;
 
   /// [name] Community name
@@ -43,6 +44,10 @@ final class Community extends TdObject {
   /// to take in the community
   final CommunityPermissions? permissions;
 
+  /// [areChatsCollapsed] True, if all chats of the community are collapsed into
+  /// one entry in the chat list
+  final bool areChatsCollapsed;
+
   static const String constructor = 'community';
 
   @override
@@ -57,6 +62,7 @@ final class Community extends TdObject {
     'date': date,
     'status': status?.toJson(),
     'permissions': permissions?.toJson(),
+    'are_chats_collapsed': areChatsCollapsed,
     '@type': constructor,
   };
 
@@ -75,6 +81,7 @@ final class Community extends TdObject {
       permissions: CommunityPermissions.fromJson(
         tdMapFromJson(json['permissions']),
       ),
+      areChatsCollapsed: (json['are_chats_collapsed'] as bool?) ?? false,
     );
   }
 

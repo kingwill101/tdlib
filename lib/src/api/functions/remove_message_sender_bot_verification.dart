@@ -12,12 +12,11 @@ final class RemoveMessageSenderBotVerification extends TdFunction {
     this.verifiedId,
   });
 
-  /// [botUserId] Identifier of the owned bot, which verified the user or the
-  /// chat
+  /// [botUserId] Identifier of the owned bot that verified the user or the chat
   final int botUserId;
 
-  /// [verifiedId] Identifier of the user or the supergroup or channel chat,
-  /// which verification is removed
+  /// [verifiedId] Identifier of the user or the supergroup or channel chat
+  /// whose verification is removed
   final MessageSender? verifiedId;
 
   static const String constructor = 'removeMessageSenderBotVerification';

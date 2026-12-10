@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Toggles whether current user's video is enabled
+/// Toggles whether the current user's video is enabled
 /// Returns [Ok]
 @immutable
 final class ToggleGroupCallIsMyVideoEnabled extends TdFunction {

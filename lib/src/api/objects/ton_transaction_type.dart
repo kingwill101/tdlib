@@ -191,7 +191,7 @@ final class TonTransactionTypeGiftPurchaseOffer extends TonTransactionType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a payment for successful stake dice throw
+/// The transaction is a payment for a successful stake dice throw
 @immutable
 final class TonTransactionTypeStakeDicePayout extends TonTransactionType {
   const TonTransactionTypeStakeDicePayout();
@@ -221,7 +221,7 @@ final class TonTransactionTypeStakeDicePayout extends TonTransactionType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a payment for stake dice throw
+/// The transaction is a payment for a stake dice throw
 @immutable
 final class TonTransactionTypeStakeDiceStake extends TonTransactionType {
   const TonTransactionTypeStakeDiceStake();
@@ -377,12 +377,12 @@ final class TonTransactionTypeUpgradedGiftSale extends TonTransactionType {
   /// [gift] The gift
   final UpgradedGift? gift;
 
-  /// [commissionPerMille] The number of Grams received by the Telegram for each
+  /// [commissionPerMille] The number of Grams received by Telegram for each
   /// 1000 Grams received by the seller of the gift
   final int commissionPerMille;
 
-  /// [commissionGramAmount] The Gram amount that was received by the Telegram;
-  /// in the smallest units of the currency
+  /// [commissionGramAmount] The Gram amount that was received by Telegram, in
+  /// the smallest units of the currency
   final int commissionGramAmount;
 
   /// [viaOffer] True, if the gift was sold through a purchase offer

@@ -11,7 +11,7 @@ final class UpgradedGiftBackdropCount extends TdObject {
   /// [backdrop] The backdrop
   final UpgradedGiftBackdrop? backdrop;
 
-  /// [totalCount] Total number of gifts with the symbol
+  /// [totalCount] Total number of gifts with the backdrop
   final int totalCount;
 
   static const String constructor = 'upgradedGiftBackdropCount';

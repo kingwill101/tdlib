@@ -3,8 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about the availability of a temporary password, which
-/// can be used for payments
+/// Contains information about the availability of a temporary password
 @immutable
 final class TemporaryPasswordState extends TdObject {
   TemporaryPasswordState({required this.hasPassword, required this.validFor});

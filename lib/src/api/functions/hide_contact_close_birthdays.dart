@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Hides the list of contacts that have close birthdays for 24 hours
+/// Hides the list of contacts who have close birthdays for 24 hours
 /// Returns [Ok]
 @immutable
 final class HideContactCloseBirthdays extends TdFunction {

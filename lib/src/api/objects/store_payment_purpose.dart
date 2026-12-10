@@ -70,7 +70,7 @@ final class StorePaymentPurposeGiftedStars extends StorePaymentPurpose {
     required this.starCount,
   });
 
-  /// [userId] Identifier of the user to which Telegram Stars are gifted
+  /// [userId] Identifier of the user to whom Telegram Stars are gifted
   final int userId;
 
   /// [currency] ISO 4217 currency code of the payment currency
@@ -132,7 +132,7 @@ final class StorePaymentPurposePremiumGift extends StorePaymentPurpose {
   /// [amount] Paid amount, in the smallest units of the currency
   final int amount;
 
-  /// [userId] Identifiers of the user which will receive Telegram Premium
+  /// [userId] Identifier of the user who will receive Telegram Premium
   final int userId;
 
   /// [text] Text to show along with the gift codes;
@@ -187,9 +187,9 @@ final class StorePaymentPurposePremiumGiftCodes extends StorePaymentPurpose {
     this.text,
   });
 
-  /// [boostedChatId] Identifier of the supergroup or channel chat, which will
-  /// be automatically boosted by the users for duration of the Premium
-  /// subscription and which is administered by the user
+  /// [boostedChatId] Identifier of the supergroup or channel chat that will be
+  /// automatically boosted by the users for the duration of the Premium
+  /// subscription and that is administered by the user
   final int boostedChatId;
 
   /// [currency] ISO 4217 currency code of the payment currency
@@ -198,7 +198,7 @@ final class StorePaymentPurposePremiumGiftCodes extends StorePaymentPurpose {
   /// [amount] Paid amount, in the smallest units of the currency
   final int amount;
 
-  /// [userIds] Identifiers of the users which can activate the gift codes
+  /// [userIds] Identifiers of the users who can activate the gift codes
   final List<int> userIds;
 
   /// [text] Text to show along with the gift codes;
@@ -312,11 +312,11 @@ final class StorePaymentPurposePremiumSubscription extends StorePaymentPurpose {
   });
 
   /// [isRestore] Pass true if this is a restore of a Telegram Premium purchase;
-  /// only for App Store
+  /// only for the App Store
   final bool isRestore;
 
   /// [isUpgrade] Pass true if this is an upgrade from a monthly subscription to
-  /// early subscription; only for App Store
+  /// a yearly subscription; only for the App Store
   final bool isUpgrade;
 
   static const String constructor = 'storePaymentPurposePremiumSubscription';

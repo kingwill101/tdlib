@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns invite link to a video chat in a public chat
+/// Returns an invite link to a video chat in a public chat
 /// Returns [HttpUrl]
 @immutable
 final class GetVideoChatInviteLink extends TdFunction {

@@ -3,9 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Handles a push notification. Returns error with code 406 if the push
-/// notification is not supported and connection to the server is required to
-/// fetch new data. Can be called before authorization
+/// Handles a push notification. Returns an error with code 406 if the push
+/// notification is not supported and a connection to the server is required
+/// to fetch new data. Can be called before authorization
 /// Returns [Ok]
 @immutable
 final class ProcessPushNotification extends TdFunction {

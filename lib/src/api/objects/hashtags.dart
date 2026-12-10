@@ -29,9 +29,8 @@ final class Hashtags extends TdObject {
 
     return Hashtags(
       hashtags: List<String>.from(
-        tdListFromJson(
-          json['hashtags'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['hashtags'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

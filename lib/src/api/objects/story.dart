@@ -33,6 +33,7 @@ final class Story extends TdObject {
     this.content,
     required this.areas,
     this.caption,
+    this.music,
     required this.albumIds,
   });
 
@@ -62,7 +63,7 @@ final class Story extends TdObject {
   /// chat that posted it and will be available there after expiration
   final bool isPostedToChatPage;
 
-  /// [isVisibleOnlyForSelf] True, if the story is visible only for the current
+  /// [isVisibleOnlyForSelf] True, if the story is visible only to the current
   /// user
   final bool isVisibleOnlyForSelf;
 
@@ -78,11 +79,11 @@ final class Story extends TdObject {
 
   /// [canBeForwarded] True, if the story can be forwarded as a message or
   /// reposted as a story. Otherwise, screenshotting and saving of the story
-  /// content must be also forbidden
+  /// content must also be forbidden
   final bool canBeForwarded;
 
-  /// [canBeReplied] True, if the story can be replied in the chat with the user
-  /// who posted the story
+  /// [canBeReplied] True, if the story can be replied to in the chat with the
+  /// user who posted the story
   final bool canBeReplied;
 
   /// [canSetPrivacySettings] True, if the story privacy settings can be changed
@@ -100,8 +101,8 @@ final class Story extends TdObject {
   /// through getStoryInteractions
   final bool canGetInteractions;
 
-  /// [hasExpiredViewers] True, if users who viewed the story can't be received,
-  /// because the story has expired more than
+  /// [hasExpiredViewers] True, if users who viewed the story can't be received
+  /// because the story expired more than
   /// getOption("story_viewers_expiration_delay") seconds ago
   final bool hasExpiredViewers;
 
@@ -128,6 +129,9 @@ final class Story extends TdObject {
 
   /// [caption] Caption of the story
   final FormattedText? caption;
+
+  /// [music] Music attached to the story; may be null if none
+  final Audio? music;
 
   /// [albumIds] Identifiers of story albums to which the story is added; only
   /// for manageable stories
@@ -166,6 +170,7 @@ final class Story extends TdObject {
     'content': content?.toJson(),
     'areas': areas.map((item) => item.toJson()).toList(),
     'caption': caption?.toJson(),
+    'music': music?.toJson(),
     'album_ids': albumIds.map((item) => item).toList(),
     '@type': constructor,
   };
@@ -215,6 +220,7 @@ final class Story extends TdObject {
             .whereType<StoryArea>(),
       ),
       caption: FormattedText.fromJson(tdMapFromJson(json['caption'])),
+      music: Audio.fromJson(tdMapFromJson(json['music'])),
       albumIds: List<int>.from(
         tdListFromJson(
           json['album_ids'],

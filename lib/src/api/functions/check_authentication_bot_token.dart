@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Checks the authentication token of a bot; to log in as a bot. Works only
+/// Checks the authentication token of a bot to log in as a bot. Works only
 /// when the current authorization state is authorizationStateWaitPhoneNumber.
 /// Can be used instead of setAuthenticationPhoneNumber and
 /// checkAuthenticationCode to log in

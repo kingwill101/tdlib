@@ -9,8 +9,8 @@ import '../tdapi.dart';
 final class CreateInvoiceLink extends TdFunction {
   CreateInvoiceLink({required this.businessConnectionId, this.invoice});
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which to send the request
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which to send the request
   final String businessConnectionId;
 
   /// [invoice] Information about the invoice of the type inputMessageInvoice

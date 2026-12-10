@@ -4,15 +4,16 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Resends an authentication code to the user. Works only when the current
-/// authorization state is authorizationStateWaitCode, the next_code_type of
-/// the result is not null and the server-specified timeout has passed, or
-/// when the current authorization state is authorizationStateWaitEmailCode
+/// authorization state is authorizationStateWaitCode,
+/// authorization_state.code_info.next_type is not null, and the
+/// server-specified timeout has passed, or when the current authorization
+/// state is authorizationStateWaitEmailCode
 /// Returns [Ok]
 @immutable
 final class ResendAuthenticationCode extends TdFunction {
   ResendAuthenticationCode({this.reason});
 
-  /// [reason] Reason of code resending; pass null if unknown
+  /// [reason] Reason for code resending; pass null if unknown
   final ResendCodeReason? reason;
 
   static const String constructor = 'resendAuthenticationCode';

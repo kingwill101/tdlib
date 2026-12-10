@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Extracts rich message of the given message and translates it to the given
-/// language
+/// Extracts the rich message of the given message and translates it to the
+/// given language
 /// Returns [RichMessage]
 @immutable
 final class TranslateMessageRichMessage extends TdFunction {

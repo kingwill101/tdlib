@@ -8,8 +8,8 @@ import '../tdapi.dart';
 final class BotMediaPreview extends TdObject {
   BotMediaPreview({required this.date, this.content});
 
-  /// [date] Point in time (Unix timestamp) when the preview was added or
-  /// changed last time
+  /// [date] Point in time (Unix timestamp) when the preview was last added or
+  /// changed
   final int date;
 
   /// [content] Content of the preview; may only be of the types

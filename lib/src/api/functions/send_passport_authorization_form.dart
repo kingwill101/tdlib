@@ -18,8 +18,8 @@ final class SendPassportAuthorizationForm extends TdFunction {
   /// [authorizationFormId] Authorization form identifier
   final int authorizationFormId;
 
-  /// [types] Types of Telegram Passport elements chosen by user to complete the
-  /// authorization form
+  /// [types] Types of Telegram Passport elements chosen by the user to complete
+  /// the authorization form
   final List<PassportElementType> types;
 
   static const String constructor = 'sendPassportAuthorizationForm';

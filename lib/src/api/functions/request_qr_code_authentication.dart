@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Requests QR code authentication by scanning a QR code on another logged in
+/// Requests QR code authentication by scanning a QR code on another logged-in
 /// device. Works only when the current authorization state is
 /// authorizationStateWaitPhoneNumber, or if there is no pending
 /// authentication query and the current authorization state is

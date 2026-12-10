@@ -21,7 +21,7 @@ final class RemoveStoryAlbumStories extends TdFunction {
   /// [storyAlbumId] Identifier of the story album
   final int storyAlbumId;
 
-  /// [storyIds] Identifier of the stories to remove from the album
+  /// [storyIds] Identifiers of the stories to remove from the album
   final List<int> storyIds;
 
   static const String constructor = 'removeStoryAlbumStories';

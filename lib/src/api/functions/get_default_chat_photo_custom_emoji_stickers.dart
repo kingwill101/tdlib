@@ -3,7 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns default list of custom emoji stickers for placing on a chat photo
+/// Returns the default list of custom emoji stickers for placing on a chat
+/// photo
 /// Returns [Stickers]
 @immutable
 final class GetDefaultChatPhotoCustomEmojiStickers extends TdFunction {

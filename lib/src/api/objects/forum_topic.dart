@@ -27,7 +27,7 @@ final class ForumTopic extends TdObject {
   /// [lastMessage] Last message in the topic; may be null if unknown
   final Message? lastMessage;
 
-  /// [order] A parameter used to determine order of the topic in the topic
+  /// [order] A parameter used to determine the order of the topic in the topic
   /// list. Topics must be sorted by the order in descending order
   final int order;
 
