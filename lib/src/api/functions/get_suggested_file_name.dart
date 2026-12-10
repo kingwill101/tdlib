@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns suggested name for saving a file in a given directory
+/// Returns a suggested name for saving a file in a given directory
 /// Returns [Text]
 @immutable
 final class GetSuggestedFileName extends TdFunction {

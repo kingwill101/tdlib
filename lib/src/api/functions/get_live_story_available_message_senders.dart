@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the list of message sender identifiers, on whose behalf messages
+/// Returns the list of message sender identifiers on whose behalf messages
 /// can be sent to a live story
 /// Returns [ChatMessageSenders]
 @immutable

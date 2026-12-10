@@ -3,17 +3,25 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains an HTTPS URL, which can be used to get information about a user
+/// Contains an HTTPS URL that can be used to get information about a user
 @immutable
 final class UserLink extends TdObject {
-  UserLink({required this.url, required this.expiresIn});
+  UserLink({
+    required this.url,
+    required this.expiresIn,
+    required this.canGetPermanentLink,
+  });
 
   /// [url] The URL
   final String url;
 
-  /// [expiresIn] Left time for which the link is valid, in seconds; 0 if the
-  /// link is a public username link
+  /// [expiresIn] Remaining time for which the link is valid, in seconds; 0 if
+  /// the link is permanent
   final int expiresIn;
+
+  /// [canGetPermanentLink] True, if a permanent link to the current user can be
+  /// received; false if all links to the current user expire
+  final bool canGetPermanentLink;
 
   static const String constructor = 'userLink';
 
@@ -24,6 +32,7 @@ final class UserLink extends TdObject {
   Map<String, dynamic> toJson() => <String, dynamic>{
     'url': url,
     'expires_in': expiresIn,
+    'can_get_permanent_link': canGetPermanentLink,
     '@type': constructor,
   };
 
@@ -35,6 +44,7 @@ final class UserLink extends TdObject {
     return UserLink(
       url: (json['url'] as String?) ?? '',
       expiresIn: (json['expires_in'] as int?) ?? 0,
+      canGetPermanentLink: (json['can_get_permanent_link'] as bool?) ?? false,
     );
   }
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A personal document, containing some information about a user
+/// A personal document containing some information about a user
 @immutable
 final class PersonalDocument extends TdObject {
   PersonalDocument({required this.files, required this.translation});

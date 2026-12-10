@@ -21,8 +21,8 @@ final class MessageInteractionInfo extends TdObject {
 
   /// [replyInfo] Information about direct or indirect replies to the message;
   /// may be null. Currently, available only in channels with a discussion
-  /// supergroup and discussion supergroups for messages, which are not replies
-  /// itself
+  /// supergroup and discussion supergroups for messages that are not replies
+  /// themselves
   final MessageReplyInfo? replyInfo;
 
   /// [reactions] The list of reactions or tags added to the message; may be

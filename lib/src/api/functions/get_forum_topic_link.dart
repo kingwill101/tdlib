@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns an HTTPS link to a topic in a forum supergroup chat. This is an
-/// offline method
+/// Returns an HTTPS link to a topic in a forum supergroup chat or a chat with
+/// a bot. This is an offline method
 /// Returns [MessageLink]
 @immutable
 final class GetForumTopicLink extends TdFunction {

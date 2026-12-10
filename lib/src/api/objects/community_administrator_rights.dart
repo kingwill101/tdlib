@@ -27,11 +27,11 @@ final class CommunityAdministratorRights extends TdObject {
   final bool canEditChatList;
 
   /// [canPromoteMembers] True, if the administrator can add new administrators
-  /// with a subset of their own privileges or demote administrators that were
+  /// with a subset of their own privileges or demote administrators who were
   /// directly or indirectly promoted by them
   final bool canPromoteMembers;
 
-  /// [canBanMembers] True, if the administrator can ban, or unban community
+  /// [canBanMembers] True, if the administrator can ban or unban community
   /// members
   final bool canBanMembers;
 

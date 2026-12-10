@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Toggles whether current user's video is paused
+/// Toggles whether the current user's video is paused
 /// Returns [Ok]
 @immutable
 final class ToggleGroupCallIsMyVideoPaused extends TdFunction {

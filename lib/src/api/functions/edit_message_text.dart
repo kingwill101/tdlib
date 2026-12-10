@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Edits the text of a message (or a text of a game message). Returns the
+/// Edits the text of a message (or the text of a game message). Returns the
 /// edited message after the edit is completed on the server side
 /// Returns [Message]
 @immutable
@@ -26,7 +26,7 @@ final class EditMessageText extends TdFunction {
   /// only
   final ReplyMarkup? replyMarkup;
 
-  /// [inputMessageContent] New text content of the message. Must be of type
+  /// [inputMessageContent] New text content of the message. Must be of the type
   /// inputMessageText or inputMessageRichMessage
   final InputMessageContent? inputMessageContent;
 

@@ -3,14 +3,14 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns current verbosity level for a specified TDLib internal log tag.
-/// Can be called synchronously
+/// Returns the current verbosity level for a specified TDLib internal log
+/// tag. Can be called synchronously
 /// Returns [LogVerbosityLevel]
 @immutable
 final class GetLogTagVerbosityLevel extends TdFunction {
   GetLogTagVerbosityLevel({required this.tag});
 
-  /// [tag] Logging tag to change verbosity level
+  /// [tag] Logging tag for which to change the verbosity level
   final String tag;
 
   static const String constructor = 'getLogTagVerbosityLevel';

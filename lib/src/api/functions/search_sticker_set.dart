@@ -12,8 +12,8 @@ final class SearchStickerSet extends TdFunction {
   /// [name] Name of the sticker set
   final String name;
 
-  /// [ignoreCache] Pass true to ignore local cache of sticker sets and always
-  /// send a network request
+  /// [ignoreCache] Pass true to ignore the local cache of sticker sets and
+  /// always send a network request
   final bool ignoreCache;
 
   static const String constructor = 'searchStickerSet';

@@ -14,7 +14,7 @@ final class DraftMessage extends TdObject {
     this.suggestedPostInfo,
   });
 
-  /// [replyTo] Information about the message to be replied;
+  /// [replyTo] Information about the message to be replied to;
   /// inputMessageReplyToStory is unsupported; may be null if none
   final InputMessageReplyTo? replyTo;
 

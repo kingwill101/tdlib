@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns identifiers of pinned or always included chats from a chat folder,
-/// which are suggested to be left when the chat folder is deleted
+/// Returns identifiers of pinned or always included chats from a chat folder
+/// that are suggested to be left when the chat folder is deleted
 /// Returns [Chats]
 @immutable
 final class GetChatFolderChatsToLeave extends TdFunction {

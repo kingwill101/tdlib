@@ -17,7 +17,8 @@ final class UnpinAllForumTopicMessages extends TdFunction {
   /// [chatId] Identifier of the chat
   final int chatId;
 
-  /// [forumTopicId] Forum topic identifier in which messages will be unpinned
+  /// [forumTopicId] Identifier of the forum topic in which messages will be
+  /// unpinned
   final int forumTopicId;
 
   static const String constructor = 'unpinAllForumTopicMessages';

@@ -55,8 +55,8 @@ sealed class InviteGroupCallParticipantResult extends TdObject {
 }
 
 /// The user was invited and a service message of the type messageGroupCall
-/// was sent which can be used in declineGroupCallInvitation to cancel the
-/// invitation
+/// was sent; the message can be used in declineGroupCallInvitation to cancel
+/// the invitation
 @immutable
 final class InviteGroupCallParticipantResultSuccess
     extends InviteGroupCallParticipantResult {

@@ -30,7 +30,7 @@ final class PlaceGiftAuctionBid extends TdFunction {
   /// allowed. Must be empty if the receiver enabled paid messages
   final FormattedText? text;
 
-  /// [isPrivate] Pass true to show gift text and sender only to the gift
+  /// [isPrivate] Pass true to show the gift text and sender only to the gift
   /// receiver; otherwise, everyone will be able to see them
   final bool isPrivate;
 

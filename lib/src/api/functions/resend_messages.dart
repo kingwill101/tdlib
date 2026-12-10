@@ -3,13 +3,13 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Resends messages which failed to send. Can be called only for messages for
-/// which messageSendingStateFailed.can_retry is true and after specified in
-/// messageSendingStateFailed.retry_after time passed. If a message is
-/// re-sent, the corresponding failed to send message is deleted. Returns the
-/// sent messages in the same order as the message identifiers passed in
-/// message_ids. If a message can't be re-sent, null will be returned instead
-/// of the message
+/// Resends messages that failed to send. Can be called only for messages for
+/// which messageSendingStateFailed.can_retry is true and after the time
+/// specified in messageSendingStateFailed.retry_after has passed. If a
+/// message is re-sent, the corresponding message that failed to send is
+/// deleted. Returns the sent messages in the same order as the message
+/// identifiers passed in message_ids. If a message can't be re-sent, null
+/// will be returned instead of the message
 /// Returns [Messages]
 @immutable
 final class ResendMessages extends TdFunction {
@@ -20,14 +20,14 @@ final class ResendMessages extends TdFunction {
     required this.paidMessageStarCount,
   });
 
-  /// [chatId] Identifier of the chat to send messages
+  /// [chatId] Identifier of the chat to which to send messages
   final int chatId;
 
   /// [messageIds] Identifiers of the messages to resend. Message identifiers
   /// must be in a strictly increasing order
   final List<int> messageIds;
 
-  /// [quote] New manually chosen quote from the message to be replied; pass
+  /// [quote] New manually chosen quote from the message to be replied to; pass
   /// null if none. Ignored if more than one message is re-sent, or if
   /// messageSendingStateFailed.need_another_reply_quote == false
   final InputTextQuote? quote;

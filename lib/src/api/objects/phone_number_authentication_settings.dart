@@ -29,12 +29,13 @@ final class PhoneNumberAuthenticationSettings extends TdObject {
   final bool isCurrentPhoneNumber;
 
   /// [hasUnknownPhoneNumber] Pass true if there is a SIM card in the current
-  /// device, but it is not possible to check whether phone number matches
+  /// device, but it is not possible to check whether the phone number matches
   final bool hasUnknownPhoneNumber;
 
   /// [allowSmsRetrieverApi] For official applications only. True, if the
-  /// application can use Android SMS Retriever API (requires Google Play
-  /// Services
+  /// application can use the Android SMS Retriever API (requires Google Play
+  /// Services See https://developers.google.com/identity/sms-retriever/ for
+  /// more details
   final bool allowSmsRetrieverApi;
 
   /// [firebaseAuthenticationSettings] For official Android and iOS applications
@@ -82,9 +83,8 @@ final class PhoneNumberAuthenticationSettings extends TdObject {
         tdMapFromJson(json['firebase_authentication_settings']),
       ),
       authenticationTokens: List<String>.from(
-        tdListFromJson(
-          json['authentication_tokens'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['authentication_tokens'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

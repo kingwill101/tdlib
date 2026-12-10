@@ -27,12 +27,12 @@ final class AccountInfo extends TdObject {
   /// based on the phone number of the user; may be empty if unknown
   final String phoneNumberCountryCode;
 
-  /// [lastNameChangeDate] Point in time (Unix timestamp) when the user changed
-  /// name last time; 0 if unknown
+  /// [lastNameChangeDate] Point in time (Unix timestamp) when the user last
+  /// changed their name; 0 if unknown
   final int lastNameChangeDate;
 
-  /// [lastPhotoChangeDate] Point in time (Unix timestamp) when the user changed
-  /// photo last time; 0 if unknown
+  /// [lastPhotoChangeDate] Point in time (Unix timestamp) when the user last
+  /// changed their photo; 0 if unknown
   final int lastPhotoChangeDate;
 
   static const String constructor = 'accountInfo';

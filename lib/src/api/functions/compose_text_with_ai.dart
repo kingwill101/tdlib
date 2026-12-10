@@ -24,7 +24,7 @@ final class ComposeTextWithAi extends TdFunction {
   /// translateText.to_language_code for the list of supported values
   final String translateToLanguageCode;
 
-  /// [styleName] Name of the style of the resulted text; handle
+  /// [styleName] Name of the style of the resulting text; handle
   /// updateTextCompositionStyles to get the list of supported styles; pass an
   /// empty string to keep the current style of the text
   final String styleName;

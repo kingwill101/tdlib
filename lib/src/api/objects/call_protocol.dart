@@ -55,9 +55,8 @@ final class CallProtocol extends TdObject {
       minLayer: (json['min_layer'] as int?) ?? 0,
       maxLayer: (json['max_layer'] as int?) ?? 0,
       libraryVersions: List<String>.from(
-        tdListFromJson(
-          json['library_versions'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['library_versions'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

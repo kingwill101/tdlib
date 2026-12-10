@@ -6,7 +6,7 @@ import '../tdapi.dart';
 /// Changes the custom emoji sticker set of a supergroup; requires
 /// can_change_info administrator right. The chat must have at least
 /// chatBoostFeatures.min_custom_emoji_sticker_set_boost_level boost level to
-/// pass the corresponding color
+/// set a custom emoji sticker set
 /// Returns [Ok]
 @immutable
 final class SetSupergroupCustomEmojiStickerSet extends TdFunction {

@@ -3,16 +3,16 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A detailed statistics about a message
+/// Detailed statistics about a message
 @immutable
 final class MessageStatistics extends TdObject {
   MessageStatistics({this.messageInteractionGraph, this.messageReactionGraph});
 
-  /// [messageInteractionGraph] A graph containing number of message views and
-  /// shares
+  /// [messageInteractionGraph] A graph containing the number of message views
+  /// and shares
   final StatisticalGraph? messageInteractionGraph;
 
-  /// [messageReactionGraph] A graph containing number of message reactions
+  /// [messageReactionGraph] A graph containing the number of message reactions
   final StatisticalGraph? messageReactionGraph;
 
   static const String constructor = 'messageStatistics';

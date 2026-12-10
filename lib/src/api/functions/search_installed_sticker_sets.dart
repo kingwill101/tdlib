@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches for installed sticker sets by looking for specified query in
+/// Searches for installed sticker sets by looking for the specified query in
 /// their title and name
 /// Returns [StickerSets]
 @immutable

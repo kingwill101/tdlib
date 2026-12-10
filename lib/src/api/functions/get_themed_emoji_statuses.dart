@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns up to 8 emoji statuses, which must be shown right after the
-/// default Premium Badge in the emoji status list for self status
+/// Returns up to 8 emoji statuses that must be shown right after the default
+/// Premium badge in the emoji status list for self status
 /// Returns [EmojiStatusCustomEmojis]
 @immutable
 final class GetThemedEmojiStatuses extends TdFunction {

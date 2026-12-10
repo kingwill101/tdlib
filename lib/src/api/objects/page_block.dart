@@ -20,13 +20,16 @@ sealed class PageBlock extends TdObject {
   /// [PageBlockAudio]
   /// [PageBlockAuthorDate]
   /// [PageBlockBlockQuote]
+  /// [PageBlockButtonRow]
   /// [PageBlockChatLink]
   /// [PageBlockCollage]
   /// [PageBlockCover]
   /// [PageBlockDetails]
   /// [PageBlockDivider]
+  /// [PageBlockDocument]
   /// [PageBlockEmbedded]
   /// [PageBlockEmbeddedPost]
+  /// [PageBlockExpandableBlockQuote]
   /// [PageBlockFooter]
   /// [PageBlockHeader]
   /// [PageBlockKicker]
@@ -45,6 +48,7 @@ sealed class PageBlock extends TdObject {
   /// [PageBlockTable]
   /// [PageBlockThinking]
   /// [PageBlockTitle]
+  /// [PageBlockUnsupported]
   /// [PageBlockVideo]
   /// [PageBlockVoiceNote]
   static PageBlock? fromJson(Map<String, dynamic>? json) {
@@ -68,6 +72,9 @@ sealed class PageBlock extends TdObject {
       case PageBlockBlockQuote.constructor:
         return PageBlockBlockQuote.fromJson(json);
 
+      case PageBlockButtonRow.constructor:
+        return PageBlockButtonRow.fromJson(json);
+
       case PageBlockChatLink.constructor:
         return PageBlockChatLink.fromJson(json);
 
@@ -83,11 +90,17 @@ sealed class PageBlock extends TdObject {
       case PageBlockDivider.constructor:
         return PageBlockDivider.fromJson(json);
 
+      case PageBlockDocument.constructor:
+        return PageBlockDocument.fromJson(json);
+
       case PageBlockEmbedded.constructor:
         return PageBlockEmbedded.fromJson(json);
 
       case PageBlockEmbeddedPost.constructor:
         return PageBlockEmbeddedPost.fromJson(json);
+
+      case PageBlockExpandableBlockQuote.constructor:
+        return PageBlockExpandableBlockQuote.fromJson(json);
 
       case PageBlockFooter.constructor:
         return PageBlockFooter.fromJson(json);
@@ -142,6 +155,9 @@ sealed class PageBlock extends TdObject {
 
       case PageBlockTitle.constructor:
         return PageBlockTitle.fromJson(json);
+
+      case PageBlockUnsupported.constructor:
+        return PageBlockUnsupported.fromJson(json);
 
       case PageBlockVideo.constructor:
         return PageBlockVideo.fromJson(json);
@@ -258,7 +274,7 @@ final class PageBlockAnimation extends PageBlock {
 final class PageBlockAudio extends PageBlock {
   PageBlockAudio({this.audio, this.caption});
 
-  /// [audio] Audio file; may be null
+  /// [audio] Audio file
   final Audio? audio;
 
   /// [caption] Audio file caption; may be null if none
@@ -371,6 +387,54 @@ final class PageBlockBlockQuote extends PageBlock {
             .whereType<PageBlock>(),
       ),
       credit: RichText.fromJson(tdMapFromJson(json['credit'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A list of buttons shown in a row
+@immutable
+final class PageBlockButtonRow extends PageBlock {
+  PageBlockButtonRow({required this.buttons, this.align});
+
+  /// [buttons] The buttons
+  final List<InlineButton> buttons;
+
+  /// [align] Horizontal alignment of the buttons; may be null if the buttons
+  /// must be shown full-width
+  final PageBlockHorizontalAlignment? align;
+
+  static const String constructor = 'pageBlockButtonRow';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'buttons': buttons.map((item) => item.toJson()).toList(),
+    'align': align?.toJson(),
+    '@type': constructor,
+  };
+
+  static PageBlockButtonRow? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return PageBlockButtonRow(
+      buttons: List<InlineButton>.from(
+        tdListFromJson(json['buttons'])
+            .map((item) => InlineButton.fromJson(tdMapFromJson(item)))
+            .whereType<InlineButton>(),
+      ),
+      align: PageBlockHorizontalAlignment.fromJson(
+        tdMapFromJson(json['align']),
+      ),
     );
   }
 
@@ -598,6 +662,47 @@ final class PageBlockDivider extends PageBlock {
   int get hashCode => overriddenHashCode;
 }
 
+/// A general file
+@immutable
+final class PageBlockDocument extends PageBlock {
+  PageBlockDocument({this.document, this.caption});
+
+  /// [document] The file
+  final Document? document;
+
+  /// [caption] File caption; may be null if none
+  final PageBlockCaption? caption;
+
+  static const String constructor = 'pageBlockDocument';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'document': document?.toJson(),
+    'caption': caption?.toJson(),
+    '@type': constructor,
+  };
+
+  static PageBlockDocument? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return PageBlockDocument(
+      document: Document.fromJson(tdMapFromJson(json['document'])),
+      caption: PageBlockCaption.fromJson(tdMapFromJson(json['caption'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// An embedded web page; instant view only
 @immutable
 final class PageBlockEmbedded extends PageBlock {
@@ -615,7 +720,7 @@ final class PageBlockEmbedded extends PageBlock {
   /// [url] URL of the embedded page, if available
   final String url;
 
-  /// [html] HTML-markup of the embedded page
+  /// [html] HTML markup of the embedded page
   final String html;
 
   /// [posterPhoto] Poster photo, if available; may be null
@@ -741,6 +846,51 @@ final class PageBlockEmbeddedPost extends PageBlock {
             .whereType<PageBlock>(),
       ),
       caption: PageBlockCaption.fromJson(tdMapFromJson(json['caption'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// An expandable block quote
+@immutable
+final class PageBlockExpandableBlockQuote extends PageBlock {
+  PageBlockExpandableBlockQuote({required this.blocks, this.credit});
+
+  /// [blocks] Quote blocks
+  final List<PageBlock> blocks;
+
+  /// [credit] Quote credit; may be null if none
+  final RichText? credit;
+
+  static const String constructor = 'pageBlockExpandableBlockQuote';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'blocks': blocks.map((item) => item.toJson()).toList(),
+    'credit': credit?.toJson(),
+    '@type': constructor,
+  };
+
+  static PageBlockExpandableBlockQuote? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return PageBlockExpandableBlockQuote(
+      blocks: List<PageBlock>.from(
+        tdListFromJson(json['blocks'])
+            .map((item) => PageBlock.fromJson(tdMapFromJson(item)))
+            .whereType<PageBlock>(),
+      ),
+      credit: RichText.fromJson(tdMapFromJson(json['credit'])),
     );
   }
 
@@ -1228,7 +1378,7 @@ final class PageBlockSectionHeading extends PageBlock {
   /// [text] Text of the section heading
   final RichText? text;
 
-  /// [size] Relative size of the text font; 1-6, 1 is the largest, 6 is the
+  /// [size] Relative size of the text font; 1-6; 1 is the largest, 6 is the
   /// smallest
   final int size;
 
@@ -1387,6 +1537,7 @@ final class PageBlockTable extends PageBlock {
     required this.cells,
     required this.isBordered,
     required this.isStriped,
+    required this.isCompact,
   });
 
   /// [caption] Table caption; may be null if none
@@ -1401,6 +1552,9 @@ final class PageBlockTable extends PageBlock {
   /// [isStriped] True, if the table is striped
   final bool isStriped;
 
+  /// [isCompact] True, if table cells must have smaller indents
+  final bool isCompact;
+
   static const String constructor = 'pageBlockTable';
 
   @override
@@ -1414,6 +1568,7 @@ final class PageBlockTable extends PageBlock {
         .toList(),
     'is_bordered': isBordered,
     'is_striped': isStriped,
+    'is_compact': isCompact,
     '@type': constructor,
   };
 
@@ -1440,6 +1595,7 @@ final class PageBlockTable extends PageBlock {
       ),
       isBordered: (json['is_bordered'] as bool?) ?? false,
       isStriped: (json['is_striped'] as bool?) ?? false,
+      isCompact: (json['is_compact'] as bool?) ?? false,
     );
   }
 
@@ -1522,6 +1678,34 @@ final class PageBlockTitle extends PageBlock {
   int get hashCode => overriddenHashCode;
 }
 
+/// Represents a block unsupported by the current application version
+@immutable
+final class PageBlockUnsupported extends PageBlock {
+  const PageBlockUnsupported();
+
+  static const String constructor = 'pageBlockUnsupported';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{'@type': constructor};
+
+  static PageBlockUnsupported? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return const PageBlockUnsupported();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// A video
 @immutable
 final class PageBlockVideo extends PageBlock {
@@ -1590,7 +1774,7 @@ final class PageBlockVideo extends PageBlock {
 final class PageBlockVoiceNote extends PageBlock {
   PageBlockVoiceNote({this.voiceNote, this.caption});
 
-  /// [voiceNote] Voice note; may be null
+  /// [voiceNote] Voice note
   final VoiceNote? voiceNote;
 
   /// [caption] Voice note caption; may be null if none

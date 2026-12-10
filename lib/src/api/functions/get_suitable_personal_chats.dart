@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns a list of channel chats, which can be used as a personal chat
+/// Returns a list of channel chats that can be used as a personal chat
 /// Returns [Chats]
 @immutable
 final class GetSuitablePersonalChats extends TdFunction {

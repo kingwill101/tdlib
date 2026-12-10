@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Loads an asynchronous or a zoomed in statistical graph
+/// Loads an asynchronous or a zoomed-in statistical graph
 /// Returns [StatisticalGraph]
 @immutable
 final class GetStatisticalGraph extends TdFunction {
@@ -19,7 +19,7 @@ final class GetStatisticalGraph extends TdFunction {
   /// [token] The token for graph loading
   final String token;
 
-  /// [x] X-value for zoomed in graph or 0 otherwise
+  /// [x] X-value for a zoomed-in graph or 0 otherwise
   final int x;
 
   static const String constructor = 'getStatisticalGraph';

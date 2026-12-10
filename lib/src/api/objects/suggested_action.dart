@@ -31,6 +31,7 @@ sealed class SuggestedAction extends TdObject {
   /// [SuggestedActionSubscribeToAnnualPremium]
   /// [SuggestedActionUpgradePremium]
   /// [SuggestedActionViewChecksHint]
+  /// [SuggestedActionViewFirstTonWalletTransferHint]
   static SuggestedAction? fromJson(Map<String, dynamic>? json) {
     if (json == null) {
       return null;
@@ -88,6 +89,9 @@ sealed class SuggestedAction extends TdObject {
       case SuggestedActionViewChecksHint.constructor:
         return SuggestedActionViewChecksHint.fromJson(json);
 
+      case SuggestedActionViewFirstTonWalletTransferHint.constructor:
+        return SuggestedActionViewFirstTonWalletTransferHint.fromJson(json);
+
       default:
         return null;
     }
@@ -100,7 +104,7 @@ sealed class SuggestedAction extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to add a passkey for login using addLoginPasskey
+/// Suggests that the user add a passkey for login using addLoginPasskey
 @immutable
 final class SuggestedActionAddLoginPasskey extends SuggestedAction {
   const SuggestedActionAddLoginPasskey();
@@ -128,7 +132,7 @@ final class SuggestedActionAddLoginPasskey extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to check whether they still remember their 2-step
+/// Suggests that the user check whether they still remember their 2-step
 /// verification password
 @immutable
 final class SuggestedActionCheckPassword extends SuggestedAction {
@@ -157,8 +161,8 @@ final class SuggestedActionCheckPassword extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to check whether authorization phone number is correct
-/// and change the phone number if it is inaccessible
+/// Suggests that the user check whether the authorization phone number is
+/// correct and change the phone number if it is inaccessible
 @immutable
 final class SuggestedActionCheckPhoneNumber extends SuggestedAction {
   const SuggestedActionCheckPhoneNumber();
@@ -186,7 +190,8 @@ final class SuggestedActionCheckPhoneNumber extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to convert specified supergroup to a broadcast group
+/// Suggests that the user convert the specified supergroup to a broadcast
+/// group
 @immutable
 final class SuggestedActionConvertToBroadcastGroup extends SuggestedAction {
   SuggestedActionConvertToBroadcastGroup({required this.supergroupId});
@@ -280,8 +285,9 @@ final class SuggestedActionCustom extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to enable archive_and_mute_new_chats_from_unknown_users
-/// setting in archiveChatListSettings
+/// Suggests that the user enable the
+/// archive_and_mute_new_chats_from_unknown_users setting in
+/// archiveChatListSettings
 @immutable
 final class SuggestedActionEnableArchiveAndMuteNewChats
     extends SuggestedAction {
@@ -313,12 +319,12 @@ final class SuggestedActionEnableArchiveAndMuteNewChats
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to extend their expiring Telegram Premium subscription
+/// Suggests that the user extend their expiring Telegram Premium subscription
 @immutable
 final class SuggestedActionExtendPremium extends SuggestedAction {
   SuggestedActionExtendPremium({required this.managePremiumSubscriptionUrl});
 
-  /// [managePremiumSubscriptionUrl] A URL for managing Telegram Premium
+  /// [managePremiumSubscriptionUrl] A URL for managing the Telegram Premium
   /// subscription
   final String managePremiumSubscriptionUrl;
 
@@ -351,9 +357,10 @@ final class SuggestedActionExtendPremium extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to extend their expiring Telegram Star subscriptions.
+/// Suggests that the user extend their expiring Telegram Star subscriptions.
 /// Call getStarSubscriptions with only_expiring == true to get the number of
-/// expiring subscriptions and the number of required to buy Telegram Stars
+/// expiring subscriptions and the number of Telegram Stars that must be
+/// bought
 @immutable
 final class SuggestedActionExtendStarSubscriptions extends SuggestedAction {
   const SuggestedActionExtendStarSubscriptions();
@@ -383,7 +390,7 @@ final class SuggestedActionExtendStarSubscriptions extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to gift Telegram Premium to friends for Christmas
+/// Suggests that the user gift Telegram Premium to friends for Christmas
 @immutable
 final class SuggestedActionGiftPremiumForChristmas extends SuggestedAction {
   const SuggestedActionGiftPremiumForChristmas();
@@ -413,7 +420,7 @@ final class SuggestedActionGiftPremiumForChristmas extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to restore a recently expired Premium subscription
+/// Suggests that the user restore a recently expired Premium subscription
 @immutable
 final class SuggestedActionRestorePremium extends SuggestedAction {
   const SuggestedActionRestorePremium();
@@ -441,7 +448,7 @@ final class SuggestedActionRestorePremium extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to set birthdate
+/// Suggests that the user set their birthdate
 @immutable
 final class SuggestedActionSetBirthdate extends SuggestedAction {
   const SuggestedActionSetBirthdate();
@@ -469,7 +476,7 @@ final class SuggestedActionSetBirthdate extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to add login email address. Call
+/// Suggests that the user add a login email address. Call
 /// isLoginEmailAddressRequired, and then setLoginEmailAddress or
 /// checkLoginEmailAddressCode to change the login email address
 @immutable
@@ -511,14 +518,14 @@ final class SuggestedActionSetLoginEmailAddress extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to set a 2-step verification password to be able to log
-/// in again
+/// Suggests that the user set a 2-step verification password to be able to
+/// log in again
 @immutable
 final class SuggestedActionSetPassword extends SuggestedAction {
   SuggestedActionSetPassword({required this.authorizationDelay});
 
   /// [authorizationDelay] The number of days to pass between consecutive
-  /// authorizations if the user declines to set password; if 0, then the user
+  /// authorizations if the user declines to set a password; if 0, then the user
   /// is advised to set the password for security reasons
   final int authorizationDelay;
 
@@ -550,7 +557,7 @@ final class SuggestedActionSetPassword extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to set profile photo
+/// Suggests that the user set a profile photo
 @immutable
 final class SuggestedActionSetProfilePhoto extends SuggestedAction {
   const SuggestedActionSetProfilePhoto();
@@ -578,7 +585,7 @@ final class SuggestedActionSetProfilePhoto extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to subscribe to the Premium subscription with annual
+/// Suggests that the user subscribe to the Premium subscription with annual
 /// payments
 @immutable
 final class SuggestedActionSubscribeToAnnualPremium extends SuggestedAction {
@@ -609,7 +616,7 @@ final class SuggestedActionSubscribeToAnnualPremium extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to upgrade the Premium subscription from monthly
+/// Suggests that the user upgrade the Premium subscription from monthly
 /// payments to annual payments
 @immutable
 final class SuggestedActionUpgradePremium extends SuggestedAction {
@@ -638,7 +645,7 @@ final class SuggestedActionUpgradePremium extends SuggestedAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// Suggests the user to view a hint about the meaning of one and two check
+/// Suggests that the user view a hint about the meaning of one and two check
 /// marks on sent messages
 @immutable
 final class SuggestedActionViewChecksHint extends SuggestedAction {
@@ -658,6 +665,39 @@ final class SuggestedActionViewChecksHint extends SuggestedAction {
     }
 
     return const SuggestedActionViewChecksHint();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// Suggests that the user view a hint about receiving the first TON wallet
+/// transfer
+@immutable
+final class SuggestedActionViewFirstTonWalletTransferHint
+    extends SuggestedAction {
+  const SuggestedActionViewFirstTonWalletTransferHint();
+
+  static const String constructor =
+      'suggestedActionViewFirstTonWalletTransferHint';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{'@type': constructor};
+
+  static SuggestedActionViewFirstTonWalletTransferHint? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return const SuggestedActionViewFirstTonWalletTransferHint();
   }
 
   @override

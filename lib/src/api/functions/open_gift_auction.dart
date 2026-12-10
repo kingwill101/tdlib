@@ -9,7 +9,7 @@ import '../tdapi.dart';
 final class OpenGiftAuction extends TdFunction {
   OpenGiftAuction({required this.giftId});
 
-  /// [giftId] Identifier of the gift, which auction was opened
+  /// [giftId] Identifier of the gift whose auction was opened
   final int giftId;
 
   static const String constructor = 'openGiftAuction';

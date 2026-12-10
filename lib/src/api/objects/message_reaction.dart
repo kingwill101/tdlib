@@ -27,8 +27,8 @@ final class MessageReaction extends TdObject {
   /// to add the reaction; may be null if unknown or the reaction isn't chosen
   final MessageSender? usedSenderId;
 
-  /// [recentSenderIds] Identifiers of at most 3 recent message senders, added
-  /// the reaction; available in private, basic group and supergroup chats
+  /// [recentSenderIds] Identifiers of at most 3 recent message senders who
+  /// added the reaction; available in private, basic group and supergroup chats
   final List<MessageSender> recentSenderIds;
 
   static const String constructor = 'messageReaction';

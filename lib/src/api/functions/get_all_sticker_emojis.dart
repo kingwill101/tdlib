@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns unique emoji that correspond to stickers to be found by the
+/// Returns unique emoji that correspond to stickers to be found by
 /// getStickers(sticker_type, query, 1000000, chat_id)
 /// Returns [Emojis]
 @immutable
@@ -24,8 +24,8 @@ final class GetAllStickerEmojis extends TdFunction {
   /// [chatId] Chat identifier for which to find stickers
   final int chatId;
 
-  /// [returnOnlyMainEmoji] Pass true if only main emoji for each found sticker
-  /// must be included in the result
+  /// [returnOnlyMainEmoji] Pass true if only the main emoji for each found
+  /// sticker must be included in the result
   final bool returnOnlyMainEmoji;
 
   static const String constructor = 'getAllStickerEmojis';

@@ -25,7 +25,7 @@ final class StartGroupCallRecording extends TdFunction {
   final bool recordVideo;
 
   /// [usePortraitOrientation] Pass true to use portrait orientation for video
-  /// instead of landscape one
+  /// instead of the landscape one
   final bool usePortraitOrientation;
 
   static const String constructor = 'startGroupCallRecording';

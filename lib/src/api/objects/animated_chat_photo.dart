@@ -18,7 +18,7 @@ final class AnimatedChatPhoto extends TdObject {
   /// [file] Information about the animation file
   final File? file;
 
-  /// [mainFrameTimestamp] Timestamp of the frame, used as a static chat photo
+  /// [mainFrameTimestamp] Timestamp of the frame used as a static chat photo
   final double mainFrameTimestamp;
 
   static const String constructor = 'animatedChatPhoto';

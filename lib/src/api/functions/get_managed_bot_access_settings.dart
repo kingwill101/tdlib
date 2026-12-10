@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns access settings of a managed bot; for bots only
+/// Returns the access settings of a managed bot; for bots only
 /// Returns [BotAccessSettings]
 @immutable
 final class GetManagedBotAccessSettings extends TdFunction {

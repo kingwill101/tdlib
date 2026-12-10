@@ -9,7 +9,7 @@ import '../tdapi.dart';
 final class GetFullRichMessage extends TdFunction {
   GetFullRichMessage({required this.chatId, required this.messageId});
 
-  /// [chatId] Identifier of the chat the messages belong to
+  /// [chatId] Identifier of the chat the message belongs to
   final int chatId;
 
   /// [messageId] Identifier of the message

@@ -15,7 +15,7 @@ final class SetCommands extends TdFunction {
   final BotCommandScope? scope;
 
   /// [languageCode] A two-letter ISO 639-1 language code. If empty, the
-  /// commands will be applied to all users from the given scope, for which
+  /// commands will be applied to all users from the given scope for whose
   /// language there are no dedicated commands
   final String languageCode;
 

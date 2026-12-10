@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about a product that can be paid with invoice
+/// Contains information about a product that can be paid for with an invoice
 @immutable
 final class ProductInfo extends TdObject {
   ProductInfo({required this.title, this.description, this.photo});

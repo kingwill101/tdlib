@@ -9,7 +9,7 @@ import '../tdapi.dart';
 final class PushReceiverId extends TdObject {
   PushReceiverId({required this.id});
 
-  /// [id] The globally unique identifier of push notification subscription
+  /// [id] The globally unique identifier of the push notification subscription
   final int id;
 
   static const String constructor = 'pushReceiverId';

@@ -16,8 +16,8 @@ final class GetStarTransactions extends TdFunction {
   });
 
   /// [ownerId] Identifier of the owner of the Telegram Stars; can be the
-  /// identifier of the current user, identifier of an owned bot, or identifier
-  /// of a supergroup or a channel chat with
+  /// identifier of the current user, an identifier of an owned bot, or an
+  /// identifier of a supergroup or a channel chat with
   /// supergroupFullInfo.can_get_star_revenue_statistics == true
   final MessageSender? ownerId;
 
@@ -30,7 +30,7 @@ final class GetStarTransactions extends TdFunction {
   final TransactionDirection? direction;
 
   /// [offset] Offset of the first transaction to return as received from the
-  /// previous request; use empty string to get the first chunk of results
+  /// previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of transactions to return

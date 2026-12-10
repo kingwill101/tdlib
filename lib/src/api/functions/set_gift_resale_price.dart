@@ -3,7 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes resale price of a unique gift owned by the current user
+/// Changes the resale price of a unique gift owned by the current user; can
+/// be used only for gifts for which upgradedGift.uses_on_chain_resale is
+/// false
 /// Returns [Ok]
 @immutable
 final class SetGiftResalePrice extends TdFunction {

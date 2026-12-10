@@ -16,10 +16,10 @@ final class AnswerChatJoinRequestQuery extends TdFunction {
   /// [queryId] Identifier of the query
   final int queryId;
 
-  /// [result] The result
+  /// [result] The result; must be null if a URL is passed
   final ChatJoinRequestResult? result;
 
-  /// [url] URL of the Web App to open
+  /// [url] URL of the Web App to open; must be empty if a result is passed
   final String url;
 
   static const String constructor = 'answerChatJoinRequestQuery';

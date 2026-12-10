@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes chosen reaction on a story that has already been sent; not
+/// Changes the chosen reaction on a story that has already been sent; not
 /// supported for live stories
 /// Returns [Ok]
 @immutable

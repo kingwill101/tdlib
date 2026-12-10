@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a Vertical alignment of a table cell content
+/// Describes a vertical alignment of a table cell content
 @immutable
 sealed class PageBlockVerticalAlignment extends TdObject {
   const PageBlockVerticalAlignment();

@@ -3,9 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Checks a match-code for an OAuth authorization request. If fails, then the
-/// authorization request has failed. Otherwise, authorization confirmation
-/// dialog must be shown and the link must be processed using
+/// Checks a match-code for an OAuth authorization request. If it fails, then
+/// the authorization request has failed. Otherwise, an authorization
+/// confirmation dialog must be shown and the link must be processed using
 /// acceptOauthRequest or declineOauthRequest
 /// Returns [Ok]
 @immutable

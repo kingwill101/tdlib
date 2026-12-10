@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns approximate number of bots similar to the given bot
+/// Returns the approximate number of bots similar to the given bot
 /// Returns [Count]
 @immutable
 final class GetBotSimilarBotCount extends TdFunction {

@@ -9,10 +9,11 @@ import '../tdapi.dart';
 final class CraftGift extends TdFunction {
   CraftGift({required this.receivedGiftIds});
 
-  /// [receivedGiftIds] Identifier of the gifts to use for crafting. In the case
-  /// of a successful craft, the resulting gift will have the number of the
-  /// first gift. Consequently, the first gift must not have been withdrawn to
-  /// the TON blockchain as an NFT and must have an empty gift_address
+  /// [receivedGiftIds] Identifiers of the gifts to use for crafting. In the
+  /// case of a successful craft, the resulting gift will have the number of the
+  /// first gift. Consequently, unless
+  /// getOption("can_craft_with_minted_first_gift") is true, the first gift must
+  /// not be minted, which means it must have an empty gift_address
   final List<String> receivedGiftIds;
 
   static const String constructor = 'craftGift';

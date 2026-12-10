@@ -17,16 +17,16 @@ final class WebBrowserSettings extends TdObject {
   /// default
   final bool openExternalBrowser;
 
-  /// [externalExceptions] The list of websites which must always be opened in
-  /// an external browser
+  /// [externalExceptions] The list of websites that must always be opened in an
+  /// external browser
   final List<WebDomainException> externalExceptions;
 
-  /// [inAppExceptions] The list of websites which must always be opened in the
+  /// [inAppExceptions] The list of websites that must always be opened in the
   /// in-app browser
   final List<WebDomainException> inAppExceptions;
 
   /// [displayCloseButton] True, if a close button must be shown in the in-app
-  /// browser; for Android app only
+  /// browser; for the Android app only
   final bool displayCloseButton;
 
   static const String constructor = 'webBrowserSettings';

@@ -40,7 +40,7 @@ sealed class SuggestedPostRefundReason extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The post was refunded, because the payment for the post was refunded
+/// The post was refunded because the payment for the post was refunded
 @immutable
 final class SuggestedPostRefundReasonPaymentRefunded
     extends SuggestedPostRefundReason {
@@ -71,7 +71,7 @@ final class SuggestedPostRefundReasonPaymentRefunded
   int get hashCode => overriddenHashCode;
 }
 
-/// The post was refunded, because it was deleted by channel administrators in
+/// The post was refunded because it was deleted by channel administrators in
 /// less than getOption("suggested_post_lifetime_min") seconds
 @immutable
 final class SuggestedPostRefundReasonPostDeleted

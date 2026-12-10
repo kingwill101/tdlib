@@ -3,9 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Information about the sticker, which was used to create the chat photo.
-/// The sticker is shown at the center of the photo and occupies at most 67%
-/// of it
+/// Information about the sticker that was used to create the chat photo. The
+/// sticker is shown at the center of the photo and occupies at most 67% of it
 @immutable
 final class ChatPhotoSticker extends TdObject {
   ChatPhotoSticker({this.type, this.backgroundFill});
@@ -13,7 +12,7 @@ final class ChatPhotoSticker extends TdObject {
   /// [type] Type of the sticker
   final ChatPhotoStickerType? type;
 
-  /// [backgroundFill] The fill to be used as background for the sticker;
+  /// [backgroundFill] The fill to be used as the background for the sticker;
   /// rotation angle in backgroundFillGradient isn't supported
   final BackgroundFill? backgroundFill;
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes volume level of a participant of an active group call; not
+/// Changes the volume level of a participant of an active group call; not
 /// supported for live stories. If the current user can manage the group call
 /// or is the owner of the group call, then the participant's volume level
 /// will be changed for all users with the default volume level
@@ -22,8 +22,8 @@ final class SetGroupCallParticipantVolumeLevel extends TdFunction {
   /// [participantId] Participant identifier
   final MessageSender? participantId;
 
-  /// [volumeLevel] New participant's volume level; 1-20000 in hundreds of
-  /// percents
+  /// [volumeLevel] New participant's volume level; 1-20000 in hundredths of a
+  /// percent
   final int volumeLevel;
 
   static const String constructor = 'setGroupCallParticipantVolumeLevel';

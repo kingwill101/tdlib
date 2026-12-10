@@ -15,12 +15,12 @@ final class FailedToAddMember extends TdObject {
   /// [userId] User identifier
   final int userId;
 
-  /// [premiumWouldAllowInvite] True, if subscription to Telegram Premium would
-  /// have allowed to add the user to the chat
+  /// [premiumWouldAllowInvite] True, if a subscription to Telegram Premium
+  /// would have allowed adding the user to the chat
   final bool premiumWouldAllowInvite;
 
-  /// [premiumRequiredToSendMessages] True, if subscription to Telegram Premium
-  /// is required to send the user chat invite link
+  /// [premiumRequiredToSendMessages] True, if a subscription to Telegram
+  /// Premium is required to send the user a chat invite link
   final bool premiumRequiredToSendMessages;
 
   static const String constructor = 'failedToAddMember';

@@ -68,7 +68,7 @@ final class ResendCodeReasonUserRequest extends ResendCodeReason {
   int get hashCode => overriddenHashCode;
 }
 
-/// The code is re-sent, because device verification has failed
+/// The code is re-sent because device verification has failed
 @immutable
 final class ResendCodeReasonVerificationFailed extends ResendCodeReason {
   ResendCodeReasonVerificationFailed({required this.errorMessage});

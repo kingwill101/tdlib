@@ -37,6 +37,8 @@ final class UserFullInfo extends TdObject {
     this.pendingRating,
     required this.pendingRatingDate,
     this.note,
+    this.tonWalletCard,
+    this.shareTheme,
     this.businessInfo,
     this.botInfo,
   });
@@ -62,8 +64,8 @@ final class UserFullInfo extends TdObject {
   /// of user photos
   final ChatPhoto? publicPhoto;
 
-  /// [communityId] Identifier of the community to which chat with the bot was
-  /// added; for bots only
+  /// [communityId] Identifier of the community to which the chat with the bot
+  /// was added; for bots only
   final int? communityId;
 
   /// [blockList] Block list to which the user is added; may be null if none
@@ -96,12 +98,12 @@ final class UserFullInfo extends TdObject {
   final bool hasSponsoredMessagesEnabled;
 
   /// [needPhoneNumberPrivacyException] True, if the current user needs to
-  /// explicitly allow to share their phone number with the user when the method
+  /// explicitly allow sharing their phone number with the user when the method
   /// addContact is used
   final bool needPhoneNumberPrivacyException;
 
-  /// [setChatBackground] True, if the user set chat background for both chat
-  /// users and it wasn't reverted yet
+  /// [setChatBackground] True, if the user set the chat background for both
+  /// chat users and it hasn't been reverted yet
   final bool setChatBackground;
 
   /// [usesUnofficialApp] True, if the user uses an unofficial application that
@@ -117,12 +119,12 @@ final class UserFullInfo extends TdObject {
   /// [personalChatId] Identifier of the personal chat of the user; 0 if none
   final int personalChatId;
 
-  /// [giftCount] Number of saved to profile gifts for other users or the total
-  /// number of received gifts for the current user
+  /// [giftCount] Number of gifts saved to the profile for other users or the
+  /// total number of received gifts for the current user
   final int giftCount;
 
   /// [groupInCommonCount] Number of group chats where both the other user and
-  /// the current user are a member; 0 for the current user
+  /// the current user are members; 0 for the current user
   final int groupInCommonCount;
 
   /// [incomingPaidMessageStarCount] Number of Telegram Stars that must be paid
@@ -136,7 +138,7 @@ final class UserFullInfo extends TdObject {
   /// [giftSettings] Settings for gift receiving for the user
   final GiftSettings? giftSettings;
 
-  /// [botVerification] Information about verification status of the user
+  /// [botVerification] Information about the verification status of the user
   /// provided by a bot; may be null if none or unknown
   final BotVerification? botVerification;
 
@@ -155,13 +157,20 @@ final class UserFullInfo extends TdObject {
   /// if the user isn't the current user or there are no pending rating changes
   final UserRating? pendingRating;
 
-  /// [pendingRatingDate] Unix timestamp when rating of the user will change to
-  /// pending_rating; 0 if the user isn't the current user or there are no
+  /// [pendingRatingDate] Unix timestamp when the rating of the user will change
+  /// to pending_rating; 0 if the user isn't the current user or there are no
   /// pending rating changes
   final int pendingRatingDate;
 
   /// [note] Note added to the user's contact; may be null if none
   final FormattedText? note;
+
+  /// [tonWalletCard] TON wallet card of the user; may be null if none
+  final TonWalletCard? tonWalletCard;
+
+  /// [shareTheme] Theme of the screen for sharing a link to the user; may be
+  /// null if the default theme is used
+  final ProfileShareTheme? shareTheme;
 
   /// [businessInfo] Information about business settings for Telegram Business
   /// accounts; may be null if none
@@ -209,6 +218,8 @@ final class UserFullInfo extends TdObject {
     'pending_rating': pendingRating?.toJson(),
     'pending_rating_date': pendingRatingDate,
     'note': note?.toJson(),
+    'ton_wallet_card': tonWalletCard?.toJson(),
+    'share_theme': shareTheme?.toJson(),
     'business_info': businessInfo?.toJson(),
     'bot_info': botInfo?.toJson(),
     '@type': constructor,
@@ -263,6 +274,12 @@ final class UserFullInfo extends TdObject {
       pendingRating: UserRating.fromJson(tdMapFromJson(json['pending_rating'])),
       pendingRatingDate: (json['pending_rating_date'] as int?) ?? 0,
       note: FormattedText.fromJson(tdMapFromJson(json['note'])),
+      tonWalletCard: TonWalletCard.fromJson(
+        tdMapFromJson(json['ton_wallet_card']),
+      ),
+      shareTheme: ProfileShareTheme.fromJson(
+        tdMapFromJson(json['share_theme']),
+      ),
       businessInfo: BusinessInfo.fromJson(tdMapFromJson(json['business_info'])),
       botInfo: BotInfo.fromJson(tdMapFromJson(json['bot_info'])),
     );

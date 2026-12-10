@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Adds a chat to a chat list. A chat can't be simultaneously in Main and
-/// Archive chat lists, so it is automatically removed from another one if
+/// Adds a chat to a chat list. A chat can't be simultaneously in the Main and
+/// Archive chat lists, so it is automatically removed from the other one if
 /// needed
 /// Returns [Ok]
 @immutable

@@ -62,9 +62,8 @@ final class CountryInfo extends TdObject {
       flagEmoji: (json['flag_emoji'] as String?) ?? '',
       isHidden: (json['is_hidden'] as bool?) ?? false,
       callingCodes: List<String>.from(
-        tdListFromJson(
-          json['calling_codes'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['calling_codes'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

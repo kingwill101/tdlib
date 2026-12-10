@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns menu button set by the bot for the given user; for bots only
+/// Returns the menu button set by the bot for the given user; for bots only
 /// Returns [BotMenuButton]
 @immutable
 final class GetMenuButton extends TdFunction {

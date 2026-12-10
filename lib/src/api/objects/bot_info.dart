@@ -48,21 +48,21 @@ final class BotInfo extends TdObject {
   /// may be null
   final Animation? animation;
 
-  /// [managerBotUserId] Identifier of the bot, which manages the bot; 0 if none
-  /// or unknown; for owner of the bot only
+  /// [managerBotUserId] Identifier of the bot that manages the bot; 0 if none
+  /// or unknown; for the owner of the bot only
   final int managerBotUserId;
 
   /// [menuButton] Information about a button to show instead of the bot
-  /// commands menu button; may be null if ordinary bot commands menu must be
-  /// shown
+  /// commands menu button; may be null if the ordinary bot commands menu must
+  /// be shown
   final BotMenuButton? menuButton;
 
   /// [commands] List of the bot commands
   final List<BotCommand> commands;
 
   /// [privacyPolicyUrl] The HTTP link to the privacy policy of the bot. If
-  /// empty, then /privacy command must be used if supported by the bot. If the
-  /// command isn't supported, then https://telegram.org/privacy-tpa must be
+  /// empty, then the /privacy command must be used if supported by the bot. If
+  /// the command isn't supported, then https://telegram.org/privacy-tpa must be
   /// opened
   final String privacyPolicyUrl;
 
@@ -103,27 +103,27 @@ final class BotInfo extends TdObject {
   /// available to the current user
   final bool canGetRevenueStatistics;
 
-  /// [canManageEmojiStatus] True, if the bot can manage emoji status of the
+  /// [canManageEmojiStatus] True, if the bot can manage the emoji status of the
   /// current user
   final bool canManageEmojiStatus;
 
   /// [hasMediaPreviews] True, if the bot has media previews
   final bool hasMediaPreviews;
 
-  /// [editCommandsLink] The internal link, which can be used to edit bot
+  /// [editCommandsLink] The internal link that can be used to edit bot
   /// commands; may be null
   final InternalLinkType? editCommandsLink;
 
-  /// [editDescriptionLink] The internal link, which can be used to edit bot
+  /// [editDescriptionLink] The internal link that can be used to edit the bot
   /// description; may be null
   final InternalLinkType? editDescriptionLink;
 
-  /// [editDescriptionMediaLink] The internal link, which can be used to edit
-  /// the photo or animation shown in the chat with the bot if the chat is
-  /// empty; may be null
+  /// [editDescriptionMediaLink] The internal link that can be used to edit the
+  /// photo or animation shown in the chat with the bot if the chat is empty;
+  /// may be null
   final InternalLinkType? editDescriptionMediaLink;
 
-  /// [editSettingsLink] The internal link, which can be used to edit bot
+  /// [editSettingsLink] The internal link that can be used to edit bot
   /// settings; may be null
   final InternalLinkType? editSettingsLink;
 

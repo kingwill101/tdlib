@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns approximate 1-based position of a message among messages, which
+/// Returns the approximate 1-based position of a message among messages that
 /// can be found by the specified filter in the chat and topic. Cannot be used
 /// in secret chats
 /// Returns [Count]
@@ -16,12 +16,12 @@ final class GetChatMessagePosition extends TdFunction {
     required this.messageId,
   });
 
-  /// [chatId] Identifier of the chat in which to find message position
+  /// [chatId] Identifier of the chat in which to find the message position
   final int chatId;
 
-  /// [topicId] Pass topic identifier to get position among messages only in
-  /// specific topic; pass null to get position among all chat messages; message
-  /// threads aren't supported
+  /// [topicId] Pass a topic identifier to get the position among messages only
+  /// in a specific topic; pass null to get the position among all chat
+  /// messages; message threads aren't supported
   final MessageTopic? topicId;
 
   /// [filter] Filter for message content; searchMessagesFilterEmpty,

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Pays for upgrade of a regular gift that is owned by another user or
+/// Pays for the upgrade of a regular gift that is owned by another user or
 /// channel chat
 /// Returns [Ok]
 @immutable

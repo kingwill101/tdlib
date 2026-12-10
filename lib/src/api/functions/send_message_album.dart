@@ -4,9 +4,9 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Sends 2-10 messages grouped together into an album. Currently, only audio,
-/// document, photo and video messages can be grouped into an album. Documents
-/// and audio files can be only grouped in an album with messages of the same
-/// type. Returns sent messages
+/// document, photo, and video messages can be grouped into an album.
+/// Documents and audio files can only be grouped in an album with messages of
+/// the same type. Returns the sent messages
 /// Returns [Messages]
 @immutable
 final class SendMessageAlbum extends TdFunction {
@@ -24,8 +24,8 @@ final class SendMessageAlbum extends TdFunction {
   /// [topicId] Topic in which the messages will be sent; pass null if none
   final MessageTopic? topicId;
 
-  /// [replyTo] Information about the message or story to be replied; pass null
-  /// if none
+  /// [replyTo] Information about the message or story to be replied to; pass
+  /// null if none
   final InputMessageReplyTo? replyTo;
 
   /// [options] Options to be used to send the messages; pass null to use

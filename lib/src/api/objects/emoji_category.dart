@@ -16,7 +16,7 @@ final class EmojiCategory extends TdObject {
   /// [name] Name of the category
   final String name;
 
-  /// [icon] Custom emoji sticker, which represents icon of the category
+  /// [icon] Custom emoji sticker that represents the icon of the category
   final Sticker? icon;
 
   /// [source] Source of stickers for the emoji category

@@ -18,11 +18,11 @@ final class Background extends TdObject {
   /// [id] Unique background identifier
   final int id;
 
-  /// [isDefault] True, if this is one of default backgrounds
+  /// [isDefault] True, if this is one of the default backgrounds
   final bool isDefault;
 
   /// [isDark] True, if the background is dark and is recommended to be used
-  /// with dark theme
+  /// with a dark theme
   final bool isDark;
 
   /// [name] Unique background name

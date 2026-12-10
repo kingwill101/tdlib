@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes accent color and background custom emoji for the current user; for
-/// Telegram Premium users only
+/// Changes the accent color and background custom emoji for the current user;
+/// for Telegram Premium users only
 /// Returns [Ok]
 @immutable
 final class SetAccentColor extends TdFunction {

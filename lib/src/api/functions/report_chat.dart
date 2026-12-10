@@ -4,7 +4,8 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Reports a chat to the Telegram moderators. A chat can be reported only
-/// from the chat action bar, or if chat.can_be_reported
+/// from the chat action bar, if chat.can_be_reported, or if
+/// messageProperties.can_report_chat
 /// Returns [ReportChatResult]
 @immutable
 final class ReportChat extends TdFunction {
@@ -24,7 +25,7 @@ final class ReportChat extends TdFunction {
 
   /// [messageIds] Identifiers of reported messages. Use
   /// messageProperties.can_report_chat to check whether the message can be
-  /// reported
+  /// reported. Ephemeral messages must be reported separately
   final List<int> messageIds;
 
   /// [text] Additional report details if asked by the server; 0-1024

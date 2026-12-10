@@ -17,7 +17,7 @@ final class AffiliateInfo extends TdObject {
   /// affiliate for each 1000 Telegram Stars received by the program owner
   final int commissionPerMille;
 
-  /// [affiliateChatId] Identifier of the chat which received the commission
+  /// [affiliateChatId] Identifier of the chat that received the commission
   final int affiliateChatId;
 
   /// [starAmount] The Telegram Star amount that was received by the affiliate;

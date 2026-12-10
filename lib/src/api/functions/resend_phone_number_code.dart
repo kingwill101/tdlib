@@ -4,14 +4,14 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Resends the authentication code sent to a phone number. Works only if the
-/// previously received authenticationCodeInfo next_code_type was not null and
-/// the server-specified timeout has passed
+/// previously received authenticationCodeInfo.next_type was not null and the
+/// server-specified timeout has passed
 /// Returns [AuthenticationCodeInfo]
 @immutable
 final class ResendPhoneNumberCode extends TdFunction {
   ResendPhoneNumberCode({this.reason});
 
-  /// [reason] Reason of code resending; pass null if unknown
+  /// [reason] Reason for code resending; pass null if unknown
   final ResendCodeReason? reason;
 
   static const String constructor = 'resendPhoneNumberCode';

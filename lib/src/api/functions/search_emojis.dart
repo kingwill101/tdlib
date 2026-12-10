@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Searches for emojis by keywords. Supported only if the file database is
-/// enabled. Order of results is unspecified
+/// enabled. The order of results is unspecified
 /// Returns [EmojiKeywords]
 @immutable
 final class SearchEmojis extends TdFunction {

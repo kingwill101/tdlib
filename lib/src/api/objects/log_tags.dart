@@ -29,9 +29,8 @@ final class LogTags extends TdObject {
 
     return LogTags(
       tags: List<String>.from(
-        tdListFromJson(
-          json['tags'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['tags'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Allows to send unpaid messages to the given topic of the channel direct
+/// Allows sending unpaid messages to the given topic of the channel direct
 /// messages chat administered by the current user
 /// Returns [Ok]
 @immutable

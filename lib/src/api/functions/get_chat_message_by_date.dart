@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns the last message sent in a chat no later than the specified date.
-/// Returns a 404 error if such message doesn't exist
+/// Returns a 404 error if such a message doesn't exist
 /// Returns [Message]
 @immutable
 final class GetChatMessageByDate extends TdFunction {

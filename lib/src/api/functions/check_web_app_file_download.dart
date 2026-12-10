@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Checks whether a file can be downloaded and saved locally by Web App
+/// Checks whether a file can be downloaded and saved locally by a Web App
 /// request
 /// Returns [Ok]
 @immutable
@@ -14,7 +14,7 @@ final class CheckWebAppFileDownload extends TdFunction {
     required this.url,
   });
 
-  /// [botUserId] Identifier of the bot, providing the Web App
+  /// [botUserId] Identifier of the bot providing the Web App
   final int botUserId;
 
   /// [fileName] Name of the file

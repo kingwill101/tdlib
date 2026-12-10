@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches a user by their phone number. Returns a 404 error if the user
+/// Searches for a user by their phone number. Returns a 404 error if the user
 /// can't be found
 /// Returns [User]
 @immutable

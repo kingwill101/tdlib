@@ -4,10 +4,10 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns messages in a message thread of a message. Can be used only if
-/// messageProperties.can_get_message_thread == true. Message thread of a
+/// messageProperties.can_get_message_thread == true. The message thread of a
 /// channel message is in the channel's linked supergroup. The messages are
 /// returned in reverse chronological order (i.e., in order of decreasing
-/// message_id). For optimal performance, the number of returned messages is
+/// message.id). For optimal performance, the number of returned messages is
 /// chosen by TDLib
 /// Returns [Messages]
 @immutable
@@ -23,7 +23,8 @@ final class GetMessageThreadHistory extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [messageId] Message identifier, which thread history needs to be returned
+  /// [messageId] Identifier of the message whose thread history needs to be
+  /// returned
   final int messageId;
 
   /// [fromMessageId] Identifier of the message starting from which history must

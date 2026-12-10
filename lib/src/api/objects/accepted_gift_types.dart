@@ -28,7 +28,7 @@ final class AcceptedGiftTypes extends TdObject {
   /// other restrictions
   final bool giftsFromChannels;
 
-  /// [premiumSubscription] True, if Telegram Premium subscription is accepted
+  /// [premiumSubscription] True, if a Telegram Premium subscription is accepted
   final bool premiumSubscription;
 
   static const String constructor = 'acceptedGiftTypes';

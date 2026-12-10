@@ -18,6 +18,7 @@ sealed class MessageContent extends TdObject {
   /// [MessageAnimation]
   /// [MessageAudio]
   /// [MessageBasicGroupChatCreate]
+  /// [MessageBotInvite]
   /// [MessageBotWriteAccessAllowed]
   /// [MessageCall]
   /// [MessageChatAddMembers]
@@ -31,6 +32,7 @@ sealed class MessageContent extends TdObject {
   /// [MessageChatHasProtectedContentToggled]
   /// [MessageChatJoinByLink]
   /// [MessageChatJoinByRequest]
+  /// [MessageChatJoinFromCommunity]
   /// [MessageChatOwnerChanged]
   /// [MessageChatOwnerLeft]
   /// [MessageChatRemovedFromCommunity]
@@ -60,9 +62,9 @@ sealed class MessageContent extends TdObject {
   /// [MessageGame]
   /// [MessageGameScore]
   /// [MessageGift]
+  /// [MessageGiftedGrams]
   /// [MessageGiftedPremium]
   /// [MessageGiftedStars]
-  /// [MessageGiftedTon]
   /// [MessageGiveaway]
   /// [MessageGiveawayCompleted]
   /// [MessageGiveawayCreated]
@@ -104,8 +106,12 @@ sealed class MessageContent extends TdObject {
   /// [MessageSuggestedPostRefunded]
   /// [MessageSupergroupChatCreate]
   /// [MessageText]
+  /// [MessageTonConnectRequest]
+  /// [MessageTonWalletTransfer]
+  /// [MessageUnpaidMessagesAllowedByLink]
   /// [MessageUnsupported]
   /// [MessageUpgradedGift]
+  /// [MessageUpgradedGiftOnChainPurchaseOffer]
   /// [MessageUpgradedGiftPurchaseOffer]
   /// [MessageUpgradedGiftPurchaseOfferRejected]
   /// [MessageUsersShared]
@@ -118,6 +124,7 @@ sealed class MessageContent extends TdObject {
   /// [MessageVoiceNote]
   /// [MessageWebAppDataReceived]
   /// [MessageWebAppDataSent]
+  /// [MessageWidget]
   static MessageContent? fromJson(Map<String, dynamic>? json) {
     if (json == null) {
       return null;
@@ -135,6 +142,9 @@ sealed class MessageContent extends TdObject {
 
       case MessageBasicGroupChatCreate.constructor:
         return MessageBasicGroupChatCreate.fromJson(json);
+
+      case MessageBotInvite.constructor:
+        return MessageBotInvite.fromJson(json);
 
       case MessageBotWriteAccessAllowed.constructor:
         return MessageBotWriteAccessAllowed.fromJson(json);
@@ -174,6 +184,9 @@ sealed class MessageContent extends TdObject {
 
       case MessageChatJoinByRequest.constructor:
         return MessageChatJoinByRequest.fromJson(json);
+
+      case MessageChatJoinFromCommunity.constructor:
+        return MessageChatJoinFromCommunity.fromJson(json);
 
       case MessageChatOwnerChanged.constructor:
         return MessageChatOwnerChanged.fromJson(json);
@@ -262,14 +275,14 @@ sealed class MessageContent extends TdObject {
       case MessageGift.constructor:
         return MessageGift.fromJson(json);
 
+      case MessageGiftedGrams.constructor:
+        return MessageGiftedGrams.fromJson(json);
+
       case MessageGiftedPremium.constructor:
         return MessageGiftedPremium.fromJson(json);
 
       case MessageGiftedStars.constructor:
         return MessageGiftedStars.fromJson(json);
-
-      case MessageGiftedTon.constructor:
-        return MessageGiftedTon.fromJson(json);
 
       case MessageGiveaway.constructor:
         return MessageGiveaway.fromJson(json);
@@ -394,11 +407,23 @@ sealed class MessageContent extends TdObject {
       case MessageText.constructor:
         return MessageText.fromJson(json);
 
+      case MessageTonConnectRequest.constructor:
+        return MessageTonConnectRequest.fromJson(json);
+
+      case MessageTonWalletTransfer.constructor:
+        return MessageTonWalletTransfer.fromJson(json);
+
+      case MessageUnpaidMessagesAllowedByLink.constructor:
+        return MessageUnpaidMessagesAllowedByLink.fromJson(json);
+
       case MessageUnsupported.constructor:
         return MessageUnsupported.fromJson(json);
 
       case MessageUpgradedGift.constructor:
         return MessageUpgradedGift.fromJson(json);
+
+      case MessageUpgradedGiftOnChainPurchaseOffer.constructor:
+        return MessageUpgradedGiftOnChainPurchaseOffer.fromJson(json);
 
       case MessageUpgradedGiftPurchaseOffer.constructor:
         return MessageUpgradedGiftPurchaseOffer.fromJson(json);
@@ -435,6 +460,9 @@ sealed class MessageContent extends TdObject {
 
       case MessageWebAppDataSent.constructor:
         return MessageWebAppDataSent.fromJson(json);
+
+      case MessageWidget.constructor:
+        return MessageWidget.fromJson(json);
 
       default:
         return null;
@@ -491,7 +519,7 @@ final class MessageAnimatedEmoji extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// An animation message (GIF-style).
+/// An animation message (GIF-style)
 @immutable
 final class MessageAnimation extends MessageContent {
   MessageAnimation({
@@ -636,6 +664,42 @@ final class MessageBasicGroupChatCreate extends MessageContent {
           json['member_user_ids'],
         ).map((item) => int.tryParse((item as dynamic)?.toString() ?? '') ?? 0),
       ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A user was invited to the private chat with a bot by the owner of the bot
+@immutable
+final class MessageBotInvite extends MessageContent {
+  MessageBotInvite({required this.inviterUserId});
+
+  /// [inviterUserId] Identifier of the user who sent the invitation
+  final int inviterUserId;
+
+  static const String constructor = 'messageBotInvite';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'inviter_user_id': inviterUserId,
+    '@type': constructor,
+  };
+
+  static MessageBotInvite? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return MessageBotInvite(
+      inviterUserId: (json['inviter_user_id'] as int?) ?? 0,
     );
   }
 
@@ -984,7 +1048,7 @@ final class MessageChatDeletePhoto extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// Chat has_protected_content setting was requested to be disabled
+/// The chat has_protected_content setting was requested to be disabled
 @immutable
 final class MessageChatHasProtectedContentDisableRequested
     extends MessageContent {
@@ -1024,8 +1088,8 @@ final class MessageChatHasProtectedContentDisableRequested
   int get hashCode => overriddenHashCode;
 }
 
-/// Chat has_protected_content setting was changed or request to change it was
-/// rejected
+/// The chat has_protected_content setting was changed or a request to change
+/// it was rejected
 @immutable
 final class MessageChatHasProtectedContentToggled extends MessageContent {
   MessageChatHasProtectedContentToggled({
@@ -1136,6 +1200,43 @@ final class MessageChatJoinByRequest extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
+/// A new member joined the chat from a community
+@immutable
+final class MessageChatJoinFromCommunity extends MessageContent {
+  MessageChatJoinFromCommunity({required this.communityId});
+
+  /// [communityId] Identifier of the community from which the user joined the
+  /// chat
+  final int communityId;
+
+  static const String constructor = 'messageChatJoinFromCommunity';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'community_id': communityId,
+    '@type': constructor,
+  };
+
+  static MessageChatJoinFromCommunity? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return MessageChatJoinFromCommunity(
+      communityId: (json['community_id'] as int?) ?? 0,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// The owner of the chat has changed
 @immutable
 final class MessageChatOwnerChanged extends MessageContent {
@@ -1178,7 +1279,7 @@ final class MessageChatOwnerLeft extends MessageContent {
   MessageChatOwnerLeft({required this.newOwnerUserId});
 
   /// [newOwnerUserId] Identifier of the user who will become the new owner of
-  /// the chat if the previous owner isn't return; 0 if none
+  /// the chat if the previous owner doesn't return; 0 if none
   final int newOwnerUserId;
 
   static const String constructor = 'messageChatOwnerLeft';
@@ -1297,12 +1398,12 @@ final class MessageChatSetMessageAutoDeleteTime extends MessageContent {
     required this.fromUserId,
   });
 
-  /// [messageAutoDeleteTime] New value auto-delete or self-destruct time, in
-  /// seconds; 0 if disabled
+  /// [messageAutoDeleteTime] New value of the auto-delete or self-destruct
+  /// time, in seconds; 0 if disabled
   final int messageAutoDeleteTime;
 
-  /// [fromUserId] If not 0, a user identifier, which default setting was
-  /// automatically applied
+  /// [fromUserId] If not 0, the identifier of the user whose default setting
+  /// was automatically applied
   final int fromUserId;
 
   static const String constructor = 'messageChatSetMessageAutoDeleteTime';
@@ -1342,8 +1443,8 @@ final class MessageChatSetMessageAutoDeleteTime extends MessageContent {
 final class MessageChatSetTheme extends MessageContent {
   MessageChatSetTheme({this.theme});
 
-  /// [theme] New theme for the chat; may be null if chat theme was reset to the
-  /// default one
+  /// [theme] New theme for the chat; may be null if the chat theme was reset to
+  /// the default one
   final ChatTheme? theme;
 
   static const String constructor = 'messageChatSetTheme';
@@ -1374,7 +1475,7 @@ final class MessageChatSetTheme extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// The current user shared a chat, which was requested by the bot
+/// The current user shared a chat that was requested by the bot
 @immutable
 final class MessageChatShared extends MessageContent {
   MessageChatShared({this.chat, required this.buttonId});
@@ -1456,8 +1557,7 @@ final class MessageChatUpgradeFrom extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A basic group was upgraded to a supergroup and was deactivated as the
-/// result
+/// A basic group was upgraded to a supergroup and was deactivated as a result
 @immutable
 final class MessageChatUpgradeTo extends MessageContent {
   MessageChatUpgradeTo({required this.supergroupId});
@@ -1751,22 +1851,22 @@ final class MessageDice extends MessageContent {
 
   /// [initialState] The animated stickers with the initial dice animation; may
   /// be null if unknown. The update updateMessageContent will be sent when the
-  /// sticker became known
+  /// sticker becomes known
   final DiceStickers? initialState;
 
   /// [finalState] The animated stickers with the final dice animation; may be
   /// null if unknown. The update updateMessageContent will be sent when the
-  /// sticker became known
+  /// sticker becomes known
   final DiceStickers? finalState;
 
   /// [emoji] Emoji on which the dice throw animation is based
   final String emoji;
 
-  /// [value] The dice value. If the value is 0, then the dice don't have final
-  /// state yet
+  /// [value] The dice value. If the value is 0, then the dice don't have a
+  /// final state yet
   final int value;
 
-  /// [successAnimationFrameNumber] Number of frame after which a success
+  /// [successAnimationFrameNumber] Number of the frame after which a success
   /// animation like a shower of confetti needs to be shown on
   /// updateMessageSendSucceeded
   final int successAnimationFrameNumber;
@@ -1816,8 +1916,8 @@ final class MessageDirectMessagePriceChanged extends MessageContent {
     required this.paidMessageStarCount,
   });
 
-  /// [isEnabled] True, if direct messages group was enabled for the channel;
-  /// false otherwise
+  /// [isEnabled] True, if the direct messages group was enabled for the
+  /// channel; false otherwise
   final bool isEnabled;
 
   /// [paidMessageStarCount] The new number of Telegram Stars that must be paid
@@ -2157,7 +2257,7 @@ final class MessageForumTopicIsClosedToggled extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A General forum topic has been hidden or unhidden
+/// The General forum topic has been hidden or unhidden
 @immutable
 final class MessageForumTopicIsHiddenToggled extends MessageContent {
   MessageForumTopicIsHiddenToggled({required this.isHidden});
@@ -2239,7 +2339,7 @@ final class MessageGameScore extends MessageContent {
     required this.score,
   });
 
-  /// [gameMessageId] Identifier of the message with the game, can be an
+  /// [gameMessageId] Identifier of the message with the game; can be an
   /// identifier of a deleted message
   final int gameMessageId;
 
@@ -2301,6 +2401,7 @@ final class MessageGift extends MessageContent {
     required this.isSaved,
     required this.isPrepaidUpgrade,
     required this.canBeUpgraded,
+    required this.canBeDeleted,
     required this.wasConverted,
     required this.wasUpgraded,
     required this.wasRefunded,
@@ -2330,8 +2431,8 @@ final class MessageGift extends MessageContent {
   final int uniqueGiftNumber;
 
   /// [sellStarCount] Number of Telegram Stars that can be claimed by the
-  /// receiver instead of the regular gift; 0 if the gift can't be sold by the
-  /// receiver
+  /// receiver instead of the regular gift within getOption("gift_sell_period")
+  /// seconds from its sending; 0 if the gift can't be sold by the receiver
   final int sellStarCount;
 
   /// [prepaidUpgradeStarCount] Number of Telegram Stars that were paid by the
@@ -2339,11 +2440,11 @@ final class MessageGift extends MessageContent {
   final int prepaidUpgradeStarCount;
 
   /// [isUpgradeSeparate] True, if the upgrade was bought after the gift was
-  /// sent. In this case, prepaid upgrade cost must not be added to the gift
+  /// sent. In this case, the prepaid upgrade cost must not be added to the gift
   /// cost
   final bool isUpgradeSeparate;
 
-  /// [isFromAuction] True, if the message is a notification about a gift won on
+  /// [isFromAuction] True, if the message is a notification about a gift won at
   /// an auction
   final bool isFromAuction;
 
@@ -2362,6 +2463,10 @@ final class MessageGift extends MessageContent {
   /// [canBeUpgraded] True, if the gift can be upgraded to a unique gift; only
   /// for the receiver of the gift
   final bool canBeUpgraded;
+
+  /// [canBeDeleted] True, if the gift can be deleted using deleteGift; only for
+  /// the receiver of the gift
+  final bool canBeDeleted;
 
   /// [wasConverted] True, if the gift was converted to Telegram Stars; only for
   /// the receiver of the gift
@@ -2403,6 +2508,7 @@ final class MessageGift extends MessageContent {
     'is_saved': isSaved,
     'is_prepaid_upgrade': isPrepaidUpgrade,
     'can_be_upgraded': canBeUpgraded,
+    'can_be_deleted': canBeDeleted,
     'was_converted': wasConverted,
     'was_upgraded': wasUpgraded,
     'was_refunded': wasRefunded,
@@ -2432,12 +2538,78 @@ final class MessageGift extends MessageContent {
       isSaved: (json['is_saved'] as bool?) ?? false,
       isPrepaidUpgrade: (json['is_prepaid_upgrade'] as bool?) ?? false,
       canBeUpgraded: (json['can_be_upgraded'] as bool?) ?? false,
+      canBeDeleted: (json['can_be_deleted'] as bool?) ?? false,
       wasConverted: (json['was_converted'] as bool?) ?? false,
       wasUpgraded: (json['was_upgraded'] as bool?) ?? false,
       wasRefunded: (json['was_refunded'] as bool?) ?? false,
       upgradedReceivedGiftId:
           (json['upgraded_received_gift_id'] as String?) ?? '',
       prepaidUpgradeHash: (json['prepaid_upgrade_hash'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// TON Grams were gifted to a user
+@immutable
+final class MessageGiftedGrams extends MessageContent {
+  MessageGiftedGrams({
+    required this.gifterUserId,
+    required this.receiverUserId,
+    required this.gramAmount,
+    required this.transactionId,
+    this.sticker,
+  });
+
+  /// [gifterUserId] The identifier of a user who gifted Grams; 0 if the gift
+  /// was anonymous or is outgoing
+  final int gifterUserId;
+
+  /// [receiverUserId] The identifier of a user who received Grams; 0 if the
+  /// gift is incoming
+  final int receiverUserId;
+
+  /// [gramAmount] The received amount, in the smallest units of TON Grams
+  final int gramAmount;
+
+  /// [transactionId] Identifier of the transaction for Gram credit; for the
+  /// receiver only
+  final String transactionId;
+
+  /// [sticker] A sticker to be shown in the message; may be null if unknown
+  final Sticker? sticker;
+
+  static const String constructor = 'messageGiftedGrams';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'gifter_user_id': gifterUserId,
+    'receiver_user_id': receiverUserId,
+    'gram_amount': gramAmount,
+    'transaction_id': transactionId,
+    'sticker': sticker?.toJson(),
+    '@type': constructor,
+  };
+
+  static MessageGiftedGrams? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return MessageGiftedGrams(
+      gifterUserId: (json['gifter_user_id'] as int?) ?? 0,
+      receiverUserId: (json['receiver_user_id'] as int?) ?? 0,
+      gramAmount: (json['gram_amount'] as int?) ?? 0,
+      transactionId: (json['transaction_id'] as String?) ?? '',
+      sticker: Sticker.fromJson(tdMapFromJson(json['sticker'])),
     );
   }
 
@@ -2490,7 +2662,7 @@ final class MessageGiftedPremium extends MessageContent {
   final int cryptocurrencyAmount;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be
-  /// active after code activation; 0 if the number of months isn't integer
+  /// active after code activation; 0 if the number of months isn't an integer
   final int monthCount;
 
   /// [dayCount] Number of days the Telegram Premium subscription will be active
@@ -2590,7 +2762,7 @@ final class MessageGiftedStars extends MessageContent {
   final int starCount;
 
   /// [transactionId] Identifier of the transaction for Telegram Stars purchase;
-  /// for receiver only
+  /// for the receiver only
   final String transactionId;
 
   /// [sticker] A sticker to be shown in the message; may be null if unknown
@@ -2644,72 +2816,6 @@ final class MessageGiftedStars extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// TON Grams were gifted to a user
-@immutable
-final class MessageGiftedTon extends MessageContent {
-  MessageGiftedTon({
-    required this.gifterUserId,
-    required this.receiverUserId,
-    required this.gramAmount,
-    required this.transactionId,
-    this.sticker,
-  });
-
-  /// [gifterUserId] The identifier of a user who gifted Grams; 0 if the gift
-  /// was anonymous or is outgoing
-  final int gifterUserId;
-
-  /// [receiverUserId] The identifier of a user who received Grams; 0 if the
-  /// gift is incoming
-  final int receiverUserId;
-
-  /// [gramAmount] The received Gram amount, in the smallest units of the
-  /// cryptocurrency
-  final int gramAmount;
-
-  /// [transactionId] Identifier of the transaction for Gram credit; for
-  /// receiver only
-  final String transactionId;
-
-  /// [sticker] A sticker to be shown in the message; may be null if unknown
-  final Sticker? sticker;
-
-  static const String constructor = 'messageGiftedTon';
-
-  @override
-  String getConstructor() => constructor;
-
-  @override
-  Map<String, dynamic> toJson() => <String, dynamic>{
-    'gifter_user_id': gifterUserId,
-    'receiver_user_id': receiverUserId,
-    'gram_amount': gramAmount,
-    'transaction_id': transactionId,
-    'sticker': sticker?.toJson(),
-    '@type': constructor,
-  };
-
-  static MessageGiftedTon? fromJson(Map<String, dynamic>? json) {
-    if (json == null) {
-      return null;
-    }
-
-    return MessageGiftedTon(
-      gifterUserId: (json['gifter_user_id'] as int?) ?? 0,
-      receiverUserId: (json['receiver_user_id'] as int?) ?? 0,
-      gramAmount: (json['gram_amount'] as int?) ?? 0,
-      transactionId: (json['transaction_id'] as String?) ?? '',
-      sticker: Sticker.fromJson(tdMapFromJson(json['sticker'])),
-    );
-  }
-
-  @override
-  bool operator ==(Object other) => overriddenEquality(other);
-
-  @override
-  int get hashCode => overriddenHashCode;
-}
-
 /// A giveaway
 @immutable
 final class MessageGiveaway extends MessageContent {
@@ -2723,7 +2829,7 @@ final class MessageGiveaway extends MessageContent {
   /// [parameters] Giveaway parameters
   final GiveawayParameters? parameters;
 
-  /// [winnerCount] Number of users which will receive Telegram Premium
+  /// [winnerCount] Number of users who will receive Telegram Premium
   /// subscription gift codes
   final int winnerCount;
 
@@ -2883,7 +2989,7 @@ final class MessageGiveawayPrizeStars extends MessageContent {
   /// [transactionId] Identifier of the transaction for Telegram Stars credit
   final String transactionId;
 
-  /// [boostedChatId] Identifier of the supergroup or channel chat, which was
+  /// [boostedChatId] Identifier of the supergroup or channel chat that was
   /// automatically boosted by the winners of the giveaway
   final int boostedChatId;
 
@@ -2953,7 +3059,7 @@ final class MessageGiveawayWinners extends MessageContent {
     required this.unclaimedPrizeCount,
   });
 
-  /// [boostedChatId] Identifier of the supergroup or channel chat, which was
+  /// [boostedChatId] Identifier of the supergroup or channel chat that was
   /// automatically boosted by the winners of the giveaway
   final int boostedChatId;
 
@@ -2966,8 +3072,8 @@ final class MessageGiveawayWinners extends MessageContent {
   final int additionalChatCount;
 
   /// [actualWinnersSelectionDate] Point in time (Unix timestamp) when the
-  /// winners were selected. May be bigger than winners selection date specified
-  /// in parameters of the giveaway
+  /// winners were selected. May be later than the winners selection date
+  /// specified in the parameters of the giveaway
   final int actualWinnersSelectionDate;
 
   /// [onlyNewMembers] True, if only new members of the chats were eligible for
@@ -3048,11 +3154,11 @@ final class MessageGiveawayWinners extends MessageContent {
 
 /// A message with information about a group call not bound to a chat. If the
 /// message is incoming, the call isn't active, isn't missed, and has no
-/// duration, and getOption("can_accept_calls") is true, then incoming call
-/// screen must be shown to the user. Use getGroupCallParticipants to show
-/// current group call participants on the screen. Use joinGroupCall to accept
-/// the call or declineGroupCallInvitation to decline it. If the call become
-/// active or missed, then the call screen must be hidden
+/// duration, and getOption("can_accept_calls") is true, then the incoming
+/// call screen must be shown to the user. Use getGroupCallParticipants to
+/// show current group call participants on the screen. Use joinGroupCall to
+/// accept the call or declineGroupCallInvitation to decline it. If the call
+/// becomes active or missed, then the call screen must be hidden
 @immutable
 final class MessageGroupCall extends MessageContent {
   MessageGroupCall({
@@ -3067,7 +3173,7 @@ final class MessageGroupCall extends MessageContent {
   /// [uniqueId] Persistent unique group call identifier
   final int uniqueId;
 
-  /// [isActive] True, if the call is active, i.e. the called user joined the
+  /// [isActive] True, if the call is active, i.e., the called user joined the
   /// call
   final bool isActive;
 
@@ -3278,8 +3384,8 @@ final class MessageLiveLocation extends MessageContent {
   /// [location] The current location
   final LiveLocation? location;
 
-  /// [expiresIn] Left time for which the location can be updated, in seconds.
-  /// If 0, then the location can't be updated anymore. The update
+  /// [expiresIn] Remaining time for which the location can be updated, in
+  /// seconds. If 0, then the location can't be updated anymore. The update
   /// updateMessageContent is not sent when this field changes
   final int expiresIn;
 
@@ -3352,10 +3458,16 @@ final class MessageLocation extends MessageContent {
 /// A bot managed by another bot was created by the user
 @immutable
 final class MessageManagedBotCreated extends MessageContent {
-  MessageManagedBotCreated({required this.botUserId});
+  MessageManagedBotCreated({
+    required this.botUserId,
+    required this.managerBotUserId,
+  });
 
   /// [botUserId] User identifier of the created bot
   final int botUserId;
+
+  /// [managerBotUserId] Identifier of the bot that will manage the new bot
+  final int managerBotUserId;
 
   static const String constructor = 'messageManagedBotCreated';
 
@@ -3365,6 +3477,7 @@ final class MessageManagedBotCreated extends MessageContent {
   @override
   Map<String, dynamic> toJson() => <String, dynamic>{
     'bot_user_id': botUserId,
+    'manager_bot_user_id': managerBotUserId,
     '@type': constructor,
   };
 
@@ -3375,6 +3488,7 @@ final class MessageManagedBotCreated extends MessageContent {
 
     return MessageManagedBotCreated(
       botUserId: (json['bot_user_id'] as int?) ?? 0,
+      managerBotUserId: (json['manager_bot_user_id'] as int?) ?? 0,
     );
   }
 
@@ -3704,7 +3818,7 @@ final class MessagePaymentSuccessful extends MessageContent {
     required this.invoiceName,
   });
 
-  /// [invoiceChatId] Identifier of the chat, containing the corresponding
+  /// [invoiceChatId] Identifier of the chat containing the corresponding
   /// invoice message
   final int invoiceChatId;
 
@@ -3790,7 +3904,7 @@ final class MessagePaymentSuccessfulBot extends MessageContent {
     required this.providerPaymentChargeId,
   });
 
-  /// [currency] Currency for price of the product
+  /// [currency] Currency for the price of the product
   final String currency;
 
   /// [totalAmount] Total price for the product, in the smallest units of the
@@ -3949,7 +4063,7 @@ final class MessagePhoto extends MessageContent {
 final class MessagePinMessage extends MessageContent {
   MessagePinMessage({required this.messageId});
 
-  /// [messageId] Identifier of the pinned message, can be an identifier of a
+  /// [messageId] Identifier of the pinned message; can be an identifier of a
   /// deleted message or 0
   final int messageId;
 
@@ -3996,7 +4110,7 @@ final class MessagePoll extends MessageContent {
   final FormattedText? description;
 
   /// [media] Media attached to the poll; may be null if none. If present,
-  /// currently, can be only of the types pollMediaAnimation, pollMediaAudio,
+  /// currently, can only be of the types pollMediaAnimation, pollMediaAudio,
   /// pollMediaDocument, pollMediaLocation, pollMediaPhoto, pollMediaVenue, or
   /// pollMediaVideo
   final PollMedia? media;
@@ -4191,7 +4305,7 @@ final class MessagePremiumGiftCode extends MessageContent {
   final int cryptocurrencyAmount;
 
   /// [monthCount] Number of months the Telegram Premium subscription will be
-  /// active after code activation; 0 if the number of months isn't integer
+  /// active after code activation; 0 if the number of months isn't an integer
   final int monthCount;
 
   /// [dayCount] Number of days the Telegram Premium subscription will be active
@@ -4258,7 +4372,7 @@ final class MessagePremiumGiftCode extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A user in the chat came within proximity alert range
+/// A user in the chat came within the proximity alert range
 @immutable
 final class MessageProximityAlertTriggered extends MessageContent {
   MessageProximityAlertTriggered({
@@ -4271,7 +4385,7 @@ final class MessageProximityAlertTriggered extends MessageContent {
   /// alert
   final MessageSender? travelerId;
 
-  /// [watcherId] The identifier of a user or chat that subscribed for the
+  /// [watcherId] The identifier of a user or chat that subscribed to the
   /// proximity alert
   final MessageSender? watcherId;
 
@@ -4310,7 +4424,7 @@ final class MessageProximityAlertTriggered extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A gift which purchase, upgrade or transfer were refunded
+/// A gift whose purchase, upgrade, or transfer was refunded
 @immutable
 final class MessageRefundedUpgradedGift extends MessageContent {
   MessageRefundedUpgradedGift({
@@ -4444,25 +4558,25 @@ final class MessageStakeDice extends MessageContent {
 
   /// [initialState] The animated stickers with the initial dice animation; may
   /// be null if unknown. The update updateMessageContent will be sent when the
-  /// sticker became known
+  /// sticker becomes known
   final DiceStickers? initialState;
 
   /// [finalState] The animated stickers with the final dice animation; may be
   /// null if unknown. The update updateMessageContent will be sent when the
-  /// sticker became known
+  /// sticker becomes known
   final DiceStickers? finalState;
 
-  /// [value] The dice value. If the value is 0, then the dice don't have final
-  /// state yet
+  /// [value] The dice value. If the value is 0, then the dice don't have a
+  /// final state yet
   final int value;
 
-  /// [stakeGramAmount] The TON Gram amount that was staked; in the smallest
+  /// [stakeGramAmount] The TON Gram amount that was staked, in the smallest
   /// units of the currency
   final int stakeGramAmount;
 
-  /// [prizeGramAmount] The TON Gram amount that was gained from the roll; in
-  /// the smallest units of the currency; -1 if the dice don't have final state
-  /// yet
+  /// [prizeGramAmount] The TON Gram amount that was gained from the roll, in
+  /// the smallest units of the currency; -1 if the dice don't have a final
+  /// state yet
   final int prizeGramAmount;
 
   static const String constructor = 'messageStakeDice';
@@ -4509,7 +4623,7 @@ final class MessageSticker extends MessageContent {
   /// [sticker] The sticker description
   final Sticker? sticker;
 
-  /// [isPremium] True, if premium animation of the sticker must be played
+  /// [isPremium] True, if the premium animation of the sticker must be played
   final bool isPremium;
 
   static const String constructor = 'messageSticker';
@@ -4667,8 +4781,8 @@ final class MessageSuggestProfilePhoto extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// Approval of suggested post has failed, because the user who proposed the
-/// post didn't have enough funds
+/// Approval of the suggested post has failed because the user who proposed
+/// the post didn't have enough funds
 @immutable
 final class MessageSuggestedPostApprovalFailed extends MessageContent {
   MessageSuggestedPostApprovalFailed({
@@ -4779,8 +4893,8 @@ final class MessageSuggestedPostDeclined extends MessageContent {
   /// post; may be 0 or an identifier of a deleted message
   final int suggestedPostMessageId;
 
-  /// [comment] Comment added by administrator of the channel when the post was
-  /// declined
+  /// [comment] Comment added by an administrator of the channel when the post
+  /// was declined
   final String comment;
 
   static const String constructor = 'messageSuggestedPostDeclined';
@@ -4831,8 +4945,7 @@ final class MessageSuggestedPostPaid extends MessageContent {
   /// [starAmount] The amount of received Telegram Stars
   final StarAmount? starAmount;
 
-  /// [gramAmount] The amount of received TON Grams; in the smallest units of
-  /// the cryptocurrency
+  /// [gramAmount] The received amount, in the smallest units of TON Grams
   final int gramAmount;
 
   static const String constructor = 'messageSuggestedPostPaid';
@@ -4879,7 +4992,7 @@ final class MessageSuggestedPostRefunded extends MessageContent {
   /// post; may be 0 or an identifier of a deleted message
   final int suggestedPostMessageId;
 
-  /// [reason] Reason of the refund
+  /// [reason] Reason for the refund
   final SuggestedPostRefundReason? reason;
 
   static const String constructor = 'messageSuggestedPostRefunded';
@@ -4957,7 +5070,7 @@ final class MessageText extends MessageContent {
   /// [linkPreview] A link preview attached to the message; may be null
   final LinkPreview? linkPreview;
 
-  /// [linkPreviewOptions] Options which were used for generation of the link
+  /// [linkPreviewOptions] Options that were used for generation of the link
   /// preview; may be null if default options were used
   final LinkPreviewOptions? linkPreviewOptions;
 
@@ -4995,7 +5108,180 @@ final class MessageText extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// A message content that is not supported in the current TDLib version
+/// A request from a dApp was received through TON Connect
+@immutable
+final class MessageTonConnectRequest extends MessageContent {
+  MessageTonConnectRequest({
+    required this.sessionId,
+    this.state,
+    required this.dappName,
+    required this.topic,
+    required this.traceId,
+  });
+
+  /// [sessionId] Unique identifier of the TON Connect session
+  final int sessionId;
+
+  /// [state] State of the request
+  final TonConnectRequestState? state;
+
+  /// [dappName] Name of the dApp; may be empty if unknown
+  final String dappName;
+
+  /// [topic] Topic of the request; may be empty if none
+  final String topic;
+
+  /// [traceId] Identifier to trace the request; may be empty if none
+  final String traceId;
+
+  static const String constructor = 'messageTonConnectRequest';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'session_id': sessionId.toString(),
+    'state': state?.toJson(),
+    'dapp_name': dappName,
+    'topic': topic,
+    'trace_id': traceId,
+    '@type': constructor,
+  };
+
+  static MessageTonConnectRequest? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return MessageTonConnectRequest(
+      sessionId:
+          int.tryParse((json['session_id'] as dynamic)?.toString() ?? '') ?? 0,
+      state: TonConnectRequestState.fromJson(tdMapFromJson(json['state'])),
+      dappName: (json['dapp_name'] as String?) ?? '',
+      topic: (json['topic'] as String?) ?? '',
+      traceId: (json['trace_id'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// Represents a transfer with the TON wallet of the current user
+@immutable
+final class MessageTonWalletTransfer extends MessageContent {
+  MessageTonWalletTransfer({
+    required this.senderUserId,
+    required this.transactionId,
+    required this.peerAddress,
+    required this.amount,
+    required this.comment,
+    required this.isCommentEncrypted,
+    required this.onRampProviderName,
+  });
+
+  /// [senderUserId] Sender of the transfer; 0 if unknown
+  final int senderUserId;
+
+  /// [transactionId] Unique identifier of the transaction; may be empty if the
+  /// transfer isn't sent yet. Use getTonWalletTransaction to get additional
+  /// information about the transaction
+  final String transactionId;
+
+  /// [peerAddress] Address on the TON blockchain of the transaction peer
+  final String peerAddress;
+
+  /// [amount] The received amount, in the smallest units of TON Grams; negative
+  /// for outgoing transactions
+  final int amount;
+
+  /// [comment] Comment added to the transaction
+  final String comment;
+
+  /// [isCommentEncrypted] True, if the comment is encrypted and must be
+  /// decrypted using the receiver's or sender's private key
+  final bool isCommentEncrypted;
+
+  /// [onRampProviderName] Name of the on-ramp provider if the transfer is an
+  /// on-ramp deposit; empty otherwise
+  final String onRampProviderName;
+
+  static const String constructor = 'messageTonWalletTransfer';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'sender_user_id': senderUserId,
+    'transaction_id': transactionId,
+    'peer_address': peerAddress,
+    'amount': amount.toString(),
+    'comment': comment,
+    'is_comment_encrypted': isCommentEncrypted,
+    'on_ramp_provider_name': onRampProviderName,
+    '@type': constructor,
+  };
+
+  static MessageTonWalletTransfer? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return MessageTonWalletTransfer(
+      senderUserId: (json['sender_user_id'] as int?) ?? 0,
+      transactionId: (json['transaction_id'] as String?) ?? '',
+      peerAddress: (json['peer_address'] as String?) ?? '',
+      amount: int.tryParse((json['amount'] as dynamic)?.toString() ?? '') ?? 0,
+      comment: (json['comment'] as String?) ?? '',
+      isCommentEncrypted: (json['is_comment_encrypted'] as bool?) ?? false,
+      onRampProviderName: (json['on_ramp_provider_name'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The sender of the message used the other user's link that allows sending
+/// unpaid messages to them
+@immutable
+final class MessageUnpaidMessagesAllowedByLink extends MessageContent {
+  const MessageUnpaidMessagesAllowedByLink();
+
+  static const String constructor = 'messageUnpaidMessagesAllowedByLink';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{'@type': constructor};
+
+  static MessageUnpaidMessagesAllowedByLink? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return const MessageUnpaidMessagesAllowedByLink();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// Message content that is not supported in the current TDLib version
 @immutable
 final class MessageUnsupported extends MessageContent {
   const MessageUnsupported();
@@ -5033,6 +5319,8 @@ final class MessageUpgradedGift extends MessageContent {
     this.receiverId,
     this.origin,
     required this.receivedGiftId,
+    this.text,
+    required this.isPrivate,
     required this.isSaved,
     required this.canBeTransferred,
     required this.wasTransferred,
@@ -5040,7 +5328,7 @@ final class MessageUpgradedGift extends MessageContent {
     required this.dropOriginalDetailsStarCount,
     required this.nextTransferDate,
     required this.nextResaleDate,
-    required this.exportDate,
+    required this.mintDate,
     required this.craftDate,
   });
 
@@ -5060,6 +5348,13 @@ final class MessageUpgradedGift extends MessageContent {
   /// user; only for the receiver of the gift
   final String receivedGiftId;
 
+  /// [text] Message added to the gift
+  final FormattedText? text;
+
+  /// [isPrivate] True, if the sender and gift text are shown only to the gift
+  /// receiver; otherwise, everyone will be able to see them
+  final bool isPrivate;
+
   /// [isSaved] True, if the gift is displayed on the user's or the channel's
   /// profile page; only for the receiver of the gift
   final bool isSaved;
@@ -5077,8 +5372,8 @@ final class MessageUpgradedGift extends MessageContent {
   final int transferStarCount;
 
   /// [dropOriginalDetailsStarCount] Number of Telegram Stars that must be paid
-  /// to drop original details of the upgraded gift; 0 if not available; only
-  /// for the receiver of the gift
+  /// to drop the original details of the upgraded gift; 0 if not available;
+  /// only for the receiver of the gift
   final int dropOriginalDetailsStarCount;
 
   /// [nextTransferDate] Point in time (Unix timestamp) when the gift can be
@@ -5092,10 +5387,10 @@ final class MessageUpgradedGift extends MessageContent {
   /// only for the receiver of the gift
   final int nextResaleDate;
 
-  /// [exportDate] Point in time (Unix timestamp) when the gift can be
-  /// transferred to the TON blockchain as an NFT; can be in the past; 0 if NFT
-  /// export isn't possible; only for the receiver of the gift
-  final int exportDate;
+  /// [mintDate] Point in time (Unix timestamp) when the gift can be minted as
+  /// an NFT; can be in the past; 0 if the gift can't be minted; only for the
+  /// receiver of the gift
+  final int mintDate;
 
   /// [craftDate] Point in time (Unix timestamp) when the gift can be used to
   /// craft another gift; can be in the past; only for the receiver of the gift
@@ -5113,6 +5408,8 @@ final class MessageUpgradedGift extends MessageContent {
     'receiver_id': receiverId?.toJson(),
     'origin': origin?.toJson(),
     'received_gift_id': receivedGiftId,
+    'text': text?.toJson(),
+    'is_private': isPrivate,
     'is_saved': isSaved,
     'can_be_transferred': canBeTransferred,
     'was_transferred': wasTransferred,
@@ -5120,7 +5417,7 @@ final class MessageUpgradedGift extends MessageContent {
     'drop_original_details_star_count': dropOriginalDetailsStarCount,
     'next_transfer_date': nextTransferDate,
     'next_resale_date': nextResaleDate,
-    'export_date': exportDate,
+    'mint_date': mintDate,
     'craft_date': craftDate,
     '@type': constructor,
   };
@@ -5136,6 +5433,8 @@ final class MessageUpgradedGift extends MessageContent {
       receiverId: MessageSender.fromJson(tdMapFromJson(json['receiver_id'])),
       origin: UpgradedGiftOrigin.fromJson(tdMapFromJson(json['origin'])),
       receivedGiftId: (json['received_gift_id'] as String?) ?? '',
+      text: FormattedText.fromJson(tdMapFromJson(json['text'])),
+      isPrivate: (json['is_private'] as bool?) ?? false,
       isSaved: (json['is_saved'] as bool?) ?? false,
       canBeTransferred: (json['can_be_transferred'] as bool?) ?? false,
       wasTransferred: (json['was_transferred'] as bool?) ?? false,
@@ -5144,8 +5443,102 @@ final class MessageUpgradedGift extends MessageContent {
           (json['drop_original_details_star_count'] as int?) ?? 0,
       nextTransferDate: (json['next_transfer_date'] as int?) ?? 0,
       nextResaleDate: (json['next_resale_date'] as int?) ?? 0,
-      exportDate: (json['export_date'] as int?) ?? 0,
+      mintDate: (json['mint_date'] as int?) ?? 0,
       craftDate: (json['craft_date'] as int?) ?? 0,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// An on-chain offer to purchase an upgraded gift was sent or received
+@immutable
+final class MessageUpgradedGiftOnChainPurchaseOffer extends MessageContent {
+  MessageUpgradedGiftOnChainPurchaseOffer({
+    this.gift,
+    required this.isBuyer,
+    this.state,
+    required this.offerAddress,
+    required this.gramAmount,
+    required this.feeBasisPoints,
+    required this.expirationDate,
+    required this.offerMessageId,
+  });
+
+  /// [gift] The gift
+  final UpgradedGift? gift;
+
+  /// [isBuyer] True, if the offer was sent by the current user; otherwise, the
+  /// offer was received by the current user as the owner of the gift
+  final bool isBuyer;
+
+  /// [state] State of the offer
+  final GiftOnChainPurchaseOfferState? state;
+
+  /// [offerAddress] Address of the smart contract of the offer on the TON
+  /// blockchain; can be used to match TON wallet transactions related to the
+  /// offer
+  final String offerAddress;
+
+  /// [gramAmount] The price offered for the gift, in the smallest units of TON
+  /// Grams; the owner of the gift receives the full price if the offer is
+  /// accepted
+  final int gramAmount;
+
+  /// [feeBasisPoints] The fee paid by the buyer in addition to the price, in
+  /// basis points; 1 basis point is 0.01%
+  final int feeBasisPoints;
+
+  /// [expirationDate] Point in time (Unix timestamp) when the offer will expire
+  /// or has expired
+  final int expirationDate;
+
+  /// [offerMessageId] Identifier of the message with the offer if this message
+  /// was received after the offer has ended; otherwise, 0. May be an identifier
+  /// of a deleted message
+  final int offerMessageId;
+
+  static const String constructor = 'messageUpgradedGiftOnChainPurchaseOffer';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'gift': gift?.toJson(),
+    'is_buyer': isBuyer,
+    'state': state?.toJson(),
+    'offer_address': offerAddress,
+    'gram_amount': gramAmount.toString(),
+    'fee_basis_points': feeBasisPoints,
+    'expiration_date': expirationDate,
+    'offer_message_id': offerMessageId,
+    '@type': constructor,
+  };
+
+  static MessageUpgradedGiftOnChainPurchaseOffer? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return MessageUpgradedGiftOnChainPurchaseOffer(
+      gift: UpgradedGift.fromJson(tdMapFromJson(json['gift'])),
+      isBuyer: (json['is_buyer'] as bool?) ?? false,
+      state: GiftOnChainPurchaseOfferState.fromJson(
+        tdMapFromJson(json['state']),
+      ),
+      offerAddress: (json['offer_address'] as String?) ?? '',
+      gramAmount:
+          int.tryParse((json['gram_amount'] as dynamic)?.toString() ?? '') ?? 0,
+      feeBasisPoints: (json['fee_basis_points'] as int?) ?? 0,
+      expirationDate: (json['expiration_date'] as int?) ?? 0,
+      offerMessageId: (json['offer_message_id'] as int?) ?? 0,
     );
   }
 
@@ -5231,8 +5624,8 @@ final class MessageUpgradedGiftPurchaseOfferRejected extends MessageContent {
   /// [price] The proposed price
   final GiftResalePrice? price;
 
-  /// [offerMessageId] Identifier of the message with purchase offer which was
-  /// rejected or expired; may be 0 or an identifier of a deleted message
+  /// [offerMessageId] Identifier of the message with the purchase offer that
+  /// was rejected or expired; may be 0 or an identifier of a deleted message
   final int offerMessageId;
 
   /// [wasExpired] True, if the offer has expired; otherwise, the offer was
@@ -5275,7 +5668,7 @@ final class MessageUpgradedGiftPurchaseOfferRejected extends MessageContent {
   int get hashCode => overriddenHashCode;
 }
 
-/// The current user shared users, which were requested by the bot
+/// The current user shared users who were requested by the bot
 @immutable
 final class MessageUsersShared extends MessageContent {
   MessageUsersShared({required this.users, required this.buttonId});
@@ -5676,7 +6069,7 @@ final class MessageVoiceNote extends MessageContent {
 final class MessageWebAppDataReceived extends MessageContent {
   MessageWebAppDataReceived({required this.buttonText, required this.data});
 
-  /// [buttonText] Text of the keyboardButtonTypeWebApp button, which opened the
+  /// [buttonText] Text of the keyboardButtonTypeWebApp button that opened the
   /// Web App
   final String buttonText;
 
@@ -5718,7 +6111,7 @@ final class MessageWebAppDataReceived extends MessageContent {
 final class MessageWebAppDataSent extends MessageContent {
   MessageWebAppDataSent({required this.buttonText});
 
-  /// [buttonText] Text of the keyboardButtonTypeWebApp button, which opened the
+  /// [buttonText] Text of the keyboardButtonTypeWebApp button that opened the
   /// Web App
   final String buttonText;
 
@@ -5740,6 +6133,110 @@ final class MessageWebAppDataSent extends MessageContent {
 
     return MessageWebAppDataSent(
       buttonText: (json['button_text'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A message with an HTML widget
+@immutable
+final class MessageWidget extends MessageContent {
+  MessageWidget({
+    required this.width,
+    required this.height,
+    required this.html,
+    required this.publicData,
+    required this.chatData,
+    required this.widgetId,
+    this.caption,
+    required this.showCaptionAboveMedia,
+    required this.isCopy,
+    required this.canSendQueries,
+    required this.canSendBackgroundQueries,
+  });
+
+  /// [width] Width of the widget; 0 if the widget must occupy the whole width
+  /// of the message bubble
+  final int width;
+
+  /// [height] Height of the widget; 0 if the height of the widget isn't fixed
+  final int height;
+
+  /// [html] HTML code of the widget
+  final String html;
+
+  /// [publicData] Public data of the widget
+  final String publicData;
+
+  /// [chatData] Data of the widget that is specific to the chat
+  final String chatData;
+
+  /// [widgetId] Identifier of the shared widget; 0 if the widget isn't shared
+  final int widgetId;
+
+  /// [caption] Widget caption
+  final FormattedText? caption;
+
+  /// [showCaptionAboveMedia] True, if the caption must be shown above the
+  /// widget; otherwise, the caption must be shown below the widget
+  final bool showCaptionAboveMedia;
+
+  /// [isCopy] True, if the message is a copy of the widget
+  final bool isCopy;
+
+  /// [canSendQueries] True, if the widget can send queries to the bot
+  final bool canSendQueries;
+
+  /// [canSendBackgroundQueries] True, if the widget can send queries to the bot
+  /// in the background
+  final bool canSendBackgroundQueries;
+
+  static const String constructor = 'messageWidget';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'width': width,
+    'height': height,
+    'html': html,
+    'public_data': publicData,
+    'chat_data': chatData,
+    'widget_id': widgetId.toString(),
+    'caption': caption?.toJson(),
+    'show_caption_above_media': showCaptionAboveMedia,
+    'is_copy': isCopy,
+    'can_send_queries': canSendQueries,
+    'can_send_background_queries': canSendBackgroundQueries,
+    '@type': constructor,
+  };
+
+  static MessageWidget? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return MessageWidget(
+      width: (json['width'] as int?) ?? 0,
+      height: (json['height'] as int?) ?? 0,
+      html: (json['html'] as String?) ?? '',
+      publicData: (json['public_data'] as String?) ?? '',
+      chatData: (json['chat_data'] as String?) ?? '',
+      widgetId:
+          int.tryParse((json['widget_id'] as dynamic)?.toString() ?? '') ?? 0,
+      caption: FormattedText.fromJson(tdMapFromJson(json['caption'])),
+      showCaptionAboveMedia:
+          (json['show_caption_above_media'] as bool?) ?? false,
+      isCopy: (json['is_copy'] as bool?) ?? false,
+      canSendQueries: (json['can_send_queries'] as bool?) ?? false,
+      canSendBackgroundQueries:
+          (json['can_send_background_queries'] as bool?) ?? false,
     );
   }
 

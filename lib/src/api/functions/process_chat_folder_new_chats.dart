@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Process new chats added to a shareable chat folder by its owner
+/// Processes new chats added to a shareable chat folder by its owner
 /// Returns [Ok]
 @immutable
 final class ProcessChatFolderNewChats extends TdFunction {
@@ -15,7 +15,7 @@ final class ProcessChatFolderNewChats extends TdFunction {
   /// [chatFolderId] Chat folder identifier
   final int chatFolderId;
 
-  /// [addedChatIds] Identifiers of the new chats, which are added to the chat
+  /// [addedChatIds] Identifiers of the new chats that are added to the chat
   /// folder. The chats are automatically joined if they aren't joined yet
   final List<int> addedChatIds;
 

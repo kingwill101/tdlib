@@ -121,7 +121,7 @@ final class MessageTopicForum extends MessageTopic {
   int get hashCode => overriddenHashCode;
 }
 
-/// A topic in Saved Messages chat
+/// A topic in the Saved Messages chat
 @immutable
 final class MessageTopicSavedMessages extends MessageTopic {
   MessageTopicSavedMessages({required this.savedMessagesTopicId});

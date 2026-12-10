@@ -12,6 +12,7 @@ final class ToggleSupergroupIsForum extends TdFunction {
     required this.supergroupId,
     required this.isForum,
     required this.hasForumTabs,
+    required this.hasForumSidebar,
   });
 
   /// [supergroupId] Identifier of the supergroup
@@ -23,6 +24,10 @@ final class ToggleSupergroupIsForum extends TdFunction {
   /// [hasForumTabs] New value of has_forum_tabs; ignored if is_forum is false
   final bool hasForumTabs;
 
+  /// [hasForumSidebar] New value of has_forum_sidebar; ignored if is_forum is
+  /// false. Must be false if has_forum_tabs is true
+  final bool hasForumSidebar;
+
   static const String constructor = 'toggleSupergroupIsForum';
 
   @override
@@ -33,6 +38,7 @@ final class ToggleSupergroupIsForum extends TdFunction {
     'supergroup_id': supergroupId,
     'is_forum': isForum,
     'has_forum_tabs': hasForumTabs,
+    'has_forum_sidebar': hasForumSidebar,
     '@type': constructor,
   };
 

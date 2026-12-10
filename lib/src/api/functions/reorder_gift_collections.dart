@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes order of gift collections. If the collections are owned by a
+/// Changes the order of gift collections. If the collections are owned by a
 /// channel chat, then requires can_post_messages administrator right in the
 /// channel chat
 /// Returns [Ok]

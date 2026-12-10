@@ -3,7 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a filter for type of the chats in which to search for messages
+/// Represents a filter for the type of the chats in which to search for
+/// messages
 @immutable
 sealed class SearchMessagesChatTypeFilter extends TdObject {
   const SearchMessagesChatTypeFilter();
@@ -15,6 +16,7 @@ sealed class SearchMessagesChatTypeFilter extends TdObject {
 
   /// Inherited by:
   /// [SearchMessagesChatTypeFilterChannel]
+  /// [SearchMessagesChatTypeFilterCommunity]
   /// [SearchMessagesChatTypeFilterGroup]
   /// [SearchMessagesChatTypeFilterPrivate]
   static SearchMessagesChatTypeFilter? fromJson(Map<String, dynamic>? json) {
@@ -25,6 +27,9 @@ sealed class SearchMessagesChatTypeFilter extends TdObject {
     switch (json['@type']) {
       case SearchMessagesChatTypeFilterChannel.constructor:
         return SearchMessagesChatTypeFilterChannel.fromJson(json);
+
+      case SearchMessagesChatTypeFilterCommunity.constructor:
+        return SearchMessagesChatTypeFilterCommunity.fromJson(json);
 
       case SearchMessagesChatTypeFilterGroup.constructor:
         return SearchMessagesChatTypeFilterGroup.fromJson(json);
@@ -66,6 +71,45 @@ final class SearchMessagesChatTypeFilterChannel
     }
 
     return const SearchMessagesChatTypeFilterChannel();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// Returns only messages in the specified community
+@immutable
+final class SearchMessagesChatTypeFilterCommunity
+    extends SearchMessagesChatTypeFilter {
+  SearchMessagesChatTypeFilterCommunity({required this.communityId});
+
+  /// [communityId] Identifier of the community to search in
+  final int communityId;
+
+  static const String constructor = 'searchMessagesChatTypeFilterCommunity';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'community_id': communityId,
+    '@type': constructor,
+  };
+
+  static SearchMessagesChatTypeFilterCommunity? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return SearchMessagesChatTypeFilterCommunity(
+      communityId: (json['community_id'] as int?) ?? 0,
+    );
   }
 
   @override

@@ -24,8 +24,8 @@ final class SendInlineQueryResultMessage extends TdFunction {
   /// [topicId] Topic in which the message will be sent; pass null if none
   final MessageTopic? topicId;
 
-  /// [replyTo] Information about the message or story to be replied; pass null
-  /// if none
+  /// [replyTo] Information about the message or story to be replied to; pass
+  /// null if none
   final InputMessageReplyTo? replyTo;
 
   /// [options] Options to be used to send the message; pass null to use default
@@ -38,10 +38,9 @@ final class SendInlineQueryResultMessage extends TdFunction {
   /// [resultId] Identifier of the inline query result
   final String resultId;
 
-  /// [hideViaBot] Pass true to hide the bot, via which the message is sent. Can
-  /// be used only for bots getOption("animation_search_bot_username"),
-  /// getOption("photo_search_bot_username"), and
-  /// getOption("venue_search_bot_username")
+  /// [hideViaBot] Pass true to hide the bot via which the message is sent. Can
+  /// be used only for bots getOption("animation_search_bot_username") and
+  /// getOption("photo_search_bot_username")
   final bool hideViaBot;
 
   static const String constructor = 'sendInlineQueryResultMessage';

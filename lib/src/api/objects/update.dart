@@ -20,6 +20,7 @@ sealed class Update extends TdObject {
   /// [UpdateActiveLiveLocationMessages]
   /// [UpdateActiveNotifications]
   /// [UpdateAgeVerificationParameters]
+  /// [UpdateAllowedBotUsernamePremiumSuffixes]
   /// [UpdateAnimatedEmojiMessageClicked]
   /// [UpdateAnimationSearchParameters]
   /// [UpdateApplicationRecaptchaVerificationRequired]
@@ -50,6 +51,7 @@ sealed class Update extends TdObject {
   /// [UpdateChatFolders]
   /// [UpdateChatHasProtectedContent]
   /// [UpdateChatHasScheduledMessages]
+  /// [UpdateChatHasWelcomeMessages]
   /// [UpdateChatIsMarkedAsUnread]
   /// [UpdateChatIsTranslatable]
   /// [UpdateChatJoinResult]
@@ -68,6 +70,7 @@ sealed class Update extends TdObject {
   /// [UpdateChatRemovedFromList]
   /// [UpdateChatReplyMarkup]
   /// [UpdateChatRevenueAmount]
+  /// [UpdateChatTextCompositionParameters]
   /// [UpdateChatTheme]
   /// [UpdateChatTitle]
   /// [UpdateChatUnreadMentionCount]
@@ -75,7 +78,9 @@ sealed class Update extends TdObject {
   /// [UpdateChatUnreadReactionCount]
   /// [UpdateChatVideoChat]
   /// [UpdateChatViewAsTopics]
+  /// [UpdateChatWelcomeMessages]
   /// [UpdateCommunity]
+  /// [UpdateCommunityFullInfo]
   /// [UpdateConnectionState]
   /// [UpdateContactCloseBirthdays]
   /// [UpdateDefaultBackground]
@@ -114,6 +119,7 @@ sealed class Update extends TdObject {
   /// [UpdateMessageContent]
   /// [UpdateMessageContentOpened]
   /// [UpdateMessageEdited]
+  /// [UpdateMessageEphemeralContent]
   /// [UpdateMessageFactCheck]
   /// [UpdateMessageInteractionInfo]
   /// [UpdateMessageIsPinned]
@@ -140,10 +146,13 @@ sealed class Update extends TdObject {
   /// [UpdateNewGuestQuery]
   /// [UpdateNewInlineCallbackQuery]
   /// [UpdateNewInlineQuery]
+  /// [UpdateNewInlineWidgetQuery]
   /// [UpdateNewMessage]
   /// [UpdateNewOauthRequest]
   /// [UpdateNewPreCheckoutQuery]
   /// [UpdateNewShippingQuery]
+  /// [UpdateNewWidgetCopyQuery]
+  /// [UpdateNewWidgetQuery]
   /// [UpdateNotification]
   /// [UpdateNotificationGroup]
   /// [UpdateOption]
@@ -168,11 +177,13 @@ sealed class Update extends TdObject {
   /// [UpdateScopeNotificationSettings]
   /// [UpdateSecretChat]
   /// [UpdateServiceNotification]
+  /// [UpdateSpeechRecognitionInFile]
   /// [UpdateSpeechRecognitionTrial]
   /// [UpdateSpeedLimitNotification]
   /// [UpdateStakeDiceState]
   /// [UpdateStarRevenueStatus]
   /// [UpdateStickerSet]
+  /// [UpdateStopMessageDraft]
   /// [UpdateStory]
   /// [UpdateStoryDeleted]
   /// [UpdateStoryListChatCount]
@@ -184,6 +195,10 @@ sealed class Update extends TdObject {
   /// [UpdateSupergroupFullInfo]
   /// [UpdateTermsOfService]
   /// [UpdateTextCompositionStyles]
+  /// [UpdateTonWalletGaslessTransfersInfo]
+  /// [UpdateTonWalletState]
+  /// [UpdateTonWalletTonConnectSession]
+  /// [UpdateTonWalletTonConnectSessionDisconnectRequired]
   /// [UpdateTopicMessageCount]
   /// [UpdateTrendingStickerSets]
   /// [UpdateTrustedMiniAppBots]
@@ -198,6 +213,9 @@ sealed class Update extends TdObject {
   /// [UpdateVideoPublished]
   /// [UpdateWebAppMessageSent]
   /// [UpdateWebBrowserSettings]
+  /// [UpdateWebProxyCarrierClosed]
+  /// [UpdateWebProxyCarrierData]
+  /// [UpdateWebProxyCarrierOpened]
   static Update? fromJson(Map<String, dynamic>? json) {
     if (json == null) {
       return null;
@@ -221,6 +239,9 @@ sealed class Update extends TdObject {
 
       case UpdateAgeVerificationParameters.constructor:
         return UpdateAgeVerificationParameters.fromJson(json);
+
+      case UpdateAllowedBotUsernamePremiumSuffixes.constructor:
+        return UpdateAllowedBotUsernamePremiumSuffixes.fromJson(json);
 
       case UpdateAnimatedEmojiMessageClicked.constructor:
         return UpdateAnimatedEmojiMessageClicked.fromJson(json);
@@ -312,6 +333,9 @@ sealed class Update extends TdObject {
       case UpdateChatHasScheduledMessages.constructor:
         return UpdateChatHasScheduledMessages.fromJson(json);
 
+      case UpdateChatHasWelcomeMessages.constructor:
+        return UpdateChatHasWelcomeMessages.fromJson(json);
+
       case UpdateChatIsMarkedAsUnread.constructor:
         return UpdateChatIsMarkedAsUnread.fromJson(json);
 
@@ -366,6 +390,9 @@ sealed class Update extends TdObject {
       case UpdateChatRevenueAmount.constructor:
         return UpdateChatRevenueAmount.fromJson(json);
 
+      case UpdateChatTextCompositionParameters.constructor:
+        return UpdateChatTextCompositionParameters.fromJson(json);
+
       case UpdateChatTheme.constructor:
         return UpdateChatTheme.fromJson(json);
 
@@ -387,8 +414,14 @@ sealed class Update extends TdObject {
       case UpdateChatViewAsTopics.constructor:
         return UpdateChatViewAsTopics.fromJson(json);
 
+      case UpdateChatWelcomeMessages.constructor:
+        return UpdateChatWelcomeMessages.fromJson(json);
+
       case UpdateCommunity.constructor:
         return UpdateCommunity.fromJson(json);
+
+      case UpdateCommunityFullInfo.constructor:
+        return UpdateCommunityFullInfo.fromJson(json);
 
       case UpdateConnectionState.constructor:
         return UpdateConnectionState.fromJson(json);
@@ -504,6 +537,9 @@ sealed class Update extends TdObject {
       case UpdateMessageEdited.constructor:
         return UpdateMessageEdited.fromJson(json);
 
+      case UpdateMessageEphemeralContent.constructor:
+        return UpdateMessageEphemeralContent.fromJson(json);
+
       case UpdateMessageFactCheck.constructor:
         return UpdateMessageFactCheck.fromJson(json);
 
@@ -582,6 +618,9 @@ sealed class Update extends TdObject {
       case UpdateNewInlineQuery.constructor:
         return UpdateNewInlineQuery.fromJson(json);
 
+      case UpdateNewInlineWidgetQuery.constructor:
+        return UpdateNewInlineWidgetQuery.fromJson(json);
+
       case UpdateNewMessage.constructor:
         return UpdateNewMessage.fromJson(json);
 
@@ -593,6 +632,12 @@ sealed class Update extends TdObject {
 
       case UpdateNewShippingQuery.constructor:
         return UpdateNewShippingQuery.fromJson(json);
+
+      case UpdateNewWidgetCopyQuery.constructor:
+        return UpdateNewWidgetCopyQuery.fromJson(json);
+
+      case UpdateNewWidgetQuery.constructor:
+        return UpdateNewWidgetQuery.fromJson(json);
 
       case UpdateNotification.constructor:
         return UpdateNotification.fromJson(json);
@@ -666,6 +711,9 @@ sealed class Update extends TdObject {
       case UpdateServiceNotification.constructor:
         return UpdateServiceNotification.fromJson(json);
 
+      case UpdateSpeechRecognitionInFile.constructor:
+        return UpdateSpeechRecognitionInFile.fromJson(json);
+
       case UpdateSpeechRecognitionTrial.constructor:
         return UpdateSpeechRecognitionTrial.fromJson(json);
 
@@ -680,6 +728,9 @@ sealed class Update extends TdObject {
 
       case UpdateStickerSet.constructor:
         return UpdateStickerSet.fromJson(json);
+
+      case UpdateStopMessageDraft.constructor:
+        return UpdateStopMessageDraft.fromJson(json);
 
       case UpdateStory.constructor:
         return UpdateStory.fromJson(json);
@@ -713,6 +764,20 @@ sealed class Update extends TdObject {
 
       case UpdateTextCompositionStyles.constructor:
         return UpdateTextCompositionStyles.fromJson(json);
+
+      case UpdateTonWalletGaslessTransfersInfo.constructor:
+        return UpdateTonWalletGaslessTransfersInfo.fromJson(json);
+
+      case UpdateTonWalletState.constructor:
+        return UpdateTonWalletState.fromJson(json);
+
+      case UpdateTonWalletTonConnectSession.constructor:
+        return UpdateTonWalletTonConnectSession.fromJson(json);
+
+      case UpdateTonWalletTonConnectSessionDisconnectRequired.constructor:
+        return UpdateTonWalletTonConnectSessionDisconnectRequired.fromJson(
+          json,
+        );
 
       case UpdateTopicMessageCount.constructor:
         return UpdateTopicMessageCount.fromJson(json);
@@ -755,6 +820,15 @@ sealed class Update extends TdObject {
 
       case UpdateWebBrowserSettings.constructor:
         return UpdateWebBrowserSettings.fromJson(json);
+
+      case UpdateWebProxyCarrierClosed.constructor:
+        return UpdateWebProxyCarrierClosed.fromJson(json);
+
+      case UpdateWebProxyCarrierData.constructor:
+        return UpdateWebProxyCarrierData.fromJson(json);
+
+      case UpdateWebProxyCarrierOpened.constructor:
+        return UpdateWebProxyCarrierOpened.fromJson(json);
 
       default:
         return null;
@@ -854,9 +928,8 @@ final class UpdateActiveEmojiReactions extends Update {
 
     return UpdateActiveEmojiReactions(
       emojis: List<String>.from(
-        tdListFromJson(
-          json['emojis'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['emojis'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }
@@ -908,8 +981,8 @@ final class UpdateActiveGiftAuctions extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of messages with active live location that need to be updated by
-/// the application has changed. The list is persistent across application
+/// The list of messages with an active live location that need to be updated
+/// by the application has changed. The list is persistent across application
 /// restarts only if the message database is used
 @immutable
 final class UpdateActiveLiveLocationMessages extends Update {
@@ -954,8 +1027,8 @@ final class UpdateActiveLiveLocationMessages extends Update {
 
 /// Contains active notifications that were shown on previous application
 /// launches. This update is sent only if the message database is used. In
-/// that case it comes once before any updateNotification and
-/// updateNotificationGroup update
+/// that case, it comes once before any updateNotification and
+/// updateNotificationGroup updates
 @immutable
 final class UpdateActiveNotifications extends Update {
   UpdateActiveNotifications({required this.groups});
@@ -1035,6 +1108,49 @@ final class UpdateAgeVerificationParameters extends Update {
   int get hashCode => overriddenHashCode;
 }
 
+/// Lists of suffixes allowed in secondary bot usernames, which can be added
+/// in addition to the main username if the bot's owner has a Telegram Premium
+/// subscription
+@immutable
+final class UpdateAllowedBotUsernamePremiumSuffixes extends Update {
+  UpdateAllowedBotUsernamePremiumSuffixes({required this.suffixes});
+
+  /// [suffixes] The list of allowed suffixes
+  final List<String> suffixes;
+
+  static const String constructor = 'updateAllowedBotUsernamePremiumSuffixes';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'suffixes': suffixes.map((item) => item).toList(),
+    '@type': constructor,
+  };
+
+  static UpdateAllowedBotUsernamePremiumSuffixes? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateAllowedBotUsernamePremiumSuffixes(
+      suffixes: List<String>.from(
+        tdListFromJson(json['suffixes'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
+      ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// Some animated emoji message was clicked and a big animated sticker must be
 /// played if the message is visible on the screen.
 /// chatActionWatchingAnimations with the text of the message needs to be sent
@@ -1090,7 +1206,7 @@ final class UpdateAnimatedEmojiMessageClicked extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The parameters of animation search through
+/// The parameters of animation search through the
 /// getOption("animation_search_bot_username") bot have changed
 @immutable
 final class UpdateAnimationSearchParameters extends Update {
@@ -1125,9 +1241,8 @@ final class UpdateAnimationSearchParameters extends Update {
     return UpdateAnimationSearchParameters(
       provider: (json['provider'] as String?) ?? '',
       emojis: List<String>.from(
-        tdListFromJson(
-          json['emojis'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['emojis'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }
@@ -1212,8 +1327,8 @@ final class UpdateApplicationVerificationRequired extends Update {
 
   /// [nonce] Unique base64url-encoded nonce for the classic Play Integrity
   /// verification (https://developer.android.com/google/play/integrity/classic)
-  /// for Android, or a unique string to compare with verify_nonce field from a
-  /// push notification for iOS
+  /// for Android, or a unique string to compare with the verify_nonce field
+  /// from a push notification for iOS
   final String nonce;
 
   /// [cloudProjectNumber] Cloud project number to pass to the Play Integrity
@@ -1258,12 +1373,12 @@ final class UpdateApplicationVerificationRequired extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of bots added to attachment or side menu has changed
+/// The list of bots added to the attachment or side menu has changed
 @immutable
 final class UpdateAttachmentMenuBots extends Update {
   UpdateAttachmentMenuBots({required this.bots});
 
-  /// [bots] The new list of bots. The bots must not be shown on scheduled
+  /// [bots] The new list of bots. The bots must not be shown on the scheduled
   /// messages screen
   final List<AttachmentMenuBot> bots;
 
@@ -1346,7 +1461,7 @@ final class UpdateAutosaveSettings extends Update {
   final AutosaveSettingsScope? scope;
 
   /// [settings] The new autosave settings; may be null if the settings are
-  /// reset to default
+  /// reset to the default
   final ScopeAutosaveSettings? settings;
 
   static const String constructor = 'updateAutosaveSettings';
@@ -1650,7 +1765,7 @@ final class UpdateBusinessMessagesDeleted extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// New call was created or information about a call was updated
+/// A new call was created or information about a call was updated
 @immutable
 final class UpdateCall extends Update {
   UpdateCall({this.call});
@@ -1770,7 +1885,7 @@ final class UpdateChatAccentColors extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// A message sender activity in the chat has changed
+/// A message sender's activity in the chat has changed
 @immutable
 final class UpdateChatAction extends Update {
   UpdateChatAction({
@@ -1955,7 +2070,7 @@ final class UpdateChatAvailableReactions extends Update {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [availableReactions] The new reactions, available in the chat
+  /// [availableReactions] The new reactions available in the chat
   final ChatAvailableReactions? availableReactions;
 
   static const String constructor = 'updateChatAvailableReactions';
@@ -1998,8 +2113,8 @@ final class UpdateChatBackground extends Update {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [background] The new chat background; may be null if background was reset
-  /// to default
+  /// [background] The new chat background; may be null if the background was
+  /// reset to the default
   final ChatBackground? background;
 
   static const String constructor = 'updateChatBackground';
@@ -2114,7 +2229,7 @@ final class UpdateChatBoost extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The bar for managing business bot was changed in a chat
+/// The bar for managing a business bot was changed in a chat
 @immutable
 final class UpdateChatBusinessBotManageBar extends Update {
   UpdateChatBusinessBotManageBar({
@@ -2265,7 +2380,7 @@ final class UpdateChatDraftMessage extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Chat emoji status has changed
+/// The emoji status of a chat has changed
 @immutable
 final class UpdateChatEmojiStatus extends Update {
   UpdateChatEmojiStatus({required this.chatId, this.emojiStatus});
@@ -2318,7 +2433,7 @@ final class UpdateChatFolders extends Update {
   /// [chatFolders] The new list of chat folders
   final List<ChatFolderInfo> chatFolders;
 
-  /// [mainChatListPosition] Position of the main chat list among chat folders,
+  /// [mainChatListPosition] Position of the main chat list among chat folders;
   /// 0-based
   final int mainChatListPosition;
 
@@ -2361,7 +2476,7 @@ final class UpdateChatFolders extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// A chat content was allowed or restricted for saving
+/// Chat content was allowed or restricted for saving
 @immutable
 final class UpdateChatHasProtectedContent extends Update {
   UpdateChatHasProtectedContent({
@@ -2439,6 +2554,50 @@ final class UpdateChatHasScheduledMessages extends Update {
     return UpdateChatHasScheduledMessages(
       chatId: (json['chat_id'] as int?) ?? 0,
       hasScheduledMessages: (json['has_scheduled_messages'] as bool?) ?? false,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A chat's has_welcome_messages field has changed
+@immutable
+final class UpdateChatHasWelcomeMessages extends Update {
+  UpdateChatHasWelcomeMessages({
+    required this.chatId,
+    required this.hasWelcomeMessages,
+  });
+
+  /// [chatId] Chat identifier
+  final int chatId;
+
+  /// [hasWelcomeMessages] New value of has_welcome_messages
+  final bool hasWelcomeMessages;
+
+  static const String constructor = 'updateChatHasWelcomeMessages';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'chat_id': chatId,
+    'has_welcome_messages': hasWelcomeMessages,
+    '@type': constructor,
+  };
+
+  static UpdateChatHasWelcomeMessages? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateChatHasWelcomeMessages(
+      chatId: (json['chat_id'] as int?) ?? 0,
+      hasWelcomeMessages: (json['has_welcome_messages'] as bool?) ?? false,
     );
   }
 
@@ -2605,7 +2764,7 @@ final class UpdateChatLastMessage extends Update {
 
   /// [lastMessage] The new last message in the chat; may be null if the last
   /// message became unknown. While the last message is unknown, new messages
-  /// can be added to the chat without corresponding updateNewMessage update
+  /// can be added to the chat without the corresponding updateNewMessage update
   final Message? lastMessage;
 
   /// [positions] The new chat positions in the chat lists
@@ -2664,14 +2823,14 @@ final class UpdateChatMember extends Update {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [actorUserId] Identifier of the user, changing the rights
+  /// [actorUserId] Identifier of the user changing the rights
   final int actorUserId;
 
   /// [date] Point in time (Unix timestamp) when the user rights were changed
   final int date;
 
-  /// [inviteLink] If user has joined the chat using an invite link, the invite
-  /// link; may be null
+  /// [inviteLink] If the user has joined the chat using an invite link, the
+  /// invite link; may be null
   final ChatInviteLink? inviteLink;
 
   /// [viaJoinRequest] True, if the user has joined the chat after sending a
@@ -2789,7 +2948,7 @@ final class UpdateChatMessageSender extends Update {
   final int chatId;
 
   /// [messageSenderId] New value of message_sender_id; may be null if the user
-  /// can't change message sender
+  /// can't change the message sender
   final MessageSender? messageSenderId;
 
   static const String constructor = 'updateChatMessageSender';
@@ -2870,10 +3029,10 @@ final class UpdateChatNotificationSettings extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The number of online group members has changed. This update with non-zero
-/// number of online group members is sent only for currently opened chats.
-/// There is no guarantee that it is sent just after the number of online
-/// users has changed
+/// The number of online group members has changed. This update with a
+/// non-zero number of online group members is sent only for currently opened
+/// chats. There is no guarantee that it is sent just after the number of
+/// online users has changed
 @immutable
 final class UpdateChatOnlineMemberCount extends Update {
   UpdateChatOnlineMemberCount({
@@ -3057,8 +3216,8 @@ final class UpdateChatPosition extends Update {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [position] New chat position. If new order is 0, then the chat needs to be
-  /// removed from the list
+  /// [position] New chat position. If the new order is 0, then the chat needs
+  /// to be removed from the list
   final ChatPosition? position;
 
   static const String constructor = 'updateChatPosition';
@@ -3153,7 +3312,7 @@ final class UpdateChatReadOutbox extends Update {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [lastReadOutboxMessageId] Identifier of last read outgoing message
+  /// [lastReadOutboxMessageId] Identifier of the last read outgoing message
   final int lastReadOutboxMessageId;
 
   static const String constructor = 'updateChatReadOutbox';
@@ -3272,9 +3431,9 @@ final class UpdateChatReplyMarkup extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The revenue earned from sponsored messages in a chat has changed. If chat
-/// revenue screen is opened, then getChatRevenueTransactions may be called to
-/// fetch new transactions
+/// The revenue earned from sponsored messages in a chat has changed. If the
+/// chat revenue screen is opened, then getChatRevenueTransactions may be
+/// called to fetch new transactions
 @immutable
 final class UpdateChatRevenueAmount extends Update {
   UpdateChatRevenueAmount({required this.chatId, this.revenueAmount});
@@ -3317,6 +3476,55 @@ final class UpdateChatRevenueAmount extends Update {
   int get hashCode => overriddenHashCode;
 }
 
+/// Default parameters for text composition with AI in a chat have changed
+@immutable
+final class UpdateChatTextCompositionParameters extends Update {
+  UpdateChatTextCompositionParameters({
+    required this.chatId,
+    this.textCompositionParameters,
+  });
+
+  /// [chatId] Chat identifier
+  final int chatId;
+
+  /// [textCompositionParameters] The new default parameters; may be null if
+  /// none
+  final TextCompositionParameters? textCompositionParameters;
+
+  static const String constructor = 'updateChatTextCompositionParameters';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'chat_id': chatId,
+    'text_composition_parameters': textCompositionParameters?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateChatTextCompositionParameters? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateChatTextCompositionParameters(
+      chatId: (json['chat_id'] as int?) ?? 0,
+      textCompositionParameters: TextCompositionParameters.fromJson(
+        tdMapFromJson(json['text_composition_parameters']),
+      ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// The chat theme was changed
 @immutable
 final class UpdateChatTheme extends Update {
@@ -3325,8 +3533,8 @@ final class UpdateChatTheme extends Update {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [theme] The new theme of the chat; may be null if theme was reset to
-  /// default
+  /// [theme] The new theme of the chat; may be null if the theme was reset to
+  /// the default
   final ChatTheme? theme;
 
   static const String constructor = 'updateChatTheme';
@@ -3535,7 +3743,7 @@ final class UpdateChatUnreadReactionCount extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// A chat video chat state has changed
+/// A chat's video chat state has changed
 @immutable
 final class UpdateChatVideoChat extends Update {
   UpdateChatVideoChat({required this.chatId, this.videoChat});
@@ -3576,7 +3784,7 @@ final class UpdateChatVideoChat extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// A chat default appearance has changed
+/// A chat's default appearance has changed
 @immutable
 final class UpdateChatViewAsTopics extends Update {
   UpdateChatViewAsTopics({required this.chatId, required this.viewAsTopics});
@@ -3607,6 +3815,52 @@ final class UpdateChatViewAsTopics extends Update {
     return UpdateChatViewAsTopics(
       chatId: (json['chat_id'] as int?) ?? 0,
       viewAsTopics: (json['view_as_topics'] as bool?) ?? false,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The list of welcome messages of a chat has changed
+@immutable
+final class UpdateChatWelcomeMessages extends Update {
+  UpdateChatWelcomeMessages({required this.chatId, required this.messages});
+
+  /// [chatId] The identifier of the chat
+  final int chatId;
+
+  /// [messages] The new list of welcome messages of the chat in the order from
+  /// the first to the last sent
+  final List<WelcomeMessage> messages;
+
+  static const String constructor = 'updateChatWelcomeMessages';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'chat_id': chatId,
+    'messages': messages.map((item) => item.toJson()).toList(),
+    '@type': constructor,
+  };
+
+  static UpdateChatWelcomeMessages? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateChatWelcomeMessages(
+      chatId: (json['chat_id'] as int?) ?? 0,
+      messages: List<WelcomeMessage>.from(
+        tdListFromJson(json['messages'])
+            .map((item) => WelcomeMessage.fromJson(tdMapFromJson(item)))
+            .whereType<WelcomeMessage>(),
+      ),
     );
   }
 
@@ -3654,6 +3908,49 @@ final class UpdateCommunity extends Update {
   int get hashCode => overriddenHashCode;
 }
 
+/// Some data in communityFullInfo has been changed
+@immutable
+final class UpdateCommunityFullInfo extends Update {
+  UpdateCommunityFullInfo({required this.communityId, this.communityFullInfo});
+
+  /// [communityId] Identifier of the community
+  final int communityId;
+
+  /// [communityFullInfo] New full information about the community
+  final CommunityFullInfo? communityFullInfo;
+
+  static const String constructor = 'updateCommunityFullInfo';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'community_id': communityId,
+    'community_full_info': communityFullInfo?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateCommunityFullInfo? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateCommunityFullInfo(
+      communityId: (json['community_id'] as int?) ?? 0,
+      communityFullInfo: CommunityFullInfo.fromJson(
+        tdMapFromJson(json['community_full_info']),
+      ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// The connection state has changed. This update must be used only to show a
 /// human-readable description of the connection state
 @immutable
@@ -3691,13 +3988,13 @@ final class UpdateConnectionState extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of contacts that had birthdays recently or will have birthday
+/// The list of contacts who had birthdays recently or will have a birthday
 /// soon has changed
 @immutable
 final class UpdateContactCloseBirthdays extends Update {
   UpdateContactCloseBirthdays({required this.closeBirthdayUsers});
 
-  /// [closeBirthdayUsers] List of contact users with close birthday
+  /// [closeBirthdayUsers] List of contact users with close birthdays
   final List<CloseBirthdayUser> closeBirthdayUsers;
 
   static const String constructor = 'updateContactCloseBirthdays';
@@ -3739,7 +4036,8 @@ final class UpdateContactCloseBirthdays extends Update {
 final class UpdateDefaultBackground extends Update {
   UpdateDefaultBackground({required this.forDarkTheme, this.background});
 
-  /// [forDarkTheme] True, if default background for dark theme has changed
+  /// [forDarkTheme] True, if the default background for a dark theme has
+  /// changed
   final bool forDarkTheme;
 
   /// [background] The new default background; may be null
@@ -3935,9 +4233,8 @@ final class UpdateDiceEmojis extends Update {
 
     return UpdateDiceEmojis(
       emojis: List<String>.from(
-        tdListFromJson(
-          json['emojis'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['emojis'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }
@@ -4102,7 +4399,7 @@ final class UpdateFile extends Update {
 }
 
 /// A file was added to the file download list. This update is sent only after
-/// file download list is loaded for the first time
+/// the file download list is loaded for the first time
 @immutable
 final class UpdateFileAddedToDownloads extends Update {
   UpdateFileAddedToDownloads({this.fileDownload, this.counts});
@@ -4110,8 +4407,8 @@ final class UpdateFileAddedToDownloads extends Update {
   /// [fileDownload] The added file download
   final FileDownload? fileDownload;
 
-  /// [counts] New number of being downloaded and recently downloaded files
-  /// found
+  /// [counts] New number of files being downloaded and recently downloaded
+  /// files found
   final DownloadedFileCounts? counts;
 
   static const String constructor = 'updateFileAddedToDownloads';
@@ -4144,8 +4441,8 @@ final class UpdateFileAddedToDownloads extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// A file download was changed. This update is sent only after file download
-/// list is loaded for the first time
+/// A file download was changed. This update is sent only after the file
+/// download list is loaded for the first time
 @immutable
 final class UpdateFileDownload extends Update {
   UpdateFileDownload({
@@ -4165,8 +4462,8 @@ final class UpdateFileDownload extends Update {
   /// [isPaused] True, if downloading of the file is paused
   final bool isPaused;
 
-  /// [counts] New number of being downloaded and recently downloaded files
-  /// found
+  /// [counts] New number of files being downloaded and recently downloaded
+  /// files found
   final DownloadedFileCounts? counts;
 
   static const String constructor = 'updateFileDownload';
@@ -4277,7 +4574,7 @@ final class UpdateFileGenerationStart extends Update {
   /// access to the path, it can use writeGeneratedFilePart to generate the file
   final String destinationPath;
 
-  /// [conversion] If the conversion is "#url#" than original_path contains an
+  /// [conversion] If the conversion is "#url#", then original_path contains an
   /// HTTP/HTTPS URL of a file that must be downloaded by the application.
   /// Otherwise, this is the conversion specified by the application in
   /// inputFileGenerated
@@ -4358,7 +4655,7 @@ final class UpdateFileGenerationStop extends Update {
 }
 
 /// A file was removed from the file download list. This update is sent only
-/// after file download list is loaded for the first time
+/// after the file download list is loaded for the first time
 @immutable
 final class UpdateFileRemovedFromDownloads extends Update {
   UpdateFileRemovedFromDownloads({required this.fileId, this.counts});
@@ -4366,8 +4663,8 @@ final class UpdateFileRemovedFromDownloads extends Update {
   /// [fileId] File identifier
   final int fileId;
 
-  /// [counts] New number of being downloaded and recently downloaded files
-  /// found
+  /// [counts] New number of files being downloaded and recently downloaded
+  /// files found
   final DownloadedFileCounts? counts;
 
   static const String constructor = 'updateFileRemovedFromDownloads';
@@ -4592,7 +4889,7 @@ final class UpdateFreezeState extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// State of a gift auction was updated
+/// The state of a gift auction was updated
 @immutable
 final class UpdateGiftAuctionState extends Update {
   UpdateGiftAuctionState({this.state});
@@ -4628,7 +4925,7 @@ final class UpdateGiftAuctionState extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The TON Gram revenue earned by the current user has changed. If Gram
+/// The TON Gram revenue earned by the current user has changed. If the Gram
 /// transaction screen of the chat is opened, then getTonTransactions may be
 /// called to fetch new transactions
 @immutable
@@ -4888,7 +5185,7 @@ final class UpdateGroupCallParticipant extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of group call participants that can send and receive encrypted
+/// The list of group call participants who can send and receive encrypted
 /// call data has changed; for group calls not bound to a chat only
 @immutable
 final class UpdateGroupCallParticipants extends Update {
@@ -4954,7 +5251,7 @@ final class UpdateGroupCallVerificationState extends Update {
   final int groupCallId;
 
   /// [generation] The call state generation to which the emoji corresponds. If
-  /// generation is different for two users, then their emoji may be also
+  /// the generation is different for two users, then their emoji may also be
   /// different
   final int generation;
 
@@ -4986,9 +5283,8 @@ final class UpdateGroupCallVerificationState extends Update {
       groupCallId: (json['group_call_id'] as int?) ?? 0,
       generation: (json['generation'] as int?) ?? 0,
       emojis: List<String>.from(
-        tdListFromJson(
-          json['emojis'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['emojis'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }
@@ -5001,7 +5297,7 @@ final class UpdateGroupCallVerificationState extends Update {
 }
 
 /// Describes whether there are some pending notification updates. Can be used
-/// to prevent application from killing, while there are some pending
+/// to prevent the application from being killed while there are some pending
 /// notifications
 @immutable
 final class UpdateHavePendingNotifications extends Update {
@@ -5151,7 +5447,7 @@ final class UpdateLanguagePackStrings extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of top donors in live story group call has changed
+/// The list of top donors in the live story group call has changed
 @immutable
 final class UpdateLiveStoryTopDonors extends Update {
   UpdateLiveStoryTopDonors({required this.groupCallId, this.donors});
@@ -5234,7 +5530,7 @@ final class UpdateManagedBot extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Unread votes were added or removed from a poll message
+/// Unread votes were added to or removed from a poll message
 @immutable
 final class UpdateMessageContainsUnreadPollVotes extends Update {
   UpdateMessageContainsUnreadPollVotes({
@@ -5346,7 +5642,7 @@ final class UpdateMessageContent extends Update {
 }
 
 /// The message content was opened. Updates voice note messages to "listened",
-/// video note messages to "viewed" and starts the self-destruct timer
+/// video note messages to "viewed", and starts the self-destruct timer
 @immutable
 final class UpdateMessageContentOpened extends Update {
   UpdateMessageContentOpened({required this.chatId, required this.messageId});
@@ -5444,6 +5740,59 @@ final class UpdateMessageEdited extends Update {
   int get hashCode => overriddenHashCode;
 }
 
+/// The message ephemeral content has changed
+@immutable
+final class UpdateMessageEphemeralContent extends Update {
+  UpdateMessageEphemeralContent({
+    required this.chatId,
+    required this.messageId,
+    this.ephemeralContent,
+  });
+
+  /// [chatId] Chat identifier
+  final int chatId;
+
+  /// [messageId] Message identifier
+  final int messageId;
+
+  /// [ephemeralContent] New ephemeral content of the message; may be null if
+  /// none
+  final EphemeralMessageContent? ephemeralContent;
+
+  static const String constructor = 'updateMessageEphemeralContent';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'chat_id': chatId,
+    'message_id': messageId,
+    'ephemeral_content': ephemeralContent?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateMessageEphemeralContent? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateMessageEphemeralContent(
+      chatId: (json['chat_id'] as int?) ?? 0,
+      messageId: (json['message_id'] as int?) ?? 0,
+      ephemeralContent: EphemeralMessageContent.fromJson(
+        tdMapFromJson(json['ephemeral_content']),
+      ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// A fact-check added to a message was changed
 @immutable
 final class UpdateMessageFactCheck extends Update {
@@ -5459,7 +5808,7 @@ final class UpdateMessageFactCheck extends Update {
   /// [messageId] Message identifier
   final int messageId;
 
-  /// [factCheck] The new fact-check
+  /// [factCheck] The new fact-check; may be null if none
   final FactCheck? factCheck;
 
   static const String constructor = 'updateMessageFactCheck';
@@ -5609,7 +5958,7 @@ final class UpdateMessageLiveLocationViewed extends Update {
   /// [chatId] Identifier of the chat with the live location message
   final int chatId;
 
-  /// [messageId] Identifier of the message with live location
+  /// [messageId] Identifier of the message with the live location
   final int messageId;
 
   static const String constructor = 'updateMessageLiveLocationViewed';
@@ -5693,8 +6042,8 @@ final class UpdateMessageMentionRead extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// User changed its reactions on a message with public reactions; for bots
-/// only
+/// A user changed their reactions on a message with public reactions; for
+/// bots only
 @immutable
 final class UpdateMessageReaction extends Update {
   UpdateMessageReaction({
@@ -5893,7 +6242,7 @@ final class UpdateMessageSendFailed extends Update {
     this.error,
   });
 
-  /// [message] The failed to send message
+  /// [message] The message that failed to send
   final Message? message;
 
   /// [oldMessageId] The previous temporary message identifier
@@ -5942,7 +6291,7 @@ final class UpdateMessageSendSucceeded extends Update {
   /// [message] The sent message. Almost any field of the new message can be
   /// different from the corresponding field of the original message. For
   /// example, the field scheduling_state may change, making the message
-  /// scheduled, or non-scheduled
+  /// scheduled or non-scheduled
   final Message? message;
 
   /// [oldMessageId] The previous temporary message identifier
@@ -5978,7 +6327,7 @@ final class UpdateMessageSendSucceeded extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Information about suggested post of a message was changed
+/// Information about the suggested post of a message was changed
 @immutable
 final class UpdateMessageSuggestedPostInfo extends Update {
   UpdateMessageSuggestedPostInfo({
@@ -5993,7 +6342,8 @@ final class UpdateMessageSuggestedPostInfo extends Update {
   /// [messageId] Message identifier
   final int messageId;
 
-  /// [suggestedPostInfo] The new information about the suggested post
+  /// [suggestedPostInfo] The new information about the suggested post; may be
+  /// null if the message is no longer a suggested post
   final SuggestedPostInfo? suggestedPostInfo;
 
   static const String constructor = 'updateMessageSuggestedPostInfo';
@@ -6372,8 +6722,8 @@ final class UpdateNewChatJoinRequest extends Update {
   /// [userChatId] Chat identifier of the private chat with the user
   final int userChatId;
 
-  /// [inviteLink] The invite link, which was used to send join request; may be
-  /// null
+  /// [inviteLink] The invite link that was used to send the join request; may
+  /// be null
   final ChatInviteLink? inviteLink;
 
   /// [queryId] Identifier of the join request query, which can be used in
@@ -6846,6 +7196,99 @@ final class UpdateNewInlineQuery extends Update {
   int get hashCode => overriddenHashCode;
 }
 
+/// A new incoming widget query from a message sent via a bot; for bots only
+@immutable
+final class UpdateNewInlineWidgetQuery extends Update {
+  UpdateNewInlineWidgetQuery({
+    required this.id,
+    required this.senderUserId,
+    required this.inlineMessageId,
+    required this.chatInstance,
+    required this.chatType,
+    this.queryType,
+    required this.data,
+    required this.widgetId,
+    this.walletCard,
+  });
+
+  /// [id] Unique query identifier
+  final int id;
+
+  /// [senderUserId] Identifier of the user who sent the query
+  final int senderUserId;
+
+  /// [inlineMessageId] Identifier of the inline message from which the query
+  /// originated
+  final String inlineMessageId;
+
+  /// [chatInstance] Identifier that uniquely corresponds to the chat to which
+  /// the message was sent
+  final int chatInstance;
+
+  /// [chatType] Type of the chat to which the message was sent
+  final String chatType;
+
+  /// [queryType] Type of the query
+  final WidgetQueryType? queryType;
+
+  /// [data] Data of the query
+  final String data;
+
+  /// [widgetId] Identifier of the shared widget from which the query
+  /// originated; 0 if the widget isn't shared
+  final int widgetId;
+
+  /// [walletCard] TON wallet card of the user who sent the query; may be null
+  /// if none
+  final TonWalletCard? walletCard;
+
+  static const String constructor = 'updateNewInlineWidgetQuery';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'id': id.toString(),
+    'sender_user_id': senderUserId,
+    'inline_message_id': inlineMessageId,
+    'chat_instance': chatInstance.toString(),
+    'chat_type': chatType,
+    'query_type': queryType?.toJson(),
+    'data': data,
+    'widget_id': widgetId.toString(),
+    'wallet_card': walletCard?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateNewInlineWidgetQuery? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateNewInlineWidgetQuery(
+      id: int.tryParse((json['id'] as dynamic)?.toString() ?? '') ?? 0,
+      senderUserId: (json['sender_user_id'] as int?) ?? 0,
+      inlineMessageId: (json['inline_message_id'] as String?) ?? '',
+      chatInstance:
+          int.tryParse((json['chat_instance'] as dynamic)?.toString() ?? '') ??
+          0,
+      chatType: (json['chat_type'] as String?) ?? '',
+      queryType: WidgetQueryType.fromJson(tdMapFromJson(json['query_type'])),
+      data: (json['data'] as String?) ?? '',
+      widgetId:
+          int.tryParse((json['widget_id'] as dynamic)?.toString() ?? '') ?? 0,
+      walletCard: TonWalletCard.fromJson(tdMapFromJson(json['wallet_card'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// A new message was received; can also be an outgoing message
 @immutable
 final class UpdateNewMessage extends Update {
@@ -7011,7 +7454,7 @@ final class UpdateNewPreCheckoutQuery extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// A new incoming shipping query; for bots only. Only for invoices with
+/// A new incoming shipping query; for bots only. Only for invoices with a
 /// flexible price
 @immutable
 final class UpdateNewShippingQuery extends Update {
@@ -7060,6 +7503,174 @@ final class UpdateNewShippingQuery extends Update {
       shippingAddress: Address.fromJson(
         tdMapFromJson(json['shipping_address']),
       ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A new incoming widget query from a copy of a shared widget; for bots only
+@immutable
+final class UpdateNewWidgetCopyQuery extends Update {
+  UpdateNewWidgetCopyQuery({
+    required this.id,
+    required this.senderUserId,
+    this.queryType,
+    required this.data,
+    required this.widgetId,
+    this.walletCard,
+  });
+
+  /// [id] Unique query identifier
+  final int id;
+
+  /// [senderUserId] Identifier of the user who sent the query
+  final int senderUserId;
+
+  /// [queryType] Type of the query
+  final WidgetQueryType? queryType;
+
+  /// [data] Data of the query
+  final String data;
+
+  /// [widgetId] Identifier of the shared widget from which the query originated
+  final int widgetId;
+
+  /// [walletCard] TON wallet card of the user who sent the query; may be null
+  /// if none
+  final TonWalletCard? walletCard;
+
+  static const String constructor = 'updateNewWidgetCopyQuery';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'id': id.toString(),
+    'sender_user_id': senderUserId,
+    'query_type': queryType?.toJson(),
+    'data': data,
+    'widget_id': widgetId.toString(),
+    'wallet_card': walletCard?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateNewWidgetCopyQuery? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateNewWidgetCopyQuery(
+      id: int.tryParse((json['id'] as dynamic)?.toString() ?? '') ?? 0,
+      senderUserId: (json['sender_user_id'] as int?) ?? 0,
+      queryType: WidgetQueryType.fromJson(tdMapFromJson(json['query_type'])),
+      data: (json['data'] as String?) ?? '',
+      widgetId:
+          int.tryParse((json['widget_id'] as dynamic)?.toString() ?? '') ?? 0,
+      walletCard: TonWalletCard.fromJson(tdMapFromJson(json['wallet_card'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A new incoming widget query; for bots only
+@immutable
+final class UpdateNewWidgetQuery extends Update {
+  UpdateNewWidgetQuery({
+    required this.id,
+    required this.senderUserId,
+    required this.chatId,
+    required this.messageId,
+    required this.chatInstance,
+    required this.chatType,
+    this.queryType,
+    required this.data,
+    required this.widgetId,
+    this.walletCard,
+  });
+
+  /// [id] Unique query identifier
+  final int id;
+
+  /// [senderUserId] Identifier of the user who sent the query
+  final int senderUserId;
+
+  /// [chatId] Identifier of the chat where the query was sent
+  final int chatId;
+
+  /// [messageId] Identifier of the message from which the query originated
+  final int messageId;
+
+  /// [chatInstance] Identifier that uniquely corresponds to the chat to which
+  /// the message was sent
+  final int chatInstance;
+
+  /// [chatType] Type of the chat to which the message was sent
+  final String chatType;
+
+  /// [queryType] Type of the query
+  final WidgetQueryType? queryType;
+
+  /// [data] Data of the query
+  final String data;
+
+  /// [widgetId] Identifier of the shared widget from which the query
+  /// originated; 0 if the widget isn't shared
+  final int widgetId;
+
+  /// [walletCard] TON wallet card of the user who sent the query; may be null
+  /// if none
+  final TonWalletCard? walletCard;
+
+  static const String constructor = 'updateNewWidgetQuery';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'id': id.toString(),
+    'sender_user_id': senderUserId,
+    'chat_id': chatId,
+    'message_id': messageId,
+    'chat_instance': chatInstance.toString(),
+    'chat_type': chatType,
+    'query_type': queryType?.toJson(),
+    'data': data,
+    'widget_id': widgetId.toString(),
+    'wallet_card': walletCard?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateNewWidgetQuery? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateNewWidgetQuery(
+      id: int.tryParse((json['id'] as dynamic)?.toString() ?? '') ?? 0,
+      senderUserId: (json['sender_user_id'] as int?) ?? 0,
+      chatId: (json['chat_id'] as int?) ?? 0,
+      messageId: (json['message_id'] as int?) ?? 0,
+      chatInstance:
+          int.tryParse((json['chat_instance'] as dynamic)?.toString() ?? '') ??
+          0,
+      chatType: (json['chat_type'] as String?) ?? '',
+      queryType: WidgetQueryType.fromJson(tdMapFromJson(json['query_type'])),
+      data: (json['data'] as String?) ?? '',
+      widgetId:
+          int.tryParse((json['widget_id'] as dynamic)?.toString() ?? '') ?? 0,
+      walletCard: TonWalletCard.fromJson(tdMapFromJson(json['wallet_card'])),
     );
   }
 
@@ -7135,16 +7746,16 @@ final class UpdateNotificationGroup extends Update {
   /// belong
   final int chatId;
 
-  /// [notificationSettingsChatId] Chat identifier, which notification settings
-  /// must be applied to the added notifications
+  /// [notificationSettingsChatId] Identifier of the chat whose notification
+  /// settings must be applied to the added notifications
   final int notificationSettingsChatId;
 
   /// [notificationSoundId] Identifier of the notification sound to be played; 0
   /// if sound is disabled
   final int notificationSoundId;
 
-  /// [totalCount] Total number of unread notifications in the group, can be
-  /// bigger than number of active notifications
+  /// [totalCount] Total number of unread notifications in the group; can be
+  /// greater than the number of active notifications
   final int totalCount;
 
   /// [addedNotifications] List of added group notifications, sorted by
@@ -7260,8 +7871,7 @@ final class UpdateOption extends Update {
 final class UpdateOwnedGramCount extends Update {
   UpdateOwnedGramCount({required this.gramAmount});
 
-  /// [gramAmount] The new amount of owned Grams; in the smallest units of the
-  /// cryptocurrency
+  /// [gramAmount] The new owned amount, in the smallest units of TON Grams
   final int gramAmount;
 
   static const String constructor = 'updateOwnedGramCount';
@@ -7370,26 +7980,37 @@ final class UpdatePaidMediaPurchased extends Update {
 /// A new pending text or rich message was received in a chat with a bot. The
 /// message must be shown in the chat for at most
 /// getOption("pending_text_message_period") seconds, replace any other
-/// pending message with the same draft_id, and be deleted whenever any
-/// incoming message from the bot in the message thread is received
+/// pending message with the same draft_id with animation, and be deleted
+/// whenever any incoming message or a pending message with another draft_id
+/// is received in the message thread
 @immutable
 final class UpdatePendingMessage extends Update {
   UpdatePendingMessage({
     required this.chatId,
     required this.forumTopicId,
     required this.draftId,
+    required this.canStop,
+    required this.keepOnStop,
     this.content,
   });
 
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [forumTopicId] The forum topic identifier in which the message will be
-  /// sent; 0 if none
+  /// [forumTopicId] The identifier of the forum topic in which the message will
+  /// be sent; 0 if none
   final int forumTopicId;
 
   /// [draftId] Unique identifier of the message draft within the message thread
   final int draftId;
+
+  /// [canStop] True, if a button that calls stopPendingMessage to stop further
+  /// message generation must be shown
+  final bool canStop;
+
+  /// [keepOnStop] True, if the pending message must not be automatically
+  /// deleted when the user presses the Stop button
+  final bool keepOnStop;
 
   /// [content] Content of the message; always of the type messageText or
   /// messageRichMessage
@@ -7405,6 +8026,8 @@ final class UpdatePendingMessage extends Update {
     'chat_id': chatId,
     'forum_topic_id': forumTopicId,
     'draft_id': draftId.toString(),
+    'can_stop': canStop,
+    'keep_on_stop': keepOnStop,
     'content': content?.toJson(),
     '@type': constructor,
   };
@@ -7419,6 +8042,8 @@ final class UpdatePendingMessage extends Update {
       forumTopicId: (json['forum_topic_id'] as int?) ?? 0,
       draftId:
           int.tryParse((json['draft_id'] as dynamic)?.toString() ?? '') ?? 0,
+      canStop: (json['can_stop'] as bool?) ?? false,
+      keepOnStop: (json['keep_on_stop'] as bool?) ?? false,
       content: MessageContent.fromJson(tdMapFromJson(json['content'])),
     );
   }
@@ -7481,11 +8106,11 @@ final class UpdatePollAnswer extends Update {
   /// poll
   final MessageSender? voterId;
 
-  /// [optionIds] Unique identifiers of answer options, that were chosen by the
+  /// [optionIds] Unique identifiers of answer options that were chosen by the
   /// user
   final List<String> optionIds;
 
-  /// [optionPositions] 0-based identifiers of answer options, that were chosen
+  /// [optionPositions] 0-based identifiers of answer options that were chosen
   /// by the user
   final List<int> optionPositions;
 
@@ -7512,9 +8137,8 @@ final class UpdatePollAnswer extends Update {
       pollId: int.tryParse((json['poll_id'] as dynamic)?.toString() ?? '') ?? 0,
       voterId: MessageSender.fromJson(tdMapFromJson(json['voter_id'])),
       optionIds: List<String>.from(
-        tdListFromJson(
-          json['option_ids'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['option_ids'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
       optionPositions: List<int>.from(
         tdListFromJson(
@@ -7883,8 +8507,8 @@ final class UpdateSavedAnimations extends Update {
 final class UpdateSavedMessagesTags extends Update {
   UpdateSavedMessagesTags({required this.savedMessagesTopicId, this.tags});
 
-  /// [savedMessagesTopicId] Identifier of Saved Messages topic which tags were
-  /// changed; 0 if tags for the whole chat has changed
+  /// [savedMessagesTopicId] Identifier of the Saved Messages topic whose tags
+  /// were changed; 0 if tags for the whole chat have changed
   final int savedMessagesTopicId;
 
   /// [tags] The new tags
@@ -7958,7 +8582,7 @@ final class UpdateSavedMessagesTopic extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Number of Saved Messages topics has changed
+/// The number of Saved Messages topics has changed
 @immutable
 final class UpdateSavedMessagesTopicCount extends Update {
   UpdateSavedMessagesTopicCount({required this.topicCount});
@@ -8117,15 +8741,16 @@ final class UpdateSecretChat extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// A service notification from the server was received. Upon receiving this
+/// A service notification from the server was received. Upon receiving this,
 /// the application must show a popup with the content of the notification
 @immutable
 final class UpdateServiceNotification extends Update {
   UpdateServiceNotification({required this.type, this.content});
 
-  /// [type] Notification type. If type begins with "AUTH_KEY_DROP_", then two
-  /// buttons "Cancel" and "Log out" must be shown under notification; if user
-  /// presses the second, all local data must be destroyed using Destroy method
+  /// [type] Notification type. If the type begins with "AUTH_KEY_DROP_", then
+  /// two buttons "Cancel" and "Log out" must be shown under the notification;
+  /// if the user presses the second, all local data must be destroyed using the
+  /// Destroy method
   final String type;
 
   /// [content] Notification content
@@ -8161,8 +8786,56 @@ final class UpdateServiceNotification extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The parameters of speech recognition without Telegram Premium subscription
-/// have changed
+/// Speech in an audio file was partially recognized. The final result will be
+/// returned by the corresponding recognizeSpeechInFile request
+@immutable
+final class UpdateSpeechRecognitionInFile extends Update {
+  UpdateSpeechRecognitionInFile({
+    required this.recognitionId,
+    required this.partialText,
+  });
+
+  /// [recognitionId] Identifier of the speech recognition as specified in
+  /// recognizeSpeechInFile
+  final int recognitionId;
+
+  /// [partialText] Partially recognized text
+  final String partialText;
+
+  static const String constructor = 'updateSpeechRecognitionInFile';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'recognition_id': recognitionId.toString(),
+    'partial_text': partialText,
+    '@type': constructor,
+  };
+
+  static UpdateSpeechRecognitionInFile? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateSpeechRecognitionInFile(
+      recognitionId:
+          int.tryParse((json['recognition_id'] as dynamic)?.toString() ?? '') ??
+          0,
+      partialText: (json['partial_text'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The parameters of speech recognition without a Telegram Premium
+/// subscription have changed
 @immutable
 final class UpdateSpeechRecognitionTrial extends Update {
   UpdateSpeechRecognitionTrial({
@@ -8173,14 +8846,14 @@ final class UpdateSpeechRecognitionTrial extends Update {
   });
 
   /// [maxMediaDuration] The maximum allowed duration of media for speech
-  /// recognition without Telegram Premium subscription, in seconds
+  /// recognition without a Telegram Premium subscription, in seconds
   final int maxMediaDuration;
 
   /// [weeklyCount] The total number of allowed speech recognitions per week; 0
   /// if none
   final int weeklyCount;
 
-  /// [leftCount] Number of left speech recognition attempts this week
+  /// [leftCount] Number of remaining speech recognition attempts this week
   final int leftCount;
 
   /// [nextResetDate] Point in time (Unix timestamp) when the weekly number of
@@ -8225,7 +8898,7 @@ final class UpdateSpeechRecognitionTrial extends Update {
 /// restored by subscription to Telegram Premium. The notification can be
 /// postponed until a file being downloaded or uploaded is visible to the
 /// user. Use getOption("premium_download_speedup") or
-/// getOption("premium_upload_speedup") to get expected speedup after
+/// getOption("premium_upload_speedup") to get the expected speedup after
 /// subscription to Telegram Premium
 @immutable
 final class UpdateSpeedLimitNotification extends Update {
@@ -8301,7 +8974,7 @@ final class UpdateStakeDiceState extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The Telegram Star revenue earned by a user or a chat has changed. If
+/// The Telegram Star revenue earned by a user or a chat has changed. If the
 /// Telegram Star transaction screen of the chat is opened, then
 /// getStarTransactions may be called to fetch new transactions
 @immutable
@@ -8370,6 +9043,57 @@ final class UpdateStickerSet extends Update {
 
     return UpdateStickerSet(
       stickerSet: StickerSet.fromJson(tdMapFromJson(json['sticker_set'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A message draft generation was stopped by the user
+@immutable
+final class UpdateStopMessageDraft extends Update {
+  UpdateStopMessageDraft({
+    required this.chatId,
+    required this.forumTopicId,
+    required this.draftId,
+  });
+
+  /// [chatId] Chat identifier
+  final int chatId;
+
+  /// [forumTopicId] The forum topic identifier of the message draft
+  final int forumTopicId;
+
+  /// [draftId] Identifier of the message draft within the message thread
+  final int draftId;
+
+  static const String constructor = 'updateStopMessageDraft';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'chat_id': chatId,
+    'forum_topic_id': forumTopicId,
+    'draft_id': draftId.toString(),
+    '@type': constructor,
+  };
+
+  static UpdateStopMessageDraft? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateStopMessageDraft(
+      chatId: (json['chat_id'] as int?) ?? 0,
+      forumTopicId: (json['forum_topic_id'] as int?) ?? 0,
+      draftId:
+          int.tryParse((json['draft_id'] as dynamic)?.toString() ?? '') ?? 0,
     );
   }
 
@@ -8455,7 +9179,7 @@ final class UpdateStoryDeleted extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Number of chats in a story list has changed
+/// The number of chats in a story list has changed
 @immutable
 final class UpdateStoryListChatCount extends Update {
   UpdateStoryListChatCount({this.storyList, required this.chatCount});
@@ -8503,7 +9227,7 @@ final class UpdateStoryListChatCount extends Update {
 final class UpdateStoryPostFailed extends Update {
   UpdateStoryPostFailed({this.story, this.error, this.errorType});
 
-  /// [story] The failed to post story
+  /// [story] The story that failed to post
   final Story? story;
 
   /// [error] The cause of the story posting failure
@@ -8593,8 +9317,8 @@ final class UpdateStoryStealthMode extends Update {
     required this.cooldownUntilDate,
   });
 
-  /// [activeUntilDate] Point in time (Unix timestamp) until stealth mode is
-  /// active; 0 if it is disabled
+  /// [activeUntilDate] Point in time (Unix timestamp) until which stealth mode
+  /// is active; 0 if it is disabled
   final int activeUntilDate;
 
   /// [cooldownUntilDate] Point in time (Unix timestamp) when stealth mode can
@@ -8631,7 +9355,7 @@ final class UpdateStoryStealthMode extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of suggested to the user actions has changed
+/// The list of actions suggested to the user has changed
 @immutable
 final class UpdateSuggestedActions extends Update {
   UpdateSuggestedActions({
@@ -8852,8 +9576,165 @@ final class UpdateTextCompositionStyles extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Number of messages in a topic has changed; for Saved Messages and channel
-/// direct messages chat topics only
+/// The information about gasless transfers has changed
+@immutable
+final class UpdateTonWalletGaslessTransfersInfo extends Update {
+  UpdateTonWalletGaslessTransfersInfo({this.info});
+
+  /// [info] The new information about gasless transfers
+  final TonWalletGaslessTransfersInfo? info;
+
+  static const String constructor = 'updateTonWalletGaslessTransfersInfo';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'info': info?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateTonWalletGaslessTransfersInfo? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateTonWalletGaslessTransfersInfo(
+      info: TonWalletGaslessTransfersInfo.fromJson(tdMapFromJson(json['info'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The state of the TON wallet of the current user has changed
+@immutable
+final class UpdateTonWalletState extends Update {
+  UpdateTonWalletState({this.state});
+
+  /// [state] The new state of the wallet
+  final TonWalletState? state;
+
+  static const String constructor = 'updateTonWalletState';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'state': state?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateTonWalletState? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateTonWalletState(
+      state: TonWalletState.fromJson(tdMapFromJson(json['state'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A TON Connect session has changed
+@immutable
+final class UpdateTonWalletTonConnectSession extends Update {
+  UpdateTonWalletTonConnectSession({this.session});
+
+  /// [session] The new state of the session
+  final TonConnectSession? session;
+
+  static const String constructor = 'updateTonWalletTonConnectSession';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'session': session?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateTonWalletTonConnectSession? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateTonWalletTonConnectSession(
+      session: TonConnectSession.fromJson(tdMapFromJson(json['session'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// TON Connect sessions must be disconnected in a regular way
+@immutable
+final class UpdateTonWalletTonConnectSessionDisconnectRequired extends Update {
+  UpdateTonWalletTonConnectSessionDisconnectRequired({
+    required this.sessionIds,
+  });
+
+  /// [sessionIds] Identifiers of the sessions
+  final List<int> sessionIds;
+
+  static const String constructor =
+      'updateTonWalletTonConnectSessionDisconnectRequired';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'session_ids': sessionIds.map((item) => item).toList(),
+    '@type': constructor,
+  };
+
+  static UpdateTonWalletTonConnectSessionDisconnectRequired? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateTonWalletTonConnectSessionDisconnectRequired(
+      sessionIds: List<int>.from(
+        tdListFromJson(
+          json['session_ids'],
+        ).map((item) => int.tryParse((item as dynamic)?.toString() ?? '') ?? 0),
+      ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The number of messages in a topic has changed; for Saved Messages and
+/// channel direct messages chat topics only
 @immutable
 final class UpdateTopicMessageCount extends Update {
   UpdateTopicMessageCount({
@@ -8862,7 +9743,7 @@ final class UpdateTopicMessageCount extends Update {
     required this.messageCount,
   });
 
-  /// [chatId] Identifier of the chat in topic of which the number of messages
+  /// [chatId] Identifier of the chat in a topic of which the number of messages
   /// has changed
   final int chatId;
 
@@ -8948,8 +9829,8 @@ final class UpdateTrendingStickerSets extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Lists of bots which Mini Apps must be allowed to read text from clipboard
-/// and must be opened without a warning
+/// Lists of bots whose Mini Apps must be allowed to read text from the
+/// clipboard and must be opened without a warning
 @immutable
 final class UpdateTrustedMiniAppBots extends Update {
   UpdateTrustedMiniAppBots({required this.botUserIds});
@@ -9034,8 +9915,9 @@ final class UpdateUnconfirmedSession extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Number of unread chats, i.e. with unread messages or marked as unread, has
-/// changed. This update is sent only if the message database is used
+/// The number of unread chats, i.e., with unread messages or marked as
+/// unread, has changed. This update is sent only if the message database is
+/// used
 @immutable
 final class UpdateUnreadChatCount extends Update {
   UpdateUnreadChatCount({
@@ -9047,7 +9929,7 @@ final class UpdateUnreadChatCount extends Update {
     required this.markedAsUnreadUnmutedCount,
   });
 
-  /// [chatList] The chat list with changed number of unread messages
+  /// [chatList] The chat list with a changed number of unread messages
   final ChatList? chatList;
 
   /// [totalCount] Approximate total number of chats in the chat list
@@ -9105,8 +9987,8 @@ final class UpdateUnreadChatCount extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Number of unread messages in a chat list has changed. This update is sent
-/// only if the message database is used
+/// The number of unread messages in a chat list has changed. This update is
+/// sent only if the message database is used
 @immutable
 final class UpdateUnreadMessageCount extends Update {
   UpdateUnreadMessageCount({
@@ -9115,7 +9997,7 @@ final class UpdateUnreadMessageCount extends Update {
     required this.unreadUnmutedCount,
   });
 
-  /// [chatList] The chat list with changed number of unread messages
+  /// [chatList] The chat list with a changed number of unread messages
   final ChatList? chatList;
 
   /// [unreadCount] Total number of unread messages
@@ -9316,7 +10198,7 @@ final class UpdateUserStatus extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// Subscription of a user to the bot was changed; for bots only
+/// The subscription of a user to the bot was changed; for bots only
 @immutable
 final class UpdateUserSubscription extends Update {
   UpdateUserSubscription({
@@ -9378,7 +10260,7 @@ final class UpdateUserSubscription extends Update {
   int get hashCode => overriddenHashCode;
 }
 
-/// An automatically scheduled message with video has been successfully sent
+/// An automatically scheduled message with a video has been successfully sent
 /// after conversion
 @immutable
 final class UpdateVideoPublished extends Update {
@@ -9425,7 +10307,7 @@ final class UpdateVideoPublished extends Update {
 final class UpdateWebAppMessageSent extends Update {
   UpdateWebAppMessageSent({required this.webAppLaunchId});
 
-  /// [webAppLaunchId] Identifier of Web App launch
+  /// [webAppLaunchId] Identifier of the Web App launch
   final int webAppLaunchId;
 
   static const String constructor = 'updateWebAppMessageSent';
@@ -9486,6 +10368,129 @@ final class UpdateWebBrowserSettings extends Update {
 
     return UpdateWebBrowserSettings(
       settings: WebBrowserSettings.fromJson(tdMapFromJson(json['settings'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A web proxy carrier must be closed. If the page has passed any message to
+/// the bridge object, then the application must deliver the string
+/// {"t":"close"} to the page, so that it can end its relay session, and
+/// destroy the web view shortly after, for example, in 200 milliseconds;
+/// otherwise, the web view must be destroyed immediately. Messages from the
+/// carrier received after this update must be ignored
+@immutable
+final class UpdateWebProxyCarrierClosed extends Update {
+  UpdateWebProxyCarrierClosed({required this.carrierId});
+
+  /// [carrierId] Identifier of the carrier
+  final int carrierId;
+
+  static const String constructor = 'updateWebProxyCarrierClosed';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'carrier_id': carrierId,
+    '@type': constructor,
+  };
+
+  static UpdateWebProxyCarrierClosed? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateWebProxyCarrierClosed(
+      carrierId: (json['carrier_id'] as int?) ?? 0,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// Data must be delivered as an ArrayBuffer to the page of a web proxy
+/// carrier through the onmessage function of the bridge object, in the order
+/// of the updates
+@immutable
+final class UpdateWebProxyCarrierData extends Update {
+  UpdateWebProxyCarrierData({required this.carrierId, required this.data});
+
+  /// [carrierId] Identifier of the carrier
+  final int carrierId;
+
+  /// [data] The data to deliver
+  final String data;
+
+  static const String constructor = 'updateWebProxyCarrierData';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'carrier_id': carrierId,
+    'data': data,
+    '@type': constructor,
+  };
+
+  static UpdateWebProxyCarrierData? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateWebProxyCarrierData(
+      carrierId: (json['carrier_id'] as int?) ?? 0,
+      data: (json['data'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A web proxy carrier must be opened as described in webProxyCarrier.
+/// Messages passed by the page to the bridge object must be passed to
+/// processWebProxyCarrierMessage. Failures of the carrier must be reported
+/// with reportWebProxyCarrierError
+@immutable
+final class UpdateWebProxyCarrierOpened extends Update {
+  UpdateWebProxyCarrierOpened({this.carrier});
+
+  /// [carrier] The carrier
+  final WebProxyCarrier? carrier;
+
+  static const String constructor = 'updateWebProxyCarrierOpened';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'carrier': carrier?.toJson(),
+    '@type': constructor,
+  };
+
+  static UpdateWebProxyCarrierOpened? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpdateWebProxyCarrierOpened(
+      carrier: WebProxyCarrier.fromJson(tdMapFromJson(json['carrier'])),
     );
   }
 

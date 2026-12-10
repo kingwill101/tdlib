@@ -22,7 +22,7 @@ final class SetBotInfoDescription extends TdFunction {
   /// dedicated description
   final String languageCode;
 
-  /// param_[description] New bot's description on the specified language
+  /// param_[description] New bot's description in the specified language
   final String description;
 
   static const String constructor = 'setBotInfoDescription';

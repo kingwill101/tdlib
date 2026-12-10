@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Toggles whether the current user has sponsored messages enabled. The
-/// setting has no effect for users without Telegram Premium for which
+/// setting has no effect for users without Telegram Premium for whom
 /// sponsored messages are always enabled
 /// Returns [Ok]
 @immutable

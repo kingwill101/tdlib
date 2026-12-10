@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains a list of options for creating of Telegram Star giveaway
+/// Contains a list of options for creating a Telegram Star giveaway
 @immutable
 final class StarGiveawayPaymentOptions extends TdObject {
   StarGiveawayPaymentOptions({required this.options});

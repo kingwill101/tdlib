@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Sets the background in a specific chat. Supported only in private and
-/// secret chats with non-deleted users, and in chats with sufficient boost
+/// secret chats with non-deleted users, and in chats with a sufficient boost
 /// level and can_change_info administrator right
 /// Returns [Ok]
 @immutable
@@ -24,10 +24,10 @@ final class SetChatBackground extends TdFunction {
   /// or chat theme background
   final InputBackground? background;
 
-  /// [type] Background type; pass null to use default background type for the
-  /// chosen background; backgroundTypeChatTheme isn't supported for private and
-  /// secret chats. Use chatBoostLevelFeatures.chat_theme_background_count and
-  /// chatBoostLevelFeatures.can_set_custom_background to check whether the
+  /// [type] Background type; pass null to use the default background type for
+  /// the chosen background; backgroundTypeChatTheme isn't supported for private
+  /// and secret chats. Use chatBoostLevelFeatures.chat_theme_background_count
+  /// and chatBoostLevelFeatures.can_set_custom_background to check whether the
   /// background type can be set in the boosted chat
   final BackgroundType? type;
 
@@ -35,10 +35,11 @@ final class SetChatBackground extends TdFunction {
   /// percentage; 0-100. Applied only to Wallpaper and Fill types of background
   final int darkThemeDimming;
 
-  /// [onlyForSelf] Pass true to set background only for self; pass false to set
-  /// background for all chat users. Always false for backgrounds set in boosted
-  /// chats. Background can be set for both users only by Telegram Premium users
-  /// and if set background isn't of the type inputBackgroundPrevious
+  /// [onlyForSelf] Pass true to set the background only for self; pass false to
+  /// set the background for all chat users. Always false for backgrounds set in
+  /// boosted chats. The background can be set for both users only by Telegram
+  /// Premium users and if the set background isn't of the type
+  /// inputBackgroundPrevious
   final bool onlyForSelf;
 
   static const String constructor = 'setChatBackground';

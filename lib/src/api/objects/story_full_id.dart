@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains identifier of a story along with identifier of the chat that
-/// posted it
+/// Contains the identifier of a story along with the identifier of the chat
+/// that posted it
 @immutable
 final class StoryFullId extends TdObject {
   StoryFullId({required this.posterChatId, required this.storyId});

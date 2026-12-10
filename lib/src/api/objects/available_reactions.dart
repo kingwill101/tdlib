@@ -33,7 +33,7 @@ final class AvailableReactions extends TdObject {
   final bool areTags;
 
   /// [unavailabilityReason] The reason why the current user can't add reactions
-  /// to the message, despite some other users can; may be null if none
+  /// to the message, even though some other users can; may be null if none
   final ReactionUnavailabilityReason? unavailabilityReason;
 
   static const String constructor = 'availableReactions';

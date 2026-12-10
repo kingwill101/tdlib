@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a paid media
+/// Describes paid media
 @immutable
 sealed class PaidMedia extends TdObject {
   const PaidMedia();

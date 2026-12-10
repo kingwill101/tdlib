@@ -15,8 +15,8 @@ final class SetBusinessMessageIsPinned extends TdFunction {
     required this.isPinned,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which the message was sent
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which the message was sent
   final String businessConnectionId;
 
   /// [chatId] The chat the message belongs to
@@ -25,7 +25,7 @@ final class SetBusinessMessageIsPinned extends TdFunction {
   /// [messageId] Identifier of the message
   final int messageId;
 
-  /// [isPinned] Pass true to pin the message, pass false to unpin it
+  /// [isPinned] Pass true to pin the message; pass false to unpin it
   final bool isPinned;
 
   static const String constructor = 'setBusinessMessageIsPinned';

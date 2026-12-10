@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns the list of saved notification sounds. If a sound isn't in the
-/// list, then default sound needs to be used
+/// list, then the default sound needs to be used
 /// Returns [NotificationSounds]
 @immutable
 final class GetSavedNotificationSounds extends TdFunction {

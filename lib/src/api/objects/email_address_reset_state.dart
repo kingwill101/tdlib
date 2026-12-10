@@ -40,7 +40,7 @@ sealed class EmailAddressResetState extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Email address can be reset after the given period. Call
+/// The email address can be reset after the given period. Call
 /// resetAuthenticationEmailAddress to reset it and allow the user to
 /// authorize with a code sent to the user's phone number
 @immutable
@@ -86,7 +86,7 @@ final class EmailAddressResetStateAvailable extends EmailAddressResetState {
 final class EmailAddressResetStatePending extends EmailAddressResetState {
   EmailAddressResetStatePending({required this.resetIn});
 
-  /// [resetIn] Left time before the email address will be reset, in seconds.
+  /// [resetIn] Time left before the email address will be reset, in seconds.
   /// updateAuthorizationState is not sent when this field changes
   final int resetIn;
 

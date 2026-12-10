@@ -124,7 +124,7 @@ final class InputPassportElementErrorSourceFile
     extends InputPassportElementErrorSource {
   InputPassportElementErrorSourceFile({required this.fileHash});
 
-  /// [fileHash] Current hash of the file which has the error
+  /// [fileHash] Current hash of the file that has the error
   final String fileHash;
 
   static const String constructor = 'inputPassportElementErrorSourceFile';
@@ -187,9 +187,8 @@ final class InputPassportElementErrorSourceFiles
 
     return InputPassportElementErrorSourceFiles(
       fileHashes: List<String>.from(
-        tdListFromJson(
-          json['file_hashes'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['file_hashes'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }
@@ -396,9 +395,8 @@ final class InputPassportElementErrorSourceTranslationFiles
 
     return InputPassportElementErrorSourceTranslationFiles(
       fileHashes: List<String>.from(
-        tdListFromJson(
-          json['file_hashes'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['file_hashes'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

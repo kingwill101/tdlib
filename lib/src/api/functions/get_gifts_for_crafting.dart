@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns upgraded gifts of the current user who can be used to craft
-/// another gifts
+/// Returns upgraded gifts of the current user that can be used to craft other
+/// gifts
 /// Returns [GiftsForCrafting]
 @immutable
 final class GetGiftsForCrafting extends TdFunction {
@@ -19,7 +19,7 @@ final class GetGiftsForCrafting extends TdFunction {
   final int regularGiftId;
 
   /// [offset] Offset of the first entry to return as received from the previous
-  /// request; use empty string to get the first chunk of results
+  /// request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of gifts to be returned; must be positive and

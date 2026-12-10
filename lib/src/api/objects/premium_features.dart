@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about features, available to Premium users
+/// Contains information about features available to Premium users
 @immutable
 final class PremiumFeatures extends TdObject {
   PremiumFeatures({
@@ -15,7 +15,7 @@ final class PremiumFeatures extends TdObject {
   /// [features] The list of available features
   final List<PremiumFeature> features;
 
-  /// [limits] The list of limits, increased for Premium users
+  /// [limits] The list of limits increased for Premium users
   final List<PremiumLimit> limits;
 
   /// [paymentLink] An internal link to be opened to pay for Telegram Premium if

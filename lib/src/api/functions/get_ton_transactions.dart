@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the list of TON blockchain transactions of the current user
+/// Returns the list of TON Gram transactions of the current user
 /// Returns [TonTransactions]
 @immutable
 final class GetTonTransactions extends TdFunction {
@@ -18,7 +18,7 @@ final class GetTonTransactions extends TdFunction {
   final TransactionDirection? direction;
 
   /// [offset] Offset of the first transaction to return as received from the
-  /// previous request; use empty string to get the first chunk of results
+  /// previous request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of transactions to return

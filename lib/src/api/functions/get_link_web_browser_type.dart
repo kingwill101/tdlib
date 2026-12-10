@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns a type of the web browser which must be used to open the link
+/// Returns the type of the web browser that must be used to open the link
 /// Returns [WebBrowserType]
 @immutable
 final class GetLinkWebBrowserType extends TdFunction {

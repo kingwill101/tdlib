@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes type of limit, increased for Premium users
+/// Describes type of limit increased for Premium users
 @immutable
 sealed class PremiumLimitType extends TdObject {
   const PremiumLimitType();
@@ -178,7 +178,7 @@ final class PremiumLimitTypeBioLength extends PremiumLimitType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The maximum length of sent media caption
+/// The maximum length of sent media captions
 @immutable
 final class PremiumLimitTypeCaptionLength extends PremiumLimitType {
   const PremiumLimitTypeCaptionLength();
@@ -206,7 +206,7 @@ final class PremiumLimitTypeCaptionLength extends PremiumLimitType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The maximum number of pinned and always included, or always excluded chats
+/// The maximum number of pinned and always included or always excluded chats
 /// in a chat folder
 @immutable
 final class PremiumLimitTypeChatFolderChosenChatCount extends PremiumLimitType {

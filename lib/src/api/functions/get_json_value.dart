@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Converts a JSON-serialized string to corresponding JsonValue object. Can
-/// be called synchronously
+/// Converts a JSON-serialized string to the corresponding JsonValue object.
+/// Can be called synchronously
 /// Returns [JsonValue]
 @immutable
 final class GetJsonValue extends TdFunction {

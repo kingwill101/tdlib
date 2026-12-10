@@ -13,8 +13,9 @@ final class GetStarWithdrawalUrl extends TdFunction {
     required this.password,
   });
 
-  /// [ownerId] Identifier of the owner of the Telegram Stars; can be identifier
-  /// of the current user, an owned bot, or an owned supergroup or channel chat
+  /// [ownerId] Identifier of the owner of the Telegram Stars; can be an
+  /// identifier of the current user, an owned bot, or an owned supergroup or
+  /// channel chat
   final MessageSender? ownerId;
 
   /// [starCount] The number of Telegram Stars to withdraw; must be between

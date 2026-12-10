@@ -19,8 +19,8 @@ final class SetPollAnswer extends TdFunction {
   /// [messageId] Identifier of the message containing the poll
   final int messageId;
 
-  /// [optionIds] 0-based identifiers of answer options, chosen by the user.
-  /// User can choose more than 1 answer option only is the poll allows multiple
+  /// [optionIds] 0-based identifiers of answer options chosen by the user. The
+  /// user can choose more than 1 answer option only if the poll allows multiple
   /// answers
   final List<int> optionIds;
 

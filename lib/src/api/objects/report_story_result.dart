@@ -72,8 +72,8 @@ final class ReportStoryResultOk extends ReportStoryResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user must choose an option to report the story and repeat request with
-/// the chosen option
+/// The user must choose an option to report the story and repeat the request
+/// with the chosen option
 @immutable
 final class ReportStoryResultOptionRequired extends ReportStoryResult {
   ReportStoryResultOptionRequired({required this.title, required this.options});

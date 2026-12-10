@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns parameters for creating of a new passkey as JSON-serialized string
+/// Returns parameters for creating a new passkey as a JSON-serialized string
 /// Returns [Text]
 @immutable
 final class GetPasskeyParameters extends TdFunction {

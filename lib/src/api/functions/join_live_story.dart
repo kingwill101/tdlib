@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Joins a group call of an active live story. Returns join response payload
-/// for tgcalls
+/// Joins a group call of an active live story. Returns the join response
+/// payload for tgcalls
 /// Returns [Text]
 @immutable
 final class JoinLiveStory extends TdFunction {

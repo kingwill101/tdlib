@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains statistics about number of new members invited by a user
+/// Contains statistics about the number of new members invited by a user
 @immutable
 final class ChatStatisticsInviterInfo extends TdObject {
   ChatStatisticsInviterInfo({

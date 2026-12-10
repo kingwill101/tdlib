@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// The content of a poll media to send
+/// The content of poll media to send
 @immutable
 sealed class InputPollMedia extends TdObject {
   const InputPollMedia();

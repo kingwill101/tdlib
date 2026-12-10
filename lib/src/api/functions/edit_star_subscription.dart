@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Cancels or re-enables Telegram Star subscription
+/// Cancels or re-enables a Telegram Star subscription
 /// Returns [Ok]
 @immutable
 final class EditStarSubscription extends TdFunction {

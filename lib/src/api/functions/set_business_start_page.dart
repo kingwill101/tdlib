@@ -3,15 +3,15 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the business start page of the current user. Requires Telegram
+/// Changes the business start page of the current user. Requires a Telegram
 /// Business subscription
 /// Returns [Ok]
 @immutable
 final class SetBusinessStartPage extends TdFunction {
   SetBusinessStartPage({this.startPage});
 
-  /// [startPage] The new start page of the business; pass null to remove custom
-  /// start page
+  /// [startPage] The new start page of the business; pass null to remove the
+  /// custom start page
   final InputBusinessStartPage? startPage;
 
   static const String constructor = 'setBusinessStartPage';

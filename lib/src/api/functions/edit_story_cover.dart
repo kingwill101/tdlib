@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes cover of a video story. Can be called only if story.can_be_edited
-/// == true and the story isn't being edited now
+/// Changes the cover of a video story. Can be called only if
+/// story.can_be_edited == true and the story isn't being edited now
 /// Returns [Ok]
 @immutable
 final class EditStoryCover extends TdFunction {
@@ -20,7 +20,7 @@ final class EditStoryCover extends TdFunction {
   /// [storyId] Identifier of the story to edit
   final int storyId;
 
-  /// [coverFrameTimestamp] New timestamp of the frame, which will be used as
+  /// [coverFrameTimestamp] New timestamp of the frame that will be used as the
   /// video thumbnail
   final double coverFrameTimestamp;
 

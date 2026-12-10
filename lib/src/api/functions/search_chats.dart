@@ -15,8 +15,8 @@ final class SearchChats extends TdFunction {
   /// recently found chats
   final String query;
 
-  /// [typeFilter] Additional filter for type of the chats to be returned; pass
-  /// null to search for chats of all types
+  /// [typeFilter] Additional filter for the type of the chats to be returned;
+  /// pass null to search for chats of all types
   final SearchChatTypeFilter? typeFilter;
 
   /// [limit] The maximum number of chats to be returned

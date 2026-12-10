@@ -26,7 +26,7 @@ final class ViewMessages extends TdFunction {
   final List<int> messageIds;
 
   /// [source] Source of the message view; pass null to guess the source based
-  /// on chat open state
+  /// on the chat open state
   final MessageSource? source;
 
   /// [forceRead] Pass true to mark as read the specified messages even if the

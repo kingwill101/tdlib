@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Disables all active non-editable usernames of a supergroup or channel,
+/// Disables all active non-editable usernames of a supergroup or channel;
 /// requires owner privileges in the supergroup or channel
 /// Returns [Ok]
 @immutable

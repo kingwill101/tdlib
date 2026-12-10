@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Edits existing chat folder. Returns information about the edited chat
+/// Edits an existing chat folder. Returns information about the edited chat
 /// folder
 /// Returns [ChatFolderInfo]
 @immutable

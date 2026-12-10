@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Encrypts group call data before sending them over network using tgcalls
+/// Encrypts group call data before sending it over the network using tgcalls
 /// Returns [Data]
 @immutable
 final class EncryptGroupCallData extends TdFunction {
@@ -23,7 +23,8 @@ final class EncryptGroupCallData extends TdFunction {
   /// [data] Data to encrypt
   final String data;
 
-  /// [unencryptedPrefixSize] Size of data prefix that must be kept unencrypted
+  /// [unencryptedPrefixSize] Size of the data prefix that must be kept
+  /// unencrypted
   final int unencryptedPrefixSize;
 
   static const String constructor = 'encryptGroupCallData';

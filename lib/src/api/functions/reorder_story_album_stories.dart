@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes order of stories in an album. If the album is owned by a
+/// Changes the order of stories in an album. If the album is owned by a
 /// supergroup or a channel chat, then requires can_edit_stories administrator
 /// right in the chat. Returns the changed album
 /// Returns [StoryAlbum]
@@ -21,7 +21,7 @@ final class ReorderStoryAlbumStories extends TdFunction {
   /// [storyAlbumId] Identifier of the story album
   final int storyAlbumId;
 
-  /// [storyIds] Identifier of the stories to move to the beginning of the
+  /// [storyIds] Identifiers of the stories to move to the beginning of the
   /// album. All other stories are placed in the current order after the
   /// specified stories
   final List<int> storyIds;

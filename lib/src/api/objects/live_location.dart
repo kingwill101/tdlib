@@ -17,8 +17,8 @@ final class LiveLocation extends TdObject {
   final Location? location;
 
   /// [livePeriod] Time relative to the message send date, for which the
-  /// location can be updated, in seconds; if 0x7FFFFFFF, then location can be
-  /// updated forever
+  /// location can be updated, in seconds; if 0x7FFFFFFF, then the location can
+  /// be updated forever
   final int livePeriod;
 
   /// [heading] The direction in which the location moves, in degrees; 1-360; 0

@@ -28,12 +28,12 @@ final class SendPaymentForm extends TdFunction {
   /// [shippingOptionId] Identifier of a chosen shipping option, if applicable
   final String shippingOptionId;
 
-  /// [credentials] The credentials chosen by user for payment; pass null for a
-  /// payment in Telegram Stars
+  /// [credentials] The credentials chosen by the user for payment; pass null
+  /// for a payment in Telegram Stars
   final InputCredentials? credentials;
 
-  /// [tipAmount] Chosen by the user amount of tip in the smallest units of the
-  /// currency
+  /// [tipAmount] Amount of the tip chosen by the user, in the smallest units of
+  /// the currency
   final int tipAmount;
 
   static const String constructor = 'sendPaymentForm';

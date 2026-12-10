@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Informs TDLib that speaking state of a participant of an active group call
-/// has changed. Returns identifier of the participant if it is found
+/// Informs TDLib that the speaking state of a participant of an active group
+/// call has changed. Returns the identifier of the participant if it is found
 /// Returns [MessageSender]
 @immutable
 final class SetGroupCallParticipantIsSpeaking extends TdFunction {

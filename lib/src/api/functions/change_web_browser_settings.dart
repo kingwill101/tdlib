@@ -17,7 +17,7 @@ final class ChangeWebBrowserSettings extends TdFunction {
   final bool openExternalBrowser;
 
   /// [displayCloseButton] Pass true if a close button must be shown in the
-  /// in-app browser; for Android app only
+  /// in-app browser; for the Android app only
   final bool displayCloseButton;
 
   static const String constructor = 'changeWebBrowserSettings';

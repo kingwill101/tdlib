@@ -14,7 +14,7 @@ final class GetStarSubscriptions extends TdFunction {
   final bool onlyExpiring;
 
   /// [offset] Offset of the first subscription to return as received from the
-  /// previous request; use empty string to get the first chunk of results
+  /// previous request; use an empty string to get the first chunk of results
   final String offset;
 
   static const String constructor = 'getStarSubscriptions';

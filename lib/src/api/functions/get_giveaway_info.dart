@@ -9,7 +9,7 @@ import '../tdapi.dart';
 final class GetGiveawayInfo extends TdFunction {
   GetGiveawayInfo({required this.chatId, required this.messageId});
 
-  /// [chatId] Identifier of the channel chat which started the giveaway
+  /// [chatId] Identifier of the channel chat that started the giveaway
   final int chatId;
 
   /// [messageId] Identifier of the giveaway or a giveaway winners message in

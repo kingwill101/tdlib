@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns state of Telegram Premium subscription and promotion videos for
-/// Premium features
+/// Returns the state of the Telegram Premium subscription and promotion
+/// videos for Premium features
 /// Returns [PremiumState]
 @immutable
 final class GetPremiumState extends TdFunction {

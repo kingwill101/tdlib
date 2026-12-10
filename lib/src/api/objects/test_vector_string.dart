@@ -29,9 +29,8 @@ final class TestVectorString extends TdObject {
 
     return TestVectorString(
       value: List<String>.from(
-        tdListFromJson(
-          json['value'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['value'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

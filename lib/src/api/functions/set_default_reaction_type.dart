@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes type of default reaction for the current user
+/// Changes the type of the default reaction for the current user
 /// Returns [Ok]
 @immutable
 final class SetDefaultReactionType extends TdFunction {

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Reason of vote restriction in the poll for the current user
+/// Reason for vote restriction in the poll for the current user
 @immutable
 sealed class PollVoteRestrictionReason extends TdObject {
   const PollVoteRestrictionReason();
@@ -84,7 +84,7 @@ final class PollVoteRestrictionReasonClosed extends PollVoteRestrictionReason {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user is from a country, users from which aren't allowed to vote
+/// The user is from a country whose users aren't allowed to vote
 @immutable
 final class PollVoteRestrictionReasonCountryRestricted
     extends PollVoteRestrictionReason {
@@ -125,13 +125,13 @@ final class PollVoteRestrictionReasonCountryRestricted
   int get hashCode => overriddenHashCode;
 }
 
-/// The user must be a member of the chat for at least a day to vote
+/// The user must have been a member of the chat for at least a day to vote
 @immutable
 final class PollVoteRestrictionReasonMembershipRequired
     extends PollVoteRestrictionReason {
   PollVoteRestrictionReasonMembershipRequired({required this.chatId});
 
-  /// [chatId] Identifier of the chat which must be joined for at least a day
+  /// [chatId] Identifier of the chat that must be joined for at least a day
   /// before the user can vote
   final int chatId;
 
@@ -166,7 +166,7 @@ final class PollVoteRestrictionReasonMembershipRequired
   int get hashCode => overriddenHashCode;
 }
 
-/// The poll can't be voted by the user due to some other reason
+/// The user can't vote in the poll due to some other reason
 @immutable
 final class PollVoteRestrictionReasonOther extends PollVoteRestrictionReason {
   const PollVoteRestrictionReasonOther();

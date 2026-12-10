@@ -52,8 +52,8 @@ sealed class MessageReadDate extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The read date is unknown due to privacy settings of the current user, but
-/// will be known if the user subscribes to Telegram Premium
+/// The read date is unknown due to the privacy settings of the current user,
+/// but will be known if the user subscribes to Telegram Premium
 @immutable
 final class MessageReadDateMyPrivacyRestricted extends MessageReadDate {
   const MessageReadDateMyPrivacyRestricted();
@@ -118,7 +118,7 @@ final class MessageReadDateRead extends MessageReadDate {
   int get hashCode => overriddenHashCode;
 }
 
-/// The message is too old to get read date
+/// The message is too old to get the read date
 @immutable
 final class MessageReadDateTooOld extends MessageReadDate {
   const MessageReadDateTooOld();
@@ -146,7 +146,7 @@ final class MessageReadDateTooOld extends MessageReadDate {
   int get hashCode => overriddenHashCode;
 }
 
-/// The message is unread yet
+/// The message is still unread
 @immutable
 final class MessageReadDateUnread extends MessageReadDate {
   const MessageReadDateUnread();
@@ -174,7 +174,7 @@ final class MessageReadDateUnread extends MessageReadDate {
   int get hashCode => overriddenHashCode;
 }
 
-/// The read date is unknown due to privacy settings of the other user
+/// The read date is unknown due to the privacy settings of the other user
 @immutable
 final class MessageReadDateUserPrivacyRestricted extends MessageReadDate {
   const MessageReadDateUserPrivacyRestricted();

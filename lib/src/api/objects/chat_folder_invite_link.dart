@@ -18,7 +18,7 @@ final class ChatFolderInviteLink extends TdObject {
   /// [name] Name of the link
   final String name;
 
-  /// [chatIds] Identifiers of chats, included in the link
+  /// [chatIds] Identifiers of chats included in the link
   final List<int> chatIds;
 
   static const String constructor = 'chatFolderInviteLink';

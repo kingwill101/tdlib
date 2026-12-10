@@ -24,14 +24,14 @@ final class GetReceivedGifts extends TdFunction {
     required this.limit,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which to send the request; for bots only
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which to send the request; for bots only
   final String? businessConnectionId;
 
   /// [ownerId] Identifier of the gift receiver
   final MessageSender? ownerId;
 
-  /// [collectionId] Pass collection identifier to get gifts only from the
+  /// [collectionId] Pass a collection identifier to get gifts only from the
   /// specified collection; pass 0 to get gifts regardless of collections
   final int collectionId;
 
@@ -45,15 +45,15 @@ final class GetReceivedGifts extends TdFunction {
   /// chats without can_post_messages administrator right
   final bool excludeSaved;
 
-  /// [excludeUnlimited] Pass true to exclude gifts that can be purchased
+  /// [excludeUnlimited] Pass true to exclude gifts that can be purchased an
   /// unlimited number of times
   final bool excludeUnlimited;
 
-  /// [excludeUpgradable] Pass true to exclude gifts that can be purchased
+  /// [excludeUpgradable] Pass true to exclude gifts that can be purchased a
   /// limited number of times and can be upgraded
   final bool excludeUpgradable;
 
-  /// [excludeNonUpgradable] Pass true to exclude gifts that can be purchased
+  /// [excludeNonUpgradable] Pass true to exclude gifts that can be purchased a
   /// limited number of times and can't be upgraded
   final bool excludeNonUpgradable;
 
@@ -72,7 +72,7 @@ final class GetReceivedGifts extends TdFunction {
   final bool sortByPrice;
 
   /// [offset] Offset of the first entry to return as received from the previous
-  /// request; use empty string to get the first chunk of results
+  /// request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of gifts to be returned; must be positive and

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a filter for type of the chats to search for
+/// Represents a filter for the type of the chats to search for
 @immutable
 sealed class SearchChatTypeFilter extends TdObject {
   const SearchChatTypeFilter();

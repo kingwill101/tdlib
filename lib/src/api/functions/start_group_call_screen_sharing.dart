@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Starts screen sharing in a joined group call; not supported in live
-/// stories. Returns join response payload for tgcalls
+/// stories. Returns the join response payload for tgcalls
 /// Returns [Text]
 @immutable
 final class StartGroupCallScreenSharing extends TdFunction {

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about a Telegram Passport elements and corresponding
+/// Contains information about Telegram Passport elements and corresponding
 /// errors
 @immutable
 final class PassportElementsWithErrors extends TdObject {

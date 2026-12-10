@@ -49,7 +49,7 @@ sealed class ChatBoostSource extends TdObject {
 final class ChatBoostSourceGiftCode extends ChatBoostSource {
   ChatBoostSourceGiftCode({required this.userId, required this.giftCode});
 
-  /// [userId] Identifier of a user, for which the gift code was created
+  /// [userId] Identifier of a user for whom the gift code was created
   final int userId;
 
   /// [giftCode] The created Telegram Premium gift code, which is known only if
@@ -102,7 +102,7 @@ final class ChatBoostSourceGiveaway extends ChatBoostSource {
 
   /// [giftCode] The created Telegram Premium gift code if it was used by the
   /// user or can be claimed by the current user; an empty string otherwise; for
-  /// Telegram Premium giveways only
+  /// Telegram Premium giveaways only
   final String giftCode;
 
   /// [starCount] Number of Telegram Stars distributed among winners of the
@@ -114,7 +114,7 @@ final class ChatBoostSourceGiveaway extends ChatBoostSource {
   final int giveawayMessageId;
 
   /// [isUnclaimed] True, if the winner for the corresponding giveaway prize
-  /// wasn't chosen, because there were not enough participants
+  /// wasn't chosen because there were not enough participants
   final bool isUnclaimed;
 
   static const String constructor = 'chatBoostSourceGiveaway';
@@ -153,7 +153,7 @@ final class ChatBoostSourceGiveaway extends ChatBoostSource {
   int get hashCode => overriddenHashCode;
 }
 
-/// A user with Telegram Premium subscription or gifted Telegram Premium
+/// A user with a Telegram Premium subscription or gifted Telegram Premium
 /// boosted the chat
 @immutable
 final class ChatBoostSourcePremium extends ChatBoostSource {

@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns current verbosity level of the internal logging of TDLib. Can be
-/// called synchronously
+/// Returns the current verbosity level of the internal logging of TDLib. Can
+/// be called synchronously
 /// Returns [LogVerbosityLevel]
 @immutable
 final class GetLogVerbosityLevel extends TdFunction {

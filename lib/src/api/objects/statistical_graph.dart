@@ -78,7 +78,7 @@ final class StatisticalGraphAsync extends StatisticalGraph {
   int get hashCode => overriddenHashCode;
 }
 
-/// A graph data
+/// Graph data
 @immutable
 final class StatisticalGraphData extends StatisticalGraph {
   StatisticalGraphData({required this.jsonData, required this.zoomToken});
@@ -86,7 +86,7 @@ final class StatisticalGraphData extends StatisticalGraph {
   /// [jsonData] Graph data in JSON format
   final String jsonData;
 
-  /// [zoomToken] If non-empty, a token which can be used to receive a zoomed in
+  /// [zoomToken] If non-empty, a token that can be used to receive a zoomed-in
   /// graph
   final String zoomToken;
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes order of active usernames of a bot. Can be called only if
+/// Changes the order of active usernames of a bot. Can be called only if
 /// userTypeBot.can_be_edited == true
 /// Returns [Ok]
 @immutable

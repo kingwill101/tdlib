@@ -17,6 +17,7 @@ sealed class ProxyType extends TdObject {
   /// [ProxyTypeHttp]
   /// [ProxyTypeMtproto]
   /// [ProxyTypeSocks5]
+  /// [ProxyTypeWeb]
   static ProxyType? fromJson(Map<String, dynamic>? json) {
     if (json == null) {
       return null;
@@ -32,6 +33,9 @@ sealed class ProxyType extends TdObject {
       case ProxyTypeSocks5.constructor:
         return ProxyTypeSocks5.fromJson(json);
 
+      case ProxyTypeWeb.constructor:
+        return ProxyTypeWeb.fromJson(json);
+
       default:
         return null;
     }
@@ -44,7 +48,7 @@ sealed class ProxyType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// A HTTP transparent proxy server
+/// An HTTP transparent proxy server
 @immutable
 final class ProxyTypeHttp extends ProxyType {
   ProxyTypeHttp({
@@ -60,7 +64,7 @@ final class ProxyTypeHttp extends ProxyType {
   final String password;
 
   /// [httpOnly] Pass true if the proxy supports only HTTP requests and doesn't
-  /// support transparent TCP connections via HTTP CONNECT method
+  /// support transparent TCP connections via the HTTP CONNECT method
   final bool httpOnly;
 
   static const String constructor = 'proxyTypeHttp';
@@ -160,6 +164,53 @@ final class ProxyTypeSocks5 extends ProxyType {
     return ProxyTypeSocks5(
       username: (json['username'] as String?) ?? '',
       password: (json['password'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A web proxy server. MTProto traffic goes through an HTTPS relay page
+/// hosted by the application in a hidden web view; see
+/// updateWebProxyCarrierOpened. The proxy server must be a domain name and
+/// the port must be 443
+@immutable
+final class ProxyTypeWeb extends ProxyType {
+  ProxyTypeWeb({required this.path, this.secret});
+
+  /// [path] Base path of the relay on the server, without leading and trailing
+  /// slashes; may be empty. Consists of 0-128 characters; each "/"-separated
+  /// segment must match [A-Za-z0-9][A-Za-z0-9_-]*
+  final String path;
+
+  /// [secret] The MTProto proxy secret in hexadecimal encoding; must be 16
+  /// bytes long, optionally prefixed with the byte 0xdd
+  final String? secret;
+
+  static const String constructor = 'proxyTypeWeb';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'path': path,
+    'secret': secret,
+    '@type': constructor,
+  };
+
+  static ProxyTypeWeb? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return ProxyTypeWeb(
+      path: (json['path'] as String?) ?? '',
+      secret: (json['secret'] as String?),
     );
   }
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns promotional animation for upgraded gifts
+/// Returns the promotional animation for upgraded gifts
 /// Returns [Animation]
 @immutable
 final class GetUpgradedGiftsPromotionalAnimation extends TdFunction {

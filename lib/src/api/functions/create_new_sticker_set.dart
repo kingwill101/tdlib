@@ -23,7 +23,7 @@ final class CreateNewStickerSet extends TdFunction {
   /// [title] Sticker set title; 1-64 characters
   final String title;
 
-  /// [name] Sticker set name. Can contain only English letters, digits and
+  /// [name] Sticker set name. Can contain only English letters, digits, and
   /// underscores. Must end with *"_by_ If empty, then the name returned by
   /// getSuggestedStickerSetName will be used automatically
   final String name;

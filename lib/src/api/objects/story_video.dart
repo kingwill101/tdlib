@@ -41,11 +41,11 @@ final class StoryVideo extends TdObject {
   /// [thumbnail] Video thumbnail in JPEG or MPEG4 format; may be null
   final Thumbnail? thumbnail;
 
-  /// [preloadPrefixSize] Size of file prefix, which is expected to be
+  /// [preloadPrefixSize] Size of the file prefix, which is expected to be
   /// preloaded, in bytes
   final int preloadPrefixSize;
 
-  /// [coverFrameTimestamp] Timestamp of the frame used as video thumbnail
+  /// [coverFrameTimestamp] Timestamp of the frame used as the video thumbnail
   final double coverFrameTimestamp;
 
   /// [video] File containing the video

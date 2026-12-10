@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about a limit, increased for Premium users
+/// Contains information about a limit increased for Premium users
 @immutable
 final class PremiumLimit extends TdObject {
   PremiumLimit({

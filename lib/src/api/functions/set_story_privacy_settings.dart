@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes privacy settings of a story. The method can be called only for
+/// Changes the privacy settings of a story. The method can be called only for
 /// stories posted on behalf of the current user and if
 /// story.can_set_privacy_settings == true
 /// Returns [Ok]

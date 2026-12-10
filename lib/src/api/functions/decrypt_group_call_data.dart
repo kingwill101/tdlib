@@ -17,8 +17,7 @@ final class DecryptGroupCallData extends TdFunction {
   /// [groupCallId] Group call identifier. The call must not be a video chat
   final int groupCallId;
 
-  /// [participantId] Identifier of the group call participant, which sent the
-  /// data
+  /// [participantId] Identifier of the group call participant who sent the data
   final MessageSender? participantId;
 
   /// [dataChannel] Data channel for which data was encrypted; pass null if

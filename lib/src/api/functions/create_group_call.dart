@@ -9,7 +9,7 @@ import '../tdapi.dart';
 final class CreateGroupCall extends TdFunction {
   CreateGroupCall({this.joinParameters});
 
-  /// [joinParameters] Parameters to join the call; pass null to only create
+  /// [joinParameters] Parameters to join the call; pass null to only create a
   /// call link without joining the call
   final GroupCallJoinParameters? joinParameters;
 

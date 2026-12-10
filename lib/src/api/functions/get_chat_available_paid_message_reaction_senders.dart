@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the list of message sender identifiers, which can be used to send
-/// a paid reaction in a chat
+/// Returns the list of message sender identifiers that can be used to send a
+/// paid reaction in a chat
 /// Returns [MessageSenders]
 @immutable
 final class GetChatAvailablePaidMessageReactionSenders extends TdFunction {

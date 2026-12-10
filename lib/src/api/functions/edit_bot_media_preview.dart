@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Replaces media preview in the list of media previews of a bot. Returns the
-/// new preview after edit is completed server-side
+/// Replaces a media preview in the list of media previews of a bot. Returns
+/// the new preview after the edit is completed server-side
 /// Returns [BotMediaPreview]
 @immutable
 final class EditBotMediaPreview extends TdFunction {

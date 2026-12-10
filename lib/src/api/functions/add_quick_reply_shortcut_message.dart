@@ -3,11 +3,11 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Adds a message to a quick reply shortcut. If shortcut doesn't exist and
-/// there are less than getOption("quick_reply_shortcut_count_max") shortcuts,
-/// then a new shortcut is created. The shortcut must not contain more than
-/// getOption("quick_reply_shortcut_message_count_max") messages after adding
-/// the new message. Returns the added message
+/// Adds a message to a quick reply shortcut. If the shortcut doesn't exist
+/// and there are fewer than getOption("quick_reply_shortcut_count_max")
+/// shortcuts, then a new shortcut is created. The shortcut must not contain
+/// more than getOption("quick_reply_shortcut_message_count_max") messages
+/// after adding the new message. Returns the added message
 /// Returns [QuickReplyMessage]
 @immutable
 final class AddQuickReplyShortcutMessage extends TdFunction {
@@ -21,11 +21,12 @@ final class AddQuickReplyShortcutMessage extends TdFunction {
   final String shortcutName;
 
   /// [replyToMessageId] Identifier of a quick reply message in the same
-  /// shortcut to be replied; pass 0 if none
+  /// shortcut to be replied to; pass 0 if none
   final int replyToMessageId;
 
   /// [inputMessageContent] The content of the message to be added;
-  /// inputMessagePaidMedia, inputMessageForwarded and inputMessageLiveLocation
+  /// inputMessagePaidMedia, inputMessageForwarded, and inputMessageLiveLocation
+  /// aren't supported
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'addQuickReplyShortcutMessage';

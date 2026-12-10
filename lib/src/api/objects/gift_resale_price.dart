@@ -45,7 +45,7 @@ sealed class GiftResalePrice extends TdObject {
 final class GiftResalePriceGram extends GiftResalePrice {
   GiftResalePriceGram({required this.gramCentCount});
 
-  /// [gramCentCount] The amount of 1/100 of Gram expected to be paid for the
+  /// [gramCentCount] The amount of 1/100 of a Gram expected to be paid for the
   /// gift. Must be in the range
   /// getOption("gift_resale_gram_cent_count_min")-getOption("gift_resale_gram_cent_count_max")
   final int gramCentCount;
@@ -86,7 +86,7 @@ final class GiftResalePriceStar extends GiftResalePrice {
   /// [starCount] The Telegram Star amount expected to be paid for the gift.
   /// Must be in the range
   /// getOption("gift_resale_star_count_min")-getOption("gift_resale_star_count_max")
-  /// for gifts put for resale
+  /// for gifts put up for resale
   final int starCount;
 
   static const String constructor = 'giftResalePriceStar';

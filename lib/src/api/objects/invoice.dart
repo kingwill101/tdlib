@@ -32,7 +32,7 @@ final class Invoice extends TdObject {
   final List<LabeledPricePart> priceParts;
 
   /// [subscriptionPeriod] The number of seconds between consecutive Telegram
-  /// Star debiting for subscription invoices; 0 if the invoice doesn't create
+  /// Star debits for subscription invoices; 0 if the invoice doesn't create a
   /// subscription
   final int subscriptionPeriod;
 
@@ -47,12 +47,12 @@ final class Invoice extends TdObject {
   /// [recurringPaymentTermsOfServiceUrl] An HTTP URL with terms of service for
   /// recurring payments. If non-empty, the invoice payment will result in
   /// recurring payments and the user must accept the terms of service before
-  /// allowed to pay
+  /// being allowed to pay
   final String recurringPaymentTermsOfServiceUrl;
 
   /// [termsOfServiceUrl] An HTTP URL with terms of service for non-recurring
   /// payments. If non-empty, then the user must accept the terms of service
-  /// before allowed to pay
+  /// before being allowed to pay
   final String termsOfServiceUrl;
 
   /// [isTest] True, if the payment is a test payment

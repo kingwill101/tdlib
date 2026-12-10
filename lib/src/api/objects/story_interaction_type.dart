@@ -49,7 +49,7 @@ sealed class StoryInteractionType extends TdObject {
 final class StoryInteractionTypeForward extends StoryInteractionType {
   StoryInteractionTypeForward({this.message});
 
-  /// [message] The message with story forward
+  /// [message] The message with the story forward
   final Message? message;
 
   static const String constructor = 'storyInteractionTypeForward';

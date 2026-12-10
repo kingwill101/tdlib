@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes the fact-check of a message. Can be only used if
+/// Changes the fact-check of a message. Can only be used if
 /// messageProperties.can_set_fact_check == true
 /// Returns [Ok]
 @immutable

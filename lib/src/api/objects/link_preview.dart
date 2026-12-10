@@ -43,30 +43,30 @@ final class LinkPreview extends TdObject {
   /// [type] Type of the link preview
   final LinkPreviewType? type;
 
-  /// [hasLargeMedia] True, if size of media in the preview can be changed
+  /// [hasLargeMedia] True, if the size of media in the preview can be changed
   final bool hasLargeMedia;
 
-  /// [showLargeMedia] True, if large media preview must be shown; otherwise,
+  /// [showLargeMedia] True, if a large media preview must be shown; otherwise,
   /// the media preview must be shown small and only the first frame must be
   /// shown for videos
   final bool showLargeMedia;
 
-  /// [showMediaAboveDescription] True, if media must be shown above link
+  /// [showMediaAboveDescription] True, if media must be shown above the link
   /// preview description; otherwise, the media must be shown below the
   /// description
   final bool showMediaAboveDescription;
 
   /// [skipConfirmation] True, if there is no need to show an ordinary open URL
-  /// confirmation, when opening the URL from the preview, because the URL is
+  /// confirmation when opening the URL from the preview, because the URL is
   /// shown in the message text in clear
   final bool skipConfirmation;
 
-  /// [showAboveText] True, if the link preview must be shown above message
+  /// [showAboveText] True, if the link preview must be shown above the message
   /// text; otherwise, the link preview must be shown below the message text
   final bool showAboveText;
 
-  /// [instantViewVersion] Version of instant view (currently, can be 1 or 2)
-  /// for the web page; 0 if none
+  /// [instantViewVersion] Version of the instant view (currently, can be 1 or
+  /// 2) for the web page; 0 if none
   final int instantViewVersion;
 
   static const String constructor = 'linkPreview';

@@ -20,7 +20,7 @@ final class ConnectedAffiliateProgram extends TdObject {
   /// active
   final String url;
 
-  /// [botUserId] User identifier of the bot created the program
+  /// [botUserId] User identifier of the bot that created the program
   final int botUserId;
 
   /// [parameters] The parameters of the affiliate program
@@ -34,7 +34,7 @@ final class ConnectedAffiliateProgram extends TdObject {
   /// disconnected by the chat owner and isn't available anymore
   final bool isDisconnected;
 
-  /// [userCount] The number of users that used the affiliate program
+  /// [userCount] The number of users who used the affiliate program
   final int userCount;
 
   /// [revenueStarCount] The number of Telegram Stars that were earned by the

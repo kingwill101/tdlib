@@ -17,7 +17,8 @@ final class GetConnectedAffiliatePrograms extends TdFunction {
   final AffiliateType? affiliate;
 
   /// [offset] Offset of the first affiliate program to return as received from
-  /// the previous request; use empty string to get the first chunk of results
+  /// the previous request; use an empty string to get the first chunk of
+  /// results
   final String offset;
 
   /// [limit] The maximum number of affiliate programs to return

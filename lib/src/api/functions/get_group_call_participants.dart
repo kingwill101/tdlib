@@ -10,7 +10,7 @@ import '../tdapi.dart';
 final class GetGroupCallParticipants extends TdFunction {
   GetGroupCallParticipants({this.inputGroupCall, required this.limit});
 
-  /// [inputGroupCall] The group call which participants will be returned
+  /// [inputGroupCall] The group call whose participants will be returned
   final InputGroupCall? inputGroupCall;
 
   /// [limit] The maximum number of participants to return; must be positive

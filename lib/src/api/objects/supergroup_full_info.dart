@@ -47,6 +47,7 @@ final class SupergroupFullInfo extends TdObject {
     required this.botCommands,
     this.botVerification,
     this.mainProfileTab,
+    this.shareTheme,
     required this.upgradedFromBasicGroupId,
     required this.upgradedFromMaxMessageId,
   });
@@ -73,7 +74,7 @@ final class SupergroupFullInfo extends TdObject {
   /// unknown
   final int restrictedCount;
 
-  /// [bannedCount] Number of users banned from chat; 0 if unknown
+  /// [bannedCount] Number of users banned from the chat; 0 if unknown
   final int bannedCount;
 
   /// [linkedChatId] Chat identifier of a discussion group for the channel, or a
@@ -90,17 +91,17 @@ final class SupergroupFullInfo extends TdObject {
   /// non-administrator supergroup members, in seconds
   final int slowModeDelay;
 
-  /// [slowModeDelayExpiresIn] Time left before next message can be sent in the
-  /// supergroup, in seconds. An updateSupergroupFullInfo update is not
-  /// triggered when value of this field changes, but both new and old values
-  /// are non-zero
+  /// [slowModeDelayExpiresIn] Time left before the next message can be sent in
+  /// the supergroup, in seconds. An updateSupergroupFullInfo update is not
+  /// triggered when the value of this field changes, but both new and old
+  /// values are non-zero
   final double slowModeDelayExpiresIn;
 
   /// [canEnablePaidMessages] True, if paid messages can be enabled in the
-  /// supergroup chat; for supergroup only
+  /// supergroup chat; for supergroups only
   final bool canEnablePaidMessages;
 
-  /// [canEnablePaidReaction] True, if paid reaction can be enabled in the
+  /// [canEnablePaidReaction] True, if the paid reaction can be enabled in the
   /// channel chat; for channels only
   final bool canEnablePaidReaction;
 
@@ -144,7 +145,7 @@ final class SupergroupFullInfo extends TdObject {
   final bool canToggleAggressiveAntiSpam;
 
   /// [isAllHistoryAvailable] True, if new chat members will have access to old
-  /// messages. In public, discussion, of forum groups and all channels, old
+  /// messages. In public, discussion, or forum groups and all channels, old
   /// messages are always available, so this option affects only private
   /// non-forum supergroups without a linked chat. The value of this field is
   /// only available to chat administrators
@@ -166,8 +167,8 @@ final class SupergroupFullInfo extends TdObject {
   /// [hasPinnedStories] True, if the supergroup or channel has pinned stories
   final bool hasPinnedStories;
 
-  /// [giftCount] Number of saved to profile gifts for channels without
-  /// can_post_messages administrator right, otherwise, the total number of
+  /// [giftCount] Number of gifts saved to the profile for channels without
+  /// can_post_messages administrator right; otherwise, the total number of
   /// received gifts
   final int giftCount;
 
@@ -189,8 +190,8 @@ final class SupergroupFullInfo extends TdObject {
   final int stickerSetId;
 
   /// [customEmojiStickerSetId] Identifier of the custom emoji sticker set that
-  /// can be used in the supergroup without Telegram Premium subscription; 0 if
-  /// none
+  /// can be used in the supergroup without a Telegram Premium subscription; 0
+  /// if none
   final int customEmojiStickerSetId;
 
   /// [location] Location to which the supergroup is connected; may be null if
@@ -208,20 +209,25 @@ final class SupergroupFullInfo extends TdObject {
   /// [botCommands] List of commands of bots in the group
   final List<BotCommands> botCommands;
 
-  /// [botVerification] Information about verification status of the supergroup
-  /// or the channel provided by a bot; may be null if none or unknown
+  /// [botVerification] Information about the verification status of the
+  /// supergroup or the channel provided by a bot; may be null if none or
+  /// unknown
   final BotVerification? botVerification;
 
   /// [mainProfileTab] The main tab chosen by the administrators of the channel;
   /// may be null if not chosen manually
   final ProfileTab? mainProfileTab;
 
-  /// [upgradedFromBasicGroupId] Identifier of the basic group from which
+  /// [shareTheme] Theme of the screen for sharing a link to the supergroup or
+  /// the channel; may be null if the default theme is used
+  final ProfileShareTheme? shareTheme;
+
+  /// [upgradedFromBasicGroupId] Identifier of the basic group from which the
   /// supergroup was upgraded; 0 if none
   final int upgradedFromBasicGroupId;
 
   /// [upgradedFromMaxMessageId] Identifier of the last message in the basic
-  /// group from which supergroup was upgraded; 0 if none
+  /// group from which the supergroup was upgraded; 0 if none
   final int upgradedFromMaxMessageId;
 
   static const String constructor = 'supergroupFullInfo';
@@ -271,6 +277,7 @@ final class SupergroupFullInfo extends TdObject {
     'bot_commands': botCommands.map((item) => item.toJson()).toList(),
     'bot_verification': botVerification?.toJson(),
     'main_profile_tab': mainProfileTab?.toJson(),
+    'share_theme': shareTheme?.toJson(),
     'upgraded_from_basic_group_id': upgradedFromBasicGroupId,
     'upgraded_from_max_message_id': upgradedFromMaxMessageId,
     '@type': constructor,
@@ -345,6 +352,9 @@ final class SupergroupFullInfo extends TdObject {
       ),
       mainProfileTab: ProfileTab.fromJson(
         tdMapFromJson(json['main_profile_tab']),
+      ),
+      shareTheme: ProfileShareTheme.fromJson(
+        tdMapFromJson(json['share_theme']),
       ),
       upgradedFromBasicGroupId:
           (json['upgraded_from_basic_group_id'] as int?) ?? 0,

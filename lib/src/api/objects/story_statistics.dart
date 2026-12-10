@@ -3,16 +3,16 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A detailed statistics about a story
+/// Detailed statistics about a story
 @immutable
 final class StoryStatistics extends TdObject {
   StoryStatistics({this.storyInteractionGraph, this.storyReactionGraph});
 
-  /// [storyInteractionGraph] A graph containing number of story views and
+  /// [storyInteractionGraph] A graph containing the number of story views and
   /// shares
   final StatisticalGraph? storyInteractionGraph;
 
-  /// [storyReactionGraph] A graph containing number of story reactions
+  /// [storyReactionGraph] A graph containing the number of story reactions
   final StatisticalGraph? storyReactionGraph;
 
   static const String constructor = 'storyStatistics';

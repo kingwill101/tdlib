@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains a detailed statistics about a chat
+/// Contains detailed statistics about a chat
 @immutable
 sealed class ChatStatistics extends TdObject {
   const ChatStatistics();
@@ -40,7 +40,7 @@ sealed class ChatStatistics extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// A detailed statistics about a channel chat
+/// Detailed statistics about a channel chat
 @immutable
 final class ChatStatisticsChannel extends ChatStatistics {
   ChatStatisticsChannel({
@@ -68,7 +68,7 @@ final class ChatStatisticsChannel extends ChatStatistics {
     required this.recentInteractions,
   });
 
-  /// [period] A period to which the statistics applies
+  /// [period] A period to which the statistics apply
   final DateRange? period;
 
   /// [memberCount] Number of members in the chat
@@ -102,52 +102,54 @@ final class ChatStatisticsChannel extends ChatStatistics {
   /// notifications for the chat; 0-100
   final double enabledNotificationsPercentage;
 
-  /// [memberCountGraph] A graph containing number of members in the chat
+  /// [memberCountGraph] A graph containing the number of members in the chat
   final StatisticalGraph? memberCountGraph;
 
-  /// [joinGraph] A graph containing number of members joined and left the chat
+  /// [joinGraph] A graph containing the number of members who joined and left
+  /// the chat
   final StatisticalGraph? joinGraph;
 
-  /// [muteGraph] A graph containing number of members muted and unmuted the
-  /// chat
+  /// [muteGraph] A graph containing the number of members who muted and unmuted
+  /// the chat
   final StatisticalGraph? muteGraph;
 
-  /// [viewCountByHourGraph] A graph containing number of message views in a
+  /// [viewCountByHourGraph] A graph containing the number of message views in a
   /// given hour in the last two weeks
   final StatisticalGraph? viewCountByHourGraph;
 
-  /// [viewCountBySourceGraph] A graph containing number of message views per
-  /// source
+  /// [viewCountBySourceGraph] A graph containing the number of message views
+  /// per source
   final StatisticalGraph? viewCountBySourceGraph;
 
-  /// [joinBySourceGraph] A graph containing number of new member joins per
+  /// [joinBySourceGraph] A graph containing the number of new member joins per
   /// source
   final StatisticalGraph? joinBySourceGraph;
 
-  /// [languageGraph] A graph containing number of users viewed chat messages
-  /// per language
+  /// [languageGraph] A graph containing the number of users who viewed chat
+  /// messages per language
   final StatisticalGraph? languageGraph;
 
-  /// [messageInteractionGraph] A graph containing number of chat message views
-  /// and shares
+  /// [messageInteractionGraph] A graph containing the number of chat message
+  /// views and shares
   final StatisticalGraph? messageInteractionGraph;
 
-  /// [messageReactionGraph] A graph containing number of reactions on messages
+  /// [messageReactionGraph] A graph containing the number of reactions on
+  /// messages
   final StatisticalGraph? messageReactionGraph;
 
-  /// [storyInteractionGraph] A graph containing number of story views and
+  /// [storyInteractionGraph] A graph containing the number of story views and
   /// shares
   final StatisticalGraph? storyInteractionGraph;
 
-  /// [storyReactionGraph] A graph containing number of reactions on stories
+  /// [storyReactionGraph] A graph containing the number of reactions on stories
   final StatisticalGraph? storyReactionGraph;
 
-  /// [instantViewInteractionGraph] A graph containing number of views of
-  /// associated with the chat instant views
+  /// [instantViewInteractionGraph] A graph containing the number of views of
+  /// instant views associated with the chat
   final StatisticalGraph? instantViewInteractionGraph;
 
-  /// [recentInteractions] Detailed statistics about number of views and shares
-  /// of recently sent messages and posted stories
+  /// [recentInteractions] Detailed statistics about the number of views and
+  /// shares of recently sent messages and posted stories
   final List<ChatStatisticsInteractionInfo> recentInteractions;
 
   static const String constructor = 'chatStatisticsChannel';
@@ -265,7 +267,7 @@ final class ChatStatisticsChannel extends ChatStatistics {
   int get hashCode => overriddenHashCode;
 }
 
-/// A detailed statistics about a supergroup chat
+/// Detailed statistics about a supergroup chat
 @immutable
 final class ChatStatisticsSupergroup extends ChatStatistics {
   ChatStatisticsSupergroup({
@@ -287,7 +289,7 @@ final class ChatStatisticsSupergroup extends ChatStatistics {
     required this.topInviters,
   });
 
-  /// [period] A period to which the statistics applies
+  /// [period] A period to which the statistics apply
   final DateRange? period;
 
   /// [memberCount] Number of members in the chat
@@ -302,41 +304,45 @@ final class ChatStatisticsSupergroup extends ChatStatistics {
   /// [senderCount] Number of users who sent messages to the chat
   final StatisticalValue? senderCount;
 
-  /// [memberCountGraph] A graph containing number of members in the chat
+  /// [memberCountGraph] A graph containing the number of members in the chat
   final StatisticalGraph? memberCountGraph;
 
-  /// [joinGraph] A graph containing number of members joined and left the chat
+  /// [joinGraph] A graph containing the number of members who joined and left
+  /// the chat
   final StatisticalGraph? joinGraph;
 
-  /// [joinBySourceGraph] A graph containing number of new member joins per
+  /// [joinBySourceGraph] A graph containing the number of new member joins per
   /// source
   final StatisticalGraph? joinBySourceGraph;
 
-  /// [languageGraph] A graph containing distribution of active users per
+  /// [languageGraph] A graph containing the distribution of active users per
   /// language
   final StatisticalGraph? languageGraph;
 
-  /// [messageContentGraph] A graph containing distribution of sent messages by
-  /// content type
+  /// [messageContentGraph] A graph containing the distribution of sent messages
+  /// by content type
   final StatisticalGraph? messageContentGraph;
 
-  /// [actionGraph] A graph containing number of different actions in the chat
+  /// [actionGraph] A graph containing the number of different actions in the
+  /// chat
   final StatisticalGraph? actionGraph;
 
-  /// [dayGraph] A graph containing distribution of message views per hour
+  /// [dayGraph] A graph containing the distribution of message views per hour
   final StatisticalGraph? dayGraph;
 
-  /// [weekGraph] A graph containing distribution of message views per day of
-  /// week
+  /// [weekGraph] A graph containing the distribution of message views per day
+  /// of the week
   final StatisticalGraph? weekGraph;
 
-  /// [topSenders] List of users sent most messages in the last week
+  /// [topSenders] List of users who sent the most messages in the last week
   final List<ChatStatisticsMessageSenderInfo> topSenders;
 
-  /// [topAdministrators] List of most active administrators in the last week
+  /// [topAdministrators] List of the most active administrators in the last
+  /// week
   final List<ChatStatisticsAdministratorActionsInfo> topAdministrators;
 
-  /// [topInviters] List of most active inviters of new members in the last week
+  /// [topInviters] List of the most active inviters of new members in the last
+  /// week
   final List<ChatStatisticsInviterInfo> topInviters;
 
   static const String constructor = 'chatStatisticsSupergroup';

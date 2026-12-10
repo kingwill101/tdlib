@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about subscription to a channel chat, a bot, or a
+/// Contains information about a subscription to a channel chat, a bot, or a
 /// business account that was paid in Telegram Stars
 @immutable
 final class StarSubscription extends TdObject {

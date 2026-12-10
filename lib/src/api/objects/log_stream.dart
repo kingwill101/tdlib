@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a stream to which TDLib internal log is written
+/// Describes a stream to which the TDLib internal log is written
 @immutable
 sealed class LogStream extends TdObject {
   const LogStream();
@@ -44,7 +44,7 @@ sealed class LogStream extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The log is written to stderr or an OS specific log
+/// The log is written to stderr or an OS-specific log
 @immutable
 final class LogStreamDefault extends LogStream {
   const LogStreamDefault();
@@ -109,10 +109,10 @@ final class LogStreamFile extends LogStream {
     required this.redirectStderr,
   });
 
-  /// [path] Path to the file to where the internal TDLib log will be written
+  /// [path] Path to the file to which the internal TDLib log will be written
   final String path;
 
-  /// [maxFileSize] The maximum size of the file to where the internal TDLib log
+  /// [maxFileSize] The maximum size of the file to which the internal TDLib log
   /// is written before the file will automatically be rotated, in bytes
   final int maxFileSize;
 

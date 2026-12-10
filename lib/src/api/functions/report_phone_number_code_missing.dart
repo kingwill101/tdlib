@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Reports that authentication code wasn't delivered via SMS to the specified
-/// phone number; for official mobile applications only
+/// Reports that the authentication code wasn't delivered via SMS to the
+/// specified phone number; for official mobile applications only
 /// Returns [Ok]
 @immutable
 final class ReportPhoneNumberCodeMissing extends TdFunction {

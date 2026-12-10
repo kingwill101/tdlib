@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Edits the media content of a message with a text, an animation, an audio,
-/// a document, a photo or a video in an inline message sent via a bot; for
+/// a document, a photo, or a video in an inline message sent via a bot; for
 /// bots only
 /// Returns [Ok]
 @immutable
@@ -24,7 +24,7 @@ final class EditInlineMessageMedia extends TdFunction {
 
   /// [inputMessageContent] New content of the message. Must be one of the
   /// following types: inputMessageAnimation, inputMessageAudio,
-  /// inputMessageDocument, inputMessagePhoto or inputMessageVideo
+  /// inputMessageDocument, inputMessagePhoto, or inputMessageVideo
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'editInlineMessageMedia';

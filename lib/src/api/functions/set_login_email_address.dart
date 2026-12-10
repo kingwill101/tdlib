@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Changes the login email address of the user. The email address can be
-/// changed only if the current user already has login email and
+/// changed only if the current user already has a login email and
 /// passwordState.login_email_address_pattern is non-empty, or the user
 /// received suggestedActionSetLoginEmailAddress and
 /// isLoginEmailAddressRequired succeeds. The change will not be applied until

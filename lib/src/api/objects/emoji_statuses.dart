@@ -8,7 +8,7 @@ import '../tdapi.dart';
 final class EmojiStatuses extends TdObject {
   EmojiStatuses({required this.emojiStatuses});
 
-  /// [emojiStatuses] The list of emoji statuses identifiers
+  /// [emojiStatuses] The list of emoji status identifiers
   final List<EmojiStatus> emojiStatuses;
 
   static const String constructor = 'emojiStatuses';

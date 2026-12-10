@@ -3,9 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Replaces current primary invite link for a chat with a new primary invite
-/// link. Available for basic groups, supergroups, and channels. Requires
-/// administrator privileges and can_invite_users right
+/// Replaces the current primary invite link for a chat with a new primary
+/// invite link. Available in basic groups, supergroups, and channels.
+/// Requires administrator privileges and can_invite_users right
 /// Returns [ChatInviteLink]
 @immutable
 final class ReplacePrimaryChatInviteLink extends TdFunction {

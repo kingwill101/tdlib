@@ -13,7 +13,7 @@ final class CreateBasicGroupChat extends TdFunction {
   final int basicGroupId;
 
   /// [force] Pass true to create the chat without a network request. In this
-  /// case all information about the chat except its type, title and photo can
+  /// case, all information about the chat except its type, title, and photo can
   /// be incorrect
   final bool force;
 

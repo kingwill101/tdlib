@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a list of gifts that were acquired by the current user on an
+/// Represents a list of gifts that were acquired by the current user at an
 /// auction
 @immutable
 final class GiftAuctionAcquiredGifts extends TdObject {

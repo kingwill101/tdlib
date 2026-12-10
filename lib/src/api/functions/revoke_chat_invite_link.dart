@@ -3,11 +3,11 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Revokes invite link for a chat. Available in basic groups, supergroups,
+/// Revokes an invite link for a chat. Available in basic groups, supergroups,
 /// and channels. Requires administrator privileges and can_invite_users right
 /// in the chat for own links and owner privileges for other links. If a
-/// primary link is revoked, then additionally to the revoked link returns new
-/// primary link
+/// primary link is revoked, then, in addition to the revoked link, the new
+/// primary link is returned
 /// Returns [ChatInviteLinks]
 @immutable
 final class RevokeChatInviteLink extends TdFunction {

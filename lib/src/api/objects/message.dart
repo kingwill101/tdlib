@@ -48,8 +48,10 @@ final class Message extends TdObject {
     this.restrictionInfo,
     required this.summaryLanguageCode,
     this.content,
+    this.ephemeralContent,
     this.replyMarkup,
     this.ephemeralMessageId,
+    this.chatInstance,
   });
 
   /// [id] Message identifier; unique for the chat to which the message belongs
@@ -58,7 +60,7 @@ final class Message extends TdObject {
   /// [senderId] Identifier of the sender of the message
   final MessageSender? senderId;
 
-  /// [receiverId] Identifier of the user or the chat which received the
+  /// [receiverId] Identifier of the user or the chat that received the
   /// ephemeral message; may be null. Always null for non-ephemeral messages
   final MessageSender? receiverId;
 
@@ -80,29 +82,29 @@ final class Message extends TdObject {
   final bool isPinned;
 
   /// [isFromOffline] True, if the message was sent because of a scheduled
-  /// action by the message sender, for example, as away, or greeting service
+  /// action by the message sender, for example, as an away or greeting service
   /// message
   final bool isFromOffline;
 
-  /// [canBeSaved] True, if content of the message can be saved locally
+  /// [canBeSaved] True, if the content of the message can be saved locally
   final bool canBeSaved;
 
-  /// [hasTimestampedMedia] True, if media timestamp entities refers to a media
-  /// in this message as opposed to a media in the replied message
+  /// [hasTimestampedMedia] True, if media timestamp entities refer to media in
+  /// this message as opposed to media in the replied-to message
   final bool hasTimestampedMedia;
 
   /// [isChannelPost] True, if the message is a channel post. All messages to
-  /// channels are channel posts, all other messages are not channel posts
+  /// channels are channel posts; all other messages are not channel posts
   final bool isChannelPost;
 
   /// [isPaidStarSuggestedPost] True, if the message is a suggested channel post
-  /// which was paid in Telegram Stars; a warning must be shown if the message
-  /// is deleted in less than getOption("suggested_post_lifetime_min") seconds
-  /// after sending
+  /// that was paid for in Telegram Stars; a warning must be shown if the
+  /// message is deleted in less than getOption("suggested_post_lifetime_min")
+  /// seconds after sending
   final bool isPaidStarSuggestedPost;
 
   /// [isPaidGramSuggestedPost] True, if the message is a suggested channel post
-  /// which was paid in TON Grams; a warning must be shown if the message is
+  /// that was paid for in TON Grams; a warning must be shown if the message is
   /// deleted in less than getOption("suggested_post_lifetime_min") seconds
   /// after sending
   final bool isPaidGramSuggestedPost;
@@ -141,8 +143,8 @@ final class Message extends TdObject {
   /// [unreadReactions] Information about unread reactions added to the message
   final List<UnreadReaction> unreadReactions;
 
-  /// [factCheck] Information about fact-check added to the message; may be null
-  /// if none
+  /// [factCheck] Information about the fact-check added to the message; may be
+  /// null if none
   final FactCheck? factCheck;
 
   /// [suggestedPostInfo] Information about the suggested post; may be null if
@@ -166,14 +168,15 @@ final class Message extends TdObject {
   final double selfDestructIn;
 
   /// [autoDeleteIn] Time left before the message will be automatically deleted
-  /// by message_auto_delete_time setting of the chat, in seconds; 0 if never
+  /// by the message_auto_delete_time setting of the chat, in seconds; 0 if
+  /// never
   final double autoDeleteIn;
 
   /// [viaBotUserId] If non-zero, the user identifier of the inline bot through
   /// which this message was sent
   final int viaBotUserId;
 
-  /// [guestBotCallerId] The identifier of the user or chat which used a guest
+  /// [guestBotCallerId] The identifier of the user or chat that used a guest
   /// bot to send the message; may be null if none
   final MessageSender? guestBotCallerId;
 
@@ -189,8 +192,8 @@ final class Message extends TdObject {
 
   /// [senderTag] Tag of the sender of the message in the supergroup at the time
   /// the message was sent; may be empty if none or unknown. For messages sent
-  /// in basic groups or supergroup administrators, the current custom title or
-  /// tag must be used instead
+  /// in basic groups or by supergroup administrators, the current custom title
+  /// or tag must be used instead
   final String senderTag;
 
   /// [paidMessageStarCount] The number of Telegram Stars the sender paid to
@@ -213,12 +216,17 @@ final class Message extends TdObject {
   /// to the message content; may be null if none
   final RestrictionInfo? restrictionInfo;
 
-  /// [summaryLanguageCode] IETF language tag of the message language on which
-  /// it can be summarized; empty if summary isn't available for the message
+  /// [summaryLanguageCode] IETF language tag of the message language in which
+  /// it can be summarized; empty if a summary isn't available for the message
   final String summaryLanguageCode;
 
   /// [content] Content of the message
   final MessageContent? content;
+
+  /// [ephemeralContent] Content of the message, which is visible only to the
+  /// current user and must be shown instead of the regular content; may be null
+  /// if none
+  final EphemeralMessageContent? ephemeralContent;
 
   /// [replyMarkup] Reply markup for the message; may be null if none
   final ReplyMarkup? replyMarkup;
@@ -226,6 +234,10 @@ final class Message extends TdObject {
   /// [ephemeralMessageId] Unique identifier of the ephemeral message if the
   /// message is ephemeral; for bots only
   final int? ephemeralMessageId;
+
+  /// [chatInstance] Identifier that uniquely corresponds to the chat to which
+  /// the message was sent; for bots only
+  final int? chatInstance;
 
   static const String constructor = 'message';
 
@@ -275,8 +287,10 @@ final class Message extends TdObject {
     'restriction_info': restrictionInfo?.toJson(),
     'summary_language_code': summaryLanguageCode,
     'content': content?.toJson(),
+    'ephemeral_content': ephemeralContent?.toJson(),
     'reply_markup': replyMarkup?.toJson(),
     'ephemeral_message_id': ephemeralMessageId,
+    'chat_instance': chatInstance.toString(),
     '@type': constructor,
   };
 
@@ -357,8 +371,14 @@ final class Message extends TdObject {
       ),
       summaryLanguageCode: (json['summary_language_code'] as String?) ?? '',
       content: MessageContent.fromJson(tdMapFromJson(json['content'])),
+      ephemeralContent: EphemeralMessageContent.fromJson(
+        tdMapFromJson(json['ephemeral_content']),
+      ),
       replyMarkup: ReplyMarkup.fromJson(tdMapFromJson(json['reply_markup'])),
       ephemeralMessageId: (json['ephemeral_message_id'] as int?),
+      chatInstance:
+          int.tryParse((json['chat_instance'] as dynamic)?.toString() ?? '') ??
+          0,
     );
   }
 

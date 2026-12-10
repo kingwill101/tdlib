@@ -27,7 +27,7 @@ final class SetPassword extends TdFunction {
   /// [newHint] New password hint; may be empty
   final String newHint;
 
-  /// [setRecoveryEmailAddress] Pass true to change also the recovery email
+  /// [setRecoveryEmailAddress] Pass true to also change the recovery email
   /// address
   final bool setRecoveryEmailAddress;
 

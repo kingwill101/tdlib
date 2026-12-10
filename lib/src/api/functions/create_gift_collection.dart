@@ -25,7 +25,7 @@ final class CreateGiftCollection extends TdFunction {
   /// [name] Name of the collection; 1-12 characters
   final String name;
 
-  /// [receivedGiftIds] Identifier of the gifts to add to the collection;
+  /// [receivedGiftIds] Identifiers of the gifts to add to the collection;
   /// 0-getOption("gift_collection_size_max") identifiers
   final List<String> receivedGiftIds;
 

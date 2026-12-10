@@ -12,7 +12,7 @@ final class Location extends TdObject {
     required this.horizontalAccuracy,
   });
 
-  /// [latitude] Latitude of the location in degrees; as defined by the sender
+  /// [latitude] Latitude of the location, in degrees; as defined by the sender
   final double latitude;
 
   /// [longitude] Longitude of the location, in degrees; as defined by the

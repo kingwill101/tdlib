@@ -40,9 +40,8 @@ final class BotMediaPreviewInfo extends TdObject {
             .whereType<BotMediaPreview>(),
       ),
       languageCodes: List<String>.from(
-        tdListFromJson(
-          json['language_codes'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['language_codes'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

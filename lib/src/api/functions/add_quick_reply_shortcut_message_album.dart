@@ -4,9 +4,9 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Adds 2-10 messages grouped together into an album to a quick reply
-/// shortcut. Currently, only audio, document, photo and video messages can be
-/// grouped into an album. Documents and audio files can be only grouped in an
-/// album with messages of the same type. Returns sent messages
+/// shortcut. Currently, only audio, document, photo, and video messages can
+/// be grouped into an album. Documents and audio files can only be grouped in
+/// an album with messages of the same type. Returns the sent messages
 /// Returns [QuickReplyMessages]
 @immutable
 final class AddQuickReplyShortcutMessageAlbum extends TdFunction {
@@ -20,7 +20,7 @@ final class AddQuickReplyShortcutMessageAlbum extends TdFunction {
   final String shortcutName;
 
   /// [replyToMessageId] Identifier of a quick reply message in the same
-  /// shortcut to be replied; pass 0 if none
+  /// shortcut to be replied to; pass 0 if none
   final int replyToMessageId;
 
   /// [inputMessageContents] Contents of messages to be sent. At most 10

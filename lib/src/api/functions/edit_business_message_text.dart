@@ -16,8 +16,8 @@ final class EditBusinessMessageText extends TdFunction {
     this.inputMessageContent,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which the message was sent
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which the message was sent
   final String businessConnectionId;
 
   /// [chatId] The chat the message belongs to
@@ -29,7 +29,7 @@ final class EditBusinessMessageText extends TdFunction {
   /// [replyMarkup] The new message reply markup; pass null if none
   final ReplyMarkup? replyMarkup;
 
-  /// [inputMessageContent] New text content of the message. Must be of type
+  /// [inputMessageContent] New text content of the message. Must be of the type
   /// inputMessageText or inputMessageRichMessage
   final InputMessageContent? inputMessageContent;
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns an HTML code for embedding the message. Available only if
+/// Returns HTML code for embedding the message. Available only if
 /// messageProperties.can_get_embedding_code
 /// Returns [Text]
 @immutable
@@ -20,8 +20,8 @@ final class GetMessageEmbeddingCode extends TdFunction {
   /// [messageId] Identifier of the message
   final int messageId;
 
-  /// [forAlbum] Pass true to return an HTML code for embedding of the whole
-  /// media album
+  /// [forAlbum] Pass true to return HTML code for embedding the whole media
+  /// album
   final bool forAlbum;
 
   static const String constructor = 'getMessageEmbeddingCode';

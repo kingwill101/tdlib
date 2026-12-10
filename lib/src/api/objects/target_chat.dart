@@ -108,7 +108,7 @@ final class TargetChatCurrent extends TargetChat {
   int get hashCode => overriddenHashCode;
 }
 
-/// The chat needs to be open with the provided internal link
+/// The chat needs to be opened with the provided internal link
 @immutable
 final class TargetChatInternalLink extends TargetChat {
   TargetChatInternalLink({this.link});

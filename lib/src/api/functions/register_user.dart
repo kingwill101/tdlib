@@ -21,7 +21,7 @@ final class RegisterUser extends TdFunction {
   final String lastName;
 
   /// [disableNotification] Pass true to disable notification about the current
-  /// user joining Telegram for other users that added them to contact list
+  /// user joining Telegram for other users who added them to the contact list
   final bool disableNotification;
 
   static const String constructor = 'registerUser';

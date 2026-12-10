@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns information about a file with a map thumbnail in PNG format. Only
-/// map thumbnail files with size less than 1MB can be downloaded
+/// map thumbnail files with a size of less than 1 MB can be downloaded
 /// Returns [File]
 @immutable
 final class GetMapThumbnailFile extends TdFunction {

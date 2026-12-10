@@ -3,7 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Informs server about an in-store purchase. For official applications only
+/// Informs the server about an in-store purchase. For official applications
+/// only
 /// Returns [Ok]
 @immutable
 final class AssignStoreTransaction extends TdFunction {

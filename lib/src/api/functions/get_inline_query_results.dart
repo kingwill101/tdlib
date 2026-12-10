@@ -24,14 +24,14 @@ final class GetInlineQueryResults extends TdFunction {
   final int chatId;
 
   /// [userLocation] Location of the user; pass null if unknown or the bot
-  /// doesn't need user's location
+  /// doesn't need the user's location
   final Location? userLocation;
 
   /// [query] Text of the query
   final String query;
 
-  /// [offset] Offset of the first entry to return; use empty string to get the
-  /// first chunk of results
+  /// [offset] Offset of the first entry to return; use an empty string to get
+  /// the first chunk of results
   final String offset;
 
   static const String constructor = 'getInlineQueryResults';

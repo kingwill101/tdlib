@@ -11,8 +11,8 @@ import '../tdapi.dart';
 final class CanPostStory extends TdFunction {
   CanPostStory({required this.chatId});
 
-  /// [chatId] Chat identifier. Pass Saved Messages chat identifier when posting
-  /// a story on behalf of the current user
+  /// [chatId] Chat identifier. Pass the Saved Messages chat identifier when
+  /// posting a story on behalf of the current user
   final int chatId;
 
   static const String constructor = 'canPostStory';

@@ -17,8 +17,8 @@ final class DeleteAllRevokedChatInviteLinks extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [creatorUserId] User identifier of a chat administrator, which links will
-  /// be deleted. Must be an identifier of the current user for non-owner
+  /// [creatorUserId] User identifier of a chat administrator whose links will
+  /// be deleted. Must be an identifier of the current user for non-owners
   final int creatorUserId;
 
   static const String constructor = 'deleteAllRevokedChatInviteLinks';

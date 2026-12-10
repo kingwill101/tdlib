@@ -80,7 +80,7 @@ final class FirebaseAuthenticationSettingsIos
     required this.isAppSandbox,
   });
 
-  /// [deviceToken] Device token from Apple Push Notification service
+  /// [deviceToken] Device token from the Apple Push Notification service
   final String deviceToken;
 
   /// [isAppSandbox] True, if App Sandbox is enabled

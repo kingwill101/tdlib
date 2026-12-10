@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A chat. (Can be a private chat, basic group, supergroup, or secret chat)
+/// A chat; can be a private chat, basic group, supergroup, or secret chat
 @immutable
 final class Chat extends TdObject {
   Chat({
@@ -27,6 +27,7 @@ final class Chat extends TdObject {
     required this.isMarkedAsUnread,
     required this.viewAsTopics,
     required this.hasScheduledMessages,
+    required this.hasWelcomeMessages,
     required this.canBeDeletedOnlyForSelf,
     required this.canBeDeletedForAllUsers,
     required this.canBeReported,
@@ -49,6 +50,7 @@ final class Chat extends TdObject {
     this.pendingJoinRequests,
     required this.replyMarkupMessageId,
     this.draftMessage,
+    this.textCompositionParameters,
     required this.clientData,
   });
 
@@ -103,7 +105,8 @@ final class Chat extends TdObject {
   final List<ChatList> chatLists;
 
   /// [messageSenderId] Identifier of a user or chat that is selected to send
-  /// messages in the chat; may be null if the user can't change message sender
+  /// messages in the chat; may be null if the user can't change the message
+  /// sender
   final MessageSender? messageSenderId;
 
   /// [blockList] Block list to which the chat is added; may be null if none
@@ -121,12 +124,16 @@ final class Chat extends TdObject {
   final bool isMarkedAsUnread;
 
   /// [viewAsTopics] True, if the chat is a forum supergroup that must be shown
-  /// in the "View as topics" mode, or Saved Messages chat that must be shown in
-  /// the "View as chats"
+  /// in the "View as topics" mode, or the Saved Messages chat that must be
+  /// shown in the "View as chats" mode
   final bool viewAsTopics;
 
   /// [hasScheduledMessages] True, if the chat has scheduled messages
   final bool hasScheduledMessages;
+
+  /// [hasWelcomeMessages] True, if the chat has welcome messages; for chat
+  /// administrators with can_change_info administrator right only
+  final bool hasWelcomeMessages;
 
   /// [canBeDeletedOnlyForSelf] True, if the chat messages can be deleted only
   /// for the current user while other users will continue to see the messages
@@ -167,16 +174,17 @@ final class Chat extends TdObject {
   /// [notificationSettings] Notification settings for the chat
   final ChatNotificationSettings? notificationSettings;
 
-  /// [availableReactions] Types of reaction, available in the chat
+  /// [availableReactions] Types of reaction available in the chat
   final ChatAvailableReactions? availableReactions;
 
   /// [messageAutoDeleteTime] Current message auto-delete or self-destruct timer
-  /// setting for the chat, in seconds; 0 if disabled. Self-destruct timer in
-  /// secret chats starts after the message or its content is viewed.
-  /// Auto-delete timer in other chats starts from the send date
+  /// setting for the chat, in seconds; 0 if disabled. The self-destruct timer
+  /// in secret chats starts after the message or its content is viewed. The
+  /// auto-delete timer in other chats starts from the send date
   final int messageAutoDeleteTime;
 
-  /// [emojiStatus] Emoji status to be shown along with chat title; may be null
+  /// [emojiStatus] Emoji status to be shown along with the chat title; may be
+  /// null
   final EmojiStatus? emojiStatus;
 
   /// [background] Background set for the chat; may be null if none
@@ -185,31 +193,35 @@ final class Chat extends TdObject {
   /// [theme] Theme set for the chat; may be null if none
   final ChatTheme? theme;
 
-  /// [actionBar] Information about actions which must be possible to do through
+  /// [actionBar] Information about actions that must be possible to do through
   /// the chat action bar; may be null if none
   final ChatActionBar? actionBar;
 
-  /// [businessBotManageBar] Information about bar for managing a business bot
-  /// in the chat; may be null if none
+  /// [businessBotManageBar] Information about the bar for managing a business
+  /// bot in the chat; may be null if none
   final BusinessBotManageBar? businessBotManageBar;
 
-  /// [videoChat] Information about video chat of the chat
+  /// [videoChat] Information about the video chat of the chat
   final VideoChat? videoChat;
 
   /// [pendingJoinRequests] Information about pending join requests; may be null
   /// if none
   final ChatJoinRequestsInfo? pendingJoinRequests;
 
-  /// [replyMarkupMessageId] Identifier of the message from which reply markup
-  /// needs to be used; 0 if there is no reply markup in the chat
+  /// [replyMarkupMessageId] Identifier of the message from which the reply
+  /// markup needs to be used; 0 if there is no reply markup in the chat
   final int replyMarkupMessageId;
 
   /// [draftMessage] A draft of a message in the chat; may be null if none
   final DraftMessage? draftMessage;
 
-  /// [clientData] Application-specific data associated with the chat. (For
-  /// example, the chat scroll position or local chat notification settings can
-  /// be stored here.) Persistent if the message database is used
+  /// [textCompositionParameters] Default parameters for text composition with
+  /// AI in the chat; may be null if none
+  final TextCompositionParameters? textCompositionParameters;
+
+  /// [clientData] Application-specific data associated with the chat, for
+  /// example, the chat scroll position or local chat notification settings.
+  /// Persistent if the message database is used
   final String clientData;
 
   static const String constructor = 'chat';
@@ -240,6 +252,7 @@ final class Chat extends TdObject {
     'is_marked_as_unread': isMarkedAsUnread,
     'view_as_topics': viewAsTopics,
     'has_scheduled_messages': hasScheduledMessages,
+    'has_welcome_messages': hasWelcomeMessages,
     'can_be_deleted_only_for_self': canBeDeletedOnlyForSelf,
     'can_be_deleted_for_all_users': canBeDeletedForAllUsers,
     'can_be_reported': canBeReported,
@@ -262,6 +275,7 @@ final class Chat extends TdObject {
     'pending_join_requests': pendingJoinRequests?.toJson(),
     'reply_markup_message_id': replyMarkupMessageId,
     'draft_message': draftMessage?.toJson(),
+    'text_composition_parameters': textCompositionParameters?.toJson(),
     'client_data': clientData,
     '@type': constructor,
   };
@@ -314,6 +328,7 @@ final class Chat extends TdObject {
       isMarkedAsUnread: (json['is_marked_as_unread'] as bool?) ?? false,
       viewAsTopics: (json['view_as_topics'] as bool?) ?? false,
       hasScheduledMessages: (json['has_scheduled_messages'] as bool?) ?? false,
+      hasWelcomeMessages: (json['has_welcome_messages'] as bool?) ?? false,
       canBeDeletedOnlyForSelf:
           (json['can_be_deleted_only_for_self'] as bool?) ?? false,
       canBeDeletedForAllUsers:
@@ -348,6 +363,9 @@ final class Chat extends TdObject {
       ),
       replyMarkupMessageId: (json['reply_markup_message_id'] as int?) ?? 0,
       draftMessage: DraftMessage.fromJson(tdMapFromJson(json['draft_message'])),
+      textCompositionParameters: TextCompositionParameters.fromJson(
+        tdMapFromJson(json['text_composition_parameters']),
+      ),
       clientData: (json['client_data'] as String?) ?? '',
     );
   }

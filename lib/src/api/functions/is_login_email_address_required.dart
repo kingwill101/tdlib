@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Checks whether the current user is required to set login email address
+/// Checks whether the current user is required to set a login email address
 /// Returns [Ok]
 @immutable
 final class IsLoginEmailAddressRequired extends TdFunction {

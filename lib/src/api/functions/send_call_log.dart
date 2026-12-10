@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sends log file for a call to Telegram servers
+/// Sends a log file for a call to Telegram servers
 /// Returns [Ok]
 @immutable
 final class SendCallLog extends TdFunction {

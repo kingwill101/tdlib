@@ -4,9 +4,9 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Sends 2-10 messages grouped together into an album on behalf of a business
-/// account; for bots only. Currently, only audio, document, photo and video
-/// messages can be grouped into an album. Documents and audio files can be
-/// only grouped in an album with messages of the same type. Returns sent
+/// account; for bots only. Currently, only audio, document, photo, and video
+/// messages can be grouped into an album. Documents and audio files can only
+/// be grouped in an album with messages of the same type. Returns the sent
 /// messages
 /// Returns [BusinessMessages]
 @immutable
@@ -21,14 +21,15 @@ final class SendBusinessMessageAlbum extends TdFunction {
     required this.inputMessageContents,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which to send the request
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which to send the request
   final String businessConnectionId;
 
   /// [chatId] Target chat
   final int chatId;
 
-  /// [replyTo] Information about the message to be replied; pass null if none
+  /// [replyTo] Information about the message to be replied to; pass null if
+  /// none
   final InputMessageReplyTo? replyTo;
 
   /// [disableNotification] Pass true to disable notification for the message

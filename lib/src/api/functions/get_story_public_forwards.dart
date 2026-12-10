@@ -24,7 +24,7 @@ final class GetStoryPublicForwards extends TdFunction {
   final int storyId;
 
   /// [offset] Offset of the first entry to return as received from the previous
-  /// request; use empty string to get the first chunk of results
+  /// request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of messages and stories to be returned; must be

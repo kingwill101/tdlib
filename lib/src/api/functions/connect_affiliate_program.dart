@@ -13,7 +13,7 @@ final class ConnectAffiliateProgram extends TdFunction {
   /// [affiliate] The affiliate to which the affiliate program will be connected
   final AffiliateType? affiliate;
 
-  /// [botUserId] Identifier of the bot, which affiliate program is connected
+  /// [botUserId] Identifier of the bot whose affiliate program is connected
   final int botUserId;
 
   static const String constructor = 'connectAffiliateProgram';

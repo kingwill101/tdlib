@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A detailed statistics about TON Grams earned by the current user
+/// Detailed statistics about TON Grams earned by the current user
 @immutable
 final class GramRevenueStatistics extends TdObject {
   GramRevenueStatistics({
@@ -12,13 +12,14 @@ final class GramRevenueStatistics extends TdObject {
     required this.usdRate,
   });
 
-  /// [revenueByDayGraph] A graph containing amount of revenue in a given day
+  /// [revenueByDayGraph] A graph containing the amount of revenue on a given
+  /// day
   final StatisticalGraph? revenueByDayGraph;
 
   /// [status] Amount of earned revenue
   final GramRevenueStatus? status;
 
-  /// [usdRate] Current conversion rate of nanogram to USD cents
+  /// [usdRate] Current exchange rate of a nanogram to USD cents
   final double usdRate;
 
   static const String constructor = 'gramRevenueStatistics';

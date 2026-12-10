@@ -29,7 +29,7 @@ final class EditMessageCaption extends TdFunction {
 
   /// [caption] New message content caption;
   /// 0-getOption("message_caption_length_max") characters; pass null to remove
-  /// caption
+  /// the caption
   final FormattedText? caption;
 
   /// [showCaptionAboveMedia] Pass true to show the caption above the media;

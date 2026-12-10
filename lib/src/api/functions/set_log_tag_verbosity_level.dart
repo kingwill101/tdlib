@@ -10,7 +10,7 @@ import '../tdapi.dart';
 final class SetLogTagVerbosityLevel extends TdFunction {
   SetLogTagVerbosityLevel({required this.tag, required this.newVerbosityLevel});
 
-  /// [tag] Logging tag to change verbosity level
+  /// [tag] Logging tag for which to change the verbosity level
   final String tag;
 
   /// [newVerbosityLevel] New verbosity level; 1-1024

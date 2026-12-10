@@ -5,8 +5,8 @@ import '../tdapi.dart';
 
 /// Returns information about the next messages of the specified type in the
 /// chat split by days. Returns the results in reverse chronological order.
-/// Can return partial result for the last returned day. Behavior of this
-/// method depends on the value of the option "utc_time_offset"
+/// Can return a partial result for the last returned day. The behavior of
+/// this method depends on the value of the option "utc_time_offset"
 /// Returns [MessageCalendar]
 @immutable
 final class GetChatMessageCalendar extends TdFunction {
@@ -21,8 +21,8 @@ final class GetChatMessageCalendar extends TdFunction {
   /// messages
   final int chatId;
 
-  /// [topicId] Pass topic identifier to get the result only in specific topic;
-  /// pass null to get the result in all topics; forum topics and message
+  /// [topicId] Pass a topic identifier to get the result only in a specific
+  /// topic; pass null to get the result in all topics; forum topics and message
   /// threads aren't supported
   final MessageTopic? topicId;
 

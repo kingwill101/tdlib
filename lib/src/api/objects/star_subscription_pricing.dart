@@ -8,7 +8,7 @@ import '../tdapi.dart';
 final class StarSubscriptionPricing extends TdObject {
   StarSubscriptionPricing({required this.period, required this.starCount});
 
-  /// [period] The number of seconds between consecutive Telegram Star debiting
+  /// [period] The number of seconds between consecutive Telegram Star debits
   final int period;
 
   /// [starCount] The Telegram Star amount that must be paid for each period

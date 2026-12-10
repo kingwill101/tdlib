@@ -31,11 +31,11 @@ final class TextCompositionStyle extends TdObject {
   /// [isCustom] True, if the style is created by a user
   final bool isCustom;
 
-  /// [isCreator] True, if the user is creator of the style
+  /// [isCreator] True, if the user is the creator of the style
   final bool isCreator;
 
-  /// [installCount] Number of users that installed the style; for created
-  /// custom styles only; 0 if unknown
+  /// [installCount] Number of users who installed the style; for created custom
+  /// styles only; 0 if unknown
   final int installCount;
 
   /// [prompt] Prompt of the style; for created custom styles only

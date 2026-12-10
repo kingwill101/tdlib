@@ -34,9 +34,9 @@ final class Audios extends TdObject {
     return Audios(
       totalCount: (json['total_count'] as int?) ?? 0,
       audios: List<Audio>.from(
-        tdListFromJson(
-          json['audios'],
-        ).map((item) => Audio.fromJson(tdMapFromJson(item))).whereType<Audio>(),
+        tdListFromJson(json['audios'])
+            .map((item) => Audio.fromJson(tdMapFromJson(item)))
+            .whereType<Audio>(),
       ),
     );
   }

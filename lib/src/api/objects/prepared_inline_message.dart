@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a ready to send inline message. Use
+/// Represents a ready-to-send inline message. Use
 /// sendInlineQueryResultMessage to send the message
 @immutable
 final class PreparedInlineMessage extends TdObject {
@@ -17,7 +17,7 @@ final class PreparedInlineMessage extends TdObject {
   /// sendInlineQueryResultMessage
   final int inlineQueryId;
 
-  /// [result] Resulted inline message of the query
+  /// [result] Resulting inline message of the query
   final InlineQueryResult? result;
 
   /// [chatTypes] Types of the chats to which the message can be sent

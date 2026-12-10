@@ -30,7 +30,7 @@ final class ReactionNotificationSettings extends TdObject {
   /// disabled; pass -1 to use the app-dependent default sound
   final int soundId;
 
-  /// [showPreview] True, if reaction sender and emoji must be displayed in
+  /// [showPreview] True, if the reaction sender and emoji must be displayed in
   /// notifications
   final bool showPreview;
 

@@ -18,9 +18,12 @@ sealed class InputPageBlock extends TdObject {
   /// [InputPageBlockAnimation]
   /// [InputPageBlockAudio]
   /// [InputPageBlockBlockQuote]
+  /// [InputPageBlockButtonRow]
   /// [InputPageBlockCollage]
   /// [InputPageBlockDetails]
   /// [InputPageBlockDivider]
+  /// [InputPageBlockDocument]
+  /// [InputPageBlockExpandableBlockQuote]
   /// [InputPageBlockFooter]
   /// [InputPageBlockList]
   /// [InputPageBlockMap]
@@ -53,6 +56,9 @@ sealed class InputPageBlock extends TdObject {
       case InputPageBlockBlockQuote.constructor:
         return InputPageBlockBlockQuote.fromJson(json);
 
+      case InputPageBlockButtonRow.constructor:
+        return InputPageBlockButtonRow.fromJson(json);
+
       case InputPageBlockCollage.constructor:
         return InputPageBlockCollage.fromJson(json);
 
@@ -61,6 +67,12 @@ sealed class InputPageBlock extends TdObject {
 
       case InputPageBlockDivider.constructor:
         return InputPageBlockDivider.fromJson(json);
+
+      case InputPageBlockDocument.constructor:
+        return InputPageBlockDocument.fromJson(json);
+
+      case InputPageBlockExpandableBlockQuote.constructor:
+        return InputPageBlockExpandableBlockQuote.fromJson(json);
 
       case InputPageBlockFooter.constructor:
         return InputPageBlockFooter.fromJson(json);
@@ -287,6 +299,54 @@ final class InputPageBlockBlockQuote extends InputPageBlock {
   int get hashCode => overriddenHashCode;
 }
 
+/// A list of buttons shown in a row
+@immutable
+final class InputPageBlockButtonRow extends InputPageBlock {
+  InputPageBlockButtonRow({required this.buttons, this.align});
+
+  /// [buttons] The buttons
+  final List<InlineButton> buttons;
+
+  /// [align] Horizontal alignment of the buttons; pass null if the buttons must
+  /// be shown full-width
+  final PageBlockHorizontalAlignment? align;
+
+  static const String constructor = 'inputPageBlockButtonRow';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'buttons': buttons.map((item) => item.toJson()).toList(),
+    'align': align?.toJson(),
+    '@type': constructor,
+  };
+
+  static InputPageBlockButtonRow? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return InputPageBlockButtonRow(
+      buttons: List<InlineButton>.from(
+        tdListFromJson(json['buttons'])
+            .map((item) => InlineButton.fromJson(tdMapFromJson(item)))
+            .whereType<InlineButton>(),
+      ),
+      align: PageBlockHorizontalAlignment.fromJson(
+        tdMapFromJson(json['align']),
+      ),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// A collage
 @immutable
 final class InputPageBlockCollage extends InputPageBlock {
@@ -405,6 +465,94 @@ final class InputPageBlockDivider extends InputPageBlock {
     }
 
     return const InputPageBlockDivider();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A general file
+@immutable
+final class InputPageBlockDocument extends InputPageBlock {
+  InputPageBlockDocument({this.document, this.caption});
+
+  /// [document] The file to be sent
+  final InputDocument? document;
+
+  /// [caption] File caption; pass null if none
+  final PageBlockCaption? caption;
+
+  static const String constructor = 'inputPageBlockDocument';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'document': document?.toJson(),
+    'caption': caption?.toJson(),
+    '@type': constructor,
+  };
+
+  static InputPageBlockDocument? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return InputPageBlockDocument(
+      document: InputDocument.fromJson(tdMapFromJson(json['document'])),
+      caption: PageBlockCaption.fromJson(tdMapFromJson(json['caption'])),
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// An expandable block quote
+@immutable
+final class InputPageBlockExpandableBlockQuote extends InputPageBlock {
+  InputPageBlockExpandableBlockQuote({required this.blocks, this.credit});
+
+  /// [blocks] Quote blocks
+  final List<InputPageBlock> blocks;
+
+  /// [credit] Quote credit; pass null if none
+  final RichText? credit;
+
+  static const String constructor = 'inputPageBlockExpandableBlockQuote';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'blocks': blocks.map((item) => item.toJson()).toList(),
+    'credit': credit?.toJson(),
+    '@type': constructor,
+  };
+
+  static InputPageBlockExpandableBlockQuote? fromJson(
+    Map<String, dynamic>? json,
+  ) {
+    if (json == null) {
+      return null;
+    }
+
+    return InputPageBlockExpandableBlockQuote(
+      blocks: List<InputPageBlock>.from(
+        tdListFromJson(json['blocks'])
+            .map((item) => InputPageBlock.fromJson(tdMapFromJson(item)))
+            .whereType<InputPageBlock>(),
+      ),
+      credit: RichText.fromJson(tdMapFromJson(json['credit'])),
+    );
   }
 
   @override
@@ -764,7 +912,7 @@ final class InputPageBlockSectionHeading extends InputPageBlock {
   /// [text] Text of the section heading
   final RichText? text;
 
-  /// [size] Relative size of the text font; 1-6, 1 is the largest, 6 is the
+  /// [size] Relative size of the text font; 1-6; 1 is the largest, 6 is the
   /// smallest
   final int size;
 
@@ -851,6 +999,7 @@ final class InputPageBlockTable extends InputPageBlock {
     required this.cells,
     required this.isBordered,
     required this.isStriped,
+    required this.isCompact,
   });
 
   /// [caption] Table caption
@@ -859,11 +1008,14 @@ final class InputPageBlockTable extends InputPageBlock {
   /// [cells] Table cells
   final List<List<PageBlockTableCell>> cells;
 
-  /// [isBordered] True, if the table is bordered
+  /// [isBordered] Pass true if the table is bordered
   final bool isBordered;
 
-  /// [isStriped] True, if the table is striped
+  /// [isStriped] Pass true if the table is striped
   final bool isStriped;
+
+  /// [isCompact] Pass true if table cells must have smaller indents
+  final bool isCompact;
 
   static const String constructor = 'inputPageBlockTable';
 
@@ -878,6 +1030,7 @@ final class InputPageBlockTable extends InputPageBlock {
         .toList(),
     'is_bordered': isBordered,
     'is_striped': isStriped,
+    'is_compact': isCompact,
     '@type': constructor,
   };
 
@@ -904,6 +1057,7 @@ final class InputPageBlockTable extends InputPageBlock {
       ),
       isBordered: (json['is_bordered'] as bool?) ?? false,
       isStriped: (json['is_striped'] as bool?) ?? false,
+      isCompact: (json['is_compact'] as bool?) ?? false,
     );
   }
 

@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Upgrades supergroup to a broadcast group; requires owner privileges in the
-/// supergroup
+/// Upgrades a supergroup to a broadcast group; requires owner privileges in
+/// the supergroup
 /// Returns [Ok]
 @immutable
 final class ToggleSupergroupIsBroadcastGroup extends TdFunction {

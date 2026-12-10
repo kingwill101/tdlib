@@ -31,7 +31,7 @@ final class SponsoredMessage extends TdObject {
   /// moderators through reportChatSponsoredMessage
   final bool canBeReported;
 
-  /// [content] Content of the message. Currently, can be only of the types
+  /// [content] Content of the message. Currently, can only be of the types
   /// messageText, messageAnimation, messagePhoto, or messageVideo. Video
   /// messages can be viewed fullscreen. The content must be fully downloaded
   /// before the message is shown

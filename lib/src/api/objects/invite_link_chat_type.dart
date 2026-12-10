@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes the type of chat to which points an invite link
+/// Describes the type of chat to which an invite link points
 @immutable
 sealed class InviteLinkChatType extends TdObject {
   const InviteLinkChatType();

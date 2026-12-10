@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Deletes default background for chats
+/// Deletes the default background for chats
 /// Returns [Ok]
 @immutable
 final class DeleteDefaultBackground extends TdFunction {

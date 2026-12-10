@@ -15,7 +15,7 @@ final class SavedMessagesTag extends TdObject {
   /// returned for a Saved Messages topic
   final String label;
 
-  /// [count] Number of times the tag was used; may be 0 if the tag has
+  /// [count] Number of times the tag was used; may be 0 if the tag has a
   /// non-empty label
   final int count;
 

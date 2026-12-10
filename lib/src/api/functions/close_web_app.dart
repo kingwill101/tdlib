@@ -9,7 +9,8 @@ import '../tdapi.dart';
 final class CloseWebApp extends TdFunction {
   CloseWebApp({required this.webAppLaunchId});
 
-  /// [webAppLaunchId] Identifier of Web App launch, received from openWebApp
+  /// [webAppLaunchId] Identifier of the Web App launch, received from
+  /// openWebApp
   final int webAppLaunchId;
 
   static const String constructor = 'closeWebApp';

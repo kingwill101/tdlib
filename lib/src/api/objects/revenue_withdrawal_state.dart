@@ -44,7 +44,7 @@ sealed class RevenueWithdrawalState extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Withdrawal failed
+/// The withdrawal failed
 @immutable
 final class RevenueWithdrawalStateFailed extends RevenueWithdrawalState {
   const RevenueWithdrawalStateFailed();
@@ -72,7 +72,7 @@ final class RevenueWithdrawalStateFailed extends RevenueWithdrawalState {
   int get hashCode => overriddenHashCode;
 }
 
-/// Withdrawal is pending
+/// The withdrawal is pending
 @immutable
 final class RevenueWithdrawalStatePending extends RevenueWithdrawalState {
   const RevenueWithdrawalStatePending();
@@ -100,7 +100,7 @@ final class RevenueWithdrawalStatePending extends RevenueWithdrawalState {
   int get hashCode => overriddenHashCode;
 }
 
-/// Withdrawal succeeded
+/// The withdrawal succeeded
 @immutable
 final class RevenueWithdrawalStateSucceeded extends RevenueWithdrawalState {
   RevenueWithdrawalStateSucceeded({required this.date, required this.url});

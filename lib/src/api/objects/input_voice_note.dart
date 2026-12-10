@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// A video note to be sent
+/// A voice note to be sent
 @immutable
 final class InputVoiceNote extends TdObject {
   InputVoiceNote({

@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns messages in a Saved Messages topic. The messages are returned in
-/// reverse chronological order (i.e., in order of decreasing message_id)
+/// reverse chronological order (i.e., in order of decreasing message.id)
 /// Returns [Messages]
 @immutable
 final class GetSavedMessagesTopicHistory extends TdFunction {
@@ -15,8 +15,8 @@ final class GetSavedMessagesTopicHistory extends TdFunction {
     required this.limit,
   });
 
-  /// [savedMessagesTopicId] Identifier of Saved Messages topic which messages
-  /// will be fetched
+  /// [savedMessagesTopicId] Identifier of the Saved Messages topic whose
+  /// messages will be fetched
   final int savedMessagesTopicId;
 
   /// [fromMessageId] Identifier of the message starting from which messages

@@ -45,7 +45,7 @@ sealed class ChatTheme extends TdObject {
 final class ChatThemeEmoji extends ChatTheme {
   ChatThemeEmoji({required this.name});
 
-  /// [name] Name of the theme; full theme description is received through
+  /// [name] Name of the theme; the full theme description is received through
   /// updateEmojiChatThemes
   final String name;
 

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a paid media to be sent
+/// Describes paid media to be sent
 @immutable
 final class InputPaidMedia extends TdObject {
   InputPaidMedia({

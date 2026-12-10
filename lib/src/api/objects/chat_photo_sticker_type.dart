@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes type of sticker, which was used to create a chat photo
+/// Describes type of sticker that was used to create a chat photo
 @immutable
 sealed class ChatPhotoStickerType extends TdObject {
   const ChatPhotoStickerType();
@@ -40,8 +40,7 @@ sealed class ChatPhotoStickerType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Information about the custom emoji, which was used to create the chat
-/// photo
+/// Information about the custom emoji that was used to create the chat photo
 @immutable
 final class ChatPhotoStickerTypeCustomEmoji extends ChatPhotoStickerType {
   ChatPhotoStickerTypeCustomEmoji({required this.customEmojiId});
@@ -81,7 +80,7 @@ final class ChatPhotoStickerTypeCustomEmoji extends ChatPhotoStickerType {
   int get hashCode => overriddenHashCode;
 }
 
-/// Information about the sticker, which was used to create the chat photo
+/// Information about the sticker that was used to create the chat photo
 @immutable
 final class ChatPhotoStickerTypeRegularOrMask extends ChatPhotoStickerType {
   ChatPhotoStickerTypeRegularOrMask({

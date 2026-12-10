@@ -5,9 +5,9 @@ import '../tdapi.dart';
 
 /// Searches for messages in all chats except secret chats. Returns the
 /// results in reverse chronological order (i.e., in order of decreasing
-/// (date, chat_id, message_id)). For optimal performance, the number of
-/// returned messages is chosen by TDLib and can be smaller than the specified
-/// limit
+/// (message.date, message.chat_id, message.id)). For optimal performance, the
+/// number of returned messages is chosen by TDLib and can be smaller than the
+/// specified limit
 /// Returns [FoundMessages]
 @immutable
 final class SearchMessages extends TdFunction {
@@ -31,7 +31,7 @@ final class SearchMessages extends TdFunction {
   final String query;
 
   /// [offset] Offset of the first entry to return as received from the previous
-  /// request; use empty string to get the first chunk of results
+  /// request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of messages to be returned; up to 100. For
@@ -46,8 +46,8 @@ final class SearchMessages extends TdFunction {
   /// searchMessagesFilterPinned are unsupported in this function
   final SearchMessagesFilter? filter;
 
-  /// [chatTypeFilter] Additional filter for type of the chat of the searched
-  /// messages; pass null to search for messages in all chats
+  /// [chatTypeFilter] Additional filter for the type of the chat of the
+  /// searched messages; pass null to search for messages in all chats
   final SearchMessagesChatTypeFilter? chatTypeFilter;
 
   /// [minDate] If not 0, the minimum date of the messages to return

@@ -24,10 +24,7 @@ void main() {
       isTrue,
     );
 
-    expect(File('native_prebuilt.lock.yaml').existsSync(), isTrue);
-    expect(
-      File('native_prebuilt.lock.yaml').readAsStringSync(),
-      contains("tag: 'tdlib-v1.8.64'"),
-    );
+    expect(config, isNot(contains('\nrelease:')));
+    expect(File('native_prebuilt.lock.yaml').existsSync(), isFalse);
   });
 }

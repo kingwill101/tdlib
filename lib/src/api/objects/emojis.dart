@@ -29,9 +29,8 @@ final class Emojis extends TdObject {
 
     return Emojis(
       emojis: List<String>.from(
-        tdListFromJson(
-          json['emojis'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['emojis'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }

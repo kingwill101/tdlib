@@ -3,13 +3,13 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes affiliate program for a bot
+/// Changes the affiliate program for a bot
 /// Returns [Ok]
 @immutable
 final class SetChatAffiliateProgram extends TdFunction {
   SetChatAffiliateProgram({required this.chatId, this.parameters});
 
-  /// [chatId] Identifier of the chat with an owned bot for which affiliate
+  /// [chatId] Identifier of the chat with an owned bot for which the affiliate
   /// program is changed
   final int chatId;
 

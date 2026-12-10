@@ -11,7 +11,7 @@ final class CreatedBasicGroupChat extends TdObject {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [failedToAddMembers] Information about failed to add members
+  /// [failedToAddMembers] Information about members who failed to be added
   final FailedToAddMembers? failedToAddMembers;
 
   static const String constructor = 'createdBasicGroupChat';

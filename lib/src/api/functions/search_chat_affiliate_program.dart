@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches a chat with an affiliate program. Returns the chat if found and
-/// the program is active
+/// Searches for a chat with an affiliate program. Returns the chat if found
+/// and the program is active
 /// Returns [Chat]
 @immutable
 final class SearchChatAffiliateProgram extends TdFunction {

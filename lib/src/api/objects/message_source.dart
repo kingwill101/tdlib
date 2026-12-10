@@ -160,8 +160,8 @@ final class MessageSourceChatList extends MessageSource {
   int get hashCode => overriddenHashCode;
 }
 
-/// The message is from history of a topic in a channel direct messages chat
-/// administered by the current user
+/// The message is from the history of a topic in a channel direct messages
+/// chat administered by the current user
 @immutable
 final class MessageSourceDirectMessagesChatTopicHistory extends MessageSource {
   const MessageSourceDirectMessagesChatTopicHistory();
@@ -192,7 +192,7 @@ final class MessageSourceDirectMessagesChatTopicHistory extends MessageSource {
   int get hashCode => overriddenHashCode;
 }
 
-/// The message is from history of a forum topic
+/// The message is from the history of a forum topic
 @immutable
 final class MessageSourceForumTopicHistory extends MessageSource {
   const MessageSourceForumTopicHistory();
@@ -220,7 +220,7 @@ final class MessageSourceForumTopicHistory extends MessageSource {
   int get hashCode => overriddenHashCode;
 }
 
-/// The message is from chat, message thread or forum topic history preview
+/// The message is from a chat, message thread or forum topic history preview
 @immutable
 final class MessageSourceHistoryPreview extends MessageSource {
   const MessageSourceHistoryPreview();
@@ -248,7 +248,7 @@ final class MessageSourceHistoryPreview extends MessageSource {
   int get hashCode => overriddenHashCode;
 }
 
-/// The message is from history of a message thread
+/// The message is from the history of a message thread
 @immutable
 final class MessageSourceMessageThreadHistory extends MessageSource {
   const MessageSourceMessageThreadHistory();

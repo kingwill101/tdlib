@@ -37,11 +37,11 @@ final class GroupCallParticipant extends TdObject {
   /// synchronization source identifier
   final int screenSharingAudioSourceId;
 
-  /// [videoInfo] Information about user's video channel; may be null if there
-  /// is no active video
+  /// [videoInfo] Information about the user's video channel; may be null if
+  /// there is no active video
   final GroupCallParticipantVideoInfo? videoInfo;
 
-  /// [screenSharingVideoInfo] Information about user's screen sharing video
+  /// [screenSharingVideoInfo] Information about the user's screen sharing video
   /// channel; may be null if there is no active screen sharing video
   final GroupCallParticipantVideoInfo? screenSharingVideoInfo;
 
@@ -55,7 +55,7 @@ final class GroupCallParticipant extends TdObject {
   /// setGroupCallParticipantIsSpeaking
   final bool isSpeaking;
 
-  /// [isHandRaised] True, if the participant hand is raised
+  /// [isHandRaised] True, if the participant's hand is raised
   final bool isHandRaised;
 
   /// [canBeMutedForAllUsers] True, if the current user can mute the participant
@@ -86,13 +86,14 @@ final class GroupCallParticipant extends TdObject {
   /// unmute themselves
   final bool canUnmuteSelf;
 
-  /// [volumeLevel] Participant's volume level; 1-20000 in hundreds of percents
+  /// [volumeLevel] Participant's volume level; 1-20000 in hundredths of a
+  /// percent
   final int volumeLevel;
 
   /// [order] User's order in the group call participant list. Orders must be
-  /// compared lexicographically. The bigger is order, the higher is user in the
-  /// list. If order is empty, the user must be removed from the participant
-  /// list
+  /// compared lexicographically. The greater the order, the higher the user is
+  /// in the list. If the order is empty, the user must be removed from the
+  /// participant list
   final String order;
 
   static const String constructor = 'groupCallParticipant';

@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about one website the current user is logged in with
-/// Telegram
+/// Contains information about one website the current user is logged in to
+/// with Telegram
 @immutable
 final class ConnectedWebsite extends TdObject {
   ConnectedWebsite({
@@ -37,7 +37,7 @@ final class ConnectedWebsite extends TdObject {
   /// [logInDate] Point in time (Unix timestamp) when the user was logged in
   final int logInDate;
 
-  /// [lastActiveDate] Point in time (Unix timestamp) when obtained
+  /// [lastActiveDate] Point in time (Unix timestamp) when the obtained
   /// authorization was last used
   final int lastActiveDate;
 

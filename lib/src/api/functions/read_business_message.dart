@@ -13,8 +13,8 @@ final class ReadBusinessMessage extends TdFunction {
     required this.messageId,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection through
-  /// which the message was received
+  /// [businessConnectionId] Unique identifier of the business connection
+  /// through which the message was received
   final String businessConnectionId;
 
   /// [chatId] The chat the message belongs to

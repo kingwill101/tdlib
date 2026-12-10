@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns invite links for a chat created by specified administrator.
+/// Returns invite links for a chat created by the specified administrator.
 /// Requires administrator privileges and can_invite_users right in the chat
 /// to get own links and owner privileges to get other links
 /// Returns [ChatInviteLinks]
@@ -22,7 +22,7 @@ final class GetChatInviteLinks extends TdFunction {
   final int chatId;
 
   /// [creatorUserId] User identifier of a chat administrator. Must be an
-  /// identifier of the current user for non-owner
+  /// identifier of the current user for non-owners
   final int creatorUserId;
 
   /// [isRevoked] Pass true if revoked links need to be returned instead of
@@ -34,7 +34,7 @@ final class GetChatInviteLinks extends TdFunction {
   final int offsetDate;
 
   /// [offsetInviteLink] Invite link starting after which to return invite
-  /// links; use empty string to get results from the beginning
+  /// links; use an empty string to get results from the beginning
   final String offsetInviteLink;
 
   /// [limit] The maximum number of invite links to return; up to 100

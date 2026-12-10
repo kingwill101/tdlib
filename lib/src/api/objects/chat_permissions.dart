@@ -52,7 +52,7 @@ final class ChatPermissions extends TdObject {
   final bool canSendPolls;
 
   /// [canSendOtherMessages] True, if the user can send animations, games,
-  /// stickers, and dice and use inline bots
+  /// stickers, widgets, and dice and use inline bots
   final bool canSendOtherMessages;
 
   /// [canAddLinkPreviews] True, if the user may add a link preview to their
@@ -62,7 +62,7 @@ final class ChatPermissions extends TdObject {
   /// [canReactToMessages] True, if the user can react to messages
   final bool canReactToMessages;
 
-  /// [canEditTag] True, if the user may change the tag of self
+  /// [canEditTag] True, if the user may change their own tag
   final bool canEditTag;
 
   /// [canChangeInfo] True, if the user can change the chat title, photo, and

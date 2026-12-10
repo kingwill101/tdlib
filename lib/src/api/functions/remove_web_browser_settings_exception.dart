@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Removes a special handling for the opening of the specified URL
+/// Removes special handling for the opening of the specified URL
 /// Returns [Ok]
 @immutable
 final class RemoveWebBrowserSettingsException extends TdFunction {

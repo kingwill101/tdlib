@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns outline of a sticker. This is an offline method. Returns a 404
+/// Returns the outline of a sticker. This is an offline method. Returns a 404
 /// error if the outline isn't known
 /// Returns [Outline]
 @immutable
@@ -20,7 +20,7 @@ final class GetStickerOutline extends TdFunction {
   /// [forAnimatedEmoji] Pass true to get the outline scaled for animated emoji
   final bool forAnimatedEmoji;
 
-  /// [forClickedAnimatedEmojiMessage] Pass true to get the outline scaled for
+  /// [forClickedAnimatedEmojiMessage] Pass true to get the outline scaled for a
   /// clicked animated emoji message
   final bool forClickedAnimatedEmojiMessage;
 

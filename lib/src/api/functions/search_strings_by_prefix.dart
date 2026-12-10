@@ -3,8 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches specified query by word prefixes in the provided strings. Returns
-/// 0-based positions of strings that matched. Can be called synchronously
+/// Searches for the specified query by word prefixes in the provided strings.
+/// Returns 0-based positions of strings that matched. Can be called
+/// synchronously
 /// Returns [FoundPositions]
 @immutable
 final class SearchStringsByPrefix extends TdFunction {

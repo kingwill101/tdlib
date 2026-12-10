@@ -212,8 +212,8 @@ sealed class StarTransactionType extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a receiving of a commission from an affiliate program;
-/// relevant for regular users, bots and channel chats only
+/// The transaction is the receiving of a commission from an affiliate
+/// program; relevant for regular users, bots, and channel chats only
 @immutable
 final class StarTransactionTypeAffiliateProgramCommission
     extends StarTransactionType {
@@ -262,8 +262,8 @@ final class StarTransactionTypeAffiliateProgramCommission
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a deposit of Telegram Stars from App Store; relevant
-/// for regular users only
+/// The transaction is a deposit of Telegram Stars from the App Store;
+/// relevant for regular users only
 @immutable
 final class StarTransactionTypeAppStoreDeposit extends StarTransactionType {
   const StarTransactionTypeAppStoreDeposit();
@@ -360,7 +360,7 @@ final class StarTransactionTypeBotInvoiceSale extends StarTransactionType {
   /// [invoicePayload] Invoice payload
   final String invoicePayload;
 
-  /// [affiliate] Information about the affiliate which received commission from
+  /// [affiliate] Information about the affiliate that received commission from
   /// the transaction; may be null if none
   final AffiliateInfo? affiliate;
 
@@ -473,7 +473,7 @@ final class StarTransactionTypeBotPaidMediaSale extends StarTransactionType {
   /// [payload] Bot-provided payload
   final String payload;
 
-  /// [affiliate] Information about the affiliate which received commission from
+  /// [affiliate] Information about the affiliate that received commission from
   /// the transaction; may be null if none
   final AffiliateInfo? affiliate;
 
@@ -533,10 +533,11 @@ final class StarTransactionTypeBotSubscriptionPurchase
   final int userId;
 
   /// [subscriptionPeriod] The number of seconds between consecutive Telegram
-  /// Star debitings
+  /// Star debits
   final int subscriptionPeriod;
 
-  /// [productInfo] Information about the bought subscription
+  /// [productInfo] Information about the bought subscription; may be null if no
+  /// information about the subscription is available
   final ProductInfo? productInfo;
 
   static const String constructor =
@@ -590,16 +591,17 @@ final class StarTransactionTypeBotSubscriptionSale extends StarTransactionType {
   final int userId;
 
   /// [subscriptionPeriod] The number of seconds between consecutive Telegram
-  /// Star debitings
+  /// Star debits
   final int subscriptionPeriod;
 
-  /// [productInfo] Information about the bought subscription
+  /// [productInfo] Information about the bought subscription; may be null if no
+  /// information about the subscription is available
   final ProductInfo? productInfo;
 
   /// [invoicePayload] Invoice payload
   final String invoicePayload;
 
-  /// [affiliate] Information about the affiliate which received commission from
+  /// [affiliate] Information about the affiliate that received commission from
   /// the transaction; may be null if none
   final AffiliateInfo? affiliate;
 
@@ -842,7 +844,7 @@ final class StarTransactionTypeChannelPaidMediaSale
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a receiving of a paid reaction to a message by the
+/// The transaction is the receiving of a paid reaction to a message by the
 /// channel chat; relevant for channel chats only
 @immutable
 final class StarTransactionTypeChannelPaidReactionReceive
@@ -855,8 +857,8 @@ final class StarTransactionTypeChannelPaidReactionReceive
   /// [userId] Identifier of the user who added the paid reaction
   final int userId;
 
-  /// [messageId] Identifier of the reacted message; may be 0 or an identifier
-  /// of a deleted message
+  /// [messageId] Identifier of the message that was reacted to; may be 0 or an
+  /// identifier of a deleted message
   final int messageId;
 
   static const String constructor =
@@ -892,8 +894,8 @@ final class StarTransactionTypeChannelPaidReactionReceive
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a sending of a paid reaction to a message in a channel
-/// chat by the current user; relevant for regular users only
+/// The transaction is the sending of a paid reaction to a message in a
+/// channel chat by the current user; relevant for regular users only
 @immutable
 final class StarTransactionTypeChannelPaidReactionSend
     extends StarTransactionType {
@@ -905,8 +907,8 @@ final class StarTransactionTypeChannelPaidReactionSend
   /// [chatId] Identifier of the channel chat
   final int chatId;
 
-  /// [messageId] Identifier of the reacted message; may be 0 or an identifier
-  /// of a deleted message
+  /// [messageId] Identifier of the message that was reacted to; may be 0 or an
+  /// identifier of a deleted message
   final int messageId;
 
   static const String constructor =
@@ -956,7 +958,7 @@ final class StarTransactionTypeChannelSubscriptionPurchase
   final int chatId;
 
   /// [subscriptionPeriod] The number of seconds between consecutive Telegram
-  /// Star debitings
+  /// Star debits
   final int subscriptionPeriod;
 
   static const String constructor =
@@ -1006,7 +1008,7 @@ final class StarTransactionTypeChannelSubscriptionSale
   final int userId;
 
   /// [subscriptionPeriod] The number of seconds between consecutive Telegram
-  /// Star debitings
+  /// Star debits
   final int subscriptionPeriod;
 
   static const String constructor =
@@ -1074,7 +1076,7 @@ final class StarTransactionTypeFragmentDeposit extends StarTransactionType {
 }
 
 /// The transaction is a withdrawal of earned Telegram Stars to Fragment;
-/// relevant for regular users, bots, supergroup and channel chats only
+/// relevant for regular users, bots, and supergroup and channel chats only
 @immutable
 final class StarTransactionTypeFragmentWithdrawal extends StarTransactionType {
   StarTransactionTypeFragmentWithdrawal({this.withdrawalState});
@@ -1159,7 +1161,7 @@ final class StarTransactionTypeGiftAuctionBid extends StarTransactionType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a drop of original details of an upgraded gift;
+/// The transaction is a drop of the original details of an upgraded gift;
 /// relevant for regular users only
 @immutable
 final class StarTransactionTypeGiftOriginalDetailsDrop
@@ -1535,8 +1537,8 @@ final class StarTransactionTypeGooglePlayDeposit extends StarTransactionType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a receiving of a paid group call message; relevant for
-/// regular users and channel chats only
+/// The transaction is the receiving of a paid group call message; relevant
+/// for regular users and channel chats only
 @immutable
 final class StarTransactionTypePaidGroupCallMessageReceive
     extends StarTransactionType {
@@ -1549,8 +1551,8 @@ final class StarTransactionTypePaidGroupCallMessageReceive
   /// [senderId] Identifier of the sender of the message
   final MessageSender? senderId;
 
-  /// [commissionPerMille] The number of Telegram Stars received by the Telegram
-  /// for each 1000 Telegram Stars paid for message sending
+  /// [commissionPerMille] The number of Telegram Stars received by Telegram for
+  /// each 1000 Telegram Stars paid for message sending
   final int commissionPerMille;
 
   /// [commissionStarAmount] The Telegram Star amount that was received by
@@ -1594,7 +1596,7 @@ final class StarTransactionTypePaidGroupCallMessageReceive
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a sending of a paid group call message; relevant for
+/// The transaction is the sending of a paid group call message; relevant for
 /// regular users only
 @immutable
 final class StarTransactionTypePaidGroupCallMessageSend
@@ -1635,8 +1637,8 @@ final class StarTransactionTypePaidGroupCallMessageSend
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a receiving of a paid group call reaction; relevant for
-/// regular users and channel chats only
+/// The transaction is the receiving of a paid group call reaction; relevant
+/// for regular users and channel chats only
 @immutable
 final class StarTransactionTypePaidGroupCallReactionReceive
     extends StarTransactionType {
@@ -1649,8 +1651,8 @@ final class StarTransactionTypePaidGroupCallReactionReceive
   /// [senderId] Identifier of the sender of the reaction
   final MessageSender? senderId;
 
-  /// [commissionPerMille] The number of Telegram Stars received by the Telegram
-  /// for each 1000 Telegram Stars paid for reaction sending
+  /// [commissionPerMille] The number of Telegram Stars received by Telegram for
+  /// each 1000 Telegram Stars paid for reaction sending
   final int commissionPerMille;
 
   /// [commissionStarAmount] The Telegram Star amount that was received by
@@ -1694,7 +1696,7 @@ final class StarTransactionTypePaidGroupCallReactionReceive
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a sending of a paid group reaction; relevant for
+/// The transaction is the sending of a paid group call reaction; relevant for
 /// regular users only
 @immutable
 final class StarTransactionTypePaidGroupCallReactionSend
@@ -1735,8 +1737,8 @@ final class StarTransactionTypePaidGroupCallReactionSend
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a receiving of a paid message; relevant for regular
-/// users, supergroup and channel chats only
+/// The transaction is the receiving of a paid message; relevant for regular
+/// users and supergroup and channel chats only
 @immutable
 final class StarTransactionTypePaidMessageReceive extends StarTransactionType {
   StarTransactionTypePaidMessageReceive({
@@ -1752,8 +1754,8 @@ final class StarTransactionTypePaidMessageReceive extends StarTransactionType {
   /// [messageCount] Number of received paid messages
   final int messageCount;
 
-  /// [commissionPerMille] The number of Telegram Stars received by the Telegram
-  /// for each 1000 Telegram Stars paid for message sending
+  /// [commissionPerMille] The number of Telegram Stars received by Telegram for
+  /// each 1000 Telegram Stars paid for message sending
   final int commissionPerMille;
 
   /// [commissionStarAmount] The Telegram Star amount that was received by
@@ -1798,8 +1800,8 @@ final class StarTransactionTypePaidMessageReceive extends StarTransactionType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a sending of a paid message; relevant for regular users
-/// only
+/// The transaction is the sending of a paid message; relevant for regular
+/// users only
 @immutable
 final class StarTransactionTypePaidMessageSend extends StarTransactionType {
   StarTransactionTypePaidMessageSend({
@@ -1876,7 +1878,7 @@ final class StarTransactionTypePremiumBotDeposit extends StarTransactionType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a purchase of Telegram Premium subscription; relevant
+/// The transaction is a purchase of a Telegram Premium subscription; relevant
 /// for regular users and bots only
 @immutable
 final class StarTransactionTypePremiumPurchase extends StarTransactionType {
@@ -1963,7 +1965,7 @@ final class StarTransactionTypePublicPostSearch extends StarTransactionType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a receiving of a payment for a suggested post by the
+/// The transaction is the receiving of a payment for a suggested post by the
 /// channel chat; relevant for channel chats only
 @immutable
 final class StarTransactionTypeSuggestedPostPaymentReceive
@@ -2045,8 +2047,8 @@ final class StarTransactionTypeSuggestedPostPaymentSend
   int get hashCode => overriddenHashCode;
 }
 
-/// The transaction is a withdrawal of earned Telegram Stars to Telegram Ad
-/// platform; relevant for bots and channel chats only
+/// The transaction is a withdrawal of earned Telegram Stars to the Telegram
+/// Ad platform; relevant for bots and channel chats only
 @immutable
 final class StarTransactionTypeTelegramAdsWithdrawal
     extends StarTransactionType {
@@ -2207,8 +2209,8 @@ final class StarTransactionTypeUpgradedGiftSale extends StarTransactionType {
   /// [gift] The gift
   final UpgradedGift? gift;
 
-  /// [commissionPerMille] The number of Telegram Stars received by the Telegram
-  /// for each 1000 Telegram Stars received by the seller of the gift
+  /// [commissionPerMille] The number of Telegram Stars received by Telegram for
+  /// each 1000 Telegram Stars received by the seller of the gift
   final int commissionPerMille;
 
   /// [commissionStarAmount] The Telegram Star amount that was received by

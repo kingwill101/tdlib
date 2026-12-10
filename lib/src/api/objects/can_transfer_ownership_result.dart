@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Represents result of checking whether the current session can be used to
-/// transfer a chat ownership to another user
+/// transfer chat ownership to another user
 @immutable
 sealed class CanTransferOwnershipResult extends TdObject {
   const CanTransferOwnershipResult();
@@ -108,7 +108,7 @@ final class CanTransferOwnershipResultPasswordNeeded
   int get hashCode => overriddenHashCode;
 }
 
-/// The 2-step verification was enabled recently, user needs to wait
+/// The 2-step verification was enabled recently; the user needs to wait
 @immutable
 final class CanTransferOwnershipResultPasswordTooFresh
     extends CanTransferOwnershipResult {
@@ -149,7 +149,7 @@ final class CanTransferOwnershipResultPasswordTooFresh
   int get hashCode => overriddenHashCode;
 }
 
-/// The session was created recently, user needs to wait
+/// The session was created recently; the user needs to wait
 @immutable
 final class CanTransferOwnershipResultSessionTooFresh
     extends CanTransferOwnershipResult {

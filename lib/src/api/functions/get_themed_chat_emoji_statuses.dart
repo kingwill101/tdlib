@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns up to 8 emoji statuses, which must be shown in the emoji status
-/// list for chats
+/// Returns up to 8 emoji statuses that must be shown in the emoji status list
+/// for chats
 /// Returns [EmojiStatusCustomEmojis]
 @immutable
 final class GetThemedChatEmojiStatuses extends TdFunction {

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Drops original details for an upgraded gift
+/// Drops the original details for an upgraded gift
 /// Returns [Ok]
 @immutable
 final class DropGiftOriginalDetails extends TdFunction {
@@ -15,7 +15,7 @@ final class DropGiftOriginalDetails extends TdFunction {
   /// [receivedGiftId] Identifier of the gift
   final String receivedGiftId;
 
-  /// [starCount] The Telegram Star amount required to pay for the operation
+  /// [starCount] The Telegram Star amount that must be paid for the operation
   final int starCount;
 
   static const String constructor = 'dropGiftOriginalDetails';

@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns RTMP URL for streaming to a live story; requires can_post_stories
-/// administrator right for channel chats
+/// Returns the RTMP URL for streaming to a live story; requires
+/// can_post_stories administrator right for channel chats
 /// Returns [RtmpUrl]
 @immutable
 final class GetLiveStoryRtmpUrl extends TdFunction {

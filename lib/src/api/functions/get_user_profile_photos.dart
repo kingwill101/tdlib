@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the profile photos of a user. Personal and public photo aren't
+/// Returns the profile photos of a user. Personal and public photos aren't
 /// returned
 /// Returns [ChatPhotos]
 @immutable

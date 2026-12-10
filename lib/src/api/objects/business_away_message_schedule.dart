@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes conditions for sending of away messages by a Telegram Business
+/// Describes conditions for sending away messages by a Telegram Business
 /// account
 @immutable
 sealed class BusinessAwayMessageSchedule extends TdObject {
@@ -90,7 +90,7 @@ final class BusinessAwayMessageScheduleCustom
   final int startDate;
 
   /// [endDate] Point in time (Unix timestamp) when the away messages will stop
-  /// to be sent
+  /// being sent
   final int endDate;
 
   static const String constructor = 'businessAwayMessageScheduleCustom';

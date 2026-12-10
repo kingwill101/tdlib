@@ -59,8 +59,8 @@ final class GiveawayInfoCompleted extends GiveawayInfo {
   final int creationDate;
 
   /// [actualWinnersSelectionDate] Point in time (Unix timestamp) when the
-  /// winners were selected. May be bigger than winners selection date specified
-  /// in parameters of the giveaway
+  /// winners were selected. May be later than the winners selection date
+  /// specified in the parameters of the giveaway
   final int actualWinnersSelectionDate;
 
   /// [wasRefunded] True, if the giveaway was canceled and was fully refunded
@@ -72,7 +72,7 @@ final class GiveawayInfoCompleted extends GiveawayInfo {
   /// [winnerCount] Number of winners in the giveaway
   final int winnerCount;
 
-  /// [activationCount] Number of winners, which activated their gift codes; for
+  /// [activationCount] Number of winners who activated their gift codes; for
   /// Telegram Premium giveaways only
   final int activationCount;
 
@@ -145,7 +145,8 @@ final class GiveawayInfoOngoing extends GiveawayInfo {
   /// [status] Status of the current user in the giveaway
   final GiveawayParticipantStatus? status;
 
-  /// [isEnded] True, if the giveaway has ended and results are being prepared
+  /// [isEnded] True, if the giveaway has ended and the results are being
+  /// prepared
   final bool isEnded;
 
   static const String constructor = 'giveawayInfoOngoing';

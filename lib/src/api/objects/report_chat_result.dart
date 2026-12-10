@@ -107,8 +107,8 @@ final class ReportChatResultOk extends ReportChatResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// The user must choose an option to report the chat and repeat request with
-/// the chosen option
+/// The user must choose an option to report the chat and repeat the request
+/// with the chosen option
 @immutable
 final class ReportChatResultOptionRequired extends ReportChatResult {
   ReportChatResultOptionRequired({required this.title, required this.options});

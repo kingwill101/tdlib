@@ -43,9 +43,9 @@ final class Stories extends TdObject {
     return Stories(
       totalCount: (json['total_count'] as int?) ?? 0,
       stories: List<Story>.from(
-        tdListFromJson(
-          json['stories'],
-        ).map((item) => Story.fromJson(tdMapFromJson(item))).whereType<Story>(),
+        tdListFromJson(json['stories'])
+            .map((item) => Story.fromJson(tdMapFromJson(item)))
+            .whereType<Story>(),
       ),
       pinnedStoryIds: List<int>.from(
         tdListFromJson(

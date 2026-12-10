@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches for the specified query in the first names, last names and
+/// Searches for the specified query in the first names, last names, and
 /// usernames of the known user contacts
 /// Returns [Users]
 @immutable

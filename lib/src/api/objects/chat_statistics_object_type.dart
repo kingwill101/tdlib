@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes type of object, for which statistics are provided
+/// Describes type of object for which statistics are provided
 @immutable
 sealed class ChatStatisticsObjectType extends TdObject {
   const ChatStatisticsObjectType();

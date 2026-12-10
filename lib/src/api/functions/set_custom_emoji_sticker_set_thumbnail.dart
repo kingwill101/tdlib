@@ -15,7 +15,7 @@ final class SetCustomEmojiStickerSetThumbnail extends TdFunction {
   /// [name] Sticker set name. The sticker set must be owned by the current user
   final String name;
 
-  /// [customEmojiId] Identifier of the custom emoji from the sticker set, which
+  /// [customEmojiId] Identifier of the custom emoji from the sticker set that
   /// will be set as sticker set thumbnail; pass 0 to remove the sticker set
   /// thumbnail
   final int customEmojiId;

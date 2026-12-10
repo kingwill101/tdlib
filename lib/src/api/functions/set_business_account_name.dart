@@ -13,7 +13,7 @@ final class SetBusinessAccountName extends TdFunction {
     this.lastName,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection
+  /// [businessConnectionId] Unique identifier of the business connection
   final String businessConnectionId;
 
   /// [firstName] The new value of the first name for the business account; 1-64

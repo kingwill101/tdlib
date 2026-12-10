@@ -14,7 +14,8 @@ final class ToggleSavedMessagesTopicIsPinned extends TdFunction {
     required this.isPinned,
   });
 
-  /// [savedMessagesTopicId] Identifier of Saved Messages topic to pin or unpin
+  /// [savedMessagesTopicId] Identifier of the Saved Messages topic to pin or
+  /// unpin
   final int savedMessagesTopicId;
 
   /// [isPinned] Pass true to pin the topic; pass false to unpin it

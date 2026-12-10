@@ -61,7 +61,7 @@ sealed class PremiumSource extends TdObject {
 final class PremiumSourceBusinessFeature extends PremiumSource {
   PremiumSourceBusinessFeature({this.feature});
 
-  /// [feature] The used feature; pass null if none specific feature was used
+  /// [feature] The used feature; pass null if no specific feature was used
   final BusinessFeature? feature;
 
   static const String constructor = 'premiumSourceBusinessFeature';

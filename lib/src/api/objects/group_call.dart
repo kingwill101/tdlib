@@ -51,13 +51,13 @@ final class GroupCall extends TdObject {
   final String title;
 
   /// [inviteLink] Invite link for the group call; for group calls that aren't
-  /// bound to a chat. For video chats call getVideoChatInviteLink to get the
-  /// link. For live stories in chats with username call getInternalLink with
+  /// bound to a chat. For video chats, call getVideoChatInviteLink to get the
+  /// link. For live stories in chats with a username, call getInternalLink with
   /// internalLinkTypeLiveStory
   final String inviteLink;
 
   /// [paidMessageStarCount] The minimum number of Telegram Stars that must be
-  /// paid by general participant for each sent message to the call; for live
+  /// paid by a general participant for each sent message to the call; for live
   /// stories only
   final int paidMessageStarCount;
 
@@ -87,13 +87,13 @@ final class GroupCall extends TdObject {
   /// [isJoined] True, if the call is joined
   final bool isJoined;
 
-  /// [needRejoin] True, if user was kicked from the call because of network
+  /// [needRejoin] True, if the user was kicked from the call because of network
   /// loss and the call needs to be rejoined
   final bool needRejoin;
 
   /// [isOwned] True, if the user is the owner of the call and can end the call,
-  /// change volume level of other users, or ban users there; for group calls
-  /// that aren't bound to a chat
+  /// change the volume level of other users, or ban users there; for group
+  /// calls that aren't bound to a chat
   final bool isOwned;
 
   /// [canBeManaged] True, if the current user can manage the group call; for
@@ -103,8 +103,8 @@ final class GroupCall extends TdObject {
   /// [participantCount] Number of participants in the group call
   final int participantCount;
 
-  /// [hasHiddenListeners] True, if group call participants, which are muted,
-  /// aren't returned in participant list; for video chats only
+  /// [hasHiddenListeners] True, if group call participants who are muted aren't
+  /// returned in the participant list; for video chats only
   final bool hasHiddenListeners;
 
   /// [loadedAllParticipants] True, if all group call participants are loaded
@@ -132,7 +132,7 @@ final class GroupCall extends TdObject {
   final bool muteNewParticipants;
 
   /// [canToggleMuteNewParticipants] True, if the current user can enable or
-  /// disable mute_new_participants setting; for video chats only
+  /// disable the mute_new_participants setting; for video chats only
   final bool canToggleMuteNewParticipants;
 
   /// [canSendMessages] True, if the current user can send messages to the group
@@ -152,8 +152,8 @@ final class GroupCall extends TdObject {
   final bool canDeleteMessages;
 
   /// [recordDuration] Duration of the ongoing group call recording, in seconds;
-  /// 0 if none. An updateGroupCall update is not triggered when value of this
-  /// field changes, but the same recording goes on
+  /// 0 if none. An updateGroupCall update is not triggered when the value of
+  /// this field changes, but the same recording goes on
   final int recordDuration;
 
   /// [isVideoRecorded] True, if a video file is being recorded for the call

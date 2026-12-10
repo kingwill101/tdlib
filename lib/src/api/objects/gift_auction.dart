@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes an auction on which a gift can be purchased
+/// Describes an auction at which a gift can be purchased
 @immutable
 final class GiftAuction extends TdObject {
   GiftAuction({

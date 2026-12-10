@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Resets list of installed backgrounds to its default value
+/// Resets the list of installed backgrounds to its default value
 /// Returns [Ok]
 @immutable
 final class ResetInstalledBackgrounds extends TdFunction {

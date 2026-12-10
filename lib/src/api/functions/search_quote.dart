@@ -3,9 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches for a given quote in a text. Returns found quote start position
-/// in UTF-16 code units. Returns a 404 error if the quote is not found. Can
-/// be called synchronously
+/// Searches for a given quote in a text. Returns the start position of the
+/// found quote in UTF-16 code units. Returns a 404 error if the quote is not
+/// found. Can be called synchronously
 /// Returns [FoundPosition]
 @immutable
 final class SearchQuote extends TdFunction {

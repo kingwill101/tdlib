@@ -18,7 +18,7 @@ final class SetChatMemberStatus extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [memberId] Member identifier. Chats can be only banned and unbanned in
+  /// [memberId] Member identifier. Chats can only be banned and unbanned in
   /// supergroups and channels
   final MessageSender? memberId;
 

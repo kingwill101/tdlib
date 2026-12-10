@@ -93,14 +93,14 @@ final class User extends TdObject {
   /// that the user is a contact
   final bool isCloseFriend;
 
-  /// [verificationStatus] Information about verification status of the user;
-  /// may be null if none
+  /// [verificationStatus] Information about the verification status of the
+  /// user; may be null if none
   final VerificationStatus? verificationStatus;
 
   /// [isPremium] True, if the user is a Telegram Premium user
   final bool isPremium;
 
-  /// [isSupport] True, if the user is Telegram support account
+  /// [isSupport] True, if the user is a Telegram support account
   final bool isSupport;
 
   /// [restrictionInfo] Information about restrictions that must be applied to
@@ -116,15 +116,15 @@ final class User extends TdObject {
   /// can message the user or try to create a chat with them
   final bool restrictsNewChats;
 
-  /// [paidMessageStarCount] Number of Telegram Stars that must be paid by
+  /// [paidMessageStarCount] Number of Telegram Stars that must be paid by a
   /// general user for each sent message to the user. If positive and
   /// userFullInfo is unknown, use canSendMessageToUser to check whether the
   /// current user must pay
   final int paidMessageStarCount;
 
   /// [haveAccess] If false, the user is inaccessible, and the only information
-  /// known about the user is inside this class. Identifier of the user can't be
-  /// passed to any method
+  /// known about the user is inside this class. The identifier of the user
+  /// can't be passed to any method
   final bool haveAccess;
 
   /// [type] Type of the user
@@ -134,7 +134,7 @@ final class User extends TdObject {
   /// bots
   final String languageCode;
 
-  /// [addedToAttachmentMenu] True, if the user added the current bot to
+  /// [addedToAttachmentMenu] True, if the user added the current bot to the
   /// attachment menu; only available to bots
   final bool addedToAttachmentMenu;
 

@@ -25,10 +25,10 @@ final class ChatPhotoInfo extends TdObject {
   /// [minithumbnail] Chat photo minithumbnail; may be null
   final Minithumbnail? minithumbnail;
 
-  /// [hasAnimation] True, if the photo has animated variant
+  /// [hasAnimation] True, if the photo has an animated variant
   final bool hasAnimation;
 
-  /// [isPersonal] True, if the photo is visible only for the current user
+  /// [isPersonal] True, if the photo is visible only to the current user
   final bool isPersonal;
 
   static const String constructor = 'chatPhotoInfo';

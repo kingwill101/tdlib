@@ -37,26 +37,26 @@ final class BusinessBotRights extends TdObject {
   /// [canDeleteAllMessages] True, if the bot can delete any message
   final bool canDeleteAllMessages;
 
-  /// [canEditName] True, if the bot can edit name of the business account
+  /// [canEditName] True, if the bot can edit the name of the business account
   final bool canEditName;
 
-  /// [canEditBio] True, if the bot can edit bio of the business account
+  /// [canEditBio] True, if the bot can edit the bio of the business account
   final bool canEditBio;
 
-  /// [canEditProfilePhoto] True, if the bot can edit profile photo of the
+  /// [canEditProfilePhoto] True, if the bot can edit the profile photo of the
   /// business account
   final bool canEditProfilePhoto;
 
-  /// [canEditUsername] True, if the bot can edit username of the business
+  /// [canEditUsername] True, if the bot can edit the username of the business
   /// account
   final bool canEditUsername;
 
-  /// [canViewGiftsAndStars] True, if the bot can view gifts and Telegram Star
-  /// amount owned by the business account
+  /// [canViewGiftsAndStars] True, if the bot can view gifts and the Telegram
+  /// Star amount owned by the business account
   final bool canViewGiftsAndStars;
 
-  /// [canSellGifts] True, if the bot can sell regular gifts received by the
-  /// business account
+  /// [canSellGifts] True, if the bot can sell or delete regular gifts received
+  /// by the business account
   final bool canSellGifts;
 
   /// [canChangeGiftSettings] True, if the bot can change gift receiving
@@ -68,8 +68,8 @@ final class BusinessBotRights extends TdObject {
   final bool canTransferAndUpgradeGifts;
 
   /// [canTransferStars] True, if the bot can transfer Telegram Stars received
-  /// by the business account to account of the bot, or use them to upgrade and
-  /// transfer gifts
+  /// by the business account to the account of the bot, or use them to upgrade
+  /// and transfer gifts
   final bool canTransferStars;
 
   /// [canManageStories] True, if the bot can post, edit and delete stories

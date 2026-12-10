@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns approximate number of chats similar to the given chat
+/// Returns the approximate number of chats similar to the given chat
 /// Returns [Count]
 @immutable
 final class GetChatSimilarChatCount extends TdFunction {

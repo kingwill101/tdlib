@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Informs TDLib that the user clicked Premium subscription button on the
+/// Informs TDLib that the user clicked the Premium subscription button on the
 /// Premium features screen
 /// Returns [Ok]
 @immutable

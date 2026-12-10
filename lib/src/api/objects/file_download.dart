@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a file added to file download list
+/// Describes a file added to the file download list
 @immutable
 final class FileDownload extends TdObject {
   FileDownload({

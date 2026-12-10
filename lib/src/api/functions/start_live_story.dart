@@ -17,8 +17,8 @@ final class StartLiveStory extends TdFunction {
     required this.paidMessageStarCount,
   });
 
-  /// [chatId] Identifier of the chat that will start the live story. Pass Saved
-  /// Messages chat identifier when starting a live story on behalf of the
+  /// [chatId] Identifier of the chat that will start the live story. Pass the
+  /// Saved Messages chat identifier when starting a live story on behalf of the
   /// current user, or a channel chat identifier
   final int chatId;
 

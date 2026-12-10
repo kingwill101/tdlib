@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Extracts text or caption of the given message and translates it to the
+/// Extracts the text or caption of the given message and translates it to the
 /// given language; must not be used in secret chats. If the current user is a
 /// Telegram Premium user, then text formatting is preserved
 /// Returns [FormattedText]

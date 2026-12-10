@@ -40,7 +40,7 @@ sealed class StoreTransaction extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// A purchase through App Store
+/// A purchase through the App Store
 @immutable
 final class StoreTransactionAppStore extends StoreTransaction {
   StoreTransactionAppStore({required this.receipt});

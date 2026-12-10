@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns an HTTP URL which can be used to automatically log in to the
+/// Returns an HTTP URL that can be used to automatically log in to the
 /// translation platform and suggest new emoji replacements. The URL will be
 /// valid for 30 seconds after generation
 /// Returns [HttpUrl]

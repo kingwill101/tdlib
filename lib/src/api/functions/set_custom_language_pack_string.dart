@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Adds, edits or deletes a string in a custom local language pack. Can be
+/// Adds, edits, or deletes a string in a custom local language pack. Can be
 /// called before authorization
 /// Returns [Ok]
 @immutable

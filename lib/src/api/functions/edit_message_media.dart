@@ -3,9 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Edits the media content of a message, including message caption. If only
-/// the caption needs to be edited, use editMessageCaption instead. The type
-/// of message content in an album can't be changed with exception of
+/// Edits the media content of a message, including the message caption. If
+/// only the caption needs to be edited, use editMessageCaption instead. The
+/// type of message content in an album can't be changed with the exception of
 /// replacing a photo with a video or vice versa. Returns the edited message
 /// after the edit is completed on the server side
 /// Returns [Message]
@@ -32,7 +32,7 @@ final class EditMessageMedia extends TdFunction {
 
   /// [inputMessageContent] New content of the message. Must be one of the
   /// following types: inputMessageAnimation, inputMessageAudio,
-  /// inputMessageDocument, inputMessagePhoto or inputMessageVideo
+  /// inputMessageDocument, inputMessagePhoto, or inputMessageVideo
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'editMessageMedia';

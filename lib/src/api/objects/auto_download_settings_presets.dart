@@ -8,7 +8,7 @@ import '../tdapi.dart';
 final class AutoDownloadSettingsPresets extends TdObject {
   AutoDownloadSettingsPresets({this.low, this.medium, this.high});
 
-  /// [low] Preset with lowest settings; expected to be used by default when
+  /// [low] Preset with the lowest settings; expected to be used by default when
   /// roaming
   final AutoDownloadSettings? low;
 
@@ -16,8 +16,8 @@ final class AutoDownloadSettingsPresets extends TdObject {
   /// using mobile data
   final AutoDownloadSettings? medium;
 
-  /// [high] Preset with highest settings; expected to be used by default when
-  /// connected on Wi-Fi
+  /// [high] Preset with the highest settings; expected to be used by default
+  /// when connected on Wi-Fi
   final AutoDownloadSettings? high;
 
   static const String constructor = 'autoDownloadSettingsPresets';

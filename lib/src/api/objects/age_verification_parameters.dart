@@ -15,13 +15,12 @@ final class AgeVerificationParameters extends TdObject {
   /// [minAge] The minimum age required to view restricted content
   final int minAge;
 
-  /// [verificationBotUsername] Username of the bot which main Web App may be
-  /// used to verify age of the user
+  /// [verificationBotUsername] Username of the bot whose main Web App may be
+  /// used to verify the age of the user
   final String verificationBotUsername;
 
-  /// [country] Unique name for the country or region, which legislation
-  /// required age verification. May be used to get the corresponding
-  /// localization key
+  /// [country] Unique name for the country or region whose legislation required
+  /// age verification. May be used to get the corresponding localization key
   final String country;
 
   static const String constructor = 'ageVerificationParameters';

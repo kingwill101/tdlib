@@ -28,7 +28,7 @@ final class TranslateText extends TdFunction {
   /// "yi", "ji", "yo", "zu"
   final String toLanguageCode;
 
-  /// [tone] Tone of the translation; must be one of "", "formal", "neutral",
+  /// [tone] Tone of the translation; must be one of "", "formal", "neutral", or
   /// "casual"; defaults to "neutral"
   final String tone;
 

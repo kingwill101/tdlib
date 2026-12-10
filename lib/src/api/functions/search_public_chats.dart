@@ -3,10 +3,10 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Searches public chats by looking for specified query in their username and
-/// title. Currently, only private chats, supergroups and channels can be
-/// public. Returns a meaningful number of results. Excludes private chats
-/// with contacts and chats from the chat list from the results
+/// Searches for public chats by looking for the specified query in their
+/// username and title. Currently, only private chats, supergroups, and
+/// channels can be public. Returns a meaningful number of results. Excludes
+/// private chats with contacts and chats from the chat list from the results
 /// Returns [Chats]
 @immutable
 final class SearchPublicChats extends TdFunction {
@@ -15,8 +15,8 @@ final class SearchPublicChats extends TdFunction {
   /// [query] Query to search for
   final String query;
 
-  /// [typeFilter] Additional filter for type of the chats to be returned; pass
-  /// null to search for chats of all types
+  /// [typeFilter] Additional filter for the type of the chats to be returned;
+  /// pass null to search for chats of all types
   final SearchChatTypeFilter? typeFilter;
 
   static const String constructor = 'searchPublicChats';

@@ -19,6 +19,7 @@ sealed class RichText extends TdObject {
   /// [RichTextBankCardNumber]
   /// [RichTextBold]
   /// [RichTextBotCommand]
+  /// [RichTextButton]
   /// [RichTextCashtag]
   /// [RichTextCustomEmoji]
   /// [RichTextDateTime]
@@ -40,6 +41,7 @@ sealed class RichText extends TdObject {
   /// [RichTextStrikethrough]
   /// [RichTextSubscript]
   /// [RichTextSuperscript]
+  /// [RichTextTonAddress]
   /// [RichTextUnderline]
   /// [RichTextUrl]
   /// [RichTexts]
@@ -63,6 +65,9 @@ sealed class RichText extends TdObject {
 
       case RichTextBotCommand.constructor:
         return RichTextBotCommand.fromJson(json);
+
+      case RichTextButton.constructor:
+        return RichTextButton.fromJson(json);
 
       case RichTextCashtag.constructor:
         return RichTextCashtag.fromJson(json);
@@ -126,6 +131,9 @@ sealed class RichText extends TdObject {
 
       case RichTextSuperscript.constructor:
         return RichTextSuperscript.fromJson(json);
+
+      case RichTextTonAddress.constructor:
+        return RichTextTonAddress.fromJson(json);
 
       case RichTextUnderline.constructor:
         return RichTextUnderline.fromJson(json);
@@ -191,7 +199,7 @@ final class RichTextAnchorLink extends RichText {
   final RichText? text;
 
   /// [anchorName] The anchor name. If the name is empty, the link must bring
-  /// back to top
+  /// back to the top
   final String anchorName;
 
   /// [url] An HTTP URL that opens the anchor
@@ -335,6 +343,42 @@ final class RichTextBotCommand extends RichText {
     return RichTextBotCommand(
       text: RichText.fromJson(tdMapFromJson(json['text'])),
       botCommand: (json['bot_command'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// A button
+@immutable
+final class RichTextButton extends RichText {
+  RichTextButton({this.button});
+
+  /// [button] The button
+  final InlineButton? button;
+
+  static const String constructor = 'richTextButton';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'button': button?.toJson(),
+    '@type': constructor,
+  };
+
+  static RichTextButton? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return RichTextButton(
+      button: InlineButton.fromJson(tdMapFromJson(json['button'])),
     );
   }
 
@@ -646,7 +690,7 @@ final class RichTextIcon extends RichText {
   RichTextIcon({this.document, required this.width, required this.height});
 
   /// [document] The image represented as a document. The image can be in GIF,
-  /// JPEG or PNG format
+  /// JPEG, or PNG format
   final Document? document;
 
   /// [width] Width of a bounding box in which the image must be shown; 0 if
@@ -1185,6 +1229,47 @@ final class RichTextSuperscript extends RichText {
   int get hashCode => overriddenHashCode;
 }
 
+/// An address on the TON blockchain
+@immutable
+final class RichTextTonAddress extends RichText {
+  RichTextTonAddress({this.text, required this.address});
+
+  /// [text] Text
+  final RichText? text;
+
+  /// [address] The address
+  final String address;
+
+  static const String constructor = 'richTextTonAddress';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'text': text?.toJson(),
+    'address': address,
+    '@type': constructor,
+  };
+
+  static RichTextTonAddress? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return RichTextTonAddress(
+      text: RichText.fromJson(tdMapFromJson(json['text'])),
+      address: (json['address'] as String?) ?? '',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// An underlined rich text
 @immutable
 final class RichTextUnderline extends RichText {
@@ -1232,7 +1317,7 @@ final class RichTextUrl extends RichText {
   /// [url] URL
   final String url;
 
-  /// [isCached] True, if the URL has cached instant view server-side; instant
+  /// [isCached] True, if the URL has a cached instant view server-side; instant
   /// view only
   final bool isCached;
 

@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns localized name of the Telegram support user; for Telegram support
-/// only
+/// Returns the localized name of the Telegram support user; for Telegram
+/// support only
 /// Returns [Text]
 @immutable
 final class GetSupportName extends TdFunction {

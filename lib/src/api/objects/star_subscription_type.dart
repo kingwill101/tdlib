@@ -57,7 +57,7 @@ final class StarSubscriptionTypeBot extends StarSubscriptionType {
   /// [title] Subscription invoice title
   final String title;
 
-  /// [photo] Subscription invoice photo
+  /// [photo] Subscription invoice photo; may be null
   final Photo? photo;
 
   /// [invoiceLink] The link to the subscription invoice

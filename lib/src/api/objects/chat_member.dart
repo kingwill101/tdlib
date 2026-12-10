@@ -14,8 +14,8 @@ final class ChatMember extends TdObject {
     this.status,
   });
 
-  /// [memberId] Identifier of the chat member. Currently, other chats can be
-  /// only Left or Banned. Only supergroups and channels can have other chats as
+  /// [memberId] Identifier of the chat member. Currently, other chats can only
+  /// be Left or Banned. Only supergroups and channels can have other chats as
   /// Left or Banned members and these chats must be supergroups or channels
   final MessageSender? memberId;
 

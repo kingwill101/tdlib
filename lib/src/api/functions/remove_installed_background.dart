@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Removes background from the list of installed backgrounds
+/// Removes a background from the list of installed backgrounds
 /// Returns [Ok]
 @immutable
 final class RemoveInstalledBackground extends TdFunction {

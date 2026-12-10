@@ -109,10 +109,10 @@ final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
   final String thumbnailUrl;
 
   /// [thumbnailMimeType] MIME type of the video thumbnail. If non-empty, must
-  /// be one of "image/jpeg", "image/gif" and "video/mp4"
+  /// be one of "image/jpeg", "image/gif", and "video/mp4"
   final String thumbnailMimeType;
 
-  /// [videoUrl] The URL of the video file (file size must not exceed 1MB)
+  /// [videoUrl] The URL of the video file (file size must not exceed 1 MB)
   final String videoUrl;
 
   /// [videoMimeType] MIME type of the video file. Must be one of "image/gif"
@@ -128,14 +128,15 @@ final class InputInlineQueryResultAnimation extends InputInlineQueryResult {
   /// [videoHeight] Height of the video
   final int videoHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageAnimation, inputMessageInvoice, inputMessageLiveLocation,
-  /// inputMessageLocation, inputMessageVenue or inputMessageContact
+  /// inputMessageLocation, inputMessageVenue, inputMessageWidget,
+  /// inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultAnimation';
@@ -224,14 +225,15 @@ final class InputInlineQueryResultArticle extends InputInlineQueryResult {
   /// [thumbnailHeight] Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation,
-  /// inputMessageVenue or inputMessageContact
+  /// inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or
+  /// inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultArticle';
@@ -308,14 +310,15 @@ final class InputInlineQueryResultAudio extends InputInlineQueryResult {
   /// [audioDuration] Audio file duration, in seconds
   final int audioDuration;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageAudio, inputMessageInvoice, inputMessageLiveLocation,
-  /// inputMessageLocation, inputMessageVenue or inputMessageContact
+  /// inputMessageLocation, inputMessageVenue, inputMessageWidget,
+  /// inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultAudio';
@@ -388,14 +391,15 @@ final class InputInlineQueryResultContact extends InputInlineQueryResult {
   /// [thumbnailHeight] Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation,
-  /// inputMessageVenue or inputMessageContact
+  /// inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or
+  /// inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultContact';
@@ -481,14 +485,15 @@ final class InputInlineQueryResultDocument extends InputInlineQueryResult {
   /// [thumbnailHeight] Height of the thumbnail
   final int thumbnailHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageDocument, inputMessageInvoice, inputMessageLiveLocation,
-  /// inputMessageLocation, inputMessageVenue or inputMessageContact
+  /// inputMessageLocation, inputMessageVenue, inputMessageWidget,
+  /// inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultDocument';
@@ -554,8 +559,8 @@ final class InputInlineQueryResultGame extends InputInlineQueryResult {
   /// [gameShortName] Short name of the game
   final String gameShortName;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   static const String constructor = 'inputInlineQueryResultGame';
@@ -627,14 +632,15 @@ final class InputInlineQueryResultLocation extends InputInlineQueryResult {
   /// [thumbnailHeight] Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation,
-  /// inputMessageVenue or inputMessageContact
+  /// inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or
+  /// inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultLocation';
@@ -683,7 +689,7 @@ final class InputInlineQueryResultLocation extends InputInlineQueryResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// Represents link to a JPEG image
+/// Represents a link to a JPEG image
 @immutable
 final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
   InputInlineQueryResultPhoto({
@@ -710,7 +716,7 @@ final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
   /// [thumbnailUrl] URL of the photo thumbnail, if it exists
   final String thumbnailUrl;
 
-  /// [photoUrl] The URL of the JPEG photo (photo size must not exceed 5MB)
+  /// [photoUrl] The URL of the JPEG photo (photo size must not exceed 5 MB)
   final String photoUrl;
 
   /// [photoWidth] Width of the photo
@@ -719,14 +725,15 @@ final class InputInlineQueryResultPhoto extends InputInlineQueryResult {
   /// [photoHeight] Height of the photo
   final int photoHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessagePhoto, inputMessageInvoice, inputMessageLiveLocation,
-  /// inputMessageLocation, inputMessageVenue or inputMessageContact
+  /// inputMessageLocation, inputMessageVenue, inputMessageWidget,
+  /// inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultPhoto';
@@ -795,7 +802,7 @@ final class InputInlineQueryResultSticker extends InputInlineQueryResult {
   final String thumbnailUrl;
 
   /// [stickerUrl] The URL of the WEBP, TGS, or WEBM sticker (sticker file size
-  /// must not exceed 5MB)
+  /// must not exceed 5 MB)
   final String stickerUrl;
 
   /// [stickerWidth] Width of the sticker
@@ -804,14 +811,15 @@ final class InputInlineQueryResultSticker extends InputInlineQueryResult {
   /// [stickerHeight] Height of the sticker
   final int stickerHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageSticker, inputMessageInvoice, inputMessageLiveLocation,
-  /// inputMessageLocation, inputMessageVenue or inputMessageContact
+  /// inputMessageLocation, inputMessageVenue, inputMessageWidget,
+  /// inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultSticker';
@@ -884,14 +892,15 @@ final class InputInlineQueryResultVenue extends InputInlineQueryResult {
   /// [thumbnailHeight] Thumbnail height, if known
   final int thumbnailHeight;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageInvoice, inputMessageLiveLocation, inputMessageLocation,
-  /// inputMessageVenue or inputMessageContact
+  /// inputMessageVenue, inputMessageWidget, inputMessageSharedWidget, or
+  /// inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultVenue';
@@ -969,7 +978,7 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   /// [videoUrl] URL of the embedded video player or video file
   final String videoUrl;
 
-  /// [mimeType] MIME type of the content of the video URL, only "text/html" or
+  /// [mimeType] MIME type of the content of the video URL; only "text/html" or
   /// "video/mp4" are currently supported
   final String mimeType;
 
@@ -982,14 +991,15 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   /// [videoDuration] Video duration, in seconds
   final int videoDuration;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageVideo, inputMessageInvoice, inputMessageLiveLocation,
-  /// inputMessageLocation, inputMessageVenue or inputMessageContact
+  /// inputMessageLocation, inputMessageVenue, inputMessageWidget,
+  /// inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultVideo';
@@ -1042,8 +1052,8 @@ final class InputInlineQueryResultVideo extends InputInlineQueryResult {
   int get hashCode => overriddenHashCode;
 }
 
-/// Represents a link to an opus-encoded audio file within an OGG container,
-/// single channel audio
+/// Represents a link to an Opus-encoded audio file within an OGG container,
+/// single-channel audio
 @immutable
 final class InputInlineQueryResultVoiceNote extends InputInlineQueryResult {
   InputInlineQueryResultVoiceNote({
@@ -1067,14 +1077,15 @@ final class InputInlineQueryResultVoiceNote extends InputInlineQueryResult {
   /// [voiceNoteDuration] Duration of the voice note, in seconds
   final int voiceNoteDuration;
 
-  /// [replyMarkup] The message reply markup; pass null if none. Must be of type
-  /// replyMarkupInlineKeyboard or null
+  /// [replyMarkup] The message reply markup; pass null if none. Must be of the
+  /// type replyMarkupInlineKeyboard or null
   final ReplyMarkup? replyMarkup;
 
   /// [inputMessageContent] The content of the message to be sent. Must be one
   /// of the following types: inputMessageText, inputMessageRichMessage,
   /// inputMessageVoiceNote, inputMessageInvoice, inputMessageLiveLocation,
-  /// inputMessageLocation, inputMessageVenue or inputMessageContact
+  /// inputMessageLocation, inputMessageVenue, inputMessageWidget,
+  /// inputMessageSharedWidget, or inputMessageContact
   final InputMessageContent? inputMessageContent;
 
   static const String constructor = 'inputInlineQueryResultVoiceNote';

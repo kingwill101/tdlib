@@ -21,7 +21,7 @@ final class MessageLinkInfo extends TdObject {
   /// topic in a chat
   final bool isPublic;
 
-  /// [chatId] If found, identifier of the chat to which the link points, 0
+  /// [chatId] If found, the identifier of the chat to which the link points; 0
   /// otherwise
   final int chatId;
 

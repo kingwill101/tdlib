@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Changes the tag or custom title of a chat member; requires can_manage_tags
-/// administrator right to change tag of other users; for basic groups and
+/// administrator right to change the tag of other users; for basic groups and
 /// supergroups only
 /// Returns [Ok]
 @immutable
@@ -18,7 +18,7 @@ final class SetChatMemberTag extends TdFunction {
   /// [chatId] Chat identifier
   final int chatId;
 
-  /// [userId] Identifier of the user, which tag is changed. Chats can't have
+  /// [userId] Identifier of the user whose tag is changed. Chats can't have
   /// member tags
   final int userId;
 

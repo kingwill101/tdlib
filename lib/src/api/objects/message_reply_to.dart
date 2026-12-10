@@ -41,7 +41,7 @@ sealed class MessageReplyTo extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// Describes a message replied by a given message
+/// Describes a message replied to by a given message
 @immutable
 final class MessageReplyToMessage extends MessageReplyTo {
   MessageReplyToMessage({
@@ -56,26 +56,26 @@ final class MessageReplyToMessage extends MessageReplyTo {
   });
 
   /// [chatId] The identifier of the chat to which the message belongs; may be 0
-  /// if the replied message is in unknown chat
+  /// if the replied-to message is in an unknown chat
   final int chatId;
 
-  /// [messageId] The identifier of the message; may be 0 if the replied message
-  /// is in unknown chat
+  /// [messageId] The identifier of the message; may be 0 if the replied-to
+  /// message is in an unknown chat
   final int messageId;
 
-  /// [quote] Chosen quote from the replied message; may be null if none
+  /// [quote] Chosen quote from the replied-to message; may be null if none
   final TextQuote? quote;
 
   /// [checklistTaskId] Identifier of the checklist task in the original message
-  /// that was replied; 0 if none
+  /// that was replied to; 0 if none
   final int checklistTaskId;
 
   /// [pollOptionId] Identifier of the poll option in the original message that
-  /// was replied; empty if none
+  /// was replied to; empty if none
   final String pollOptionId;
 
-  /// [origin] Information about origin of the message if the message was from
-  /// another chat or topic; may be null for messages from the same chat
+  /// [origin] Information about the origin of the message if the message was
+  /// from another chat or topic; may be null for messages from the same chat
   final MessageOrigin? origin;
 
   /// [originSendDate] Point in time (Unix timestamp) when the message was sent
@@ -85,13 +85,13 @@ final class MessageReplyToMessage extends MessageReplyTo {
 
   /// [content] Media content of the message if the message was from another
   /// chat or topic; may be null for messages from the same chat and messages
-  /// without media. Can be only one of the following types: messageAnimation,
+  /// without media. Can only be one of the following types: messageAnimation,
   /// messageAudio, messageChecklist, messageContact, messageDice,
   /// messageDocument, messageGame, messageGiveaway, messageGiveawayWinners,
   /// messageInvoice, messageLocation, messagePaidMedia, messagePhoto,
   /// messagePoll, messageStakeDice, messageSticker, messageStory, messageText
-  /// (for link preview), messageVenue, messageVideo, messageVideoNote, or
-  /// messageVoiceNote
+  /// (for link preview), messageVenue, messageVideo, messageVideoNote,
+  /// messageVoiceNote, or messageWidget
   final MessageContent? content;
 
   static const String constructor = 'messageReplyToMessage';
@@ -136,7 +136,7 @@ final class MessageReplyToMessage extends MessageReplyTo {
   int get hashCode => overriddenHashCode;
 }
 
-/// Describes a story replied by a given message
+/// Describes a story replied to by a given message
 @immutable
 final class MessageReplyToStory extends MessageReplyTo {
   MessageReplyToStory({required this.storyPosterChatId, required this.storyId});

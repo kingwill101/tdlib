@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Represents a message sender, which can be used to send messages in a chat
+/// Represents a message sender that can be used to send messages in a chat
 @immutable
 final class ChatMessageSender extends TdObject {
   ChatMessageSender({this.sender, required this.needsPremium});

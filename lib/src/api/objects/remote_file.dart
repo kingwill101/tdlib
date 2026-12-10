@@ -23,13 +23,13 @@ final class RemoteFile extends TdObject {
   /// called on such a file or if it is sent to a secret chat, TDLib starts a
   /// file generation process by sending updateFileGenerationStart to the
   /// application with the HTTP URL in the original_path and "#url#" as the
-  /// conversion string. Application must generate the file by downloading it to
-  /// the specified location
+  /// conversion string. The application must generate the file by downloading
+  /// it to the specified location
   final String id;
 
-  /// [uniqueId] Unique file identifier; may be empty if unknown. The unique
-  /// file identifier which is the same for the same file even for different
-  /// users and is persistent over time
+  /// [uniqueId] Unique file identifier; may be empty if unknown. The identifier
+  /// is the same for the same file even for different users and is persistent
+  /// over time
   final String uniqueId;
 
   /// [isUploadingActive] True, if the file is currently being uploaded (or a

@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Thumbnail image of a very poor quality and low resolution
+/// Thumbnail image of very poor quality and low resolution
 @immutable
 final class Minithumbnail extends TdObject {
   Minithumbnail({
@@ -12,10 +12,10 @@ final class Minithumbnail extends TdObject {
     required this.data,
   });
 
-  /// [width] Thumbnail width, usually doesn't exceed 40
+  /// [width] Thumbnail width; usually doesn't exceed 40
   final int width;
 
-  /// [height] Thumbnail height, usually doesn't exceed 40
+  /// [height] Thumbnail height; usually doesn't exceed 40
   final int height;
 
   /// [data] The thumbnail in JPEG format

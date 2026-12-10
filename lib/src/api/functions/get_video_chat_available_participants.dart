@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns the list of participant identifiers, on whose behalf a video chat
+/// Returns the list of participant identifiers on whose behalf a video chat
 /// in the chat can be joined
 /// Returns [MessageSenders]
 @immutable

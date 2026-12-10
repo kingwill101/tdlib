@@ -22,16 +22,15 @@ final class ChatActiveStories extends TdObject {
   /// null if the stories aren't shown in a story list
   final StoryList? list;
 
-  /// [order] A parameter used to determine order of the stories in the story
-  /// list; 0 if the stories don't need to be shown in the story list. Stories
-  /// must be sorted by the pair (order, story_poster_chat_id) in descending
-  /// order
+  /// [order] A parameter used to determine the order of the stories in the
+  /// story list; 0 if the stories don't need to be shown in the story list.
+  /// Stories must be sorted by the pair (order, chat_id) in descending order
   final int order;
 
   /// [canBeArchived] True, if the stories are shown in the main story list and
   /// can be archived; otherwise, the stories can be hidden from the main story
   /// list only by calling removeTopChat with topChatCategoryUsers and the
-  /// chat_id. Stories of the current user can't be archived nor hidden using
+  /// chat_id. Stories of the current user can't be archived or hidden using
   /// removeTopChat
   final bool canBeArchived;
 

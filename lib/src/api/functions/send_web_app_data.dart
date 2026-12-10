@@ -16,7 +16,7 @@ final class SendWebAppData extends TdFunction {
   /// [botUserId] Identifier of the target bot
   final int botUserId;
 
-  /// [buttonText] Text of the keyboardButtonTypeWebApp button, which opened the
+  /// [buttonText] Text of the keyboardButtonTypeWebApp button that opened the
   /// Web App
   final String buttonText;
 

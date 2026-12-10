@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Toggles whether sender signature or link to the account is added to sent
-/// messages in a channel; requires can_change_info member right
+/// Toggles whether the sender signature or a link to the account is added to
+/// sent messages in a channel; requires can_change_info member right
 /// Returns [Ok]
 @immutable
 final class ToggleSupergroupSignMessages extends TdFunction {

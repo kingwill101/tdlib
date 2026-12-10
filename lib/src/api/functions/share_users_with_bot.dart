@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Shares users after pressing a keyboardButtonTypeRequestUsers button with
-/// the bot
+/// Shares users after pressing a keyboardButtonTypeRequestUsers or
+/// keyboardButtonTypeRequestManagedBot button with the bot
 /// Returns [Ok]
 @immutable
 final class ShareUsersWithBot extends TdFunction {

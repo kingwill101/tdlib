@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns outline of a sticker as an SVG path. This is an offline method.
-/// Returns an empty string if the outline isn't known
+/// Returns the outline of a sticker as an SVG path. This is an offline
+/// method. Returns an empty string if the outline isn't known
 /// Returns [Text]
 @immutable
 final class GetStickerOutlineSvgPath extends TdFunction {
@@ -20,7 +20,7 @@ final class GetStickerOutlineSvgPath extends TdFunction {
   /// [forAnimatedEmoji] Pass true to get the outline scaled for animated emoji
   final bool forAnimatedEmoji;
 
-  /// [forClickedAnimatedEmojiMessage] Pass true to get the outline scaled for
+  /// [forClickedAnimatedEmojiMessage] Pass true to get the outline scaled for a
   /// clicked animated emoji message
   final bool forClickedAnimatedEmojiMessage;
 

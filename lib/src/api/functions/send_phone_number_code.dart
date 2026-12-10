@@ -3,9 +3,9 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Sends a code to the specified phone number. Aborts previous phone number
-/// verification if there was one. On success, returns information about the
-/// sent code
+/// Sends a code to the specified phone number. Aborts the previous phone
+/// number verification if there was one. On success, returns information
+/// about the sent code
 /// Returns [AuthenticationCodeInfo]
 @immutable
 final class SendPhoneNumberCode extends TdFunction {

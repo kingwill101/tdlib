@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Toggles whether a General topic is hidden in a forum supergroup chat;
+/// Toggles whether the General topic is hidden in a forum supergroup chat;
 /// requires can_manage_topics administrator right in the supergroup
 /// Returns [Ok]
 @immutable

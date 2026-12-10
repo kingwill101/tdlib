@@ -28,7 +28,7 @@ final class StarRevenueStatus extends TdObject {
   final bool withdrawalEnabled;
 
   /// [nextWithdrawalIn] Time left before the next withdrawal can be started, in
-  /// seconds; 0 if withdrawal can be started now
+  /// seconds; 0 if a withdrawal can be started now
   final int nextWithdrawalIn;
 
   static const String constructor = 'starRevenueStatus';

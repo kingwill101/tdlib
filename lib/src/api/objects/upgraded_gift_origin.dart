@@ -17,6 +17,8 @@ sealed class UpgradedGiftOrigin extends TdObject {
   /// [UpgradedGiftOriginBlockchain]
   /// [UpgradedGiftOriginCraft]
   /// [UpgradedGiftOriginOffer]
+  /// [UpgradedGiftOriginOnChainOffer]
+  /// [UpgradedGiftOriginOnChainResale]
   /// [UpgradedGiftOriginPrepaidUpgrade]
   /// [UpgradedGiftOriginResale]
   /// [UpgradedGiftOriginTransfer]
@@ -35,6 +37,12 @@ sealed class UpgradedGiftOrigin extends TdObject {
 
       case UpgradedGiftOriginOffer.constructor:
         return UpgradedGiftOriginOffer.fromJson(json);
+
+      case UpgradedGiftOriginOnChainOffer.constructor:
+        return UpgradedGiftOriginOnChainOffer.fromJson(json);
+
+      case UpgradedGiftOriginOnChainResale.constructor:
+        return UpgradedGiftOriginOnChainResale.fromJson(json);
 
       case UpgradedGiftOriginPrepaidUpgrade.constructor:
         return UpgradedGiftOriginPrepaidUpgrade.fromJson(json);
@@ -60,8 +68,8 @@ sealed class UpgradedGiftOrigin extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The gift was assigned from blockchain and isn't owned by the current user.
-/// The gift can't be transferred, resold or withdrawn to blockchain
+/// The minted gift was linked to a user or a chat and isn't owned by the
+/// current user. The gift can't be transferred or resold
 @immutable
 final class UpgradedGiftOriginBlockchain extends UpgradedGiftOrigin {
   const UpgradedGiftOriginBlockchain();
@@ -153,8 +161,83 @@ final class UpgradedGiftOriginOffer extends UpgradedGiftOrigin {
   int get hashCode => overriddenHashCode;
 }
 
-/// The sender or receiver of the message has paid for upgrade of the gift,
-/// which has been completed
+/// The gift was bought through an on-chain purchase offer
+@immutable
+final class UpgradedGiftOriginOnChainOffer extends UpgradedGiftOrigin {
+  UpgradedGiftOriginOnChainOffer({required this.gramAmount});
+
+  /// [gramAmount] Price paid for the gift, in the smallest units of TON Grams
+  final int gramAmount;
+
+  static const String constructor = 'upgradedGiftOriginOnChainOffer';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'gram_amount': gramAmount.toString(),
+    '@type': constructor,
+  };
+
+  static UpgradedGiftOriginOnChainOffer? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpgradedGiftOriginOnChainOffer(
+      gramAmount:
+          int.tryParse((json['gram_amount'] as dynamic)?.toString() ?? '') ?? 0,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The gift was bought on the TON blockchain using a fixed-price sale
+/// contract
+@immutable
+final class UpgradedGiftOriginOnChainResale extends UpgradedGiftOrigin {
+  UpgradedGiftOriginOnChainResale({required this.gramAmount});
+
+  /// [gramAmount] Price paid for the gift, in the smallest units of TON Grams
+  final int gramAmount;
+
+  static const String constructor = 'upgradedGiftOriginOnChainResale';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'gram_amount': gramAmount.toString(),
+    '@type': constructor,
+  };
+
+  static UpgradedGiftOriginOnChainResale? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return UpgradedGiftOriginOnChainResale(
+      gramAmount:
+          int.tryParse((json['gram_amount'] as dynamic)?.toString() ?? '') ?? 0,
+    );
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
+/// The sender or receiver of the message has paid for the upgrade of the
+/// gift, which has been completed
 @immutable
 final class UpgradedGiftOriginPrepaidUpgrade extends UpgradedGiftOrigin {
   const UpgradedGiftOriginPrepaidUpgrade();
@@ -248,7 +331,7 @@ final class UpgradedGiftOriginTransfer extends UpgradedGiftOrigin {
   int get hashCode => overriddenHashCode;
 }
 
-/// The gift was obtained by upgrading of a previously received gift
+/// The gift was obtained by upgrading a previously received gift
 @immutable
 final class UpgradedGiftOriginUpgrade extends UpgradedGiftOrigin {
   UpgradedGiftOriginUpgrade({required this.giftMessageId});

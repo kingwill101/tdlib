@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns information about actual author of a message sent on behalf of a
-/// channel. The method can be called if messageProperties.can_get_author ==
+/// Returns information about the actual author of a message sent on behalf of
+/// a channel. The method can be called if messageProperties.can_get_author ==
 /// true
 /// Returns [User]
 @immutable

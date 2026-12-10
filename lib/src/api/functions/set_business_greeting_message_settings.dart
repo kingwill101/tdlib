@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Changes the business greeting message settings of the current user.
-/// Requires Telegram Business subscription
+/// Requires a Telegram Business subscription
 /// Returns [Ok]
 @immutable
 final class SetBusinessGreetingMessageSettings extends TdFunction {

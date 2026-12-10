@@ -209,7 +209,7 @@ final class TopChatCategoryGroups extends TopChatCategory {
   int get hashCode => overriddenHashCode;
 }
 
-/// A category containing frequently used chats with bots, which were used as
+/// A category containing frequently used chats with bots that were used as
 /// guest bots
 @immutable
 final class TopChatCategoryGuestBots extends TopChatCategory {
@@ -295,7 +295,7 @@ final class TopChatCategoryUsers extends TopChatCategory {
   int get hashCode => overriddenHashCode;
 }
 
-/// A category containing frequently used chats with bots, which Web Apps were
+/// A category containing frequently used chats with bots whose Web Apps were
 /// opened
 @immutable
 final class TopChatCategoryWebAppBots extends TopChatCategory {

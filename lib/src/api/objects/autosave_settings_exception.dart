@@ -3,8 +3,8 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains autosave settings for a chat, which overrides default settings
-/// for the corresponding scope
+/// Contains autosave settings for a chat, which override default settings for
+/// the corresponding scope
 @immutable
 final class AutosaveSettingsException extends TdObject {
   AutosaveSettingsException({required this.chatId, this.settings});

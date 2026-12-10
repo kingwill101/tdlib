@@ -4,8 +4,8 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Describes settings for greeting messages that are automatically sent by a
-/// Telegram Business account as response to incoming messages in an inactive
-/// private chat
+/// Telegram Business account as a response to incoming messages in an
+/// inactive private chat
 @immutable
 final class BusinessGreetingMessageSettings extends TdObject {
   BusinessGreetingMessageSettings({

@@ -7,7 +7,7 @@ import '../tdapi.dart';
 /// right. Currently, this method is available only in supergroups and
 /// channels. This method can't be used to join a chat. Members can't be added
 /// to a channel if it has more than 200 members. Returns information about
-/// members that weren't added
+/// members who weren't added
 /// Returns [FailedToAddMembers]
 @immutable
 final class AddChatMembers extends TdFunction {

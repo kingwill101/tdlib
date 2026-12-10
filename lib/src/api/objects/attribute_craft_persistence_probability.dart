@@ -15,7 +15,7 @@ final class AttributeCraftPersistenceProbability extends TdObject {
   /// craft result to have the same attribute as one of the original gifts if 1,
   /// 2, 3, or 4 gifts with the attribute are used in the craft. Each number
   /// represents the number of crafted gifts with the original attribute per
-  /// 1000 successful craftings
+  /// 1000 successful crafts
   final List<int> persistenceChancePerMille;
 
   static const String constructor = 'attributeCraftPersistenceProbability';

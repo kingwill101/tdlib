@@ -23,8 +23,8 @@ final class AddLocalMessage extends TdFunction {
   /// [senderId] Identifier of the sender of the message
   final MessageSender? senderId;
 
-  /// [replyTo] Information about the message or story to be replied; pass null
-  /// if none
+  /// [replyTo] Information about the message or story to be replied to; pass
+  /// null if none
   final InputMessageReplyTo? replyTo;
 
   /// [disableNotification] Pass true to disable notification for the message

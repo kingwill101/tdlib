@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Contains information about original story that was reposted
+/// Contains information about the original story that was reposted
 @immutable
 final class StoryRepostInfo extends TdObject {
   StoryRepostInfo({this.origin, required this.isContentModified});
@@ -11,8 +11,8 @@ final class StoryRepostInfo extends TdObject {
   /// [origin] Origin of the story that was reposted
   final StoryOrigin? origin;
 
-  /// [isContentModified] True, if story content was modified during reposting;
-  /// otherwise, story wasn't modified
+  /// [isContentModified] True, if the story content was modified during
+  /// reposting; otherwise, the story wasn't modified
   final bool isContentModified;
 
   static const String constructor = 'storyRepostInfo';

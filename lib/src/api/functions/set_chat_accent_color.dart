@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes accent color and background custom emoji of a channel chat.
+/// Changes the accent color and background custom emoji of a channel chat.
 /// Requires can_change_info administrator right
 /// Returns [Ok]
 @immutable

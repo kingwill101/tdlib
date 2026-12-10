@@ -3,14 +3,14 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns available to the current user gift chat themes
+/// Returns gift chat themes available to the current user
 /// Returns [GiftChatThemes]
 @immutable
 final class GetGiftChatThemes extends TdFunction {
   GetGiftChatThemes({required this.offset, required this.limit});
 
   /// [offset] Offset of the first entry to return as received from the previous
-  /// request; use empty string to get the first chunk of results
+  /// request; use an empty string to get the first chunk of results
   final String offset;
 
   /// [limit] The maximum number of chat themes to return

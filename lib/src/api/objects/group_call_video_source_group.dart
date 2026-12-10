@@ -8,7 +8,7 @@ import '../tdapi.dart';
 final class GroupCallVideoSourceGroup extends TdObject {
   GroupCallVideoSourceGroup({required this.semantics, required this.sourceIds});
 
-  /// [semantics] The semantics of sources, one of "SIM" or "FID"
+  /// [semantics] The semantics of sources; one of "SIM" or "FID"
   final String semantics;
 
   /// [sourceIds] The list of synchronization source identifiers

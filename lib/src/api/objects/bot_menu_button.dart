@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Describes a button to be shown instead of bot commands menu button
+/// Describes a button to be shown instead of the bot commands menu button
 @immutable
 final class BotMenuButton extends TdObject {
   BotMenuButton({required this.text, required this.url});

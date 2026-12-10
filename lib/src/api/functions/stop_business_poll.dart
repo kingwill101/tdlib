@@ -14,8 +14,8 @@ final class StopBusinessPoll extends TdFunction {
     this.replyMarkup,
   });
 
-  /// [businessConnectionId] Unique identifier of business connection on behalf
-  /// of which the message with the poll was sent
+  /// [businessConnectionId] Unique identifier of the business connection on
+  /// behalf of which the message with the poll was sent
   final String businessConnectionId;
 
   /// [chatId] The chat the message belongs to

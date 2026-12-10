@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes story list in which stories from the chat are shown
+/// Changes the story list in which stories from the chat are shown
 /// Returns [Ok]
 @immutable
 final class SetChatActiveStoriesList extends TdFunction {

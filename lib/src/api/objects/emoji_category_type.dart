@@ -134,7 +134,7 @@ final class EmojiCategoryTypeEmojiStatus extends EmojiCategoryType {
 }
 
 /// The category must be used by default for regular sticker selection. It may
-/// contain greeting emoji category and premium stickers
+/// contain the greeting emoji category and premium stickers
 @immutable
 final class EmojiCategoryTypeRegularStickers extends EmojiCategoryType {
   const EmojiCategoryTypeRegularStickers();

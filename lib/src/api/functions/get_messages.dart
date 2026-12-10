@@ -4,7 +4,7 @@ import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
 /// Returns information about messages. If a message is not found, returns
-/// null on the corresponding position of the result
+/// null at the corresponding position of the result
 /// Returns [Messages]
 @immutable
 final class GetMessages extends TdFunction {

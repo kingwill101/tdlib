@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Toggles whether a group call participant hand is rased; for video chats
+/// Toggles whether a group call participant's hand is raised; for video chats
 /// only
 /// Returns [Ok]
 @immutable
@@ -20,9 +20,9 @@ final class ToggleGroupCallParticipantIsHandRaised extends TdFunction {
   /// [participantId] Participant identifier
   final MessageSender? participantId;
 
-  /// [isHandRaised] Pass true if the user's hand needs to be raised. Only self
-  /// hand can be raised. Requires groupCall.can_be_managed right to lower
-  /// other's hand
+  /// [isHandRaised] Pass true if the user's hand needs to be raised. Only the
+  /// user's own hand can be raised. Requires groupCall.can_be_managed right to
+  /// lower other users' hands
   final bool isHandRaised;
 
   static const String constructor = 'toggleGroupCallParticipantIsHandRaised';

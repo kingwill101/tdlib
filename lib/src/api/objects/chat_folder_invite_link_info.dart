@@ -12,15 +12,15 @@ final class ChatFolderInviteLinkInfo extends TdObject {
     required this.addedChatIds,
   });
 
-  /// [chatFolderInfo] Basic information about the chat folder; chat folder
-  /// identifier will be 0 if the user didn't have the chat folder yet
+  /// [chatFolderInfo] Basic information about the chat folder; the chat folder
+  /// identifier will be 0 if the user doesn't have the chat folder yet
   final ChatFolderInfo? chatFolderInfo;
 
-  /// [missingChatIds] Identifiers of the chats from the link, which aren't
-  /// added to the folder yet
+  /// [missingChatIds] Identifiers of the chats from the link that aren't added
+  /// to the folder yet
   final List<int> missingChatIds;
 
-  /// [addedChatIds] Identifiers of the chats from the link, which are added to
+  /// [addedChatIds] Identifiers of the chats from the link that are added to
   /// the folder already
   final List<int> addedChatIds;
 

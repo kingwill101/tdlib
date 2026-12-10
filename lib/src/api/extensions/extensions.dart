@@ -1,5 +1,4 @@
 import 'package:tdlib2/td_api.dart';
-
 extension AuthenticationCodeTypeExtensions on AuthenticationCodeType {
   TResult map<TResult extends Object?>({
     required TResult Function(AuthenticationCodeTypeCall value) call,
@@ -1083,6 +1082,239 @@ extension UserTypeExtensions on UserType {
   }
 }
 
+extension BotCallbackQueryModeExtensions on BotCallbackQueryMode {
+  TResult map<TResult extends Object?>({
+    required TResult Function(BotCallbackQueryModeAuto value) auto,
+    required TResult Function(BotCallbackQueryModeDefault value) $default,
+    required TResult Function(BotCallbackQueryModeInline value) inline,
+  }) {
+    switch (getConstructor()) {
+      case BotCallbackQueryModeAuto.constructor:
+        return auto.call(this as BotCallbackQueryModeAuto);
+      case BotCallbackQueryModeDefault.constructor:
+        return $default.call(this as BotCallbackQueryModeDefault);
+      case BotCallbackQueryModeInline.constructor:
+        return inline.call(this as BotCallbackQueryModeInline);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(BotCallbackQueryModeAuto value)? auto,
+    TResult Function(BotCallbackQueryModeDefault value)? $default,
+    TResult Function(BotCallbackQueryModeInline value)? inline,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case BotCallbackQueryModeAuto.constructor:
+        if (auto != null) {
+          return auto.call(this as BotCallbackQueryModeAuto);
+        }
+        break;
+      case BotCallbackQueryModeDefault.constructor:
+        if ($default != null) {
+          return $default.call(this as BotCallbackQueryModeDefault);
+        }
+        break;
+      case BotCallbackQueryModeInline.constructor:
+        if (inline != null) {
+          return inline.call(this as BotCallbackQueryModeInline);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension BotSettingExtensions on BotSetting {
+  TResult map<TResult extends Object?>({
+    required TResult Function(BotSettingAllowsUsersToCreateTopics value)
+    allowsUsersToCreateTopics,
+    required TResult Function(BotSettingCallbackQueryMode value)
+    callbackQueryMode,
+    required TResult Function(BotSettingCanCommunicateWithBots value)
+    canCommunicateWithBots,
+    required TResult Function(BotSettingCanConnectToBusiness value)
+    canConnectToBusiness,
+    required TResult Function(BotSettingCanJoinGroups value) canJoinGroups,
+    required TResult Function(BotSettingCanManageBots value) canManageBots,
+    required TResult Function(BotSettingCanReadAllGroupMessages value)
+    canReadAllGroupMessages,
+    required TResult Function(BotSettingHasTopicSidebar value) hasTopicSidebar,
+    required TResult Function(BotSettingHasTopics value) hasTopics,
+    required TResult Function(BotSettingInlineFeedback value) inlineFeedback,
+    required TResult Function(BotSettingInlineQueryPlaceholder value)
+    inlineQueryPlaceholder,
+    required TResult Function(BotSettingIsGuard value) isGuard,
+    required TResult Function(BotSettingIsInline value) isInline,
+    required TResult Function(BotSettingNeedLocation value) needLocation,
+    required TResult Function(BotSettingSupportsGuestQueries value)
+    supportsGuestQueries,
+  }) {
+    switch (getConstructor()) {
+      case BotSettingAllowsUsersToCreateTopics.constructor:
+        return allowsUsersToCreateTopics.call(
+          this as BotSettingAllowsUsersToCreateTopics,
+        );
+      case BotSettingCallbackQueryMode.constructor:
+        return callbackQueryMode.call(this as BotSettingCallbackQueryMode);
+      case BotSettingCanCommunicateWithBots.constructor:
+        return canCommunicateWithBots.call(
+          this as BotSettingCanCommunicateWithBots,
+        );
+      case BotSettingCanConnectToBusiness.constructor:
+        return canConnectToBusiness.call(
+          this as BotSettingCanConnectToBusiness,
+        );
+      case BotSettingCanJoinGroups.constructor:
+        return canJoinGroups.call(this as BotSettingCanJoinGroups);
+      case BotSettingCanManageBots.constructor:
+        return canManageBots.call(this as BotSettingCanManageBots);
+      case BotSettingCanReadAllGroupMessages.constructor:
+        return canReadAllGroupMessages.call(
+          this as BotSettingCanReadAllGroupMessages,
+        );
+      case BotSettingHasTopicSidebar.constructor:
+        return hasTopicSidebar.call(this as BotSettingHasTopicSidebar);
+      case BotSettingHasTopics.constructor:
+        return hasTopics.call(this as BotSettingHasTopics);
+      case BotSettingInlineFeedback.constructor:
+        return inlineFeedback.call(this as BotSettingInlineFeedback);
+      case BotSettingInlineQueryPlaceholder.constructor:
+        return inlineQueryPlaceholder.call(
+          this as BotSettingInlineQueryPlaceholder,
+        );
+      case BotSettingIsGuard.constructor:
+        return isGuard.call(this as BotSettingIsGuard);
+      case BotSettingIsInline.constructor:
+        return isInline.call(this as BotSettingIsInline);
+      case BotSettingNeedLocation.constructor:
+        return needLocation.call(this as BotSettingNeedLocation);
+      case BotSettingSupportsGuestQueries.constructor:
+        return supportsGuestQueries.call(
+          this as BotSettingSupportsGuestQueries,
+        );
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(BotSettingAllowsUsersToCreateTopics value)?
+    allowsUsersToCreateTopics,
+    TResult Function(BotSettingCallbackQueryMode value)? callbackQueryMode,
+    TResult Function(BotSettingCanCommunicateWithBots value)?
+    canCommunicateWithBots,
+    TResult Function(BotSettingCanConnectToBusiness value)?
+    canConnectToBusiness,
+    TResult Function(BotSettingCanJoinGroups value)? canJoinGroups,
+    TResult Function(BotSettingCanManageBots value)? canManageBots,
+    TResult Function(BotSettingCanReadAllGroupMessages value)?
+    canReadAllGroupMessages,
+    TResult Function(BotSettingHasTopicSidebar value)? hasTopicSidebar,
+    TResult Function(BotSettingHasTopics value)? hasTopics,
+    TResult Function(BotSettingInlineFeedback value)? inlineFeedback,
+    TResult Function(BotSettingInlineQueryPlaceholder value)?
+    inlineQueryPlaceholder,
+    TResult Function(BotSettingIsGuard value)? isGuard,
+    TResult Function(BotSettingIsInline value)? isInline,
+    TResult Function(BotSettingNeedLocation value)? needLocation,
+    TResult Function(BotSettingSupportsGuestQueries value)?
+    supportsGuestQueries,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case BotSettingAllowsUsersToCreateTopics.constructor:
+        if (allowsUsersToCreateTopics != null) {
+          return allowsUsersToCreateTopics.call(
+            this as BotSettingAllowsUsersToCreateTopics,
+          );
+        }
+        break;
+      case BotSettingCallbackQueryMode.constructor:
+        if (callbackQueryMode != null) {
+          return callbackQueryMode.call(this as BotSettingCallbackQueryMode);
+        }
+        break;
+      case BotSettingCanCommunicateWithBots.constructor:
+        if (canCommunicateWithBots != null) {
+          return canCommunicateWithBots.call(
+            this as BotSettingCanCommunicateWithBots,
+          );
+        }
+        break;
+      case BotSettingCanConnectToBusiness.constructor:
+        if (canConnectToBusiness != null) {
+          return canConnectToBusiness.call(
+            this as BotSettingCanConnectToBusiness,
+          );
+        }
+        break;
+      case BotSettingCanJoinGroups.constructor:
+        if (canJoinGroups != null) {
+          return canJoinGroups.call(this as BotSettingCanJoinGroups);
+        }
+        break;
+      case BotSettingCanManageBots.constructor:
+        if (canManageBots != null) {
+          return canManageBots.call(this as BotSettingCanManageBots);
+        }
+        break;
+      case BotSettingCanReadAllGroupMessages.constructor:
+        if (canReadAllGroupMessages != null) {
+          return canReadAllGroupMessages.call(
+            this as BotSettingCanReadAllGroupMessages,
+          );
+        }
+        break;
+      case BotSettingHasTopicSidebar.constructor:
+        if (hasTopicSidebar != null) {
+          return hasTopicSidebar.call(this as BotSettingHasTopicSidebar);
+        }
+        break;
+      case BotSettingHasTopics.constructor:
+        if (hasTopics != null) {
+          return hasTopics.call(this as BotSettingHasTopics);
+        }
+        break;
+      case BotSettingInlineFeedback.constructor:
+        if (inlineFeedback != null) {
+          return inlineFeedback.call(this as BotSettingInlineFeedback);
+        }
+        break;
+      case BotSettingInlineQueryPlaceholder.constructor:
+        if (inlineQueryPlaceholder != null) {
+          return inlineQueryPlaceholder.call(
+            this as BotSettingInlineQueryPlaceholder,
+          );
+        }
+        break;
+      case BotSettingIsGuard.constructor:
+        if (isGuard != null) {
+          return isGuard.call(this as BotSettingIsGuard);
+        }
+        break;
+      case BotSettingIsInline.constructor:
+        if (isInline != null) {
+          return isInline.call(this as BotSettingIsInline);
+        }
+        break;
+      case BotSettingNeedLocation.constructor:
+        if (needLocation != null) {
+          return needLocation.call(this as BotSettingNeedLocation);
+        }
+        break;
+      case BotSettingSupportsGuestQueries.constructor:
+        if (supportsGuestQueries != null) {
+          return supportsGuestQueries.call(
+            this as BotSettingSupportsGuestQueries,
+          );
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
 extension BusinessAwayMessageScheduleExtensions on BusinessAwayMessageSchedule {
   TResult map<TResult extends Object?>({
     required TResult Function(BusinessAwayMessageScheduleAlways value) always,
@@ -1341,6 +1573,94 @@ extension GiftPurchaseOfferStateExtensions on GiftPurchaseOfferState {
       case GiftPurchaseOfferStateRejected.constructor:
         if (rejected != null) {
           return rejected.call(this as GiftPurchaseOfferStateRejected);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension GiftOnChainPurchaseOfferStateExtensions
+    on GiftOnChainPurchaseOfferState {
+  TResult map<TResult extends Object?>({
+    required TResult Function(GiftOnChainPurchaseOfferStateAccepted value)
+    accepted,
+    required TResult Function(GiftOnChainPurchaseOfferStateCanceled value)
+    canceled,
+    required TResult Function(GiftOnChainPurchaseOfferStateCanceling value)
+    canceling,
+    required TResult Function(GiftOnChainPurchaseOfferStateDeclined value)
+    declined,
+    required TResult Function(GiftOnChainPurchaseOfferStateExpired value)
+    expired,
+    required TResult Function(GiftOnChainPurchaseOfferStatePending value)
+    pending,
+    required TResult Function(GiftOnChainPurchaseOfferStateSettled value)
+    settled,
+  }) {
+    switch (getConstructor()) {
+      case GiftOnChainPurchaseOfferStateAccepted.constructor:
+        return accepted.call(this as GiftOnChainPurchaseOfferStateAccepted);
+      case GiftOnChainPurchaseOfferStateCanceled.constructor:
+        return canceled.call(this as GiftOnChainPurchaseOfferStateCanceled);
+      case GiftOnChainPurchaseOfferStateCanceling.constructor:
+        return canceling.call(this as GiftOnChainPurchaseOfferStateCanceling);
+      case GiftOnChainPurchaseOfferStateDeclined.constructor:
+        return declined.call(this as GiftOnChainPurchaseOfferStateDeclined);
+      case GiftOnChainPurchaseOfferStateExpired.constructor:
+        return expired.call(this as GiftOnChainPurchaseOfferStateExpired);
+      case GiftOnChainPurchaseOfferStatePending.constructor:
+        return pending.call(this as GiftOnChainPurchaseOfferStatePending);
+      case GiftOnChainPurchaseOfferStateSettled.constructor:
+        return settled.call(this as GiftOnChainPurchaseOfferStateSettled);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(GiftOnChainPurchaseOfferStateAccepted value)? accepted,
+    TResult Function(GiftOnChainPurchaseOfferStateCanceled value)? canceled,
+    TResult Function(GiftOnChainPurchaseOfferStateCanceling value)? canceling,
+    TResult Function(GiftOnChainPurchaseOfferStateDeclined value)? declined,
+    TResult Function(GiftOnChainPurchaseOfferStateExpired value)? expired,
+    TResult Function(GiftOnChainPurchaseOfferStatePending value)? pending,
+    TResult Function(GiftOnChainPurchaseOfferStateSettled value)? settled,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case GiftOnChainPurchaseOfferStateAccepted.constructor:
+        if (accepted != null) {
+          return accepted.call(this as GiftOnChainPurchaseOfferStateAccepted);
+        }
+        break;
+      case GiftOnChainPurchaseOfferStateCanceled.constructor:
+        if (canceled != null) {
+          return canceled.call(this as GiftOnChainPurchaseOfferStateCanceled);
+        }
+        break;
+      case GiftOnChainPurchaseOfferStateCanceling.constructor:
+        if (canceling != null) {
+          return canceling.call(this as GiftOnChainPurchaseOfferStateCanceling);
+        }
+        break;
+      case GiftOnChainPurchaseOfferStateDeclined.constructor:
+        if (declined != null) {
+          return declined.call(this as GiftOnChainPurchaseOfferStateDeclined);
+        }
+        break;
+      case GiftOnChainPurchaseOfferStateExpired.constructor:
+        if (expired != null) {
+          return expired.call(this as GiftOnChainPurchaseOfferStateExpired);
+        }
+        break;
+      case GiftOnChainPurchaseOfferStatePending.constructor:
+        if (pending != null) {
+          return pending.call(this as GiftOnChainPurchaseOfferStatePending);
+        }
+        break;
+      case GiftOnChainPurchaseOfferStateSettled.constructor:
+        if (settled != null) {
+          return settled.call(this as GiftOnChainPurchaseOfferStateSettled);
         }
         break;
     }
@@ -1641,6 +1961,10 @@ extension UpgradedGiftOriginExtensions on UpgradedGiftOrigin {
     required TResult Function(UpgradedGiftOriginBlockchain value) blockchain,
     required TResult Function(UpgradedGiftOriginCraft value) craft,
     required TResult Function(UpgradedGiftOriginOffer value) offer,
+    required TResult Function(UpgradedGiftOriginOnChainOffer value)
+    onChainOffer,
+    required TResult Function(UpgradedGiftOriginOnChainResale value)
+    onChainResale,
     required TResult Function(UpgradedGiftOriginPrepaidUpgrade value)
     prepaidUpgrade,
     required TResult Function(UpgradedGiftOriginResale value) resale,
@@ -1654,6 +1978,10 @@ extension UpgradedGiftOriginExtensions on UpgradedGiftOrigin {
         return craft.call(this as UpgradedGiftOriginCraft);
       case UpgradedGiftOriginOffer.constructor:
         return offer.call(this as UpgradedGiftOriginOffer);
+      case UpgradedGiftOriginOnChainOffer.constructor:
+        return onChainOffer.call(this as UpgradedGiftOriginOnChainOffer);
+      case UpgradedGiftOriginOnChainResale.constructor:
+        return onChainResale.call(this as UpgradedGiftOriginOnChainResale);
       case UpgradedGiftOriginPrepaidUpgrade.constructor:
         return prepaidUpgrade.call(this as UpgradedGiftOriginPrepaidUpgrade);
       case UpgradedGiftOriginResale.constructor:
@@ -1670,6 +1998,8 @@ extension UpgradedGiftOriginExtensions on UpgradedGiftOrigin {
     TResult Function(UpgradedGiftOriginBlockchain value)? blockchain,
     TResult Function(UpgradedGiftOriginCraft value)? craft,
     TResult Function(UpgradedGiftOriginOffer value)? offer,
+    TResult Function(UpgradedGiftOriginOnChainOffer value)? onChainOffer,
+    TResult Function(UpgradedGiftOriginOnChainResale value)? onChainResale,
     TResult Function(UpgradedGiftOriginPrepaidUpgrade value)? prepaidUpgrade,
     TResult Function(UpgradedGiftOriginResale value)? resale,
     TResult Function(UpgradedGiftOriginTransfer value)? transfer,
@@ -1690,6 +2020,16 @@ extension UpgradedGiftOriginExtensions on UpgradedGiftOrigin {
       case UpgradedGiftOriginOffer.constructor:
         if (offer != null) {
           return offer.call(this as UpgradedGiftOriginOffer);
+        }
+        break;
+      case UpgradedGiftOriginOnChainOffer.constructor:
+        if (onChainOffer != null) {
+          return onChainOffer.call(this as UpgradedGiftOriginOnChainOffer);
+        }
+        break;
+      case UpgradedGiftOriginOnChainResale.constructor:
+        if (onChainResale != null) {
+          return onChainResale.call(this as UpgradedGiftOriginOnChainResale);
         }
         break;
       case UpgradedGiftOriginPrepaidUpgrade.constructor:
@@ -1775,6 +2115,43 @@ extension UpgradedGiftAttributeRarityExtensions on UpgradedGiftAttributeRarity {
       case UpgradedGiftAttributeRarityUncommon.constructor:
         if (uncommon != null) {
           return uncommon.call(this as UpgradedGiftAttributeRarityUncommon);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension GiftOnChainSaleTransactionExtensions on GiftOnChainSaleTransaction {
+  TResult map<TResult extends Object?>({
+    required TResult Function(GiftOnChainSaleTransactionFixedPrice value)
+    fixedPrice,
+    required TResult Function(GiftOnChainSaleTransactionFragment value)
+    fragment,
+  }) {
+    switch (getConstructor()) {
+      case GiftOnChainSaleTransactionFixedPrice.constructor:
+        return fixedPrice.call(this as GiftOnChainSaleTransactionFixedPrice);
+      case GiftOnChainSaleTransactionFragment.constructor:
+        return fragment.call(this as GiftOnChainSaleTransactionFragment);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(GiftOnChainSaleTransactionFixedPrice value)? fixedPrice,
+    TResult Function(GiftOnChainSaleTransactionFragment value)? fragment,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case GiftOnChainSaleTransactionFixedPrice.constructor:
+        if (fixedPrice != null) {
+          return fixedPrice.call(this as GiftOnChainSaleTransactionFixedPrice);
+        }
+        break;
+      case GiftOnChainSaleTransactionFragment.constructor:
+        if (fragment != null) {
+          return fragment.call(this as GiftOnChainSaleTransactionFragment);
         }
         break;
     }
@@ -2851,6 +3228,526 @@ extension TonTransactionTypeExtensions on TonTransactionType {
   }
 }
 
+extension TonCenterApiRequestTypeExtensions on TonCenterApiRequestType {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonCenterApiRequestTypeGet value) get,
+    required TResult Function(TonCenterApiRequestTypePost value) post,
+  }) {
+    switch (getConstructor()) {
+      case TonCenterApiRequestTypeGet.constructor:
+        return get.call(this as TonCenterApiRequestTypeGet);
+      case TonCenterApiRequestTypePost.constructor:
+        return post.call(this as TonCenterApiRequestTypePost);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonCenterApiRequestTypeGet value)? get,
+    TResult Function(TonCenterApiRequestTypePost value)? post,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonCenterApiRequestTypeGet.constructor:
+        if (get != null) {
+          return get.call(this as TonCenterApiRequestTypeGet);
+        }
+        break;
+      case TonCenterApiRequestTypePost.constructor:
+        if (post != null) {
+          return post.call(this as TonCenterApiRequestTypePost);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension TonWalletTransferReceiverExtensions on TonWalletTransferReceiver {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonWalletTransferReceiverAddress value) address,
+    required TResult Function(TonWalletTransferReceiverUser value) user,
+  }) {
+    switch (getConstructor()) {
+      case TonWalletTransferReceiverAddress.constructor:
+        return address.call(this as TonWalletTransferReceiverAddress);
+      case TonWalletTransferReceiverUser.constructor:
+        return user.call(this as TonWalletTransferReceiverUser);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonWalletTransferReceiverAddress value)? address,
+    TResult Function(TonWalletTransferReceiverUser value)? user,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonWalletTransferReceiverAddress.constructor:
+        if (address != null) {
+          return address.call(this as TonWalletTransferReceiverAddress);
+        }
+        break;
+      case TonWalletTransferReceiverUser.constructor:
+        if (user != null) {
+          return user.call(this as TonWalletTransferReceiverUser);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension TonWalletTransactionStateExtensions on TonWalletTransactionState {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonWalletTransactionStateFailed value) failed,
+    required TResult Function(TonWalletTransactionStateSucceeded value)
+    succeeded,
+  }) {
+    switch (getConstructor()) {
+      case TonWalletTransactionStateFailed.constructor:
+        return failed.call(this as TonWalletTransactionStateFailed);
+      case TonWalletTransactionStateSucceeded.constructor:
+        return succeeded.call(this as TonWalletTransactionStateSucceeded);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonWalletTransactionStateFailed value)? failed,
+    TResult Function(TonWalletTransactionStateSucceeded value)? succeeded,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonWalletTransactionStateFailed.constructor:
+        if (failed != null) {
+          return failed.call(this as TonWalletTransactionStateFailed);
+        }
+        break;
+      case TonWalletTransactionStateSucceeded.constructor:
+        if (succeeded != null) {
+          return succeeded.call(this as TonWalletTransactionStateSucceeded);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension TonWalletTransactionTypeExtensions on TonWalletTransactionType {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonWalletTransactionTypeKeyChange value)
+    keyChange,
+    required TResult Function(TonWalletTransactionTypeNftTransfer value)
+    nftTransfer,
+    required TResult Function(TonWalletTransactionTypeOnRampDeposit value)
+    onRampDeposit,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftDelisting value,
+    )
+    telegramGiftDelisting,
+    required TResult Function(TonWalletTransactionTypeTelegramGiftListing value)
+    telegramGiftListing,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftOfferAcceptance value,
+    )
+    telegramGiftOfferAcceptance,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftOfferCancellation value,
+    )
+    telegramGiftOfferCancellation,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftOfferCreation value,
+    )
+    telegramGiftOfferCreation,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftOfferDecline value,
+    )
+    telegramGiftOfferDecline,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftOfferExpiration value,
+    )
+    telegramGiftOfferExpiration,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftPurchase value,
+    )
+    telegramGiftPurchase,
+    required TResult Function(TonWalletTransactionTypeTelegramGiftSale value)
+    telegramGiftSale,
+    required TResult Function(
+      TonWalletTransactionTypeTelegramGiftTransfer value,
+    )
+    telegramGiftTransfer,
+    required TResult Function(TonWalletTransactionTypeTransfer value) transfer,
+  }) {
+    switch (getConstructor()) {
+      case TonWalletTransactionTypeKeyChange.constructor:
+        return keyChange.call(this as TonWalletTransactionTypeKeyChange);
+      case TonWalletTransactionTypeNftTransfer.constructor:
+        return nftTransfer.call(this as TonWalletTransactionTypeNftTransfer);
+      case TonWalletTransactionTypeOnRampDeposit.constructor:
+        return onRampDeposit.call(
+          this as TonWalletTransactionTypeOnRampDeposit,
+        );
+      case TonWalletTransactionTypeTelegramGiftDelisting.constructor:
+        return telegramGiftDelisting.call(
+          this as TonWalletTransactionTypeTelegramGiftDelisting,
+        );
+      case TonWalletTransactionTypeTelegramGiftListing.constructor:
+        return telegramGiftListing.call(
+          this as TonWalletTransactionTypeTelegramGiftListing,
+        );
+      case TonWalletTransactionTypeTelegramGiftOfferAcceptance.constructor:
+        return telegramGiftOfferAcceptance.call(
+          this as TonWalletTransactionTypeTelegramGiftOfferAcceptance,
+        );
+      case TonWalletTransactionTypeTelegramGiftOfferCancellation.constructor:
+        return telegramGiftOfferCancellation.call(
+          this as TonWalletTransactionTypeTelegramGiftOfferCancellation,
+        );
+      case TonWalletTransactionTypeTelegramGiftOfferCreation.constructor:
+        return telegramGiftOfferCreation.call(
+          this as TonWalletTransactionTypeTelegramGiftOfferCreation,
+        );
+      case TonWalletTransactionTypeTelegramGiftOfferDecline.constructor:
+        return telegramGiftOfferDecline.call(
+          this as TonWalletTransactionTypeTelegramGiftOfferDecline,
+        );
+      case TonWalletTransactionTypeTelegramGiftOfferExpiration.constructor:
+        return telegramGiftOfferExpiration.call(
+          this as TonWalletTransactionTypeTelegramGiftOfferExpiration,
+        );
+      case TonWalletTransactionTypeTelegramGiftPurchase.constructor:
+        return telegramGiftPurchase.call(
+          this as TonWalletTransactionTypeTelegramGiftPurchase,
+        );
+      case TonWalletTransactionTypeTelegramGiftSale.constructor:
+        return telegramGiftSale.call(
+          this as TonWalletTransactionTypeTelegramGiftSale,
+        );
+      case TonWalletTransactionTypeTelegramGiftTransfer.constructor:
+        return telegramGiftTransfer.call(
+          this as TonWalletTransactionTypeTelegramGiftTransfer,
+        );
+      case TonWalletTransactionTypeTransfer.constructor:
+        return transfer.call(this as TonWalletTransactionTypeTransfer);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonWalletTransactionTypeKeyChange value)? keyChange,
+    TResult Function(TonWalletTransactionTypeNftTransfer value)? nftTransfer,
+    TResult Function(TonWalletTransactionTypeOnRampDeposit value)?
+    onRampDeposit,
+    TResult Function(TonWalletTransactionTypeTelegramGiftDelisting value)?
+    telegramGiftDelisting,
+    TResult Function(TonWalletTransactionTypeTelegramGiftListing value)?
+    telegramGiftListing,
+    TResult Function(TonWalletTransactionTypeTelegramGiftOfferAcceptance value)?
+    telegramGiftOfferAcceptance,
+    TResult Function(
+      TonWalletTransactionTypeTelegramGiftOfferCancellation value,
+    )?
+    telegramGiftOfferCancellation,
+    TResult Function(TonWalletTransactionTypeTelegramGiftOfferCreation value)?
+    telegramGiftOfferCreation,
+    TResult Function(TonWalletTransactionTypeTelegramGiftOfferDecline value)?
+    telegramGiftOfferDecline,
+    TResult Function(TonWalletTransactionTypeTelegramGiftOfferExpiration value)?
+    telegramGiftOfferExpiration,
+    TResult Function(TonWalletTransactionTypeTelegramGiftPurchase value)?
+    telegramGiftPurchase,
+    TResult Function(TonWalletTransactionTypeTelegramGiftSale value)?
+    telegramGiftSale,
+    TResult Function(TonWalletTransactionTypeTelegramGiftTransfer value)?
+    telegramGiftTransfer,
+    TResult Function(TonWalletTransactionTypeTransfer value)? transfer,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonWalletTransactionTypeKeyChange.constructor:
+        if (keyChange != null) {
+          return keyChange.call(this as TonWalletTransactionTypeKeyChange);
+        }
+        break;
+      case TonWalletTransactionTypeNftTransfer.constructor:
+        if (nftTransfer != null) {
+          return nftTransfer.call(this as TonWalletTransactionTypeNftTransfer);
+        }
+        break;
+      case TonWalletTransactionTypeOnRampDeposit.constructor:
+        if (onRampDeposit != null) {
+          return onRampDeposit.call(
+            this as TonWalletTransactionTypeOnRampDeposit,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftDelisting.constructor:
+        if (telegramGiftDelisting != null) {
+          return telegramGiftDelisting.call(
+            this as TonWalletTransactionTypeTelegramGiftDelisting,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftListing.constructor:
+        if (telegramGiftListing != null) {
+          return telegramGiftListing.call(
+            this as TonWalletTransactionTypeTelegramGiftListing,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftOfferAcceptance.constructor:
+        if (telegramGiftOfferAcceptance != null) {
+          return telegramGiftOfferAcceptance.call(
+            this as TonWalletTransactionTypeTelegramGiftOfferAcceptance,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftOfferCancellation.constructor:
+        if (telegramGiftOfferCancellation != null) {
+          return telegramGiftOfferCancellation.call(
+            this as TonWalletTransactionTypeTelegramGiftOfferCancellation,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftOfferCreation.constructor:
+        if (telegramGiftOfferCreation != null) {
+          return telegramGiftOfferCreation.call(
+            this as TonWalletTransactionTypeTelegramGiftOfferCreation,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftOfferDecline.constructor:
+        if (telegramGiftOfferDecline != null) {
+          return telegramGiftOfferDecline.call(
+            this as TonWalletTransactionTypeTelegramGiftOfferDecline,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftOfferExpiration.constructor:
+        if (telegramGiftOfferExpiration != null) {
+          return telegramGiftOfferExpiration.call(
+            this as TonWalletTransactionTypeTelegramGiftOfferExpiration,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftPurchase.constructor:
+        if (telegramGiftPurchase != null) {
+          return telegramGiftPurchase.call(
+            this as TonWalletTransactionTypeTelegramGiftPurchase,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftSale.constructor:
+        if (telegramGiftSale != null) {
+          return telegramGiftSale.call(
+            this as TonWalletTransactionTypeTelegramGiftSale,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTelegramGiftTransfer.constructor:
+        if (telegramGiftTransfer != null) {
+          return telegramGiftTransfer.call(
+            this as TonWalletTransactionTypeTelegramGiftTransfer,
+          );
+        }
+        break;
+      case TonWalletTransactionTypeTransfer.constructor:
+        if (transfer != null) {
+          return transfer.call(this as TonWalletTransactionTypeTransfer);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension TonConnectRequestStateExtensions on TonConnectRequestState {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonConnectRequestStateAccepted value) accepted,
+    required TResult Function(TonConnectRequestStatePending value) pending,
+    required TResult Function(TonConnectRequestStateRejected value) rejected,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectRequestStateAccepted.constructor:
+        return accepted.call(this as TonConnectRequestStateAccepted);
+      case TonConnectRequestStatePending.constructor:
+        return pending.call(this as TonConnectRequestStatePending);
+      case TonConnectRequestStateRejected.constructor:
+        return rejected.call(this as TonConnectRequestStateRejected);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonConnectRequestStateAccepted value)? accepted,
+    TResult Function(TonConnectRequestStatePending value)? pending,
+    TResult Function(TonConnectRequestStateRejected value)? rejected,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectRequestStateAccepted.constructor:
+        if (accepted != null) {
+          return accepted.call(this as TonConnectRequestStateAccepted);
+        }
+        break;
+      case TonConnectRequestStatePending.constructor:
+        if (pending != null) {
+          return pending.call(this as TonConnectRequestStatePending);
+        }
+        break;
+      case TonConnectRequestStateRejected.constructor:
+        if (rejected != null) {
+          return rejected.call(this as TonConnectRequestStateRejected);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension TonConnectManifestExtensions on TonConnectManifest {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonConnectManifestFailed value) failed,
+    required TResult Function(TonConnectManifestInfo value) info,
+    required TResult Function(TonConnectManifestInvalid value) invalid,
+    required TResult Function(TonConnectManifestPending value) pending,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectManifestFailed.constructor:
+        return failed.call(this as TonConnectManifestFailed);
+      case TonConnectManifestInfo.constructor:
+        return info.call(this as TonConnectManifestInfo);
+      case TonConnectManifestInvalid.constructor:
+        return invalid.call(this as TonConnectManifestInvalid);
+      case TonConnectManifestPending.constructor:
+        return pending.call(this as TonConnectManifestPending);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonConnectManifestFailed value)? failed,
+    TResult Function(TonConnectManifestInfo value)? info,
+    TResult Function(TonConnectManifestInvalid value)? invalid,
+    TResult Function(TonConnectManifestPending value)? pending,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectManifestFailed.constructor:
+        if (failed != null) {
+          return failed.call(this as TonConnectManifestFailed);
+        }
+        break;
+      case TonConnectManifestInfo.constructor:
+        if (info != null) {
+          return info.call(this as TonConnectManifestInfo);
+        }
+        break;
+      case TonConnectManifestInvalid.constructor:
+        if (invalid != null) {
+          return invalid.call(this as TonConnectManifestInvalid);
+        }
+        break;
+      case TonConnectManifestPending.constructor:
+        if (pending != null) {
+          return pending.call(this as TonConnectManifestPending);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension TonConnectSessionStateExtensions on TonConnectSessionState {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonConnectSessionStateClosed value) closed,
+    required TResult Function(TonConnectSessionStateClosing value) closing,
+    required TResult Function(TonConnectSessionStatePending value) pending,
+    required TResult Function(TonConnectSessionStateReady value) ready,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectSessionStateClosed.constructor:
+        return closed.call(this as TonConnectSessionStateClosed);
+      case TonConnectSessionStateClosing.constructor:
+        return closing.call(this as TonConnectSessionStateClosing);
+      case TonConnectSessionStatePending.constructor:
+        return pending.call(this as TonConnectSessionStatePending);
+      case TonConnectSessionStateReady.constructor:
+        return ready.call(this as TonConnectSessionStateReady);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonConnectSessionStateClosed value)? closed,
+    TResult Function(TonConnectSessionStateClosing value)? closing,
+    TResult Function(TonConnectSessionStatePending value)? pending,
+    TResult Function(TonConnectSessionStateReady value)? ready,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectSessionStateClosed.constructor:
+        if (closed != null) {
+          return closed.call(this as TonConnectSessionStateClosed);
+        }
+        break;
+      case TonConnectSessionStateClosing.constructor:
+        if (closing != null) {
+          return closing.call(this as TonConnectSessionStateClosing);
+        }
+        break;
+      case TonConnectSessionStatePending.constructor:
+        if (pending != null) {
+          return pending.call(this as TonConnectSessionStatePending);
+        }
+        break;
+      case TonConnectSessionStateReady.constructor:
+        if (ready != null) {
+          return ready.call(this as TonConnectSessionStateReady);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension TonConnectConnectItemExtensions on TonConnectConnectItem {
+  TResult map<TResult extends Object?>({
+    required TResult Function(TonConnectConnectItemAddress value) address,
+    required TResult Function(TonConnectConnectItemProof value) proof,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectConnectItemAddress.constructor:
+        return address.call(this as TonConnectConnectItemAddress);
+      case TonConnectConnectItemProof.constructor:
+        return proof.call(this as TonConnectConnectItemProof);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(TonConnectConnectItemAddress value)? address,
+    TResult Function(TonConnectConnectItemProof value)? proof,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case TonConnectConnectItemAddress.constructor:
+        if (address != null) {
+          return address.call(this as TonConnectConnectItemAddress);
+        }
+        break;
+      case TonConnectConnectItemProof.constructor:
+        if (proof != null) {
+          return proof.call(this as TonConnectConnectItemProof);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
 extension ActiveStoryStateExtensions on ActiveStoryState {
   TResult map<TResult extends Object?>({
     required TResult Function(ActiveStoryStateLive value) live,
@@ -3044,6 +3941,102 @@ extension GiveawayPrizeExtensions on GiveawayPrize {
       case GiveawayPrizeStars.constructor:
         if (stars != null) {
           return stars.call(this as GiveawayPrizeStars);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension NotificationSettingsScopeExtensions on NotificationSettingsScope {
+  TResult map<TResult extends Object?>({
+    required TResult Function(NotificationSettingsScopeChannelChats value)
+    channelChats,
+    required TResult Function(NotificationSettingsScopeGroupChats value)
+    groupChats,
+    required TResult Function(NotificationSettingsScopePrivateChats value)
+    privateChats,
+  }) {
+    switch (getConstructor()) {
+      case NotificationSettingsScopeChannelChats.constructor:
+        return channelChats.call(this as NotificationSettingsScopeChannelChats);
+      case NotificationSettingsScopeGroupChats.constructor:
+        return groupChats.call(this as NotificationSettingsScopeGroupChats);
+      case NotificationSettingsScopePrivateChats.constructor:
+        return privateChats.call(this as NotificationSettingsScopePrivateChats);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(NotificationSettingsScopeChannelChats value)? channelChats,
+    TResult Function(NotificationSettingsScopeGroupChats value)? groupChats,
+    TResult Function(NotificationSettingsScopePrivateChats value)? privateChats,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case NotificationSettingsScopeChannelChats.constructor:
+        if (channelChats != null) {
+          return channelChats.call(
+            this as NotificationSettingsScopeChannelChats,
+          );
+        }
+        break;
+      case NotificationSettingsScopeGroupChats.constructor:
+        if (groupChats != null) {
+          return groupChats.call(this as NotificationSettingsScopeGroupChats);
+        }
+        break;
+      case NotificationSettingsScopePrivateChats.constructor:
+        if (privateChats != null) {
+          return privateChats.call(
+            this as NotificationSettingsScopePrivateChats,
+          );
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension ReactionNotificationSourceExtensions on ReactionNotificationSource {
+  TResult map<TResult extends Object?>({
+    required TResult Function(ReactionNotificationSourceAll value) all,
+    required TResult Function(ReactionNotificationSourceContacts value)
+    contacts,
+    required TResult Function(ReactionNotificationSourceNone value) none,
+  }) {
+    switch (getConstructor()) {
+      case ReactionNotificationSourceAll.constructor:
+        return all.call(this as ReactionNotificationSourceAll);
+      case ReactionNotificationSourceContacts.constructor:
+        return contacts.call(this as ReactionNotificationSourceContacts);
+      case ReactionNotificationSourceNone.constructor:
+        return none.call(this as ReactionNotificationSourceNone);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ReactionNotificationSourceAll value)? all,
+    TResult Function(ReactionNotificationSourceContacts value)? contacts,
+    TResult Function(ReactionNotificationSourceNone value)? none,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case ReactionNotificationSourceAll.constructor:
+        if (all != null) {
+          return all.call(this as ReactionNotificationSourceAll);
+        }
+        break;
+      case ReactionNotificationSourceContacts.constructor:
+        if (contacts != null) {
+          return contacts.call(this as ReactionNotificationSourceContacts);
+        }
+        break;
+      case ReactionNotificationSourceNone.constructor:
+        if (none != null) {
+          return none.call(this as ReactionNotificationSourceNone);
         }
         break;
     }
@@ -4261,110 +5254,20 @@ extension ReportSponsoredResultExtensions on ReportSponsoredResult {
   }
 }
 
-extension NotificationSettingsScopeExtensions on NotificationSettingsScope {
-  TResult map<TResult extends Object?>({
-    required TResult Function(NotificationSettingsScopeChannelChats value)
-    channelChats,
-    required TResult Function(NotificationSettingsScopeGroupChats value)
-    groupChats,
-    required TResult Function(NotificationSettingsScopePrivateChats value)
-    privateChats,
-  }) {
-    switch (getConstructor()) {
-      case NotificationSettingsScopeChannelChats.constructor:
-        return channelChats.call(this as NotificationSettingsScopeChannelChats);
-      case NotificationSettingsScopeGroupChats.constructor:
-        return groupChats.call(this as NotificationSettingsScopeGroupChats);
-      case NotificationSettingsScopePrivateChats.constructor:
-        return privateChats.call(this as NotificationSettingsScopePrivateChats);
-    }
-    throw StateError('not handled type Generator');
-  }
-
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(NotificationSettingsScopeChannelChats value)? channelChats,
-    TResult Function(NotificationSettingsScopeGroupChats value)? groupChats,
-    TResult Function(NotificationSettingsScopePrivateChats value)? privateChats,
-    required TResult Function() orElse,
-  }) {
-    switch (getConstructor()) {
-      case NotificationSettingsScopeChannelChats.constructor:
-        if (channelChats != null) {
-          return channelChats.call(
-            this as NotificationSettingsScopeChannelChats,
-          );
-        }
-        break;
-      case NotificationSettingsScopeGroupChats.constructor:
-        if (groupChats != null) {
-          return groupChats.call(this as NotificationSettingsScopeGroupChats);
-        }
-        break;
-      case NotificationSettingsScopePrivateChats.constructor:
-        if (privateChats != null) {
-          return privateChats.call(
-            this as NotificationSettingsScopePrivateChats,
-          );
-        }
-        break;
-    }
-    return orElse.call();
-  }
-}
-
-extension ReactionNotificationSourceExtensions on ReactionNotificationSource {
-  TResult map<TResult extends Object?>({
-    required TResult Function(ReactionNotificationSourceAll value) all,
-    required TResult Function(ReactionNotificationSourceContacts value)
-    contacts,
-    required TResult Function(ReactionNotificationSourceNone value) none,
-  }) {
-    switch (getConstructor()) {
-      case ReactionNotificationSourceAll.constructor:
-        return all.call(this as ReactionNotificationSourceAll);
-      case ReactionNotificationSourceContacts.constructor:
-        return contacts.call(this as ReactionNotificationSourceContacts);
-      case ReactionNotificationSourceNone.constructor:
-        return none.call(this as ReactionNotificationSourceNone);
-    }
-    throw StateError('not handled type Generator');
-  }
-
-  TResult maybeMap<TResult extends Object?>({
-    TResult Function(ReactionNotificationSourceAll value)? all,
-    TResult Function(ReactionNotificationSourceContacts value)? contacts,
-    TResult Function(ReactionNotificationSourceNone value)? none,
-    required TResult Function() orElse,
-  }) {
-    switch (getConstructor()) {
-      case ReactionNotificationSourceAll.constructor:
-        if (all != null) {
-          return all.call(this as ReactionNotificationSourceAll);
-        }
-        break;
-      case ReactionNotificationSourceContacts.constructor:
-        if (contacts != null) {
-          return contacts.call(this as ReactionNotificationSourceContacts);
-        }
-        break;
-      case ReactionNotificationSourceNone.constructor:
-        if (none != null) {
-          return none.call(this as ReactionNotificationSourceNone);
-        }
-        break;
-    }
-    return orElse.call();
-  }
-}
-
 extension DraftMessageContentExtensions on DraftMessageContent {
   TResult map<TResult extends Object?>({
+    required TResult Function(DraftMessageContentInputRichMessage value)
+    inputRichMessage,
     required TResult Function(DraftMessageContentRichMessage value) richMessage,
     required TResult Function(DraftMessageContentText value) text,
     required TResult Function(DraftMessageContentVideoNote value) videoNote,
     required TResult Function(DraftMessageContentVoiceNote value) voiceNote,
   }) {
     switch (getConstructor()) {
+      case DraftMessageContentInputRichMessage.constructor:
+        return inputRichMessage.call(
+          this as DraftMessageContentInputRichMessage,
+        );
       case DraftMessageContentRichMessage.constructor:
         return richMessage.call(this as DraftMessageContentRichMessage);
       case DraftMessageContentText.constructor:
@@ -4378,6 +5281,8 @@ extension DraftMessageContentExtensions on DraftMessageContent {
   }
 
   TResult maybeMap<TResult extends Object?>({
+    TResult Function(DraftMessageContentInputRichMessage value)?
+    inputRichMessage,
     TResult Function(DraftMessageContentRichMessage value)? richMessage,
     TResult Function(DraftMessageContentText value)? text,
     TResult Function(DraftMessageContentVideoNote value)? videoNote,
@@ -4385,6 +5290,13 @@ extension DraftMessageContentExtensions on DraftMessageContent {
     required TResult Function() orElse,
   }) {
     switch (getConstructor()) {
+      case DraftMessageContentInputRichMessage.constructor:
+        if (inputRichMessage != null) {
+          return inputRichMessage.call(
+            this as DraftMessageContentInputRichMessage,
+          );
+        }
+        break;
       case DraftMessageContentRichMessage.constructor:
         if (richMessage != null) {
           return richMessage.call(this as DraftMessageContentRichMessage);
@@ -4622,6 +5534,7 @@ extension PublicChatTypeExtensions on PublicChatType {
 extension ChatActionBarExtensions on ChatActionBar {
   TResult map<TResult extends Object?>({
     required TResult Function(ChatActionBarAddContact value) addContact,
+    required TResult Function(ChatActionBarBotInvite value) botInvite,
     required TResult Function(ChatActionBarInviteMembers value) inviteMembers,
     required TResult Function(ChatActionBarJoinRequest value) joinRequest,
     required TResult Function(ChatActionBarReportAddBlock value) reportAddBlock,
@@ -4632,6 +5545,8 @@ extension ChatActionBarExtensions on ChatActionBar {
     switch (getConstructor()) {
       case ChatActionBarAddContact.constructor:
         return addContact.call(this as ChatActionBarAddContact);
+      case ChatActionBarBotInvite.constructor:
+        return botInvite.call(this as ChatActionBarBotInvite);
       case ChatActionBarInviteMembers.constructor:
         return inviteMembers.call(this as ChatActionBarInviteMembers);
       case ChatActionBarJoinRequest.constructor:
@@ -4648,6 +5563,7 @@ extension ChatActionBarExtensions on ChatActionBar {
 
   TResult maybeMap<TResult extends Object?>({
     TResult Function(ChatActionBarAddContact value)? addContact,
+    TResult Function(ChatActionBarBotInvite value)? botInvite,
     TResult Function(ChatActionBarInviteMembers value)? inviteMembers,
     TResult Function(ChatActionBarJoinRequest value)? joinRequest,
     TResult Function(ChatActionBarReportAddBlock value)? reportAddBlock,
@@ -4659,6 +5575,11 @@ extension ChatActionBarExtensions on ChatActionBar {
       case ChatActionBarAddContact.constructor:
         if (addContact != null) {
           return addContact.call(this as ChatActionBarAddContact);
+        }
+        break;
+      case ChatActionBarBotInvite.constructor:
+        if (botInvite != null) {
+          return botInvite.call(this as ChatActionBarBotInvite);
         }
         break;
       case ChatActionBarInviteMembers.constructor:
@@ -4695,6 +5616,7 @@ extension ButtonStyleExtensions on ButtonStyle {
   TResult map<TResult extends Object?>({
     required TResult Function(ButtonStyleDanger value) danger,
     required TResult Function(ButtonStyleDefault value) $default,
+    required TResult Function(ButtonStyleLink value) link,
     required TResult Function(ButtonStylePrimary value) primary,
     required TResult Function(ButtonStyleSuccess value) success,
   }) {
@@ -4703,6 +5625,8 @@ extension ButtonStyleExtensions on ButtonStyle {
         return danger.call(this as ButtonStyleDanger);
       case ButtonStyleDefault.constructor:
         return $default.call(this as ButtonStyleDefault);
+      case ButtonStyleLink.constructor:
+        return link.call(this as ButtonStyleLink);
       case ButtonStylePrimary.constructor:
         return primary.call(this as ButtonStylePrimary);
       case ButtonStyleSuccess.constructor:
@@ -4714,6 +5638,7 @@ extension ButtonStyleExtensions on ButtonStyle {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(ButtonStyleDanger value)? danger,
     TResult Function(ButtonStyleDefault value)? $default,
+    TResult Function(ButtonStyleLink value)? link,
     TResult Function(ButtonStylePrimary value)? primary,
     TResult Function(ButtonStyleSuccess value)? success,
     required TResult Function() orElse,
@@ -4727,6 +5652,11 @@ extension ButtonStyleExtensions on ButtonStyle {
       case ButtonStyleDefault.constructor:
         if ($default != null) {
           return $default.call(this as ButtonStyleDefault);
+        }
+        break;
+      case ButtonStyleLink.constructor:
+        if (link != null) {
+          return link.call(this as ButtonStyleLink);
         }
         break;
       case ButtonStylePrimary.constructor:
@@ -4860,6 +5790,7 @@ extension InlineKeyboardButtonTypeExtensions on InlineKeyboardButtonType {
     )
     callbackWithPassword,
     required TResult Function(InlineKeyboardButtonTypeCopyText value) copyText,
+    required TResult Function(InlineKeyboardButtonTypeDisabled value) disabled,
     required TResult Function(InlineKeyboardButtonTypeLoginUrl value) loginUrl,
     required TResult Function(InlineKeyboardButtonTypeSwitchInline value)
     switchInline,
@@ -4880,6 +5811,8 @@ extension InlineKeyboardButtonTypeExtensions on InlineKeyboardButtonType {
         );
       case InlineKeyboardButtonTypeCopyText.constructor:
         return copyText.call(this as InlineKeyboardButtonTypeCopyText);
+      case InlineKeyboardButtonTypeDisabled.constructor:
+        return disabled.call(this as InlineKeyboardButtonTypeDisabled);
       case InlineKeyboardButtonTypeLoginUrl.constructor:
         return loginUrl.call(this as InlineKeyboardButtonTypeLoginUrl);
       case InlineKeyboardButtonTypeSwitchInline.constructor:
@@ -4901,6 +5834,7 @@ extension InlineKeyboardButtonTypeExtensions on InlineKeyboardButtonType {
     TResult Function(InlineKeyboardButtonTypeCallbackWithPassword value)?
     callbackWithPassword,
     TResult Function(InlineKeyboardButtonTypeCopyText value)? copyText,
+    TResult Function(InlineKeyboardButtonTypeDisabled value)? disabled,
     TResult Function(InlineKeyboardButtonTypeLoginUrl value)? loginUrl,
     TResult Function(InlineKeyboardButtonTypeSwitchInline value)? switchInline,
     TResult Function(InlineKeyboardButtonTypeUrl value)? url,
@@ -4936,6 +5870,11 @@ extension InlineKeyboardButtonTypeExtensions on InlineKeyboardButtonType {
       case InlineKeyboardButtonTypeCopyText.constructor:
         if (copyText != null) {
           return copyText.call(this as InlineKeyboardButtonTypeCopyText);
+        }
+        break;
+      case InlineKeyboardButtonTypeDisabled.constructor:
+        if (disabled != null) {
+          return disabled.call(this as InlineKeyboardButtonTypeDisabled);
         }
         break;
       case InlineKeyboardButtonTypeLoginUrl.constructor:
@@ -5209,6 +6148,112 @@ extension BuiltInThemeExtensions on BuiltInTheme {
   }
 }
 
+extension EmojiTypeExtensions on EmojiType {
+  TResult map<TResult extends Object?>({
+    required TResult Function(EmojiTypeCustomEmoji value) customEmoji,
+    required TResult Function(EmojiTypeRegular value) regular,
+  }) {
+    switch (getConstructor()) {
+      case EmojiTypeCustomEmoji.constructor:
+        return customEmoji.call(this as EmojiTypeCustomEmoji);
+      case EmojiTypeRegular.constructor:
+        return regular.call(this as EmojiTypeRegular);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(EmojiTypeCustomEmoji value)? customEmoji,
+    TResult Function(EmojiTypeRegular value)? regular,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case EmojiTypeCustomEmoji.constructor:
+        if (customEmoji != null) {
+          return customEmoji.call(this as EmojiTypeCustomEmoji);
+        }
+        break;
+      case EmojiTypeRegular.constructor:
+        if (regular != null) {
+          return regular.call(this as EmojiTypeRegular);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension ProfileShareThemeExtensions on ProfileShareTheme {
+  TResult map<TResult extends Object?>({
+    required TResult Function(ProfileShareThemeEmoji value) emoji,
+    required TResult Function(ProfileShareThemeUpgradedGift value) upgradedGift,
+  }) {
+    switch (getConstructor()) {
+      case ProfileShareThemeEmoji.constructor:
+        return emoji.call(this as ProfileShareThemeEmoji);
+      case ProfileShareThemeUpgradedGift.constructor:
+        return upgradedGift.call(this as ProfileShareThemeUpgradedGift);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(ProfileShareThemeEmoji value)? emoji,
+    TResult Function(ProfileShareThemeUpgradedGift value)? upgradedGift,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case ProfileShareThemeEmoji.constructor:
+        if (emoji != null) {
+          return emoji.call(this as ProfileShareThemeEmoji);
+        }
+        break;
+      case ProfileShareThemeUpgradedGift.constructor:
+        if (upgradedGift != null) {
+          return upgradedGift.call(this as ProfileShareThemeUpgradedGift);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension InputProfileShareThemeExtensions on InputProfileShareTheme {
+  TResult map<TResult extends Object?>({
+    required TResult Function(InputProfileShareThemeEmoji value) emoji,
+    required TResult Function(InputProfileShareThemeUpgradedGift value)
+    upgradedGift,
+  }) {
+    switch (getConstructor()) {
+      case InputProfileShareThemeEmoji.constructor:
+        return emoji.call(this as InputProfileShareThemeEmoji);
+      case InputProfileShareThemeUpgradedGift.constructor:
+        return upgradedGift.call(this as InputProfileShareThemeUpgradedGift);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(InputProfileShareThemeEmoji value)? emoji,
+    TResult Function(InputProfileShareThemeUpgradedGift value)? upgradedGift,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case InputProfileShareThemeEmoji.constructor:
+        if (emoji != null) {
+          return emoji.call(this as InputProfileShareThemeEmoji);
+        }
+        break;
+      case InputProfileShareThemeUpgradedGift.constructor:
+        if (upgradedGift != null) {
+          return upgradedGift.call(this as InputProfileShareThemeUpgradedGift);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
 extension RichTextExtensions on RichText {
   TResult map<TResult extends Object?>({
     required TResult Function(RichTextAnchor value) anchor,
@@ -5216,6 +6261,7 @@ extension RichTextExtensions on RichText {
     required TResult Function(RichTextBankCardNumber value) bankCardNumber,
     required TResult Function(RichTextBold value) bold,
     required TResult Function(RichTextBotCommand value) botCommand,
+    required TResult Function(RichTextButton value) button,
     required TResult Function(RichTextCashtag value) cashtag,
     required TResult Function(RichTextCustomEmoji value) customEmoji,
     required TResult Function(RichTextDateTime value) dateTime,
@@ -5238,6 +6284,7 @@ extension RichTextExtensions on RichText {
     required TResult Function(RichTextStrikethrough value) strikethrough,
     required TResult Function(RichTextSubscript value) subscript,
     required TResult Function(RichTextSuperscript value) superscript,
+    required TResult Function(RichTextTonAddress value) tonAddress,
     required TResult Function(RichTextUnderline value) underline,
     required TResult Function(RichTextUrl value) url,
     required TResult Function(RichTexts value) s,
@@ -5253,6 +6300,8 @@ extension RichTextExtensions on RichText {
         return bold.call(this as RichTextBold);
       case RichTextBotCommand.constructor:
         return botCommand.call(this as RichTextBotCommand);
+      case RichTextButton.constructor:
+        return button.call(this as RichTextButton);
       case RichTextCashtag.constructor:
         return cashtag.call(this as RichTextCashtag);
       case RichTextCustomEmoji.constructor:
@@ -5297,6 +6346,8 @@ extension RichTextExtensions on RichText {
         return subscript.call(this as RichTextSubscript);
       case RichTextSuperscript.constructor:
         return superscript.call(this as RichTextSuperscript);
+      case RichTextTonAddress.constructor:
+        return tonAddress.call(this as RichTextTonAddress);
       case RichTextUnderline.constructor:
         return underline.call(this as RichTextUnderline);
       case RichTextUrl.constructor:
@@ -5313,6 +6364,7 @@ extension RichTextExtensions on RichText {
     TResult Function(RichTextBankCardNumber value)? bankCardNumber,
     TResult Function(RichTextBold value)? bold,
     TResult Function(RichTextBotCommand value)? botCommand,
+    TResult Function(RichTextButton value)? button,
     TResult Function(RichTextCashtag value)? cashtag,
     TResult Function(RichTextCustomEmoji value)? customEmoji,
     TResult Function(RichTextDateTime value)? dateTime,
@@ -5335,6 +6387,7 @@ extension RichTextExtensions on RichText {
     TResult Function(RichTextStrikethrough value)? strikethrough,
     TResult Function(RichTextSubscript value)? subscript,
     TResult Function(RichTextSuperscript value)? superscript,
+    TResult Function(RichTextTonAddress value)? tonAddress,
     TResult Function(RichTextUnderline value)? underline,
     TResult Function(RichTextUrl value)? url,
     TResult Function(RichTexts value)? s,
@@ -5364,6 +6417,11 @@ extension RichTextExtensions on RichText {
       case RichTextBotCommand.constructor:
         if (botCommand != null) {
           return botCommand.call(this as RichTextBotCommand);
+        }
+        break;
+      case RichTextButton.constructor:
+        if (button != null) {
+          return button.call(this as RichTextButton);
         }
         break;
       case RichTextCashtag.constructor:
@@ -5471,6 +6529,11 @@ extension RichTextExtensions on RichText {
       case RichTextSuperscript.constructor:
         if (superscript != null) {
           return superscript.call(this as RichTextSuperscript);
+        }
+        break;
+      case RichTextTonAddress.constructor:
+        if (tonAddress != null) {
+          return tonAddress.call(this as RichTextTonAddress);
         }
         break;
       case RichTextUnderline.constructor:
@@ -5589,13 +6652,17 @@ extension PageBlockExtensions on PageBlock {
     required TResult Function(PageBlockAudio value) audio,
     required TResult Function(PageBlockAuthorDate value) authorDate,
     required TResult Function(PageBlockBlockQuote value) blockQuote,
+    required TResult Function(PageBlockButtonRow value) buttonRow,
     required TResult Function(PageBlockChatLink value) chatLink,
     required TResult Function(PageBlockCollage value) collage,
     required TResult Function(PageBlockCover value) cover,
     required TResult Function(PageBlockDetails value) details,
     required TResult Function(PageBlockDivider value) divider,
+    required TResult Function(PageBlockDocument value) document,
     required TResult Function(PageBlockEmbedded value) embedded,
     required TResult Function(PageBlockEmbeddedPost value) embeddedPost,
+    required TResult Function(PageBlockExpandableBlockQuote value)
+    expandableBlockQuote,
     required TResult Function(PageBlockFooter value) footer,
     required TResult Function(PageBlockHeader value) header,
     required TResult Function(PageBlockKicker value) kicker,
@@ -5615,6 +6682,7 @@ extension PageBlockExtensions on PageBlock {
     required TResult Function(PageBlockTable value) table,
     required TResult Function(PageBlockThinking value) thinking,
     required TResult Function(PageBlockTitle value) title,
+    required TResult Function(PageBlockUnsupported value) unsupported,
     required TResult Function(PageBlockVideo value) video,
     required TResult Function(PageBlockVoiceNote value) voiceNote,
   }) {
@@ -5629,6 +6697,8 @@ extension PageBlockExtensions on PageBlock {
         return authorDate.call(this as PageBlockAuthorDate);
       case PageBlockBlockQuote.constructor:
         return blockQuote.call(this as PageBlockBlockQuote);
+      case PageBlockButtonRow.constructor:
+        return buttonRow.call(this as PageBlockButtonRow);
       case PageBlockChatLink.constructor:
         return chatLink.call(this as PageBlockChatLink);
       case PageBlockCollage.constructor:
@@ -5639,10 +6709,14 @@ extension PageBlockExtensions on PageBlock {
         return details.call(this as PageBlockDetails);
       case PageBlockDivider.constructor:
         return divider.call(this as PageBlockDivider);
+      case PageBlockDocument.constructor:
+        return document.call(this as PageBlockDocument);
       case PageBlockEmbedded.constructor:
         return embedded.call(this as PageBlockEmbedded);
       case PageBlockEmbeddedPost.constructor:
         return embeddedPost.call(this as PageBlockEmbeddedPost);
+      case PageBlockExpandableBlockQuote.constructor:
+        return expandableBlockQuote.call(this as PageBlockExpandableBlockQuote);
       case PageBlockFooter.constructor:
         return footer.call(this as PageBlockFooter);
       case PageBlockHeader.constructor:
@@ -5681,6 +6755,8 @@ extension PageBlockExtensions on PageBlock {
         return thinking.call(this as PageBlockThinking);
       case PageBlockTitle.constructor:
         return title.call(this as PageBlockTitle);
+      case PageBlockUnsupported.constructor:
+        return unsupported.call(this as PageBlockUnsupported);
       case PageBlockVideo.constructor:
         return video.call(this as PageBlockVideo);
       case PageBlockVoiceNote.constructor:
@@ -5695,13 +6771,16 @@ extension PageBlockExtensions on PageBlock {
     TResult Function(PageBlockAudio value)? audio,
     TResult Function(PageBlockAuthorDate value)? authorDate,
     TResult Function(PageBlockBlockQuote value)? blockQuote,
+    TResult Function(PageBlockButtonRow value)? buttonRow,
     TResult Function(PageBlockChatLink value)? chatLink,
     TResult Function(PageBlockCollage value)? collage,
     TResult Function(PageBlockCover value)? cover,
     TResult Function(PageBlockDetails value)? details,
     TResult Function(PageBlockDivider value)? divider,
+    TResult Function(PageBlockDocument value)? document,
     TResult Function(PageBlockEmbedded value)? embedded,
     TResult Function(PageBlockEmbeddedPost value)? embeddedPost,
+    TResult Function(PageBlockExpandableBlockQuote value)? expandableBlockQuote,
     TResult Function(PageBlockFooter value)? footer,
     TResult Function(PageBlockHeader value)? header,
     TResult Function(PageBlockKicker value)? kicker,
@@ -5721,6 +6800,7 @@ extension PageBlockExtensions on PageBlock {
     TResult Function(PageBlockTable value)? table,
     TResult Function(PageBlockThinking value)? thinking,
     TResult Function(PageBlockTitle value)? title,
+    TResult Function(PageBlockUnsupported value)? unsupported,
     TResult Function(PageBlockVideo value)? video,
     TResult Function(PageBlockVoiceNote value)? voiceNote,
     required TResult Function() orElse,
@@ -5751,6 +6831,11 @@ extension PageBlockExtensions on PageBlock {
           return blockQuote.call(this as PageBlockBlockQuote);
         }
         break;
+      case PageBlockButtonRow.constructor:
+        if (buttonRow != null) {
+          return buttonRow.call(this as PageBlockButtonRow);
+        }
+        break;
       case PageBlockChatLink.constructor:
         if (chatLink != null) {
           return chatLink.call(this as PageBlockChatLink);
@@ -5776,6 +6861,11 @@ extension PageBlockExtensions on PageBlock {
           return divider.call(this as PageBlockDivider);
         }
         break;
+      case PageBlockDocument.constructor:
+        if (document != null) {
+          return document.call(this as PageBlockDocument);
+        }
+        break;
       case PageBlockEmbedded.constructor:
         if (embedded != null) {
           return embedded.call(this as PageBlockEmbedded);
@@ -5784,6 +6874,13 @@ extension PageBlockExtensions on PageBlock {
       case PageBlockEmbeddedPost.constructor:
         if (embeddedPost != null) {
           return embeddedPost.call(this as PageBlockEmbeddedPost);
+        }
+        break;
+      case PageBlockExpandableBlockQuote.constructor:
+        if (expandableBlockQuote != null) {
+          return expandableBlockQuote.call(
+            this as PageBlockExpandableBlockQuote,
+          );
         }
         break;
       case PageBlockFooter.constructor:
@@ -5878,6 +6975,11 @@ extension PageBlockExtensions on PageBlock {
           return title.call(this as PageBlockTitle);
         }
         break;
+      case PageBlockUnsupported.constructor:
+        if (unsupported != null) {
+          return unsupported.call(this as PageBlockUnsupported);
+        }
+        break;
       case PageBlockVideo.constructor:
         if (video != null) {
           return video.call(this as PageBlockVideo);
@@ -5936,6 +7038,7 @@ extension LinkPreviewTypeExtensions on LinkPreviewType {
     required TResult Function(LinkPreviewTypeArticle value) article,
     required TResult Function(LinkPreviewTypeAudio value) audio,
     required TResult Function(LinkPreviewTypeBackground value) background,
+    required TResult Function(LinkPreviewTypeBotInvite value) botInvite,
     required TResult Function(LinkPreviewTypeChannelBoost value) channelBoost,
     required TResult Function(LinkPreviewTypeChat value) chat,
     required TResult Function(LinkPreviewTypeDirectMessagesChat value)
@@ -5994,6 +7097,8 @@ extension LinkPreviewTypeExtensions on LinkPreviewType {
         return audio.call(this as LinkPreviewTypeAudio);
       case LinkPreviewTypeBackground.constructor:
         return background.call(this as LinkPreviewTypeBackground);
+      case LinkPreviewTypeBotInvite.constructor:
+        return botInvite.call(this as LinkPreviewTypeBotInvite);
       case LinkPreviewTypeChannelBoost.constructor:
         return channelBoost.call(this as LinkPreviewTypeChannelBoost);
       case LinkPreviewTypeChat.constructor:
@@ -6085,6 +7190,7 @@ extension LinkPreviewTypeExtensions on LinkPreviewType {
     TResult Function(LinkPreviewTypeArticle value)? article,
     TResult Function(LinkPreviewTypeAudio value)? audio,
     TResult Function(LinkPreviewTypeBackground value)? background,
+    TResult Function(LinkPreviewTypeBotInvite value)? botInvite,
     TResult Function(LinkPreviewTypeChannelBoost value)? channelBoost,
     TResult Function(LinkPreviewTypeChat value)? chat,
     TResult Function(LinkPreviewTypeDirectMessagesChat value)?
@@ -6156,6 +7262,11 @@ extension LinkPreviewTypeExtensions on LinkPreviewType {
       case LinkPreviewTypeBackground.constructor:
         if (background != null) {
           return background.call(this as LinkPreviewTypeBackground);
+        }
+        break;
+      case LinkPreviewTypeBotInvite.constructor:
+        if (botInvite != null) {
+          return botInvite.call(this as LinkPreviewTypeBotInvite);
         }
         break;
       case LinkPreviewTypeChannelBoost.constructor:
@@ -7494,6 +8605,7 @@ extension MessageContentExtensions on MessageContent {
     required TResult Function(MessageAudio value) messageAudio,
     required TResult Function(MessageBasicGroupChatCreate value)
     messageBasicGroupChatCreate,
+    required TResult Function(MessageBotInvite value) messageBotInvite,
     required TResult Function(MessageBotWriteAccessAllowed value)
     messageBotWriteAccessAllowed,
     required TResult Function(MessageCall value) messageCall,
@@ -7520,6 +8632,8 @@ extension MessageContentExtensions on MessageContent {
     messageChatJoinByLink,
     required TResult Function(MessageChatJoinByRequest value)
     messageChatJoinByRequest,
+    required TResult Function(MessageChatJoinFromCommunity value)
+    messageChatJoinFromCommunity,
     required TResult Function(MessageChatOwnerChanged value)
     messageChatOwnerChanged,
     required TResult Function(MessageChatOwnerLeft value) messageChatOwnerLeft,
@@ -7565,9 +8679,9 @@ extension MessageContentExtensions on MessageContent {
     required TResult Function(MessageGame value) messageGame,
     required TResult Function(MessageGameScore value) messageGameScore,
     required TResult Function(MessageGift value) messageGift,
+    required TResult Function(MessageGiftedGrams value) messageGiftedGrams,
     required TResult Function(MessageGiftedPremium value) messageGiftedPremium,
     required TResult Function(MessageGiftedStars value) messageGiftedStars,
-    required TResult Function(MessageGiftedTon value) messageGiftedTon,
     required TResult Function(MessageGiveaway value) messageGiveaway,
     required TResult Function(MessageGiveawayCompleted value)
     messageGiveawayCompleted,
@@ -7636,8 +8750,16 @@ extension MessageContentExtensions on MessageContent {
     required TResult Function(MessageSupergroupChatCreate value)
     messageSupergroupChatCreate,
     required TResult Function(MessageText value) messageText,
+    required TResult Function(MessageTonConnectRequest value)
+    messageTonConnectRequest,
+    required TResult Function(MessageTonWalletTransfer value)
+    messageTonWalletTransfer,
+    required TResult Function(MessageUnpaidMessagesAllowedByLink value)
+    messageUnpaidMessagesAllowedByLink,
     required TResult Function(MessageUnsupported value) messageUnsupported,
     required TResult Function(MessageUpgradedGift value) messageUpgradedGift,
+    required TResult Function(MessageUpgradedGiftOnChainPurchaseOffer value)
+    messageUpgradedGiftOnChainPurchaseOffer,
     required TResult Function(MessageUpgradedGiftPurchaseOffer value)
     messageUpgradedGiftPurchaseOffer,
     required TResult Function(MessageUpgradedGiftPurchaseOfferRejected value)
@@ -7657,6 +8779,7 @@ extension MessageContentExtensions on MessageContent {
     messageWebAppDataReceived,
     required TResult Function(MessageWebAppDataSent value)
     messageWebAppDataSent,
+    required TResult Function(MessageWidget value) messageWidget,
   }) {
     switch (getConstructor()) {
       case MessageAnimatedEmoji.constructor:
@@ -7669,6 +8792,8 @@ extension MessageContentExtensions on MessageContent {
         return messageBasicGroupChatCreate.call(
           this as MessageBasicGroupChatCreate,
         );
+      case MessageBotInvite.constructor:
+        return messageBotInvite.call(this as MessageBotInvite);
       case MessageBotWriteAccessAllowed.constructor:
         return messageBotWriteAccessAllowed.call(
           this as MessageBotWriteAccessAllowed,
@@ -7703,6 +8828,10 @@ extension MessageContentExtensions on MessageContent {
         return messageChatJoinByLink.call(this as MessageChatJoinByLink);
       case MessageChatJoinByRequest.constructor:
         return messageChatJoinByRequest.call(this as MessageChatJoinByRequest);
+      case MessageChatJoinFromCommunity.constructor:
+        return messageChatJoinFromCommunity.call(
+          this as MessageChatJoinFromCommunity,
+        );
       case MessageChatOwnerChanged.constructor:
         return messageChatOwnerChanged.call(this as MessageChatOwnerChanged);
       case MessageChatOwnerLeft.constructor:
@@ -7777,12 +8906,12 @@ extension MessageContentExtensions on MessageContent {
         return messageGameScore.call(this as MessageGameScore);
       case MessageGift.constructor:
         return messageGift.call(this as MessageGift);
+      case MessageGiftedGrams.constructor:
+        return messageGiftedGrams.call(this as MessageGiftedGrams);
       case MessageGiftedPremium.constructor:
         return messageGiftedPremium.call(this as MessageGiftedPremium);
       case MessageGiftedStars.constructor:
         return messageGiftedStars.call(this as MessageGiftedStars);
-      case MessageGiftedTon.constructor:
-        return messageGiftedTon.call(this as MessageGiftedTon);
       case MessageGiveaway.constructor:
         return messageGiveaway.call(this as MessageGiveaway);
       case MessageGiveawayCompleted.constructor:
@@ -7893,10 +9022,22 @@ extension MessageContentExtensions on MessageContent {
         );
       case MessageText.constructor:
         return messageText.call(this as MessageText);
+      case MessageTonConnectRequest.constructor:
+        return messageTonConnectRequest.call(this as MessageTonConnectRequest);
+      case MessageTonWalletTransfer.constructor:
+        return messageTonWalletTransfer.call(this as MessageTonWalletTransfer);
+      case MessageUnpaidMessagesAllowedByLink.constructor:
+        return messageUnpaidMessagesAllowedByLink.call(
+          this as MessageUnpaidMessagesAllowedByLink,
+        );
       case MessageUnsupported.constructor:
         return messageUnsupported.call(this as MessageUnsupported);
       case MessageUpgradedGift.constructor:
         return messageUpgradedGift.call(this as MessageUpgradedGift);
+      case MessageUpgradedGiftOnChainPurchaseOffer.constructor:
+        return messageUpgradedGiftOnChainPurchaseOffer.call(
+          this as MessageUpgradedGiftOnChainPurchaseOffer,
+        );
       case MessageUpgradedGiftPurchaseOffer.constructor:
         return messageUpgradedGiftPurchaseOffer.call(
           this as MessageUpgradedGiftPurchaseOffer,
@@ -7929,6 +9070,8 @@ extension MessageContentExtensions on MessageContent {
         );
       case MessageWebAppDataSent.constructor:
         return messageWebAppDataSent.call(this as MessageWebAppDataSent);
+      case MessageWidget.constructor:
+        return messageWidget.call(this as MessageWidget);
     }
     throw StateError('not handled type Generator');
   }
@@ -7939,6 +9082,7 @@ extension MessageContentExtensions on MessageContent {
     TResult Function(MessageAudio value)? messageAudio,
     TResult Function(MessageBasicGroupChatCreate value)?
     messageBasicGroupChatCreate,
+    TResult Function(MessageBotInvite value)? messageBotInvite,
     TResult Function(MessageBotWriteAccessAllowed value)?
     messageBotWriteAccessAllowed,
     TResult Function(MessageCall value)? messageCall,
@@ -7956,6 +9100,8 @@ extension MessageContentExtensions on MessageContent {
     messageChatHasProtectedContentToggled,
     TResult Function(MessageChatJoinByLink value)? messageChatJoinByLink,
     TResult Function(MessageChatJoinByRequest value)? messageChatJoinByRequest,
+    TResult Function(MessageChatJoinFromCommunity value)?
+    messageChatJoinFromCommunity,
     TResult Function(MessageChatOwnerChanged value)? messageChatOwnerChanged,
     TResult Function(MessageChatOwnerLeft value)? messageChatOwnerLeft,
     TResult Function(MessageChatRemovedFromCommunity value)?
@@ -7993,9 +9139,9 @@ extension MessageContentExtensions on MessageContent {
     TResult Function(MessageGame value)? messageGame,
     TResult Function(MessageGameScore value)? messageGameScore,
     TResult Function(MessageGift value)? messageGift,
+    TResult Function(MessageGiftedGrams value)? messageGiftedGrams,
     TResult Function(MessageGiftedPremium value)? messageGiftedPremium,
     TResult Function(MessageGiftedStars value)? messageGiftedStars,
-    TResult Function(MessageGiftedTon value)? messageGiftedTon,
     TResult Function(MessageGiveaway value)? messageGiveaway,
     TResult Function(MessageGiveawayCompleted value)? messageGiveawayCompleted,
     TResult Function(MessageGiveawayCreated value)? messageGiveawayCreated,
@@ -8051,8 +9197,14 @@ extension MessageContentExtensions on MessageContent {
     TResult Function(MessageSupergroupChatCreate value)?
     messageSupergroupChatCreate,
     TResult Function(MessageText value)? messageText,
+    TResult Function(MessageTonConnectRequest value)? messageTonConnectRequest,
+    TResult Function(MessageTonWalletTransfer value)? messageTonWalletTransfer,
+    TResult Function(MessageUnpaidMessagesAllowedByLink value)?
+    messageUnpaidMessagesAllowedByLink,
     TResult Function(MessageUnsupported value)? messageUnsupported,
     TResult Function(MessageUpgradedGift value)? messageUpgradedGift,
+    TResult Function(MessageUpgradedGiftOnChainPurchaseOffer value)?
+    messageUpgradedGiftOnChainPurchaseOffer,
     TResult Function(MessageUpgradedGiftPurchaseOffer value)?
     messageUpgradedGiftPurchaseOffer,
     TResult Function(MessageUpgradedGiftPurchaseOfferRejected value)?
@@ -8069,6 +9221,7 @@ extension MessageContentExtensions on MessageContent {
     TResult Function(MessageWebAppDataReceived value)?
     messageWebAppDataReceived,
     TResult Function(MessageWebAppDataSent value)? messageWebAppDataSent,
+    TResult Function(MessageWidget value)? messageWidget,
     required TResult Function() orElse,
   }) {
     switch (getConstructor()) {
@@ -8092,6 +9245,11 @@ extension MessageContentExtensions on MessageContent {
           return messageBasicGroupChatCreate.call(
             this as MessageBasicGroupChatCreate,
           );
+        }
+        break;
+      case MessageBotInvite.constructor:
+        if (messageBotInvite != null) {
+          return messageBotInvite.call(this as MessageBotInvite);
         }
         break;
       case MessageBotWriteAccessAllowed.constructor:
@@ -8166,6 +9324,13 @@ extension MessageContentExtensions on MessageContent {
         if (messageChatJoinByRequest != null) {
           return messageChatJoinByRequest.call(
             this as MessageChatJoinByRequest,
+          );
+        }
+        break;
+      case MessageChatJoinFromCommunity.constructor:
+        if (messageChatJoinFromCommunity != null) {
+          return messageChatJoinFromCommunity.call(
+            this as MessageChatJoinFromCommunity,
           );
         }
         break;
@@ -8336,6 +9501,11 @@ extension MessageContentExtensions on MessageContent {
           return messageGift.call(this as MessageGift);
         }
         break;
+      case MessageGiftedGrams.constructor:
+        if (messageGiftedGrams != null) {
+          return messageGiftedGrams.call(this as MessageGiftedGrams);
+        }
+        break;
       case MessageGiftedPremium.constructor:
         if (messageGiftedPremium != null) {
           return messageGiftedPremium.call(this as MessageGiftedPremium);
@@ -8344,11 +9514,6 @@ extension MessageContentExtensions on MessageContent {
       case MessageGiftedStars.constructor:
         if (messageGiftedStars != null) {
           return messageGiftedStars.call(this as MessageGiftedStars);
-        }
-        break;
-      case MessageGiftedTon.constructor:
-        if (messageGiftedTon != null) {
-          return messageGiftedTon.call(this as MessageGiftedTon);
         }
         break;
       case MessageGiveaway.constructor:
@@ -8594,6 +9759,27 @@ extension MessageContentExtensions on MessageContent {
           return messageText.call(this as MessageText);
         }
         break;
+      case MessageTonConnectRequest.constructor:
+        if (messageTonConnectRequest != null) {
+          return messageTonConnectRequest.call(
+            this as MessageTonConnectRequest,
+          );
+        }
+        break;
+      case MessageTonWalletTransfer.constructor:
+        if (messageTonWalletTransfer != null) {
+          return messageTonWalletTransfer.call(
+            this as MessageTonWalletTransfer,
+          );
+        }
+        break;
+      case MessageUnpaidMessagesAllowedByLink.constructor:
+        if (messageUnpaidMessagesAllowedByLink != null) {
+          return messageUnpaidMessagesAllowedByLink.call(
+            this as MessageUnpaidMessagesAllowedByLink,
+          );
+        }
+        break;
       case MessageUnsupported.constructor:
         if (messageUnsupported != null) {
           return messageUnsupported.call(this as MessageUnsupported);
@@ -8602,6 +9788,13 @@ extension MessageContentExtensions on MessageContent {
       case MessageUpgradedGift.constructor:
         if (messageUpgradedGift != null) {
           return messageUpgradedGift.call(this as MessageUpgradedGift);
+        }
+        break;
+      case MessageUpgradedGiftOnChainPurchaseOffer.constructor:
+        if (messageUpgradedGiftOnChainPurchaseOffer != null) {
+          return messageUpgradedGiftOnChainPurchaseOffer.call(
+            this as MessageUpgradedGiftOnChainPurchaseOffer,
+          );
         }
         break;
       case MessageUpgradedGiftPurchaseOffer.constructor:
@@ -8670,6 +9863,11 @@ extension MessageContentExtensions on MessageContent {
       case MessageWebAppDataSent.constructor:
         if (messageWebAppDataSent != null) {
           return messageWebAppDataSent.call(this as MessageWebAppDataSent);
+        }
+        break;
+      case MessageWidget.constructor:
+        if (messageWidget != null) {
+          return messageWidget.call(this as MessageWidget);
         }
         break;
     }
@@ -8782,6 +9980,7 @@ extension TextEntityTypeExtensions on TextEntityType {
     required TResult Function(TextEntityTypeSpoiler value) spoiler,
     required TResult Function(TextEntityTypeStrikethrough value) strikethrough,
     required TResult Function(TextEntityTypeTextUrl value) textUrl,
+    required TResult Function(TextEntityTypeTonAddress value) tonAddress,
     required TResult Function(TextEntityTypeUnderline value) underline,
     required TResult Function(TextEntityTypeUrl value) url,
   }) {
@@ -8830,6 +10029,8 @@ extension TextEntityTypeExtensions on TextEntityType {
         return strikethrough.call(this as TextEntityTypeStrikethrough);
       case TextEntityTypeTextUrl.constructor:
         return textUrl.call(this as TextEntityTypeTextUrl);
+      case TextEntityTypeTonAddress.constructor:
+        return tonAddress.call(this as TextEntityTypeTonAddress);
       case TextEntityTypeUnderline.constructor:
         return underline.call(this as TextEntityTypeUnderline);
       case TextEntityTypeUrl.constructor:
@@ -8861,6 +10062,7 @@ extension TextEntityTypeExtensions on TextEntityType {
     TResult Function(TextEntityTypeSpoiler value)? spoiler,
     TResult Function(TextEntityTypeStrikethrough value)? strikethrough,
     TResult Function(TextEntityTypeTextUrl value)? textUrl,
+    TResult Function(TextEntityTypeTonAddress value)? tonAddress,
     TResult Function(TextEntityTypeUnderline value)? underline,
     TResult Function(TextEntityTypeUrl value)? url,
     required TResult Function() orElse,
@@ -8971,6 +10173,11 @@ extension TextEntityTypeExtensions on TextEntityType {
       case TextEntityTypeTextUrl.constructor:
         if (textUrl != null) {
           return textUrl.call(this as TextEntityTypeTextUrl);
+        }
+        break;
+      case TextEntityTypeTonAddress.constructor:
+        if (tonAddress != null) {
+          return tonAddress.call(this as TextEntityTypeTonAddress);
         }
         break;
       case TextEntityTypeUnderline.constructor:
@@ -9266,9 +10473,13 @@ extension InputPageBlockExtensions on InputPageBlock {
     required TResult Function(InputPageBlockAnimation value) animation,
     required TResult Function(InputPageBlockAudio value) audio,
     required TResult Function(InputPageBlockBlockQuote value) blockQuote,
+    required TResult Function(InputPageBlockButtonRow value) buttonRow,
     required TResult Function(InputPageBlockCollage value) collage,
     required TResult Function(InputPageBlockDetails value) details,
     required TResult Function(InputPageBlockDivider value) divider,
+    required TResult Function(InputPageBlockDocument value) document,
+    required TResult Function(InputPageBlockExpandableBlockQuote value)
+    expandableBlockQuote,
     required TResult Function(InputPageBlockFooter value) footer,
     required TResult Function(InputPageBlockList value) list,
     required TResult Function(InputPageBlockMap value) map,
@@ -9295,12 +10506,20 @@ extension InputPageBlockExtensions on InputPageBlock {
         return audio.call(this as InputPageBlockAudio);
       case InputPageBlockBlockQuote.constructor:
         return blockQuote.call(this as InputPageBlockBlockQuote);
+      case InputPageBlockButtonRow.constructor:
+        return buttonRow.call(this as InputPageBlockButtonRow);
       case InputPageBlockCollage.constructor:
         return collage.call(this as InputPageBlockCollage);
       case InputPageBlockDetails.constructor:
         return details.call(this as InputPageBlockDetails);
       case InputPageBlockDivider.constructor:
         return divider.call(this as InputPageBlockDivider);
+      case InputPageBlockDocument.constructor:
+        return document.call(this as InputPageBlockDocument);
+      case InputPageBlockExpandableBlockQuote.constructor:
+        return expandableBlockQuote.call(
+          this as InputPageBlockExpandableBlockQuote,
+        );
       case InputPageBlockFooter.constructor:
         return footer.call(this as InputPageBlockFooter);
       case InputPageBlockList.constructor:
@@ -9340,9 +10559,13 @@ extension InputPageBlockExtensions on InputPageBlock {
     TResult Function(InputPageBlockAnimation value)? animation,
     TResult Function(InputPageBlockAudio value)? audio,
     TResult Function(InputPageBlockBlockQuote value)? blockQuote,
+    TResult Function(InputPageBlockButtonRow value)? buttonRow,
     TResult Function(InputPageBlockCollage value)? collage,
     TResult Function(InputPageBlockDetails value)? details,
     TResult Function(InputPageBlockDivider value)? divider,
+    TResult Function(InputPageBlockDocument value)? document,
+    TResult Function(InputPageBlockExpandableBlockQuote value)?
+    expandableBlockQuote,
     TResult Function(InputPageBlockFooter value)? footer,
     TResult Function(InputPageBlockList value)? list,
     TResult Function(InputPageBlockMap value)? map,
@@ -9381,6 +10604,11 @@ extension InputPageBlockExtensions on InputPageBlock {
           return blockQuote.call(this as InputPageBlockBlockQuote);
         }
         break;
+      case InputPageBlockButtonRow.constructor:
+        if (buttonRow != null) {
+          return buttonRow.call(this as InputPageBlockButtonRow);
+        }
+        break;
       case InputPageBlockCollage.constructor:
         if (collage != null) {
           return collage.call(this as InputPageBlockCollage);
@@ -9394,6 +10622,18 @@ extension InputPageBlockExtensions on InputPageBlock {
       case InputPageBlockDivider.constructor:
         if (divider != null) {
           return divider.call(this as InputPageBlockDivider);
+        }
+        break;
+      case InputPageBlockDocument.constructor:
+        if (document != null) {
+          return document.call(this as InputPageBlockDocument);
+        }
+        break;
+      case InputPageBlockExpandableBlockQuote.constructor:
+        if (expandableBlockQuote != null) {
+          return expandableBlockQuote.call(
+            this as InputPageBlockExpandableBlockQuote,
+          );
         }
         break;
       case InputPageBlockFooter.constructor:
@@ -9496,6 +10736,8 @@ extension InputMessageContentExtensions on InputMessageContent {
     required TResult Function(InputMessagePoll value) inputMessagePoll,
     required TResult Function(InputMessageRichMessage value)
     inputMessageRichMessage,
+    required TResult Function(InputMessageSharedWidget value)
+    inputMessageSharedWidget,
     required TResult Function(InputMessageStakeDice value)
     inputMessageStakeDice,
     required TResult Function(InputMessageSticker value) inputMessageSticker,
@@ -9507,6 +10749,7 @@ extension InputMessageContentExtensions on InputMessageContent {
     inputMessageVideoNote,
     required TResult Function(InputMessageVoiceNote value)
     inputMessageVoiceNote,
+    required TResult Function(InputMessageWidget value) inputMessageWidget,
   }) {
     switch (getConstructor()) {
       case InputMessageAnimation.constructor:
@@ -9539,6 +10782,8 @@ extension InputMessageContentExtensions on InputMessageContent {
         return inputMessagePoll.call(this as InputMessagePoll);
       case InputMessageRichMessage.constructor:
         return inputMessageRichMessage.call(this as InputMessageRichMessage);
+      case InputMessageSharedWidget.constructor:
+        return inputMessageSharedWidget.call(this as InputMessageSharedWidget);
       case InputMessageStakeDice.constructor:
         return inputMessageStakeDice.call(this as InputMessageStakeDice);
       case InputMessageSticker.constructor:
@@ -9555,6 +10800,8 @@ extension InputMessageContentExtensions on InputMessageContent {
         return inputMessageVideoNote.call(this as InputMessageVideoNote);
       case InputMessageVoiceNote.constructor:
         return inputMessageVoiceNote.call(this as InputMessageVoiceNote);
+      case InputMessageWidget.constructor:
+        return inputMessageWidget.call(this as InputMessageWidget);
     }
     throw StateError('not handled type Generator');
   }
@@ -9575,6 +10822,7 @@ extension InputMessageContentExtensions on InputMessageContent {
     TResult Function(InputMessagePhoto value)? inputMessagePhoto,
     TResult Function(InputMessagePoll value)? inputMessagePoll,
     TResult Function(InputMessageRichMessage value)? inputMessageRichMessage,
+    TResult Function(InputMessageSharedWidget value)? inputMessageSharedWidget,
     TResult Function(InputMessageStakeDice value)? inputMessageStakeDice,
     TResult Function(InputMessageSticker value)? inputMessageSticker,
     TResult Function(InputMessageStory value)? inputMessageStory,
@@ -9583,6 +10831,7 @@ extension InputMessageContentExtensions on InputMessageContent {
     TResult Function(InputMessageVideo value)? inputMessageVideo,
     TResult Function(InputMessageVideoNote value)? inputMessageVideoNote,
     TResult Function(InputMessageVoiceNote value)? inputMessageVoiceNote,
+    TResult Function(InputMessageWidget value)? inputMessageWidget,
     required TResult Function() orElse,
   }) {
     switch (getConstructor()) {
@@ -9663,6 +10912,13 @@ extension InputMessageContentExtensions on InputMessageContent {
           return inputMessageRichMessage.call(this as InputMessageRichMessage);
         }
         break;
+      case InputMessageSharedWidget.constructor:
+        if (inputMessageSharedWidget != null) {
+          return inputMessageSharedWidget.call(
+            this as InputMessageSharedWidget,
+          );
+        }
+        break;
       case InputMessageStakeDice.constructor:
         if (inputMessageStakeDice != null) {
           return inputMessageStakeDice.call(this as InputMessageStakeDice);
@@ -9701,6 +10957,11 @@ extension InputMessageContentExtensions on InputMessageContent {
       case InputMessageVoiceNote.constructor:
         if (inputMessageVoiceNote != null) {
           return inputMessageVoiceNote.call(this as InputMessageVoiceNote);
+        }
+        break;
+      case InputMessageWidget.constructor:
+        if (inputMessageWidget != null) {
+          return inputMessageWidget.call(this as InputMessageWidget);
         }
         break;
     }
@@ -9916,6 +11177,8 @@ extension SearchMessagesChatTypeFilterExtensions
   TResult map<TResult extends Object?>({
     required TResult Function(SearchMessagesChatTypeFilterChannel value)
     channel,
+    required TResult Function(SearchMessagesChatTypeFilterCommunity value)
+    community,
     required TResult Function(SearchMessagesChatTypeFilterGroup value) group,
     required TResult Function(SearchMessagesChatTypeFilterPrivate value)
     private,
@@ -9923,6 +11186,8 @@ extension SearchMessagesChatTypeFilterExtensions
     switch (getConstructor()) {
       case SearchMessagesChatTypeFilterChannel.constructor:
         return channel.call(this as SearchMessagesChatTypeFilterChannel);
+      case SearchMessagesChatTypeFilterCommunity.constructor:
+        return community.call(this as SearchMessagesChatTypeFilterCommunity);
       case SearchMessagesChatTypeFilterGroup.constructor:
         return group.call(this as SearchMessagesChatTypeFilterGroup);
       case SearchMessagesChatTypeFilterPrivate.constructor:
@@ -9933,6 +11198,7 @@ extension SearchMessagesChatTypeFilterExtensions
 
   TResult maybeMap<TResult extends Object?>({
     TResult Function(SearchMessagesChatTypeFilterChannel value)? channel,
+    TResult Function(SearchMessagesChatTypeFilterCommunity value)? community,
     TResult Function(SearchMessagesChatTypeFilterGroup value)? group,
     TResult Function(SearchMessagesChatTypeFilterPrivate value)? private,
     required TResult Function() orElse,
@@ -9941,6 +11207,11 @@ extension SearchMessagesChatTypeFilterExtensions
       case SearchMessagesChatTypeFilterChannel.constructor:
         if (channel != null) {
           return channel.call(this as SearchMessagesChatTypeFilterChannel);
+        }
+        break;
+      case SearchMessagesChatTypeFilterCommunity.constructor:
+        if (community != null) {
+          return community.call(this as SearchMessagesChatTypeFilterCommunity);
         }
         break;
       case SearchMessagesChatTypeFilterGroup.constructor:
@@ -10396,7 +11667,6 @@ extension StoryAreaTypeExtensions on StoryAreaType {
 
 extension InputStoryAreaTypeExtensions on InputStoryAreaType {
   TResult map<TResult extends Object?>({
-    required TResult Function(InputStoryAreaTypeFoundVenue value) foundVenue,
     required TResult Function(InputStoryAreaTypeLink value) link,
     required TResult Function(InputStoryAreaTypeLocation value) location,
     required TResult Function(InputStoryAreaTypeMessage value) message,
@@ -10409,8 +11679,6 @@ extension InputStoryAreaTypeExtensions on InputStoryAreaType {
     required TResult Function(InputStoryAreaTypeWeather value) weather,
   }) {
     switch (getConstructor()) {
-      case InputStoryAreaTypeFoundVenue.constructor:
-        return foundVenue.call(this as InputStoryAreaTypeFoundVenue);
       case InputStoryAreaTypeLink.constructor:
         return link.call(this as InputStoryAreaTypeLink);
       case InputStoryAreaTypeLocation.constructor:
@@ -10432,7 +11700,6 @@ extension InputStoryAreaTypeExtensions on InputStoryAreaType {
   }
 
   TResult maybeMap<TResult extends Object?>({
-    TResult Function(InputStoryAreaTypeFoundVenue value)? foundVenue,
     TResult Function(InputStoryAreaTypeLink value)? link,
     TResult Function(InputStoryAreaTypeLocation value)? location,
     TResult Function(InputStoryAreaTypeMessage value)? message,
@@ -10444,11 +11711,6 @@ extension InputStoryAreaTypeExtensions on InputStoryAreaType {
     required TResult Function() orElse,
   }) {
     switch (getConstructor()) {
-      case InputStoryAreaTypeFoundVenue.constructor:
-        if (foundVenue != null) {
-          return foundVenue.call(this as InputStoryAreaTypeFoundVenue);
-        }
-        break;
       case InputStoryAreaTypeLink.constructor:
         if (link != null) {
           return link.call(this as InputStoryAreaTypeLink);
@@ -12008,6 +13270,51 @@ extension CallbackQueryPayloadExtensions on CallbackQueryPayload {
       case CallbackQueryPayloadGame.constructor:
         if (game != null) {
           return game.call(this as CallbackQueryPayloadGame);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension WidgetQueryTypeExtensions on WidgetQueryType {
+  TResult map<TResult extends Object?>({
+    required TResult Function(WidgetQueryTypeData value) data,
+    required TResult Function(WidgetQueryTypeSentTransaction value)
+    sentTransaction,
+    required TResult Function(WidgetQueryTypeSignData value) signData,
+  }) {
+    switch (getConstructor()) {
+      case WidgetQueryTypeData.constructor:
+        return data.call(this as WidgetQueryTypeData);
+      case WidgetQueryTypeSentTransaction.constructor:
+        return sentTransaction.call(this as WidgetQueryTypeSentTransaction);
+      case WidgetQueryTypeSignData.constructor:
+        return signData.call(this as WidgetQueryTypeSignData);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WidgetQueryTypeData value)? data,
+    TResult Function(WidgetQueryTypeSentTransaction value)? sentTransaction,
+    TResult Function(WidgetQueryTypeSignData value)? signData,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case WidgetQueryTypeData.constructor:
+        if (data != null) {
+          return data.call(this as WidgetQueryTypeData);
+        }
+        break;
+      case WidgetQueryTypeSentTransaction.constructor:
+        if (sentTransaction != null) {
+          return sentTransaction.call(this as WidgetQueryTypeSentTransaction);
+        }
+        break;
+      case WidgetQueryTypeSignData.constructor:
+        if (signData != null) {
+          return signData.call(this as WidgetQueryTypeSignData);
         }
         break;
     }
@@ -14823,6 +16130,10 @@ extension PushMessageContentExtensions on PushMessageContent {
     required TResult Function(PushMessageContentSuggestProfilePhoto value)
     suggestProfilePhoto,
     required TResult Function(PushMessageContentText value) text,
+    required TResult Function(PushMessageContentTonConnectRequest value)
+    tonConnectRequest,
+    required TResult Function(PushMessageContentTonWalletTransfer value)
+    tonWalletTransfer,
     required TResult Function(PushMessageContentUpgradedGift value)
     upgradedGift,
     required TResult Function(PushMessageContentVideo value) video,
@@ -14938,6 +16249,14 @@ extension PushMessageContentExtensions on PushMessageContent {
         );
       case PushMessageContentText.constructor:
         return text.call(this as PushMessageContentText);
+      case PushMessageContentTonConnectRequest.constructor:
+        return tonConnectRequest.call(
+          this as PushMessageContentTonConnectRequest,
+        );
+      case PushMessageContentTonWalletTransfer.constructor:
+        return tonWalletTransfer.call(
+          this as PushMessageContentTonWalletTransfer,
+        );
       case PushMessageContentUpgradedGift.constructor:
         return upgradedGift.call(this as PushMessageContentUpgradedGift);
       case PushMessageContentVideo.constructor:
@@ -15009,6 +16328,10 @@ extension PushMessageContentExtensions on PushMessageContent {
     TResult Function(PushMessageContentSuggestProfilePhoto value)?
     suggestProfilePhoto,
     TResult Function(PushMessageContentText value)? text,
+    TResult Function(PushMessageContentTonConnectRequest value)?
+    tonConnectRequest,
+    TResult Function(PushMessageContentTonWalletTransfer value)?
+    tonWalletTransfer,
     TResult Function(PushMessageContentUpgradedGift value)? upgradedGift,
     TResult Function(PushMessageContentVideo value)? video,
     TResult Function(PushMessageContentVideoChatEnded value)? videoChatEnded,
@@ -15253,6 +16576,20 @@ extension PushMessageContentExtensions on PushMessageContent {
       case PushMessageContentText.constructor:
         if (text != null) {
           return text.call(this as PushMessageContentText);
+        }
+        break;
+      case PushMessageContentTonConnectRequest.constructor:
+        if (tonConnectRequest != null) {
+          return tonConnectRequest.call(
+            this as PushMessageContentTonConnectRequest,
+          );
+        }
+        break;
+      case PushMessageContentTonWalletTransfer.constructor:
+        if (tonWalletTransfer != null) {
+          return tonWalletTransfer.call(
+            this as PushMessageContentTonWalletTransfer,
+          );
         }
         break;
       case PushMessageContentUpgradedGift.constructor:
@@ -16643,6 +17980,7 @@ extension InternalLinkTypeExtensions on InternalLinkType {
     required TResult Function(InternalLinkTypeBackground value) background,
     required TResult Function(InternalLinkTypeBotAddToChannel value)
     botAddToChannel,
+    required TResult Function(InternalLinkTypeBotInvite value) botInvite,
     required TResult Function(InternalLinkTypeBotStart value) botStart,
     required TResult Function(InternalLinkTypeBotStartInGroup value)
     botStartInGroup,
@@ -16709,6 +18047,9 @@ extension InternalLinkTypeExtensions on InternalLinkType {
     required TResult Function(InternalLinkTypeTextCompositionStyle value)
     textCompositionStyle,
     required TResult Function(InternalLinkTypeTheme value) theme,
+    required TResult Function(InternalLinkTypeTonConnect value) tonConnect,
+    required TResult Function(InternalLinkTypeTonWalletTransfer value)
+    tonWalletTransfer,
     required TResult Function(InternalLinkTypeUnknownDeepLink value)
     unknownDeepLink,
     required TResult Function(InternalLinkTypeUpgradedGift value) upgradedGift,
@@ -16731,6 +18072,8 @@ extension InternalLinkTypeExtensions on InternalLinkType {
         return background.call(this as InternalLinkTypeBackground);
       case InternalLinkTypeBotAddToChannel.constructor:
         return botAddToChannel.call(this as InternalLinkTypeBotAddToChannel);
+      case InternalLinkTypeBotInvite.constructor:
+        return botInvite.call(this as InternalLinkTypeBotInvite);
       case InternalLinkTypeBotStart.constructor:
         return botStart.call(this as InternalLinkTypeBotStart);
       case InternalLinkTypeBotStartInGroup.constructor:
@@ -16843,6 +18186,12 @@ extension InternalLinkTypeExtensions on InternalLinkType {
         );
       case InternalLinkTypeTheme.constructor:
         return theme.call(this as InternalLinkTypeTheme);
+      case InternalLinkTypeTonConnect.constructor:
+        return tonConnect.call(this as InternalLinkTypeTonConnect);
+      case InternalLinkTypeTonWalletTransfer.constructor:
+        return tonWalletTransfer.call(
+          this as InternalLinkTypeTonWalletTransfer,
+        );
       case InternalLinkTypeUnknownDeepLink.constructor:
         return unknownDeepLink.call(this as InternalLinkTypeUnknownDeepLink);
       case InternalLinkTypeUpgradedGift.constructor:
@@ -16866,6 +18215,7 @@ extension InternalLinkTypeExtensions on InternalLinkType {
     authenticationCode,
     TResult Function(InternalLinkTypeBackground value)? background,
     TResult Function(InternalLinkTypeBotAddToChannel value)? botAddToChannel,
+    TResult Function(InternalLinkTypeBotInvite value)? botInvite,
     TResult Function(InternalLinkTypeBotStart value)? botStart,
     TResult Function(InternalLinkTypeBotStartInGroup value)? botStartInGroup,
     TResult Function(InternalLinkTypeBusinessChat value)? businessChat,
@@ -16922,6 +18272,9 @@ extension InternalLinkTypeExtensions on InternalLinkType {
     TResult Function(InternalLinkTypeTextCompositionStyle value)?
     textCompositionStyle,
     TResult Function(InternalLinkTypeTheme value)? theme,
+    TResult Function(InternalLinkTypeTonConnect value)? tonConnect,
+    TResult Function(InternalLinkTypeTonWalletTransfer value)?
+    tonWalletTransfer,
     TResult Function(InternalLinkTypeUnknownDeepLink value)? unknownDeepLink,
     TResult Function(InternalLinkTypeUpgradedGift value)? upgradedGift,
     TResult Function(InternalLinkTypeUserPhoneNumber value)? userPhoneNumber,
@@ -16953,6 +18306,11 @@ extension InternalLinkTypeExtensions on InternalLinkType {
       case InternalLinkTypeBotAddToChannel.constructor:
         if (botAddToChannel != null) {
           return botAddToChannel.call(this as InternalLinkTypeBotAddToChannel);
+        }
+        break;
+      case InternalLinkTypeBotInvite.constructor:
+        if (botInvite != null) {
+          return botInvite.call(this as InternalLinkTypeBotInvite);
         }
         break;
       case InternalLinkTypeBotStart.constructor:
@@ -17210,6 +18568,18 @@ extension InternalLinkTypeExtensions on InternalLinkType {
       case InternalLinkTypeTheme.constructor:
         if (theme != null) {
           return theme.call(this as InternalLinkTypeTheme);
+        }
+        break;
+      case InternalLinkTypeTonConnect.constructor:
+        if (tonConnect != null) {
+          return tonConnect.call(this as InternalLinkTypeTonConnect);
+        }
+        break;
+      case InternalLinkTypeTonWalletTransfer.constructor:
+        if (tonWalletTransfer != null) {
+          return tonWalletTransfer.call(
+            this as InternalLinkTypeTonWalletTransfer,
+          );
         }
         break;
       case InternalLinkTypeUnknownDeepLink.constructor:
@@ -17986,6 +19356,10 @@ extension SuggestedActionExtensions on SuggestedAction {
     upgradePremium,
     required TResult Function(SuggestedActionViewChecksHint value)
     viewChecksHint,
+    required TResult Function(
+      SuggestedActionViewFirstTonWalletTransferHint value,
+    )
+    viewFirstTonWalletTransferHint,
   }) {
     switch (getConstructor()) {
       case SuggestedActionAddLoginPasskey.constructor:
@@ -18034,6 +19408,10 @@ extension SuggestedActionExtensions on SuggestedAction {
         return upgradePremium.call(this as SuggestedActionUpgradePremium);
       case SuggestedActionViewChecksHint.constructor:
         return viewChecksHint.call(this as SuggestedActionViewChecksHint);
+      case SuggestedActionViewFirstTonWalletTransferHint.constructor:
+        return viewFirstTonWalletTransferHint.call(
+          this as SuggestedActionViewFirstTonWalletTransferHint,
+        );
     }
     throw StateError('not handled type Generator');
   }
@@ -18062,6 +19440,8 @@ extension SuggestedActionExtensions on SuggestedAction {
     subscribeToAnnualPremium,
     TResult Function(SuggestedActionUpgradePremium value)? upgradePremium,
     TResult Function(SuggestedActionViewChecksHint value)? viewChecksHint,
+    TResult Function(SuggestedActionViewFirstTonWalletTransferHint value)?
+    viewFirstTonWalletTransferHint,
     required TResult Function() orElse,
   }) {
     switch (getConstructor()) {
@@ -18162,6 +19542,13 @@ extension SuggestedActionExtensions on SuggestedAction {
           return viewChecksHint.call(this as SuggestedActionViewChecksHint);
         }
         break;
+      case SuggestedActionViewFirstTonWalletTransferHint.constructor:
+        if (viewFirstTonWalletTransferHint != null) {
+          return viewFirstTonWalletTransferHint.call(
+            this as SuggestedActionViewFirstTonWalletTransferHint,
+          );
+        }
+        break;
     }
     return orElse.call();
   }
@@ -18207,6 +19594,7 @@ extension ProxyTypeExtensions on ProxyType {
     required TResult Function(ProxyTypeHttp value) http,
     required TResult Function(ProxyTypeMtproto value) mtproto,
     required TResult Function(ProxyTypeSocks5 value) socks5,
+    required TResult Function(ProxyTypeWeb value) web,
   }) {
     switch (getConstructor()) {
       case ProxyTypeHttp.constructor:
@@ -18215,6 +19603,8 @@ extension ProxyTypeExtensions on ProxyType {
         return mtproto.call(this as ProxyTypeMtproto);
       case ProxyTypeSocks5.constructor:
         return socks5.call(this as ProxyTypeSocks5);
+      case ProxyTypeWeb.constructor:
+        return web.call(this as ProxyTypeWeb);
     }
     throw StateError('not handled type Generator');
   }
@@ -18223,6 +19613,7 @@ extension ProxyTypeExtensions on ProxyType {
     TResult Function(ProxyTypeHttp value)? http,
     TResult Function(ProxyTypeMtproto value)? mtproto,
     TResult Function(ProxyTypeSocks5 value)? socks5,
+    TResult Function(ProxyTypeWeb value)? web,
     required TResult Function() orElse,
   }) {
     switch (getConstructor()) {
@@ -18239,6 +19630,109 @@ extension ProxyTypeExtensions on ProxyType {
       case ProxyTypeSocks5.constructor:
         if (socks5 != null) {
           return socks5.call(this as ProxyTypeSocks5);
+        }
+        break;
+      case ProxyTypeWeb.constructor:
+        if (web != null) {
+          return web.call(this as ProxyTypeWeb);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension WebProxyCarrierMessageExtensions on WebProxyCarrierMessage {
+  TResult map<TResult extends Object?>({
+    required TResult Function(WebProxyCarrierMessageBinary value) binary,
+    required TResult Function(WebProxyCarrierMessageText value) text,
+  }) {
+    switch (getConstructor()) {
+      case WebProxyCarrierMessageBinary.constructor:
+        return binary.call(this as WebProxyCarrierMessageBinary);
+      case WebProxyCarrierMessageText.constructor:
+        return text.call(this as WebProxyCarrierMessageText);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WebProxyCarrierMessageBinary value)? binary,
+    TResult Function(WebProxyCarrierMessageText value)? text,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case WebProxyCarrierMessageBinary.constructor:
+        if (binary != null) {
+          return binary.call(this as WebProxyCarrierMessageBinary);
+        }
+        break;
+      case WebProxyCarrierMessageText.constructor:
+        if (text != null) {
+          return text.call(this as WebProxyCarrierMessageText);
+        }
+        break;
+    }
+    return orElse.call();
+  }
+}
+
+extension WebProxyCarrierErrorExtensions on WebProxyCarrierError {
+  TResult map<TResult extends Object?>({
+    required TResult Function(WebProxyCarrierErrorLoadFailed value) loadFailed,
+    required TResult Function(WebProxyCarrierErrorPaused value) paused,
+    required TResult Function(WebProxyCarrierErrorRefused value) refused,
+    required TResult Function(WebProxyCarrierErrorTerminated value) terminated,
+    required TResult Function(WebProxyCarrierErrorUnsupported value)
+    unsupported,
+  }) {
+    switch (getConstructor()) {
+      case WebProxyCarrierErrorLoadFailed.constructor:
+        return loadFailed.call(this as WebProxyCarrierErrorLoadFailed);
+      case WebProxyCarrierErrorPaused.constructor:
+        return paused.call(this as WebProxyCarrierErrorPaused);
+      case WebProxyCarrierErrorRefused.constructor:
+        return refused.call(this as WebProxyCarrierErrorRefused);
+      case WebProxyCarrierErrorTerminated.constructor:
+        return terminated.call(this as WebProxyCarrierErrorTerminated);
+      case WebProxyCarrierErrorUnsupported.constructor:
+        return unsupported.call(this as WebProxyCarrierErrorUnsupported);
+    }
+    throw StateError('not handled type Generator');
+  }
+
+  TResult maybeMap<TResult extends Object?>({
+    TResult Function(WebProxyCarrierErrorLoadFailed value)? loadFailed,
+    TResult Function(WebProxyCarrierErrorPaused value)? paused,
+    TResult Function(WebProxyCarrierErrorRefused value)? refused,
+    TResult Function(WebProxyCarrierErrorTerminated value)? terminated,
+    TResult Function(WebProxyCarrierErrorUnsupported value)? unsupported,
+    required TResult Function() orElse,
+  }) {
+    switch (getConstructor()) {
+      case WebProxyCarrierErrorLoadFailed.constructor:
+        if (loadFailed != null) {
+          return loadFailed.call(this as WebProxyCarrierErrorLoadFailed);
+        }
+        break;
+      case WebProxyCarrierErrorPaused.constructor:
+        if (paused != null) {
+          return paused.call(this as WebProxyCarrierErrorPaused);
+        }
+        break;
+      case WebProxyCarrierErrorRefused.constructor:
+        if (refused != null) {
+          return refused.call(this as WebProxyCarrierErrorRefused);
+        }
+        break;
+      case WebProxyCarrierErrorTerminated.constructor:
+        if (terminated != null) {
+          return terminated.call(this as WebProxyCarrierErrorTerminated);
+        }
+        break;
+      case WebProxyCarrierErrorUnsupported.constructor:
+        if (unsupported != null) {
+          return unsupported.call(this as WebProxyCarrierErrorUnsupported);
         }
         break;
     }
@@ -18693,6 +20187,8 @@ extension UpdateExtensions on Update {
     activeNotifications,
     required TResult Function(UpdateAgeVerificationParameters value)
     ageVerificationParameters,
+    required TResult Function(UpdateAllowedBotUsernamePremiumSuffixes value)
+    allowedBotUsernamePremiumSuffixes,
     required TResult Function(UpdateAnimatedEmojiMessageClicked value)
     animatedEmojiMessageClicked,
     required TResult Function(UpdateAnimationSearchParameters value)
@@ -18741,6 +20237,8 @@ extension UpdateExtensions on Update {
     chatHasProtectedContent,
     required TResult Function(UpdateChatHasScheduledMessages value)
     chatHasScheduledMessages,
+    required TResult Function(UpdateChatHasWelcomeMessages value)
+    chatHasWelcomeMessages,
     required TResult Function(UpdateChatIsMarkedAsUnread value)
     chatIsMarkedAsUnread,
     required TResult Function(UpdateChatIsTranslatable value)
@@ -18766,6 +20264,8 @@ extension UpdateExtensions on Update {
     chatRemovedFromList,
     required TResult Function(UpdateChatReplyMarkup value) chatReplyMarkup,
     required TResult Function(UpdateChatRevenueAmount value) chatRevenueAmount,
+    required TResult Function(UpdateChatTextCompositionParameters value)
+    chatTextCompositionParameters,
     required TResult Function(UpdateChatTheme value) chatTheme,
     required TResult Function(UpdateChatTitle value) chatTitle,
     required TResult Function(UpdateChatUnreadMentionCount value)
@@ -18776,7 +20276,10 @@ extension UpdateExtensions on Update {
     chatUnreadReactionCount,
     required TResult Function(UpdateChatVideoChat value) chatVideoChat,
     required TResult Function(UpdateChatViewAsTopics value) chatViewAsTopics,
+    required TResult Function(UpdateChatWelcomeMessages value)
+    chatWelcomeMessages,
     required TResult Function(UpdateCommunity value) community,
+    required TResult Function(UpdateCommunityFullInfo value) communityFullInfo,
     required TResult Function(UpdateConnectionState value) connectionState,
     required TResult Function(UpdateContactCloseBirthdays value)
     contactCloseBirthdays,
@@ -18835,6 +20338,8 @@ extension UpdateExtensions on Update {
     required TResult Function(UpdateMessageContentOpened value)
     messageContentOpened,
     required TResult Function(UpdateMessageEdited value) messageEdited,
+    required TResult Function(UpdateMessageEphemeralContent value)
+    messageEphemeralContent,
     required TResult Function(UpdateMessageFactCheck value) messageFactCheck,
     required TResult Function(UpdateMessageInteractionInfo value)
     messageInteractionInfo,
@@ -18876,11 +20381,16 @@ extension UpdateExtensions on Update {
     required TResult Function(UpdateNewInlineCallbackQuery value)
     newInlineCallbackQuery,
     required TResult Function(UpdateNewInlineQuery value) newInlineQuery,
+    required TResult Function(UpdateNewInlineWidgetQuery value)
+    newInlineWidgetQuery,
     required TResult Function(UpdateNewMessage value) newMessage,
     required TResult Function(UpdateNewOauthRequest value) newOauthRequest,
     required TResult Function(UpdateNewPreCheckoutQuery value)
     newPreCheckoutQuery,
     required TResult Function(UpdateNewShippingQuery value) newShippingQuery,
+    required TResult Function(UpdateNewWidgetCopyQuery value)
+    newWidgetCopyQuery,
+    required TResult Function(UpdateNewWidgetQuery value) newWidgetQuery,
     required TResult Function(UpdateNotification value) notification,
     required TResult Function(UpdateNotificationGroup value) notificationGroup,
     required TResult Function(UpdateOption value) option,
@@ -18917,6 +20427,8 @@ extension UpdateExtensions on Update {
     required TResult Function(UpdateSecretChat value) secretChat,
     required TResult Function(UpdateServiceNotification value)
     serviceNotification,
+    required TResult Function(UpdateSpeechRecognitionInFile value)
+    speechRecognitionInFile,
     required TResult Function(UpdateSpeechRecognitionTrial value)
     speechRecognitionTrial,
     required TResult Function(UpdateSpeedLimitNotification value)
@@ -18924,6 +20436,7 @@ extension UpdateExtensions on Update {
     required TResult Function(UpdateStakeDiceState value) stakeDiceState,
     required TResult Function(UpdateStarRevenueStatus value) starRevenueStatus,
     required TResult Function(UpdateStickerSet value) stickerSet,
+    required TResult Function(UpdateStopMessageDraft value) stopMessageDraft,
     required TResult Function(UpdateStory value) story,
     required TResult Function(UpdateStoryDeleted value) storyDeleted,
     required TResult Function(UpdateStoryListChatCount value)
@@ -18939,6 +20452,15 @@ extension UpdateExtensions on Update {
     required TResult Function(UpdateTermsOfService value) termsOfService,
     required TResult Function(UpdateTextCompositionStyles value)
     textCompositionStyles,
+    required TResult Function(UpdateTonWalletGaslessTransfersInfo value)
+    tonWalletGaslessTransfersInfo,
+    required TResult Function(UpdateTonWalletState value) tonWalletState,
+    required TResult Function(UpdateTonWalletTonConnectSession value)
+    tonWalletTonConnectSession,
+    required TResult Function(
+      UpdateTonWalletTonConnectSessionDisconnectRequired value,
+    )
+    tonWalletTonConnectSessionDisconnectRequired,
     required TResult Function(UpdateTopicMessageCount value) topicMessageCount,
     required TResult Function(UpdateTrendingStickerSets value)
     trendingStickerSets,
@@ -18959,6 +20481,12 @@ extension UpdateExtensions on Update {
     required TResult Function(UpdateWebAppMessageSent value) webAppMessageSent,
     required TResult Function(UpdateWebBrowserSettings value)
     webBrowserSettings,
+    required TResult Function(UpdateWebProxyCarrierClosed value)
+    webProxyCarrierClosed,
+    required TResult Function(UpdateWebProxyCarrierData value)
+    webProxyCarrierData,
+    required TResult Function(UpdateWebProxyCarrierOpened value)
+    webProxyCarrierOpened,
   }) {
     switch (getConstructor()) {
       case UpdateAccentColors.constructor:
@@ -18976,6 +20504,10 @@ extension UpdateExtensions on Update {
       case UpdateAgeVerificationParameters.constructor:
         return ageVerificationParameters.call(
           this as UpdateAgeVerificationParameters,
+        );
+      case UpdateAllowedBotUsernamePremiumSuffixes.constructor:
+        return allowedBotUsernamePremiumSuffixes.call(
+          this as UpdateAllowedBotUsernamePremiumSuffixes,
         );
       case UpdateAnimatedEmojiMessageClicked.constructor:
         return animatedEmojiMessageClicked.call(
@@ -19059,6 +20591,10 @@ extension UpdateExtensions on Update {
         return chatHasScheduledMessages.call(
           this as UpdateChatHasScheduledMessages,
         );
+      case UpdateChatHasWelcomeMessages.constructor:
+        return chatHasWelcomeMessages.call(
+          this as UpdateChatHasWelcomeMessages,
+        );
       case UpdateChatIsMarkedAsUnread.constructor:
         return chatIsMarkedAsUnread.call(this as UpdateChatIsMarkedAsUnread);
       case UpdateChatIsTranslatable.constructor:
@@ -19101,6 +20637,10 @@ extension UpdateExtensions on Update {
         return chatReplyMarkup.call(this as UpdateChatReplyMarkup);
       case UpdateChatRevenueAmount.constructor:
         return chatRevenueAmount.call(this as UpdateChatRevenueAmount);
+      case UpdateChatTextCompositionParameters.constructor:
+        return chatTextCompositionParameters.call(
+          this as UpdateChatTextCompositionParameters,
+        );
       case UpdateChatTheme.constructor:
         return chatTheme.call(this as UpdateChatTheme);
       case UpdateChatTitle.constructor:
@@ -19121,8 +20661,12 @@ extension UpdateExtensions on Update {
         return chatVideoChat.call(this as UpdateChatVideoChat);
       case UpdateChatViewAsTopics.constructor:
         return chatViewAsTopics.call(this as UpdateChatViewAsTopics);
+      case UpdateChatWelcomeMessages.constructor:
+        return chatWelcomeMessages.call(this as UpdateChatWelcomeMessages);
       case UpdateCommunity.constructor:
         return community.call(this as UpdateCommunity);
+      case UpdateCommunityFullInfo.constructor:
+        return communityFullInfo.call(this as UpdateCommunityFullInfo);
       case UpdateConnectionState.constructor:
         return connectionState.call(this as UpdateConnectionState);
       case UpdateContactCloseBirthdays.constructor:
@@ -19217,6 +20761,10 @@ extension UpdateExtensions on Update {
         return messageContentOpened.call(this as UpdateMessageContentOpened);
       case UpdateMessageEdited.constructor:
         return messageEdited.call(this as UpdateMessageEdited);
+      case UpdateMessageEphemeralContent.constructor:
+        return messageEphemeralContent.call(
+          this as UpdateMessageEphemeralContent,
+        );
       case UpdateMessageFactCheck.constructor:
         return messageFactCheck.call(this as UpdateMessageFactCheck);
       case UpdateMessageInteractionInfo.constructor:
@@ -19285,6 +20833,8 @@ extension UpdateExtensions on Update {
         );
       case UpdateNewInlineQuery.constructor:
         return newInlineQuery.call(this as UpdateNewInlineQuery);
+      case UpdateNewInlineWidgetQuery.constructor:
+        return newInlineWidgetQuery.call(this as UpdateNewInlineWidgetQuery);
       case UpdateNewMessage.constructor:
         return newMessage.call(this as UpdateNewMessage);
       case UpdateNewOauthRequest.constructor:
@@ -19293,6 +20843,10 @@ extension UpdateExtensions on Update {
         return newPreCheckoutQuery.call(this as UpdateNewPreCheckoutQuery);
       case UpdateNewShippingQuery.constructor:
         return newShippingQuery.call(this as UpdateNewShippingQuery);
+      case UpdateNewWidgetCopyQuery.constructor:
+        return newWidgetCopyQuery.call(this as UpdateNewWidgetCopyQuery);
+      case UpdateNewWidgetQuery.constructor:
+        return newWidgetQuery.call(this as UpdateNewWidgetQuery);
       case UpdateNotification.constructor:
         return notification.call(this as UpdateNotification);
       case UpdateNotificationGroup.constructor:
@@ -19353,6 +20907,10 @@ extension UpdateExtensions on Update {
         return secretChat.call(this as UpdateSecretChat);
       case UpdateServiceNotification.constructor:
         return serviceNotification.call(this as UpdateServiceNotification);
+      case UpdateSpeechRecognitionInFile.constructor:
+        return speechRecognitionInFile.call(
+          this as UpdateSpeechRecognitionInFile,
+        );
       case UpdateSpeechRecognitionTrial.constructor:
         return speechRecognitionTrial.call(
           this as UpdateSpeechRecognitionTrial,
@@ -19367,6 +20925,8 @@ extension UpdateExtensions on Update {
         return starRevenueStatus.call(this as UpdateStarRevenueStatus);
       case UpdateStickerSet.constructor:
         return stickerSet.call(this as UpdateStickerSet);
+      case UpdateStopMessageDraft.constructor:
+        return stopMessageDraft.call(this as UpdateStopMessageDraft);
       case UpdateStory.constructor:
         return story.call(this as UpdateStory);
       case UpdateStoryDeleted.constructor:
@@ -19389,6 +20949,20 @@ extension UpdateExtensions on Update {
         return termsOfService.call(this as UpdateTermsOfService);
       case UpdateTextCompositionStyles.constructor:
         return textCompositionStyles.call(this as UpdateTextCompositionStyles);
+      case UpdateTonWalletGaslessTransfersInfo.constructor:
+        return tonWalletGaslessTransfersInfo.call(
+          this as UpdateTonWalletGaslessTransfersInfo,
+        );
+      case UpdateTonWalletState.constructor:
+        return tonWalletState.call(this as UpdateTonWalletState);
+      case UpdateTonWalletTonConnectSession.constructor:
+        return tonWalletTonConnectSession.call(
+          this as UpdateTonWalletTonConnectSession,
+        );
+      case UpdateTonWalletTonConnectSessionDisconnectRequired.constructor:
+        return tonWalletTonConnectSessionDisconnectRequired.call(
+          this as UpdateTonWalletTonConnectSessionDisconnectRequired,
+        );
       case UpdateTopicMessageCount.constructor:
         return topicMessageCount.call(this as UpdateTopicMessageCount);
       case UpdateTrendingStickerSets.constructor:
@@ -19419,6 +20993,12 @@ extension UpdateExtensions on Update {
         return webAppMessageSent.call(this as UpdateWebAppMessageSent);
       case UpdateWebBrowserSettings.constructor:
         return webBrowserSettings.call(this as UpdateWebBrowserSettings);
+      case UpdateWebProxyCarrierClosed.constructor:
+        return webProxyCarrierClosed.call(this as UpdateWebProxyCarrierClosed);
+      case UpdateWebProxyCarrierData.constructor:
+        return webProxyCarrierData.call(this as UpdateWebProxyCarrierData);
+      case UpdateWebProxyCarrierOpened.constructor:
+        return webProxyCarrierOpened.call(this as UpdateWebProxyCarrierOpened);
     }
     throw StateError('not handled type Generator');
   }
@@ -19432,6 +21012,8 @@ extension UpdateExtensions on Update {
     TResult Function(UpdateActiveNotifications value)? activeNotifications,
     TResult Function(UpdateAgeVerificationParameters value)?
     ageVerificationParameters,
+    TResult Function(UpdateAllowedBotUsernamePremiumSuffixes value)?
+    allowedBotUsernamePremiumSuffixes,
     TResult Function(UpdateAnimatedEmojiMessageClicked value)?
     animatedEmojiMessageClicked,
     TResult Function(UpdateAnimationSearchParameters value)?
@@ -19473,6 +21055,8 @@ extension UpdateExtensions on Update {
     chatHasProtectedContent,
     TResult Function(UpdateChatHasScheduledMessages value)?
     chatHasScheduledMessages,
+    TResult Function(UpdateChatHasWelcomeMessages value)?
+    chatHasWelcomeMessages,
     TResult Function(UpdateChatIsMarkedAsUnread value)? chatIsMarkedAsUnread,
     TResult Function(UpdateChatIsTranslatable value)? chatIsTranslatable,
     TResult Function(UpdateChatJoinResult value)? chatJoinResult,
@@ -19494,6 +21078,8 @@ extension UpdateExtensions on Update {
     TResult Function(UpdateChatRemovedFromList value)? chatRemovedFromList,
     TResult Function(UpdateChatReplyMarkup value)? chatReplyMarkup,
     TResult Function(UpdateChatRevenueAmount value)? chatRevenueAmount,
+    TResult Function(UpdateChatTextCompositionParameters value)?
+    chatTextCompositionParameters,
     TResult Function(UpdateChatTheme value)? chatTheme,
     TResult Function(UpdateChatTitle value)? chatTitle,
     TResult Function(UpdateChatUnreadMentionCount value)?
@@ -19504,7 +21090,9 @@ extension UpdateExtensions on Update {
     chatUnreadReactionCount,
     TResult Function(UpdateChatVideoChat value)? chatVideoChat,
     TResult Function(UpdateChatViewAsTopics value)? chatViewAsTopics,
+    TResult Function(UpdateChatWelcomeMessages value)? chatWelcomeMessages,
     TResult Function(UpdateCommunity value)? community,
+    TResult Function(UpdateCommunityFullInfo value)? communityFullInfo,
     TResult Function(UpdateConnectionState value)? connectionState,
     TResult Function(UpdateContactCloseBirthdays value)? contactCloseBirthdays,
     TResult Function(UpdateDefaultBackground value)? defaultBackground,
@@ -19552,6 +21140,8 @@ extension UpdateExtensions on Update {
     TResult Function(UpdateMessageContent value)? messageContent,
     TResult Function(UpdateMessageContentOpened value)? messageContentOpened,
     TResult Function(UpdateMessageEdited value)? messageEdited,
+    TResult Function(UpdateMessageEphemeralContent value)?
+    messageEphemeralContent,
     TResult Function(UpdateMessageFactCheck value)? messageFactCheck,
     TResult Function(UpdateMessageInteractionInfo value)?
     messageInteractionInfo,
@@ -19586,10 +21176,13 @@ extension UpdateExtensions on Update {
     TResult Function(UpdateNewInlineCallbackQuery value)?
     newInlineCallbackQuery,
     TResult Function(UpdateNewInlineQuery value)? newInlineQuery,
+    TResult Function(UpdateNewInlineWidgetQuery value)? newInlineWidgetQuery,
     TResult Function(UpdateNewMessage value)? newMessage,
     TResult Function(UpdateNewOauthRequest value)? newOauthRequest,
     TResult Function(UpdateNewPreCheckoutQuery value)? newPreCheckoutQuery,
     TResult Function(UpdateNewShippingQuery value)? newShippingQuery,
+    TResult Function(UpdateNewWidgetCopyQuery value)? newWidgetCopyQuery,
+    TResult Function(UpdateNewWidgetQuery value)? newWidgetQuery,
     TResult Function(UpdateNotification value)? notification,
     TResult Function(UpdateNotificationGroup value)? notificationGroup,
     TResult Function(UpdateOption value)? option,
@@ -19620,6 +21213,8 @@ extension UpdateExtensions on Update {
     scopeNotificationSettings,
     TResult Function(UpdateSecretChat value)? secretChat,
     TResult Function(UpdateServiceNotification value)? serviceNotification,
+    TResult Function(UpdateSpeechRecognitionInFile value)?
+    speechRecognitionInFile,
     TResult Function(UpdateSpeechRecognitionTrial value)?
     speechRecognitionTrial,
     TResult Function(UpdateSpeedLimitNotification value)?
@@ -19627,6 +21222,7 @@ extension UpdateExtensions on Update {
     TResult Function(UpdateStakeDiceState value)? stakeDiceState,
     TResult Function(UpdateStarRevenueStatus value)? starRevenueStatus,
     TResult Function(UpdateStickerSet value)? stickerSet,
+    TResult Function(UpdateStopMessageDraft value)? stopMessageDraft,
     TResult Function(UpdateStory value)? story,
     TResult Function(UpdateStoryDeleted value)? storyDeleted,
     TResult Function(UpdateStoryListChatCount value)? storyListChatCount,
@@ -19638,6 +21234,13 @@ extension UpdateExtensions on Update {
     TResult Function(UpdateSupergroupFullInfo value)? supergroupFullInfo,
     TResult Function(UpdateTermsOfService value)? termsOfService,
     TResult Function(UpdateTextCompositionStyles value)? textCompositionStyles,
+    TResult Function(UpdateTonWalletGaslessTransfersInfo value)?
+    tonWalletGaslessTransfersInfo,
+    TResult Function(UpdateTonWalletState value)? tonWalletState,
+    TResult Function(UpdateTonWalletTonConnectSession value)?
+    tonWalletTonConnectSession,
+    TResult Function(UpdateTonWalletTonConnectSessionDisconnectRequired value)?
+    tonWalletTonConnectSessionDisconnectRequired,
     TResult Function(UpdateTopicMessageCount value)? topicMessageCount,
     TResult Function(UpdateTrendingStickerSets value)? trendingStickerSets,
     TResult Function(UpdateTrustedMiniAppBots value)? trustedMiniAppBots,
@@ -19653,6 +21256,9 @@ extension UpdateExtensions on Update {
     TResult Function(UpdateVideoPublished value)? videoPublished,
     TResult Function(UpdateWebAppMessageSent value)? webAppMessageSent,
     TResult Function(UpdateWebBrowserSettings value)? webBrowserSettings,
+    TResult Function(UpdateWebProxyCarrierClosed value)? webProxyCarrierClosed,
+    TResult Function(UpdateWebProxyCarrierData value)? webProxyCarrierData,
+    TResult Function(UpdateWebProxyCarrierOpened value)? webProxyCarrierOpened,
     required TResult Function() orElse,
   }) {
     switch (getConstructor()) {
@@ -19687,6 +21293,13 @@ extension UpdateExtensions on Update {
         if (ageVerificationParameters != null) {
           return ageVerificationParameters.call(
             this as UpdateAgeVerificationParameters,
+          );
+        }
+        break;
+      case UpdateAllowedBotUsernamePremiumSuffixes.constructor:
+        if (allowedBotUsernamePremiumSuffixes != null) {
+          return allowedBotUsernamePremiumSuffixes.call(
+            this as UpdateAllowedBotUsernamePremiumSuffixes,
           );
         }
         break;
@@ -19864,6 +21477,13 @@ extension UpdateExtensions on Update {
           );
         }
         break;
+      case UpdateChatHasWelcomeMessages.constructor:
+        if (chatHasWelcomeMessages != null) {
+          return chatHasWelcomeMessages.call(
+            this as UpdateChatHasWelcomeMessages,
+          );
+        }
+        break;
       case UpdateChatIsMarkedAsUnread.constructor:
         if (chatIsMarkedAsUnread != null) {
           return chatIsMarkedAsUnread.call(this as UpdateChatIsMarkedAsUnread);
@@ -19962,6 +21582,13 @@ extension UpdateExtensions on Update {
           return chatRevenueAmount.call(this as UpdateChatRevenueAmount);
         }
         break;
+      case UpdateChatTextCompositionParameters.constructor:
+        if (chatTextCompositionParameters != null) {
+          return chatTextCompositionParameters.call(
+            this as UpdateChatTextCompositionParameters,
+          );
+        }
+        break;
       case UpdateChatTheme.constructor:
         if (chatTheme != null) {
           return chatTheme.call(this as UpdateChatTheme);
@@ -20003,9 +21630,19 @@ extension UpdateExtensions on Update {
           return chatViewAsTopics.call(this as UpdateChatViewAsTopics);
         }
         break;
+      case UpdateChatWelcomeMessages.constructor:
+        if (chatWelcomeMessages != null) {
+          return chatWelcomeMessages.call(this as UpdateChatWelcomeMessages);
+        }
+        break;
       case UpdateCommunity.constructor:
         if (community != null) {
           return community.call(this as UpdateCommunity);
+        }
+        break;
+      case UpdateCommunityFullInfo.constructor:
+        if (communityFullInfo != null) {
+          return communityFullInfo.call(this as UpdateCommunityFullInfo);
         }
         break;
       case UpdateConnectionState.constructor:
@@ -20220,6 +21857,13 @@ extension UpdateExtensions on Update {
           return messageEdited.call(this as UpdateMessageEdited);
         }
         break;
+      case UpdateMessageEphemeralContent.constructor:
+        if (messageEphemeralContent != null) {
+          return messageEphemeralContent.call(
+            this as UpdateMessageEphemeralContent,
+          );
+        }
+        break;
       case UpdateMessageFactCheck.constructor:
         if (messageFactCheck != null) {
           return messageFactCheck.call(this as UpdateMessageFactCheck);
@@ -20368,6 +22012,11 @@ extension UpdateExtensions on Update {
           return newInlineQuery.call(this as UpdateNewInlineQuery);
         }
         break;
+      case UpdateNewInlineWidgetQuery.constructor:
+        if (newInlineWidgetQuery != null) {
+          return newInlineWidgetQuery.call(this as UpdateNewInlineWidgetQuery);
+        }
+        break;
       case UpdateNewMessage.constructor:
         if (newMessage != null) {
           return newMessage.call(this as UpdateNewMessage);
@@ -20386,6 +22035,16 @@ extension UpdateExtensions on Update {
       case UpdateNewShippingQuery.constructor:
         if (newShippingQuery != null) {
           return newShippingQuery.call(this as UpdateNewShippingQuery);
+        }
+        break;
+      case UpdateNewWidgetCopyQuery.constructor:
+        if (newWidgetCopyQuery != null) {
+          return newWidgetCopyQuery.call(this as UpdateNewWidgetCopyQuery);
+        }
+        break;
+      case UpdateNewWidgetQuery.constructor:
+        if (newWidgetQuery != null) {
+          return newWidgetQuery.call(this as UpdateNewWidgetQuery);
         }
         break;
       case UpdateNotification.constructor:
@@ -20520,6 +22179,13 @@ extension UpdateExtensions on Update {
           return serviceNotification.call(this as UpdateServiceNotification);
         }
         break;
+      case UpdateSpeechRecognitionInFile.constructor:
+        if (speechRecognitionInFile != null) {
+          return speechRecognitionInFile.call(
+            this as UpdateSpeechRecognitionInFile,
+          );
+        }
+        break;
       case UpdateSpeechRecognitionTrial.constructor:
         if (speechRecognitionTrial != null) {
           return speechRecognitionTrial.call(
@@ -20547,6 +22213,11 @@ extension UpdateExtensions on Update {
       case UpdateStickerSet.constructor:
         if (stickerSet != null) {
           return stickerSet.call(this as UpdateStickerSet);
+        }
+        break;
+      case UpdateStopMessageDraft.constructor:
+        if (stopMessageDraft != null) {
+          return stopMessageDraft.call(this as UpdateStopMessageDraft);
         }
         break;
       case UpdateStory.constructor:
@@ -20603,6 +22274,32 @@ extension UpdateExtensions on Update {
         if (textCompositionStyles != null) {
           return textCompositionStyles.call(
             this as UpdateTextCompositionStyles,
+          );
+        }
+        break;
+      case UpdateTonWalletGaslessTransfersInfo.constructor:
+        if (tonWalletGaslessTransfersInfo != null) {
+          return tonWalletGaslessTransfersInfo.call(
+            this as UpdateTonWalletGaslessTransfersInfo,
+          );
+        }
+        break;
+      case UpdateTonWalletState.constructor:
+        if (tonWalletState != null) {
+          return tonWalletState.call(this as UpdateTonWalletState);
+        }
+        break;
+      case UpdateTonWalletTonConnectSession.constructor:
+        if (tonWalletTonConnectSession != null) {
+          return tonWalletTonConnectSession.call(
+            this as UpdateTonWalletTonConnectSession,
+          );
+        }
+        break;
+      case UpdateTonWalletTonConnectSessionDisconnectRequired.constructor:
+        if (tonWalletTonConnectSessionDisconnectRequired != null) {
+          return tonWalletTonConnectSessionDisconnectRequired.call(
+            this as UpdateTonWalletTonConnectSessionDisconnectRequired,
           );
         }
         break;
@@ -20676,6 +22373,25 @@ extension UpdateExtensions on Update {
       case UpdateWebBrowserSettings.constructor:
         if (webBrowserSettings != null) {
           return webBrowserSettings.call(this as UpdateWebBrowserSettings);
+        }
+        break;
+      case UpdateWebProxyCarrierClosed.constructor:
+        if (webProxyCarrierClosed != null) {
+          return webProxyCarrierClosed.call(
+            this as UpdateWebProxyCarrierClosed,
+          );
+        }
+        break;
+      case UpdateWebProxyCarrierData.constructor:
+        if (webProxyCarrierData != null) {
+          return webProxyCarrierData.call(this as UpdateWebProxyCarrierData);
+        }
+        break;
+      case UpdateWebProxyCarrierOpened.constructor:
+        if (webProxyCarrierOpened != null) {
+          return webProxyCarrierOpened.call(
+            this as UpdateWebProxyCarrierOpened,
+          );
         }
         break;
     }
@@ -20884,6 +22600,16 @@ extension TextEntitiesExtensions on TextEntities {
       TextEntities(entities: entities ?? this.entities);
 }
 
+extension TextRangeExtensions on TextRange {
+  TextRange copyWith({int? offset, int? length}) =>
+      TextRange(offset: offset ?? this.offset, length: length ?? this.length);
+}
+
+extension TextRangesExtensions on TextRanges {
+  TextRanges copyWith({List<TextRange>? ranges}) =>
+      TextRanges(ranges: ranges ?? this.ranges);
+}
+
 extension FormattedTextExtensions on FormattedText {
   FormattedText copyWith({String? text, List<TextEntity>? entities}) =>
       FormattedText(
@@ -20993,6 +22719,21 @@ extension TextCompositionStyleExtensions on TextCompositionStyle {
     prompt: prompt ?? this.prompt,
     creatorUserId: creatorUserId ?? this.creatorUserId,
     englishExample: englishExample ?? this.englishExample,
+  );
+}
+
+extension TextCompositionParametersExtensions on TextCompositionParameters {
+  TextCompositionParameters copyWith({
+    String? translateToLanguageCode,
+    String? styleName,
+    bool? addEmojis,
+    bool? fixText,
+  }) => TextCompositionParameters(
+    translateToLanguageCode:
+        translateToLanguageCode ?? this.translateToLanguageCode,
+    styleName: styleName ?? this.styleName,
+    addEmojis: addEmojis ?? this.addEmojis,
+    fixText: fixText ?? this.fixText,
   );
 }
 
@@ -21639,12 +23380,14 @@ extension AnimatedEmojiExtensions on AnimatedEmoji {
     int? stickerHeight,
     int? fitzpatrickType,
     File? sound,
+    bool? isRegularEmoji,
   }) => AnimatedEmoji(
     sticker: sticker ?? this.sticker,
     stickerWidth: stickerWidth ?? this.stickerWidth,
     stickerHeight: stickerHeight ?? this.stickerHeight,
     fitzpatrickType: fitzpatrickType ?? this.fitzpatrickType,
     sound: sound ?? this.sound,
+    isRegularEmoji: isRegularEmoji ?? this.isRegularEmoji,
   );
 }
 
@@ -21909,6 +23652,7 @@ extension UserTypeBotExtensions on UserTypeBot {
     bool? canReadAllGroupMessages,
     bool? hasMainWebApp,
     bool? hasTopics,
+    bool? hasTopicSidebar,
     bool? allowsUsersToCreateTopics,
     bool? canManageBots,
     bool? isInline,
@@ -21926,6 +23670,7 @@ extension UserTypeBotExtensions on UserTypeBot {
         canReadAllGroupMessages ?? this.canReadAllGroupMessages,
     hasMainWebApp: hasMainWebApp ?? this.hasMainWebApp,
     hasTopics: hasTopics ?? this.hasTopics,
+    hasTopicSidebar: hasTopicSidebar ?? this.hasTopicSidebar,
     allowsUsersToCreateTopics:
         allowsUsersToCreateTopics ?? this.allowsUsersToCreateTopics,
     canManageBots: canManageBots ?? this.canManageBots,
@@ -21973,6 +23718,111 @@ extension BotAccessSettingsExtensions on BotAccessSettings {
         isRestricted: isRestricted ?? this.isRestricted,
         addedUserIds: addedUserIds ?? this.addedUserIds,
       );
+}
+
+extension BotSettingIsInlineExtensions on BotSettingIsInline {
+  BotSettingIsInline copyWith({bool? isInline}) =>
+      BotSettingIsInline(isInline: isInline ?? this.isInline);
+}
+
+extension BotSettingInlineQueryPlaceholderExtensions
+    on BotSettingInlineQueryPlaceholder {
+  BotSettingInlineQueryPlaceholder copyWith({String? placeholder}) =>
+      BotSettingInlineQueryPlaceholder(
+        placeholder: placeholder ?? this.placeholder,
+      );
+}
+
+extension BotSettingNeedLocationExtensions on BotSettingNeedLocation {
+  BotSettingNeedLocation copyWith({bool? needLocation}) =>
+      BotSettingNeedLocation(needLocation: needLocation ?? this.needLocation);
+}
+
+extension BotSettingInlineFeedbackExtensions on BotSettingInlineFeedback {
+  BotSettingInlineFeedback copyWith({int? shareDenominator}) =>
+      BotSettingInlineFeedback(
+        shareDenominator: shareDenominator ?? this.shareDenominator,
+      );
+}
+
+extension BotSettingCanJoinGroupsExtensions on BotSettingCanJoinGroups {
+  BotSettingCanJoinGroups copyWith({bool? canJoinGroups}) =>
+      BotSettingCanJoinGroups(
+        canJoinGroups: canJoinGroups ?? this.canJoinGroups,
+      );
+}
+
+extension BotSettingCanReadAllGroupMessagesExtensions
+    on BotSettingCanReadAllGroupMessages {
+  BotSettingCanReadAllGroupMessages copyWith({bool? canReadAllGroupMessages}) =>
+      BotSettingCanReadAllGroupMessages(
+        canReadAllGroupMessages:
+            canReadAllGroupMessages ?? this.canReadAllGroupMessages,
+      );
+}
+
+extension BotSettingCanConnectToBusinessExtensions
+    on BotSettingCanConnectToBusiness {
+  BotSettingCanConnectToBusiness copyWith({bool? canConnectToBusiness}) =>
+      BotSettingCanConnectToBusiness(
+        canConnectToBusiness: canConnectToBusiness ?? this.canConnectToBusiness,
+      );
+}
+
+extension BotSettingCanManageBotsExtensions on BotSettingCanManageBots {
+  BotSettingCanManageBots copyWith({bool? canManageBots}) =>
+      BotSettingCanManageBots(
+        canManageBots: canManageBots ?? this.canManageBots,
+      );
+}
+
+extension BotSettingSupportsGuestQueriesExtensions
+    on BotSettingSupportsGuestQueries {
+  BotSettingSupportsGuestQueries copyWith({bool? supportsGuestQueries}) =>
+      BotSettingSupportsGuestQueries(
+        supportsGuestQueries: supportsGuestQueries ?? this.supportsGuestQueries,
+      );
+}
+
+extension BotSettingIsGuardExtensions on BotSettingIsGuard {
+  BotSettingIsGuard copyWith({bool? isGuard}) =>
+      BotSettingIsGuard(isGuard: isGuard ?? this.isGuard);
+}
+
+extension BotSettingHasTopicsExtensions on BotSettingHasTopics {
+  BotSettingHasTopics copyWith({bool? hasTopics}) =>
+      BotSettingHasTopics(hasTopics: hasTopics ?? this.hasTopics);
+}
+
+extension BotSettingAllowsUsersToCreateTopicsExtensions
+    on BotSettingAllowsUsersToCreateTopics {
+  BotSettingAllowsUsersToCreateTopics copyWith({
+    bool? allowsUsersToCreateTopics,
+  }) => BotSettingAllowsUsersToCreateTopics(
+    allowsUsersToCreateTopics:
+        allowsUsersToCreateTopics ?? this.allowsUsersToCreateTopics,
+  );
+}
+
+extension BotSettingHasTopicSidebarExtensions on BotSettingHasTopicSidebar {
+  BotSettingHasTopicSidebar copyWith({bool? hasTopicSidebar}) =>
+      BotSettingHasTopicSidebar(
+        hasTopicSidebar: hasTopicSidebar ?? this.hasTopicSidebar,
+      );
+}
+
+extension BotSettingCanCommunicateWithBotsExtensions
+    on BotSettingCanCommunicateWithBots {
+  BotSettingCanCommunicateWithBots copyWith({bool? canCommunicateWithBots}) =>
+      BotSettingCanCommunicateWithBots(
+        canCommunicateWithBots:
+            canCommunicateWithBots ?? this.canCommunicateWithBots,
+      );
+}
+
+extension BotSettingCallbackQueryModeExtensions on BotSettingCallbackQueryMode {
+  BotSettingCallbackQueryMode copyWith({BotCallbackQueryMode? mode}) =>
+      BotSettingCallbackQueryMode(mode: mode ?? this.mode);
 }
 
 extension BotVerificationParametersExtensions on BotVerificationParameters {
@@ -22417,6 +24267,7 @@ extension ChatAdministratorRightsExtensions on ChatAdministratorRights {
     bool? canDeleteStories,
     bool? canManageDirectMessages,
     bool? canManageTags,
+    bool? canSendWelcomeMessages,
     bool? isAnonymous,
   }) => ChatAdministratorRights(
     canManageChat: canManageChat ?? this.canManageChat,
@@ -22436,6 +24287,8 @@ extension ChatAdministratorRightsExtensions on ChatAdministratorRights {
     canManageDirectMessages:
         canManageDirectMessages ?? this.canManageDirectMessages,
     canManageTags: canManageTags ?? this.canManageTags,
+    canSendWelcomeMessages:
+        canSendWelcomeMessages ?? this.canSendWelcomeMessages,
     isAnonymous: isAnonymous ?? this.isAnonymous,
   );
 }
@@ -22521,6 +24374,25 @@ extension WebAppOpenParametersExtensions on WebAppOpenParameters {
   );
 }
 
+extension AreaPositionExtensions on AreaPosition {
+  AreaPosition copyWith({
+    double? xPercentage,
+    double? yPercentage,
+    double? widthPercentage,
+    double? heightPercentage,
+    double? rotationAngle,
+    double? cornerRadiusPercentage,
+  }) => AreaPosition(
+    xPercentage: xPercentage ?? this.xPercentage,
+    yPercentage: yPercentage ?? this.yPercentage,
+    widthPercentage: widthPercentage ?? this.widthPercentage,
+    heightPercentage: heightPercentage ?? this.heightPercentage,
+    rotationAngle: rotationAngle ?? this.rotationAngle,
+    cornerRadiusPercentage:
+        cornerRadiusPercentage ?? this.cornerRadiusPercentage,
+  );
+}
+
 extension GiftResalePriceStarExtensions on GiftResalePriceStar {
   GiftResalePriceStar copyWith({int? starCount}) =>
       GiftResalePriceStar(starCount: starCount ?? this.starCount);
@@ -22529,6 +24401,33 @@ extension GiftResalePriceStarExtensions on GiftResalePriceStar {
 extension GiftResalePriceGramExtensions on GiftResalePriceGram {
   GiftResalePriceGram copyWith({int? gramCentCount}) =>
       GiftResalePriceGram(gramCentCount: gramCentCount ?? this.gramCentCount);
+}
+
+extension GiftOnChainPurchaseOfferStateDeclinedExtensions
+    on GiftOnChainPurchaseOfferStateDeclined {
+  GiftOnChainPurchaseOfferStateDeclined copyWith({int? refundAmount}) =>
+      GiftOnChainPurchaseOfferStateDeclined(
+        refundAmount: refundAmount ?? this.refundAmount,
+      );
+}
+
+extension GiftOnChainPurchaseOfferStateCanceledExtensions
+    on GiftOnChainPurchaseOfferStateCanceled {
+  GiftOnChainPurchaseOfferStateCanceled copyWith({
+    int? refundAmount,
+    int? fineAmount,
+  }) => GiftOnChainPurchaseOfferStateCanceled(
+    refundAmount: refundAmount ?? this.refundAmount,
+    fineAmount: fineAmount ?? this.fineAmount,
+  );
+}
+
+extension GiftOnChainPurchaseOfferStateExpiredExtensions
+    on GiftOnChainPurchaseOfferStateExpired {
+  GiftOnChainPurchaseOfferStateExpired copyWith({int? refundAmount}) =>
+      GiftOnChainPurchaseOfferStateExpired(
+        refundAmount: refundAmount ?? this.refundAmount,
+      );
 }
 
 extension SuggestedPostPriceStarExtensions on SuggestedPostPriceStar {
@@ -22972,11 +24871,17 @@ extension GiftResaleParametersExtensions on GiftResaleParameters {
   GiftResaleParameters copyWith({
     int? starCount,
     int? gramCentCount,
+    int? gramAmount,
     bool? gramOnly,
+    bool? isFixedOnChain,
+    bool? canBeManaged,
   }) => GiftResaleParameters(
     starCount: starCount ?? this.starCount,
     gramCentCount: gramCentCount ?? this.gramCentCount,
+    gramAmount: gramAmount ?? this.gramAmount,
     gramOnly: gramOnly ?? this.gramOnly,
+    isFixedOnChain: isFixedOnChain ?? this.isFixedOnChain,
+    canBeManaged: canBeManaged ?? this.canBeManaged,
   );
 }
 
@@ -23019,6 +24924,20 @@ extension UpgradedGiftOriginResaleExtensions on UpgradedGiftOriginResale {
 extension UpgradedGiftOriginOfferExtensions on UpgradedGiftOriginOffer {
   UpgradedGiftOriginOffer copyWith({GiftResalePrice? price}) =>
       UpgradedGiftOriginOffer(price: price ?? this.price);
+}
+
+extension UpgradedGiftOriginOnChainResaleExtensions
+    on UpgradedGiftOriginOnChainResale {
+  UpgradedGiftOriginOnChainResale copyWith({int? gramAmount}) =>
+      UpgradedGiftOriginOnChainResale(
+        gramAmount: gramAmount ?? this.gramAmount,
+      );
+}
+
+extension UpgradedGiftOriginOnChainOfferExtensions
+    on UpgradedGiftOriginOnChainOffer {
+  UpgradedGiftOriginOnChainOffer copyWith({int? gramAmount}) =>
+      UpgradedGiftOriginOnChainOffer(gramAmount: gramAmount ?? this.gramAmount);
 }
 
 extension UpgradedGiftAttributeRarityPerMilleExtensions
@@ -23175,13 +25094,17 @@ extension UpgradedGiftExtensions on UpgradedGift {
     String? ownerAddress,
     String? ownerName,
     String? giftAddress,
+    bool? canBeTonWalletCardBackground,
     UpgradedGiftModel? model,
     UpgradedGiftSymbol? symbol,
     UpgradedGiftBackdrop? backdrop,
     UpgradedGiftOriginalDetails? originalDetails,
     UpgradedGiftColors? colors,
+    bool? usesOnChainResale,
     GiftResaleParameters? resaleParameters,
+    int? feeBasisPoints,
     bool? canSendPurchaseOffer,
+    int? minOnChainPurchaseOfferGramAmount,
     int? craftProbabilityPerMille,
     String? valueCurrency,
     int? valueAmount,
@@ -23205,13 +25128,20 @@ extension UpgradedGiftExtensions on UpgradedGift {
     ownerAddress: ownerAddress ?? this.ownerAddress,
     ownerName: ownerName ?? this.ownerName,
     giftAddress: giftAddress ?? this.giftAddress,
+    canBeTonWalletCardBackground:
+        canBeTonWalletCardBackground ?? this.canBeTonWalletCardBackground,
     model: model ?? this.model,
     symbol: symbol ?? this.symbol,
     backdrop: backdrop ?? this.backdrop,
     originalDetails: originalDetails ?? this.originalDetails,
     colors: colors ?? this.colors,
+    usesOnChainResale: usesOnChainResale ?? this.usesOnChainResale,
     resaleParameters: resaleParameters ?? this.resaleParameters,
+    feeBasisPoints: feeBasisPoints ?? this.feeBasisPoints,
     canSendPurchaseOffer: canSendPurchaseOffer ?? this.canSendPurchaseOffer,
+    minOnChainPurchaseOfferGramAmount:
+        minOnChainPurchaseOfferGramAmount ??
+        this.minOnChainPurchaseOfferGramAmount,
     craftProbabilityPerMille:
         craftProbabilityPerMille ?? this.craftProbabilityPerMille,
     valueCurrency: valueCurrency ?? this.valueCurrency,
@@ -23231,7 +25161,7 @@ extension UpgradedGiftValueInfoExtensions on UpgradedGiftValueInfo {
     int? lastSaleDate,
     int? lastSalePrice,
     bool? isLastSaleOnFragment,
-    int? minimumPrice,
+    int? minPrice,
     int? averageSalePrice,
     int? telegramListedGiftCount,
     int? fragmentListedGiftCount,
@@ -23246,13 +25176,103 @@ extension UpgradedGiftValueInfoExtensions on UpgradedGiftValueInfo {
     lastSaleDate: lastSaleDate ?? this.lastSaleDate,
     lastSalePrice: lastSalePrice ?? this.lastSalePrice,
     isLastSaleOnFragment: isLastSaleOnFragment ?? this.isLastSaleOnFragment,
-    minimumPrice: minimumPrice ?? this.minimumPrice,
+    minPrice: minPrice ?? this.minPrice,
     averageSalePrice: averageSalePrice ?? this.averageSalePrice,
     telegramListedGiftCount:
         telegramListedGiftCount ?? this.telegramListedGiftCount,
     fragmentListedGiftCount:
         fragmentListedGiftCount ?? this.fragmentListedGiftCount,
     fragmentUrl: fragmentUrl ?? this.fragmentUrl,
+  );
+}
+
+extension UpgradedGiftDepositInfoExtensions on UpgradedGiftDepositInfo {
+  UpgradedGiftDepositInfo copyWith({
+    String? nftAddress,
+    String? payload,
+    int? gramAmount,
+  }) => UpgradedGiftDepositInfo(
+    nftAddress: nftAddress ?? this.nftAddress,
+    payload: payload ?? this.payload,
+    gramAmount: gramAmount ?? this.gramAmount,
+  );
+}
+
+extension TonSmartContractInitialStateExtensions
+    on TonSmartContractInitialState {
+  TonSmartContractInitialState copyWith({String? code, String? data}) =>
+      TonSmartContractInitialState(
+        code: code ?? this.code,
+        data: data ?? this.data,
+      );
+}
+
+extension TonWalletMessageExtensions on TonWalletMessage {
+  TonWalletMessage copyWith({
+    String? destinationAddress,
+    int? gramAmount,
+    int? sendMode,
+    String? body,
+    TonSmartContractInitialState? initialState,
+  }) => TonWalletMessage(
+    destinationAddress: destinationAddress ?? this.destinationAddress,
+    gramAmount: gramAmount ?? this.gramAmount,
+    sendMode: sendMode ?? this.sendMode,
+    body: body ?? this.body,
+    initialState: initialState ?? this.initialState,
+  );
+}
+
+extension GiftOnChainPurchaseOfferTransactionExtensions
+    on GiftOnChainPurchaseOfferTransaction {
+  GiftOnChainPurchaseOfferTransaction copyWith({
+    String? offerAddress,
+    int? expirationDate,
+    TonWalletMessage? message,
+    TonWalletMessage? gaslessMessage,
+    int? rentBudgetAmount,
+    int? executionAllowanceAmount,
+    int? forwardAmount,
+    int? fineAmount,
+  }) => GiftOnChainPurchaseOfferTransaction(
+    offerAddress: offerAddress ?? this.offerAddress,
+    expirationDate: expirationDate ?? this.expirationDate,
+    message: message ?? this.message,
+    gaslessMessage: gaslessMessage ?? this.gaslessMessage,
+    rentBudgetAmount: rentBudgetAmount ?? this.rentBudgetAmount,
+    executionAllowanceAmount:
+        executionAllowanceAmount ?? this.executionAllowanceAmount,
+    forwardAmount: forwardAmount ?? this.forwardAmount,
+    fineAmount: fineAmount ?? this.fineAmount,
+  );
+}
+
+extension GiftOnChainSaleTransactionFragmentExtensions
+    on GiftOnChainSaleTransactionFragment {
+  GiftOnChainSaleTransactionFragment copyWith({
+    String? nftAddress,
+    String? payload,
+    int? gramAmount,
+    bool? isGaslessTransferAvailable,
+  }) => GiftOnChainSaleTransactionFragment(
+    nftAddress: nftAddress ?? this.nftAddress,
+    payload: payload ?? this.payload,
+    gramAmount: gramAmount ?? this.gramAmount,
+    isGaslessTransferAvailable:
+        isGaslessTransferAvailable ?? this.isGaslessTransferAvailable,
+  );
+}
+
+extension GiftOnChainSaleTransactionFixedPriceExtensions
+    on GiftOnChainSaleTransactionFixedPrice {
+  GiftOnChainSaleTransactionFixedPrice copyWith({
+    String? saleAddress,
+    List<TonWalletMessage>? messages,
+    List<TonWalletMessage>? gaslessMessages,
+  }) => GiftOnChainSaleTransactionFixedPrice(
+    saleAddress: saleAddress ?? this.saleAddress,
+    messages: messages ?? this.messages,
+    gaslessMessages: gaslessMessages ?? this.gaslessMessages,
   );
 }
 
@@ -23266,7 +25286,7 @@ extension UpgradeGiftResultExtensions on UpgradeGiftResult {
     int? dropOriginalDetailsStarCount,
     int? nextTransferDate,
     int? nextResaleDate,
-    int? exportDate,
+    int? mintDate,
   }) => UpgradeGiftResult(
     gift: gift ?? this.gift,
     receivedGiftId: receivedGiftId ?? this.receivedGiftId,
@@ -23277,7 +25297,7 @@ extension UpgradeGiftResultExtensions on UpgradeGiftResult {
         dropOriginalDetailsStarCount ?? this.dropOriginalDetailsStarCount,
     nextTransferDate: nextTransferDate ?? this.nextTransferDate,
     nextResaleDate: nextResaleDate ?? this.nextResaleDate,
-    exportDate: exportDate ?? this.exportDate,
+    mintDate: mintDate ?? this.mintDate,
   );
 }
 
@@ -23430,6 +25450,7 @@ extension ReceivedGiftExtensions on ReceivedGift {
     bool? isPinned,
     bool? canBeUpgraded,
     bool? canBeTransferred,
+    bool? canBeDeleted,
     bool? wasRefunded,
     int? date,
     SentGift? gift,
@@ -23441,7 +25462,7 @@ extension ReceivedGiftExtensions on ReceivedGift {
     int? dropOriginalDetailsStarCount,
     int? nextTransferDate,
     int? nextResaleDate,
-    int? exportDate,
+    int? mintDate,
     String? prepaidUpgradeHash,
     int? craftDate,
   }) => ReceivedGift(
@@ -23454,6 +25475,7 @@ extension ReceivedGiftExtensions on ReceivedGift {
     isPinned: isPinned ?? this.isPinned,
     canBeUpgraded: canBeUpgraded ?? this.canBeUpgraded,
     canBeTransferred: canBeTransferred ?? this.canBeTransferred,
+    canBeDeleted: canBeDeleted ?? this.canBeDeleted,
     wasRefunded: wasRefunded ?? this.wasRefunded,
     date: date ?? this.date,
     gift: gift ?? this.gift,
@@ -23467,7 +25489,7 @@ extension ReceivedGiftExtensions on ReceivedGift {
         dropOriginalDetailsStarCount ?? this.dropOriginalDetailsStarCount,
     nextTransferDate: nextTransferDate ?? this.nextTransferDate,
     nextResaleDate: nextResaleDate ?? this.nextResaleDate,
-    exportDate: exportDate ?? this.exportDate,
+    mintDate: mintDate ?? this.mintDate,
     prepaidUpgradeHash: prepaidUpgradeHash ?? this.prepaidUpgradeHash,
     craftDate: craftDate ?? this.craftDate,
   );
@@ -24201,6 +26223,696 @@ extension TonTransactionsExtensions on TonTransactions {
   );
 }
 
+extension TonCenterApiRequestTypeGetExtensions on TonCenterApiRequestTypeGet {
+  TonCenterApiRequestTypeGet copyWith({String? query}) =>
+      TonCenterApiRequestTypeGet(query: query ?? this.query);
+}
+
+extension TonCenterApiRequestTypePostExtensions on TonCenterApiRequestTypePost {
+  TonCenterApiRequestTypePost copyWith({String? payload}) =>
+      TonCenterApiRequestTypePost(payload: payload ?? this.payload);
+}
+
+extension TonWalletTransferReceiverUserExtensions
+    on TonWalletTransferReceiverUser {
+  TonWalletTransferReceiverUser copyWith({String? username}) =>
+      TonWalletTransferReceiverUser(username: username ?? this.username);
+}
+
+extension TonWalletTransferReceiverAddressExtensions
+    on TonWalletTransferReceiverAddress {
+  TonWalletTransferReceiverAddress copyWith({String? address}) =>
+      TonWalletTransferReceiverAddress(address: address ?? this.address);
+}
+
+extension TonCenterStreamingApiUrlExtensions on TonCenterStreamingApiUrl {
+  TonCenterStreamingApiUrl copyWith({String? url, int? expiresIn}) =>
+      TonCenterStreamingApiUrl(
+        url: url ?? this.url,
+        expiresIn: expiresIn ?? this.expiresIn,
+      );
+}
+
+extension WalletBotBalanceExtensions on WalletBotBalance {
+  WalletBotBalance copyWith({bool? hasBalance, String? url}) =>
+      WalletBotBalance(
+        hasBalance: hasBalance ?? this.hasBalance,
+        url: url ?? this.url,
+      );
+}
+
+extension UserTonWalletAddressExtensions on UserTonWalletAddress {
+  UserTonWalletAddress copyWith({
+    int? userId,
+    String? walletAddress,
+    String? publicKey,
+  }) => UserTonWalletAddress(
+    userId: userId ?? this.userId,
+    walletAddress: walletAddress ?? this.walletAddress,
+    publicKey: publicKey ?? this.publicKey,
+  );
+}
+
+extension UserTonWalletAddressesExtensions on UserTonWalletAddresses {
+  UserTonWalletAddresses copyWith({List<UserTonWalletAddress>? addresses}) =>
+      UserTonWalletAddresses(addresses: addresses ?? this.addresses);
+}
+
+extension TonWalletOwnershipProofChallengeExtensions
+    on TonWalletOwnershipProofChallenge {
+  TonWalletOwnershipProofChallenge copyWith({
+    String? payload,
+    String? domain,
+  }) => TonWalletOwnershipProofChallenge(
+    payload: payload ?? this.payload,
+    domain: domain ?? this.domain,
+  );
+}
+
+extension TonWalletOwnershipProofExtensions on TonWalletOwnershipProof {
+  TonWalletOwnershipProof copyWith({
+    String? publicKey,
+    int? timestamp,
+    String? signature,
+  }) => TonWalletOwnershipProof(
+    publicKey: publicKey ?? this.publicKey,
+    timestamp: timestamp ?? this.timestamp,
+    signature: signature ?? this.signature,
+  );
+}
+
+extension TonWalletSecretPhraseExtensions on TonWalletSecretPhrase {
+  TonWalletSecretPhrase copyWith({String? secretPhrase}) =>
+      TonWalletSecretPhrase(secretPhrase: secretPhrase ?? this.secretPhrase);
+}
+
+extension TonWalletGaslessTransfersInfoExtensions
+    on TonWalletGaslessTransfersInfo {
+  TonWalletGaslessTransfersInfo copyWith({
+    int? leftCount,
+    int? resetDate,
+    String? relayerAddress,
+  }) => TonWalletGaslessTransfersInfo(
+    leftCount: leftCount ?? this.leftCount,
+    resetDate: resetDate ?? this.resetDate,
+    relayerAddress: relayerAddress ?? this.relayerAddress,
+  );
+}
+
+extension CurrencyExchangeRateExtensions on CurrencyExchangeRate {
+  CurrencyExchangeRate copyWith({String? currency, double? rate}) =>
+      CurrencyExchangeRate(
+        currency: currency ?? this.currency,
+        rate: rate ?? this.rate,
+      );
+}
+
+extension CurrencyExchangeRatesExtensions on CurrencyExchangeRates {
+  CurrencyExchangeRates copyWith({List<CurrencyExchangeRate>? rates}) =>
+      CurrencyExchangeRates(rates: rates ?? this.rates);
+}
+
+extension OnRampProviderExtensions on OnRampProvider {
+  OnRampProvider copyWith({
+    String? id,
+    String? name,
+    List<String>? cryptocurrencies,
+    bool? supportsBaseCurrencies,
+    bool? supportsLimits,
+    bool? supportsQuote,
+  }) => OnRampProvider(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    cryptocurrencies: cryptocurrencies ?? this.cryptocurrencies,
+    supportsBaseCurrencies:
+        supportsBaseCurrencies ?? this.supportsBaseCurrencies,
+    supportsLimits: supportsLimits ?? this.supportsLimits,
+    supportsQuote: supportsQuote ?? this.supportsQuote,
+  );
+}
+
+extension OnRampProvidersExtensions on OnRampProviders {
+  OnRampProviders copyWith({List<OnRampProvider>? providers}) =>
+      OnRampProviders(providers: providers ?? this.providers);
+}
+
+extension CurrenciesExtensions on Currencies {
+  Currencies copyWith({List<String>? currencies}) =>
+      Currencies(currencies: currencies ?? this.currencies);
+}
+
+extension OnRampPaymentMethodExtensions on OnRampPaymentMethod {
+  OnRampPaymentMethod copyWith({String? name, bool? isAvailable}) =>
+      OnRampPaymentMethod(
+        name: name ?? this.name,
+        isAvailable: isAvailable ?? this.isAvailable,
+      );
+}
+
+extension OnRampPaymentAvailabilityExtensions on OnRampPaymentAvailability {
+  OnRampPaymentAvailability copyWith({
+    bool? isAllowed,
+    bool? isPurchaseAllowed,
+    List<OnRampPaymentMethod>? methods,
+    String? countryCode,
+    String? state,
+  }) => OnRampPaymentAvailability(
+    isAllowed: isAllowed ?? this.isAllowed,
+    isPurchaseAllowed: isPurchaseAllowed ?? this.isPurchaseAllowed,
+    methods: methods ?? this.methods,
+    countryCode: countryCode ?? this.countryCode,
+    state: state ?? this.state,
+  );
+}
+
+extension OnRampPaymentLimitsExtensions on OnRampPaymentLimits {
+  OnRampPaymentLimits copyWith({
+    String? paymentMethod,
+    String? baseCurrencyMinAmount,
+    String? baseCurrencyMaxAmount,
+    String? cryptocurrencyMinAmount,
+    String? cryptocurrencyMaxAmount,
+  }) => OnRampPaymentLimits(
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    baseCurrencyMinAmount: baseCurrencyMinAmount ?? this.baseCurrencyMinAmount,
+    baseCurrencyMaxAmount: baseCurrencyMaxAmount ?? this.baseCurrencyMaxAmount,
+    cryptocurrencyMinAmount:
+        cryptocurrencyMinAmount ?? this.cryptocurrencyMinAmount,
+    cryptocurrencyMaxAmount:
+        cryptocurrencyMaxAmount ?? this.cryptocurrencyMaxAmount,
+  );
+}
+
+extension OnRampPaymentQuoteExtensions on OnRampPaymentQuote {
+  OnRampPaymentQuote copyWith({
+    String? paymentMethod,
+    int? expirationDate,
+    String? baseCurrencyAmount,
+    String? cryptocurrencyAmount,
+    String? cryptocurrencyPrice,
+    String? feeAmount,
+    String? extraFeeAmount,
+    String? networkFeeAmount,
+    String? totalAmount,
+  }) => OnRampPaymentQuote(
+    paymentMethod: paymentMethod ?? this.paymentMethod,
+    expirationDate: expirationDate ?? this.expirationDate,
+    baseCurrencyAmount: baseCurrencyAmount ?? this.baseCurrencyAmount,
+    cryptocurrencyAmount: cryptocurrencyAmount ?? this.cryptocurrencyAmount,
+    cryptocurrencyPrice: cryptocurrencyPrice ?? this.cryptocurrencyPrice,
+    feeAmount: feeAmount ?? this.feeAmount,
+    extraFeeAmount: extraFeeAmount ?? this.extraFeeAmount,
+    networkFeeAmount: networkFeeAmount ?? this.networkFeeAmount,
+    totalAmount: totalAmount ?? this.totalAmount,
+  );
+}
+
+extension OnRampPaymentSessionExtensions on OnRampPaymentSession {
+  OnRampPaymentSession copyWith({
+    String? sessionId,
+    int? expirationDate,
+    String? url,
+  }) => OnRampPaymentSession(
+    sessionId: sessionId ?? this.sessionId,
+    expirationDate: expirationDate ?? this.expirationDate,
+    url: url ?? this.url,
+  );
+}
+
+extension TonWalletStateExtensions on TonWalletState {
+  TonWalletState copyWith({
+    String? address,
+    String? publicKey,
+    int? gramAmount,
+    bool? isBeingCreated,
+    bool? isBackupEnabled,
+    bool? canEnableBackup,
+    bool? canExportPhrase,
+  }) => TonWalletState(
+    address: address ?? this.address,
+    publicKey: publicKey ?? this.publicKey,
+    gramAmount: gramAmount ?? this.gramAmount,
+    isBeingCreated: isBeingCreated ?? this.isBeingCreated,
+    isBackupEnabled: isBackupEnabled ?? this.isBackupEnabled,
+    canEnableBackup: canEnableBackup ?? this.canEnableBackup,
+    canExportPhrase: canExportPhrase ?? this.canExportPhrase,
+  );
+}
+
+extension TonNftAttributeExtensions on TonNftAttribute {
+  TonNftAttribute copyWith({String? traitType, String? value}) =>
+      TonNftAttribute(
+        traitType: traitType ?? this.traitType,
+        value: value ?? this.value,
+      );
+}
+
+extension TonNftExtensions on TonNft {
+  TonNft copyWith({
+    String? collectionAddress,
+    String? address,
+    String? ownerAddress,
+    String? index,
+    String? name,
+    String? description,
+    PhotoSize? image,
+    PhotoSize? thumbnail,
+    Document? content,
+    Sticker? sticker,
+    List<TonNftAttribute>? attributes,
+    JsonValue? extra,
+    UpgradedGift? gift,
+  }) => TonNft(
+    collectionAddress: collectionAddress ?? this.collectionAddress,
+    address: address ?? this.address,
+    ownerAddress: ownerAddress ?? this.ownerAddress,
+    index: index ?? this.index,
+    name: name ?? this.name,
+    description: description ?? this.description,
+    image: image ?? this.image,
+    thumbnail: thumbnail ?? this.thumbnail,
+    content: content ?? this.content,
+    sticker: sticker ?? this.sticker,
+    attributes: attributes ?? this.attributes,
+    extra: extra ?? this.extra,
+    gift: gift ?? this.gift,
+  );
+}
+
+extension TonNftsExtensions on TonNfts {
+  TonNfts copyWith({List<TonNft>? nfts, String? nextOffset}) => TonNfts(
+    nfts: nfts ?? this.nfts,
+    nextOffset: nextOffset ?? this.nextOffset,
+  );
+}
+
+extension TonWalletCardStickerExtensions on TonWalletCardSticker {
+  TonWalletCardSticker copyWith({AreaPosition? position, TonNft? nft}) =>
+      TonWalletCardSticker(
+        position: position ?? this.position,
+        nft: nft ?? this.nft,
+      );
+}
+
+extension TonWalletCardExtensions on TonWalletCard {
+  TonWalletCard copyWith({
+    String? address,
+    int? gramAmount,
+    List<TonWalletCardSticker>? stickers,
+    String? backgroundNftAddress,
+  }) => TonWalletCard(
+    address: address ?? this.address,
+    gramAmount: gramAmount ?? this.gramAmount,
+    stickers: stickers ?? this.stickers,
+    backgroundNftAddress: backgroundNftAddress ?? this.backgroundNftAddress,
+  );
+}
+
+extension InputTonWalletCardStickerExtensions on InputTonWalletCardSticker {
+  InputTonWalletCardSticker copyWith({
+    AreaPosition? position,
+    String? nftAddress,
+  }) => InputTonWalletCardSticker(
+    position: position ?? this.position,
+    nftAddress: nftAddress ?? this.nftAddress,
+  );
+}
+
+extension UpgradedGiftCollectionNamesExtensions on UpgradedGiftCollectionNames {
+  UpgradedGiftCollectionNames copyWith({List<String>? names}) =>
+      UpgradedGiftCollectionNames(names: names ?? this.names);
+}
+
+extension TonWalletTransactionStateSucceededExtensions
+    on TonWalletTransactionStateSucceeded {
+  TonWalletTransactionStateSucceeded copyWith({String? txHash}) =>
+      TonWalletTransactionStateSucceeded(txHash: txHash ?? this.txHash);
+}
+
+extension TonWalletTransactionTypeOnRampDepositExtensions
+    on TonWalletTransactionTypeOnRampDeposit {
+  TonWalletTransactionTypeOnRampDeposit copyWith({
+    int? amount,
+    String? providerName,
+  }) => TonWalletTransactionTypeOnRampDeposit(
+    amount: amount ?? this.amount,
+    providerName: providerName ?? this.providerName,
+  );
+}
+
+extension TonWalletTransactionTypeTransferExtensions
+    on TonWalletTransactionTypeTransfer {
+  TonWalletTransactionTypeTransfer copyWith({
+    int? amount,
+    bool? isGasless,
+    String? comment,
+    bool? isCommentEncrypted,
+  }) => TonWalletTransactionTypeTransfer(
+    amount: amount ?? this.amount,
+    isGasless: isGasless ?? this.isGasless,
+    comment: comment ?? this.comment,
+    isCommentEncrypted: isCommentEncrypted ?? this.isCommentEncrypted,
+  );
+}
+
+extension TonWalletTransactionTypeNftTransferExtensions
+    on TonWalletTransactionTypeNftTransfer {
+  TonWalletTransactionTypeNftTransfer copyWith({
+    TonNft? nft,
+    bool? isOutgoing,
+    String? comment,
+    bool? isCommentEncrypted,
+  }) => TonWalletTransactionTypeNftTransfer(
+    nft: nft ?? this.nft,
+    isOutgoing: isOutgoing ?? this.isOutgoing,
+    comment: comment ?? this.comment,
+    isCommentEncrypted: isCommentEncrypted ?? this.isCommentEncrypted,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftTransferExtensions
+    on TonWalletTransactionTypeTelegramGiftTransfer {
+  TonWalletTransactionTypeTelegramGiftTransfer copyWith({
+    TonNft? nft,
+    bool? isOutgoing,
+    bool? isSaved,
+  }) => TonWalletTransactionTypeTelegramGiftTransfer(
+    nft: nft ?? this.nft,
+    isOutgoing: isOutgoing ?? this.isOutgoing,
+    isSaved: isSaved ?? this.isSaved,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftPurchaseExtensions
+    on TonWalletTransactionTypeTelegramGiftPurchase {
+  TonWalletTransactionTypeTelegramGiftPurchase copyWith({
+    TonNft? nft,
+    int? amount,
+  }) => TonWalletTransactionTypeTelegramGiftPurchase(
+    nft: nft ?? this.nft,
+    amount: amount ?? this.amount,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftSaleExtensions
+    on TonWalletTransactionTypeTelegramGiftSale {
+  TonWalletTransactionTypeTelegramGiftSale copyWith({
+    TonNft? nft,
+    int? amount,
+  }) => TonWalletTransactionTypeTelegramGiftSale(
+    nft: nft ?? this.nft,
+    amount: amount ?? this.amount,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftListingExtensions
+    on TonWalletTransactionTypeTelegramGiftListing {
+  TonWalletTransactionTypeTelegramGiftListing copyWith({
+    TonNft? nft,
+    int? oldPrice,
+    int? price,
+    int? amount,
+  }) => TonWalletTransactionTypeTelegramGiftListing(
+    nft: nft ?? this.nft,
+    oldPrice: oldPrice ?? this.oldPrice,
+    price: price ?? this.price,
+    amount: amount ?? this.amount,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftDelistingExtensions
+    on TonWalletTransactionTypeTelegramGiftDelisting {
+  TonWalletTransactionTypeTelegramGiftDelisting copyWith({
+    TonNft? nft,
+    int? amount,
+  }) => TonWalletTransactionTypeTelegramGiftDelisting(
+    nft: nft ?? this.nft,
+    amount: amount ?? this.amount,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferCreationExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferCreation {
+  TonWalletTransactionTypeTelegramGiftOfferCreation copyWith({
+    TonNft? nft,
+    String? offerAddress,
+    String? counterpartyAddress,
+    int? price,
+    int? amount,
+    int? serviceFeeAmount,
+    int? expirationDate,
+  }) => TonWalletTransactionTypeTelegramGiftOfferCreation(
+    nft: nft ?? this.nft,
+    offerAddress: offerAddress ?? this.offerAddress,
+    counterpartyAddress: counterpartyAddress ?? this.counterpartyAddress,
+    price: price ?? this.price,
+    amount: amount ?? this.amount,
+    serviceFeeAmount: serviceFeeAmount ?? this.serviceFeeAmount,
+    expirationDate: expirationDate ?? this.expirationDate,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferAcceptanceExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferAcceptance {
+  TonWalletTransactionTypeTelegramGiftOfferAcceptance copyWith({
+    TonNft? nft,
+    bool? isBuyer,
+    String? offerAddress,
+    String? counterpartyAddress,
+    int? price,
+    int? serviceFeeAmount,
+  }) => TonWalletTransactionTypeTelegramGiftOfferAcceptance(
+    nft: nft ?? this.nft,
+    isBuyer: isBuyer ?? this.isBuyer,
+    offerAddress: offerAddress ?? this.offerAddress,
+    counterpartyAddress: counterpartyAddress ?? this.counterpartyAddress,
+    price: price ?? this.price,
+    serviceFeeAmount: serviceFeeAmount ?? this.serviceFeeAmount,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferCancellationExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferCancellation {
+  TonWalletTransactionTypeTelegramGiftOfferCancellation copyWith({
+    TonNft? nft,
+    String? offerAddress,
+    String? counterpartyAddress,
+    int? price,
+    int? refundAmount,
+    int? fineAmount,
+  }) => TonWalletTransactionTypeTelegramGiftOfferCancellation(
+    nft: nft ?? this.nft,
+    offerAddress: offerAddress ?? this.offerAddress,
+    counterpartyAddress: counterpartyAddress ?? this.counterpartyAddress,
+    price: price ?? this.price,
+    refundAmount: refundAmount ?? this.refundAmount,
+    fineAmount: fineAmount ?? this.fineAmount,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferDeclineExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferDecline {
+  TonWalletTransactionTypeTelegramGiftOfferDecline copyWith({
+    TonNft? nft,
+    String? offerAddress,
+    String? counterpartyAddress,
+    int? price,
+    int? refundAmount,
+  }) => TonWalletTransactionTypeTelegramGiftOfferDecline(
+    nft: nft ?? this.nft,
+    offerAddress: offerAddress ?? this.offerAddress,
+    counterpartyAddress: counterpartyAddress ?? this.counterpartyAddress,
+    price: price ?? this.price,
+    refundAmount: refundAmount ?? this.refundAmount,
+  );
+}
+
+extension TonWalletTransactionTypeTelegramGiftOfferExpirationExtensions
+    on TonWalletTransactionTypeTelegramGiftOfferExpiration {
+  TonWalletTransactionTypeTelegramGiftOfferExpiration copyWith({
+    TonNft? nft,
+    String? offerAddress,
+    String? counterpartyAddress,
+    int? price,
+    int? refundAmount,
+  }) => TonWalletTransactionTypeTelegramGiftOfferExpiration(
+    nft: nft ?? this.nft,
+    offerAddress: offerAddress ?? this.offerAddress,
+    counterpartyAddress: counterpartyAddress ?? this.counterpartyAddress,
+    price: price ?? this.price,
+    refundAmount: refundAmount ?? this.refundAmount,
+  );
+}
+
+extension TonWalletTransactionExtensions on TonWalletTransaction {
+  TonWalletTransaction copyWith({
+    String? id,
+    String? peerAddress,
+    int? peerUserId,
+    String? peerDomain,
+    int? date,
+    int? feeAmount,
+    bool? isSuspectedSpam,
+    TonWalletTransactionState? state,
+    TonWalletTransactionType? type,
+  }) => TonWalletTransaction(
+    id: id ?? this.id,
+    peerAddress: peerAddress ?? this.peerAddress,
+    peerUserId: peerUserId ?? this.peerUserId,
+    peerDomain: peerDomain ?? this.peerDomain,
+    date: date ?? this.date,
+    feeAmount: feeAmount ?? this.feeAmount,
+    isSuspectedSpam: isSuspectedSpam ?? this.isSuspectedSpam,
+    state: state ?? this.state,
+    type: type ?? this.type,
+  );
+}
+
+extension TonWalletTransactionsExtensions on TonWalletTransactions {
+  TonWalletTransactions copyWith({
+    int? gramAmount,
+    List<TonWalletTransaction>? transactions,
+    String? nextOffset,
+  }) => TonWalletTransactions(
+    gramAmount: gramAmount ?? this.gramAmount,
+    transactions: transactions ?? this.transactions,
+    nextOffset: nextOffset ?? this.nextOffset,
+  );
+}
+
+extension TonConnectRequestStatePendingExtensions
+    on TonConnectRequestStatePending {
+  TonConnectRequestStatePending copyWith({int? expirationDate}) =>
+      TonConnectRequestStatePending(
+        expirationDate: expirationDate ?? this.expirationDate,
+      );
+}
+
+extension TonConnectManifestInfoExtensions on TonConnectManifestInfo {
+  TonConnectManifestInfo copyWith({
+    String? url,
+    String? name,
+    Document? icon,
+  }) => TonConnectManifestInfo(
+    url: url ?? this.url,
+    name: name ?? this.name,
+    icon: icon ?? this.icon,
+  );
+}
+
+extension TonConnectConnectItemAddressExtensions
+    on TonConnectConnectItemAddress {
+  TonConnectConnectItemAddress copyWith({String? network}) =>
+      TonConnectConnectItemAddress(network: network ?? this.network);
+}
+
+extension TonConnectConnectItemProofExtensions on TonConnectConnectItemProof {
+  TonConnectConnectItemProof copyWith({String? payload}) =>
+      TonConnectConnectItemProof(payload: payload ?? this.payload);
+}
+
+extension TonConnectConnectRequestExtensions on TonConnectConnectRequest {
+  TonConnectConnectRequest copyWith({
+    String? manifestUrl,
+    List<TonConnectConnectItem>? items,
+  }) => TonConnectConnectRequest(
+    manifestUrl: manifestUrl ?? this.manifestUrl,
+    items: items ?? this.items,
+  );
+}
+
+extension TonConnectConnectDataExtensions on TonConnectConnectData {
+  TonConnectConnectData copyWith({
+    int? sessionId,
+    String? challengeAnswer,
+    String? body,
+    TonWalletOwnershipProof? proof,
+  }) => TonConnectConnectData(
+    sessionId: sessionId ?? this.sessionId,
+    challengeAnswer: challengeAnswer ?? this.challengeAnswer,
+    body: body ?? this.body,
+    proof: proof ?? this.proof,
+  );
+}
+
+extension TonConnectSessionExtensions on TonConnectSession {
+  TonConnectSession copyWith({
+    int? id,
+    String? dappClientId,
+    String? walletClientId,
+    int? creationDate,
+    TonConnectManifest? manifest,
+    String? nonce,
+    TonConnectSessionState? state,
+  }) => TonConnectSession(
+    id: id ?? this.id,
+    dappClientId: dappClientId ?? this.dappClientId,
+    walletClientId: walletClientId ?? this.walletClientId,
+    creationDate: creationDate ?? this.creationDate,
+    manifest: manifest ?? this.manifest,
+    nonce: nonce ?? this.nonce,
+    state: state ?? this.state,
+  );
+}
+
+extension TonConnectSessionsExtensions on TonConnectSessions {
+  TonConnectSessions copyWith({List<TonConnectSession>? sessions}) =>
+      TonConnectSessions(sessions: sessions ?? this.sessions);
+}
+
+extension TonConnectRequestExtensions on TonConnectRequest {
+  TonConnectRequest copyWith({
+    int? sessionId,
+    int? messageId,
+    String? body,
+    int? expirationDate,
+    String? topic,
+    String? traceId,
+  }) => TonConnectRequest(
+    sessionId: sessionId ?? this.sessionId,
+    messageId: messageId ?? this.messageId,
+    body: body ?? this.body,
+    expirationDate: expirationDate ?? this.expirationDate,
+    topic: topic ?? this.topic,
+    traceId: traceId ?? this.traceId,
+  );
+}
+
+extension TonConnectRequestsExtensions on TonConnectRequests {
+  TonConnectRequests copyWith({
+    TonConnectSession? session,
+    List<TonConnectRequest>? requests,
+  }) => TonConnectRequests(
+    session: session ?? this.session,
+    requests: requests ?? this.requests,
+  );
+}
+
+extension TonConnectChallengeExtensions on TonConnectChallenge {
+  TonConnectChallenge copyWith({String? challenge, int? eventId}) =>
+      TonConnectChallenge(
+        challenge: challenge ?? this.challenge,
+        eventId: eventId ?? this.eventId,
+      );
+}
+
+extension TonConnectSessionEventIdExtensions on TonConnectSessionEventId {
+  TonConnectSessionEventId copyWith({int? eventId}) =>
+      TonConnectSessionEventId(eventId: eventId ?? this.eventId);
+}
+
+extension TonWalletTransferResultExtensions on TonWalletTransferResult {
+  TonWalletTransferResult copyWith({
+    bool? isGasless,
+    String? msgHash,
+    TonWalletTransaction? transaction,
+  }) => TonWalletTransferResult(
+    isGasless: isGasless ?? this.isGasless,
+    msgHash: msgHash ?? this.msgHash,
+    transaction: transaction ?? this.transaction,
+  );
+}
+
 extension ActiveStoryStateLiveExtensions on ActiveStoryStateLive {
   ActiveStoryStateLive copyWith({int? storyId}) =>
       ActiveStoryStateLive(storyId: storyId ?? this.storyId);
@@ -24337,6 +27049,100 @@ extension ProfileAccentColorExtensions on ProfileAccentColor {
   );
 }
 
+extension ChatNotificationSettingsExtensions on ChatNotificationSettings {
+  ChatNotificationSettings copyWith({
+    bool? useDefaultMuteFor,
+    int? muteFor,
+    bool? useDefaultSound,
+    int? soundId,
+    bool? useDefaultShowPreview,
+    bool? showPreview,
+    bool? useDefaultMuteStories,
+    bool? muteStories,
+    bool? useDefaultStorySound,
+    int? storySoundId,
+    bool? useDefaultShowStoryPoster,
+    bool? showStoryPoster,
+    bool? useDefaultDisablePinnedMessageNotifications,
+    bool? disablePinnedMessageNotifications,
+    bool? useDefaultDisableMentionNotifications,
+    bool? disableMentionNotifications,
+  }) => ChatNotificationSettings(
+    useDefaultMuteFor: useDefaultMuteFor ?? this.useDefaultMuteFor,
+    muteFor: muteFor ?? this.muteFor,
+    useDefaultSound: useDefaultSound ?? this.useDefaultSound,
+    soundId: soundId ?? this.soundId,
+    useDefaultShowPreview: useDefaultShowPreview ?? this.useDefaultShowPreview,
+    showPreview: showPreview ?? this.showPreview,
+    useDefaultMuteStories: useDefaultMuteStories ?? this.useDefaultMuteStories,
+    muteStories: muteStories ?? this.muteStories,
+    useDefaultStorySound: useDefaultStorySound ?? this.useDefaultStorySound,
+    storySoundId: storySoundId ?? this.storySoundId,
+    useDefaultShowStoryPoster:
+        useDefaultShowStoryPoster ?? this.useDefaultShowStoryPoster,
+    showStoryPoster: showStoryPoster ?? this.showStoryPoster,
+    useDefaultDisablePinnedMessageNotifications:
+        useDefaultDisablePinnedMessageNotifications ??
+        this.useDefaultDisablePinnedMessageNotifications,
+    disablePinnedMessageNotifications:
+        disablePinnedMessageNotifications ??
+        this.disablePinnedMessageNotifications,
+    useDefaultDisableMentionNotifications:
+        useDefaultDisableMentionNotifications ??
+        this.useDefaultDisableMentionNotifications,
+    disableMentionNotifications:
+        disableMentionNotifications ?? this.disableMentionNotifications,
+  );
+}
+
+extension ScopeNotificationSettingsExtensions on ScopeNotificationSettings {
+  ScopeNotificationSettings copyWith({
+    int? muteFor,
+    int? soundId,
+    bool? showPreview,
+    bool? useDefaultMuteStories,
+    bool? muteStories,
+    int? storySoundId,
+    bool? showStoryPoster,
+    bool? disablePinnedMessageNotifications,
+    bool? disableMentionNotifications,
+  }) => ScopeNotificationSettings(
+    muteFor: muteFor ?? this.muteFor,
+    soundId: soundId ?? this.soundId,
+    showPreview: showPreview ?? this.showPreview,
+    useDefaultMuteStories: useDefaultMuteStories ?? this.useDefaultMuteStories,
+    muteStories: muteStories ?? this.muteStories,
+    storySoundId: storySoundId ?? this.storySoundId,
+    showStoryPoster: showStoryPoster ?? this.showStoryPoster,
+    disablePinnedMessageNotifications:
+        disablePinnedMessageNotifications ??
+        this.disablePinnedMessageNotifications,
+    disableMentionNotifications:
+        disableMentionNotifications ?? this.disableMentionNotifications,
+  );
+}
+
+extension ReactionNotificationSettingsExtensions
+    on ReactionNotificationSettings {
+  ReactionNotificationSettings copyWith({
+    ReactionNotificationSource? messageReactionSource,
+    ReactionNotificationSource? storyReactionSource,
+    ReactionNotificationSource? pollVoteSource,
+    int? soundId,
+    bool? showPreview,
+  }) => ReactionNotificationSettings(
+    messageReactionSource: messageReactionSource ?? this.messageReactionSource,
+    storyReactionSource: storyReactionSource ?? this.storyReactionSource,
+    pollVoteSource: pollVoteSource ?? this.pollVoteSource,
+    soundId: soundId ?? this.soundId,
+    showPreview: showPreview ?? this.showPreview,
+  );
+}
+
+extension CommunityIdExtensions on CommunityId {
+  CommunityId copyWith({int? id}) => CommunityId(id: id ?? this.id);
+}
+
 extension CommunityPermissionsExtensions on CommunityPermissions {
   CommunityPermissions copyWith({bool? canEditChatList}) =>
       CommunityPermissions(
@@ -24381,6 +27187,7 @@ extension CommunityExtensions on Community {
     int? date,
     CommunityMemberStatus? status,
     CommunityPermissions? permissions,
+    bool? areChatsCollapsed,
   }) => Community(
     id: id ?? this.id,
     haveAccess: haveAccess ?? this.haveAccess,
@@ -24389,6 +27196,75 @@ extension CommunityExtensions on Community {
     date: date ?? this.date,
     status: status ?? this.status,
     permissions: permissions ?? this.permissions,
+    areChatsCollapsed: areChatsCollapsed ?? this.areChatsCollapsed,
+  );
+}
+
+extension CommunityChatExtensions on CommunityChat {
+  CommunityChat copyWith({int? chatId, bool? canViewHistory, bool? isHidden}) =>
+      CommunityChat(
+        chatId: chatId ?? this.chatId,
+        canViewHistory: canViewHistory ?? this.canViewHistory,
+        isHidden: isHidden ?? this.isHidden,
+      );
+}
+
+extension CommunityFullInfoExtensions on CommunityFullInfo {
+  CommunityFullInfo copyWith({
+    ChatPhoto? photo,
+    List<CommunityChat>? chats,
+    int? administratorCount,
+    int? bannedCount,
+    int? addChatRequestCount,
+    ChatNotificationSettings? notificationSettings,
+  }) => CommunityFullInfo(
+    photo: photo ?? this.photo,
+    chats: chats ?? this.chats,
+    administratorCount: administratorCount ?? this.administratorCount,
+    bannedCount: bannedCount ?? this.bannedCount,
+    addChatRequestCount: addChatRequestCount ?? this.addChatRequestCount,
+    notificationSettings: notificationSettings ?? this.notificationSettings,
+  );
+}
+
+extension CommunitiesExtensions on Communities {
+  Communities copyWith({List<int>? communityIds}) =>
+      Communities(communityIds: communityIds ?? this.communityIds);
+}
+
+extension CommunityAddChatRequestExtensions on CommunityAddChatRequest {
+  CommunityAddChatRequest copyWith({
+    int? chatId,
+    bool? isHidden,
+    int? senderUserId,
+    int? date,
+  }) => CommunityAddChatRequest(
+    chatId: chatId ?? this.chatId,
+    isHidden: isHidden ?? this.isHidden,
+    senderUserId: senderUserId ?? this.senderUserId,
+    date: date ?? this.date,
+  );
+}
+
+extension CommunityAddChatRequestsExtensions on CommunityAddChatRequests {
+  CommunityAddChatRequests copyWith({
+    int? totalCount,
+    List<CommunityAddChatRequest>? requests,
+    String? nextOffset,
+  }) => CommunityAddChatRequests(
+    totalCount: totalCount ?? this.totalCount,
+    requests: requests ?? this.requests,
+    nextOffset: nextOffset ?? this.nextOffset,
+  );
+}
+
+extension CommunityMemberChatsExtensions on CommunityMemberChats {
+  CommunityMemberChats copyWith({
+    List<int>? ownedChatIds,
+    List<int>? joinedChatIds,
+  }) => CommunityMemberChats(
+    ownedChatIds: ownedChatIds ?? this.ownedChatIds,
+    joinedChatIds: joinedChatIds ?? this.joinedChatIds,
   );
 }
 
@@ -24469,11 +27345,13 @@ extension UsernamesExtensions on Usernames {
     List<String>? disabledUsernames,
     String? editableUsername,
     List<String>? collectibleUsernames,
+    String? secondaryUsername,
   }) => Usernames(
     activeUsernames: activeUsernames ?? this.activeUsernames,
     disabledUsernames: disabledUsernames ?? this.disabledUsernames,
     editableUsername: editableUsername ?? this.editableUsername,
     collectibleUsernames: collectibleUsernames ?? this.collectibleUsernames,
+    secondaryUsername: secondaryUsername ?? this.secondaryUsername,
   );
 }
 
@@ -24632,6 +27510,8 @@ extension UserFullInfoExtensions on UserFullInfo {
     UserRating? pendingRating,
     int? pendingRatingDate,
     FormattedText? note,
+    TonWalletCard? tonWalletCard,
+    ProfileShareTheme? shareTheme,
     BusinessInfo? businessInfo,
     BotInfo? botInfo,
   }) => UserFullInfo(
@@ -24672,6 +27552,8 @@ extension UserFullInfoExtensions on UserFullInfo {
     pendingRating: pendingRating ?? this.pendingRating,
     pendingRatingDate: pendingRatingDate ?? this.pendingRatingDate,
     note: note ?? this.note,
+    tonWalletCard: tonWalletCard ?? this.tonWalletCard,
+    shareTheme: shareTheme ?? this.shareTheme,
     businessInfo: businessInfo ?? this.businessInfo,
     botInfo: botInfo ?? this.botInfo,
   );
@@ -25062,6 +27944,7 @@ extension SupergroupExtensions on Supergroup {
     VerificationStatus? verificationStatus,
     bool? hasDirectMessagesGroup,
     bool? hasForumTabs,
+    bool? hasForumSidebar,
     RestrictionInfo? restrictionInfo,
     int? paidMessageStarCount,
     ActiveStoryState? activeStoryState,
@@ -25092,6 +27975,7 @@ extension SupergroupExtensions on Supergroup {
     hasDirectMessagesGroup:
         hasDirectMessagesGroup ?? this.hasDirectMessagesGroup,
     hasForumTabs: hasForumTabs ?? this.hasForumTabs,
+    hasForumSidebar: hasForumSidebar ?? this.hasForumSidebar,
     restrictionInfo: restrictionInfo ?? this.restrictionInfo,
     paidMessageStarCount: paidMessageStarCount ?? this.paidMessageStarCount,
     activeStoryState: activeStoryState ?? this.activeStoryState,
@@ -25140,6 +28024,7 @@ extension SupergroupFullInfoExtensions on SupergroupFullInfo {
     List<BotCommands>? botCommands,
     BotVerification? botVerification,
     ProfileTab? mainProfileTab,
+    ProfileShareTheme? shareTheme,
     int? upgradedFromBasicGroupId,
     int? upgradedFromMaxMessageId,
   }) => SupergroupFullInfo(
@@ -25191,6 +28076,7 @@ extension SupergroupFullInfoExtensions on SupergroupFullInfo {
     botCommands: botCommands ?? this.botCommands,
     botVerification: botVerification ?? this.botVerification,
     mainProfileTab: mainProfileTab ?? this.mainProfileTab,
+    shareTheme: shareTheme ?? this.shareTheme,
     upgradedFromBasicGroupId:
         upgradedFromBasicGroupId ?? this.upgradedFromBasicGroupId,
     upgradedFromMaxMessageId:
@@ -25567,20 +28453,29 @@ extension MessageSendingStateFailedExtensions on MessageSendingStateFailed {
 }
 
 extension TextQuoteExtensions on TextQuote {
-  TextQuote copyWith({FormattedText? text, int? position, bool? isManual}) =>
-      TextQuote(
-        text: text ?? this.text,
-        position: position ?? this.position,
-        isManual: isManual ?? this.isManual,
-      );
+  TextQuote copyWith({
+    FormattedText? text,
+    List<RichText>? richTexts,
+    int? position,
+    bool? isManual,
+  }) => TextQuote(
+    text: text ?? this.text,
+    richTexts: richTexts ?? this.richTexts,
+    position: position ?? this.position,
+    isManual: isManual ?? this.isManual,
+  );
 }
 
 extension InputTextQuoteExtensions on InputTextQuote {
-  InputTextQuote copyWith({FormattedText? text, int? position}) =>
-      InputTextQuote(
-        text: text ?? this.text,
-        position: position ?? this.position,
-      );
+  InputTextQuote copyWith({
+    FormattedText? text,
+    List<RichText>? richTexts,
+    int? position,
+  }) => InputTextQuote(
+    text: text ?? this.text,
+    richTexts: richTexts ?? this.richTexts,
+    position: position ?? this.position,
+  );
 }
 
 extension MessageReplyToMessageExtensions on MessageReplyToMessage {
@@ -25667,6 +28562,20 @@ extension FactCheckExtensions on FactCheck {
   );
 }
 
+extension EphemeralMessageContentExtensions on EphemeralMessageContent {
+  EphemeralMessageContent copyWith({
+    bool? canBeSaved,
+    bool? hasTimestampedMedia,
+    MessageContent? content,
+    ReplyMarkup? replyMarkup,
+  }) => EphemeralMessageContent(
+    canBeSaved: canBeSaved ?? this.canBeSaved,
+    hasTimestampedMedia: hasTimestampedMedia ?? this.hasTimestampedMedia,
+    content: content ?? this.content,
+    replyMarkup: replyMarkup ?? this.replyMarkup,
+  );
+}
+
 extension MessageExtensions on Message {
   Message copyWith({
     int? id,
@@ -25710,8 +28619,10 @@ extension MessageExtensions on Message {
     RestrictionInfo? restrictionInfo,
     String? summaryLanguageCode,
     MessageContent? content,
+    EphemeralMessageContent? ephemeralContent,
     ReplyMarkup? replyMarkup,
     int? ephemeralMessageId,
+    int? chatInstance,
   }) => Message(
     id: id ?? this.id,
     senderId: senderId ?? this.senderId,
@@ -25758,8 +28669,10 @@ extension MessageExtensions on Message {
     restrictionInfo: restrictionInfo ?? this.restrictionInfo,
     summaryLanguageCode: summaryLanguageCode ?? this.summaryLanguageCode,
     content: content ?? this.content,
+    ephemeralContent: ephemeralContent ?? this.ephemeralContent,
     replyMarkup: replyMarkup ?? this.replyMarkup,
     ephemeralMessageId: ephemeralMessageId ?? this.ephemeralMessageId,
+    chatInstance: chatInstance ?? this.chatInstance,
   );
 }
 
@@ -25841,6 +28754,11 @@ extension MessageCalendarExtensions on MessageCalendar {
         totalCount: totalCount ?? this.totalCount,
         days: days ?? this.days,
       );
+}
+
+extension ChatMessageCountsExtensions on ChatMessageCounts {
+  ChatMessageCounts copyWith({List<int>? counts}) =>
+      ChatMessageCounts(counts: counts ?? this.counts);
 }
 
 extension BusinessMessageExtensions on BusinessMessage {
@@ -26011,96 +28929,6 @@ extension FoundFileDownloadsExtensions on FoundFileDownloads {
   );
 }
 
-extension ChatNotificationSettingsExtensions on ChatNotificationSettings {
-  ChatNotificationSettings copyWith({
-    bool? useDefaultMuteFor,
-    int? muteFor,
-    bool? useDefaultSound,
-    int? soundId,
-    bool? useDefaultShowPreview,
-    bool? showPreview,
-    bool? useDefaultMuteStories,
-    bool? muteStories,
-    bool? useDefaultStorySound,
-    int? storySoundId,
-    bool? useDefaultShowStoryPoster,
-    bool? showStoryPoster,
-    bool? useDefaultDisablePinnedMessageNotifications,
-    bool? disablePinnedMessageNotifications,
-    bool? useDefaultDisableMentionNotifications,
-    bool? disableMentionNotifications,
-  }) => ChatNotificationSettings(
-    useDefaultMuteFor: useDefaultMuteFor ?? this.useDefaultMuteFor,
-    muteFor: muteFor ?? this.muteFor,
-    useDefaultSound: useDefaultSound ?? this.useDefaultSound,
-    soundId: soundId ?? this.soundId,
-    useDefaultShowPreview: useDefaultShowPreview ?? this.useDefaultShowPreview,
-    showPreview: showPreview ?? this.showPreview,
-    useDefaultMuteStories: useDefaultMuteStories ?? this.useDefaultMuteStories,
-    muteStories: muteStories ?? this.muteStories,
-    useDefaultStorySound: useDefaultStorySound ?? this.useDefaultStorySound,
-    storySoundId: storySoundId ?? this.storySoundId,
-    useDefaultShowStoryPoster:
-        useDefaultShowStoryPoster ?? this.useDefaultShowStoryPoster,
-    showStoryPoster: showStoryPoster ?? this.showStoryPoster,
-    useDefaultDisablePinnedMessageNotifications:
-        useDefaultDisablePinnedMessageNotifications ??
-        this.useDefaultDisablePinnedMessageNotifications,
-    disablePinnedMessageNotifications:
-        disablePinnedMessageNotifications ??
-        this.disablePinnedMessageNotifications,
-    useDefaultDisableMentionNotifications:
-        useDefaultDisableMentionNotifications ??
-        this.useDefaultDisableMentionNotifications,
-    disableMentionNotifications:
-        disableMentionNotifications ?? this.disableMentionNotifications,
-  );
-}
-
-extension ScopeNotificationSettingsExtensions on ScopeNotificationSettings {
-  ScopeNotificationSettings copyWith({
-    int? muteFor,
-    int? soundId,
-    bool? showPreview,
-    bool? useDefaultMuteStories,
-    bool? muteStories,
-    int? storySoundId,
-    bool? showStoryPoster,
-    bool? disablePinnedMessageNotifications,
-    bool? disableMentionNotifications,
-  }) => ScopeNotificationSettings(
-    muteFor: muteFor ?? this.muteFor,
-    soundId: soundId ?? this.soundId,
-    showPreview: showPreview ?? this.showPreview,
-    useDefaultMuteStories: useDefaultMuteStories ?? this.useDefaultMuteStories,
-    muteStories: muteStories ?? this.muteStories,
-    storySoundId: storySoundId ?? this.storySoundId,
-    showStoryPoster: showStoryPoster ?? this.showStoryPoster,
-    disablePinnedMessageNotifications:
-        disablePinnedMessageNotifications ??
-        this.disablePinnedMessageNotifications,
-    disableMentionNotifications:
-        disableMentionNotifications ?? this.disableMentionNotifications,
-  );
-}
-
-extension ReactionNotificationSettingsExtensions
-    on ReactionNotificationSettings {
-  ReactionNotificationSettings copyWith({
-    ReactionNotificationSource? messageReactionSource,
-    ReactionNotificationSource? storyReactionSource,
-    ReactionNotificationSource? pollVoteSource,
-    int? soundId,
-    bool? showPreview,
-  }) => ReactionNotificationSettings(
-    messageReactionSource: messageReactionSource ?? this.messageReactionSource,
-    storyReactionSource: storyReactionSource ?? this.storyReactionSource,
-    pollVoteSource: pollVoteSource ?? this.pollVoteSource,
-    soundId: soundId ?? this.soundId,
-    showPreview: showPreview ?? this.showPreview,
-  );
-}
-
 extension DraftMessageContentTextExtensions on DraftMessageContentText {
   DraftMessageContentText copyWith({
     FormattedText? text,
@@ -26115,6 +28943,12 @@ extension DraftMessageContentRichMessageExtensions
     on DraftMessageContentRichMessage {
   DraftMessageContentRichMessage copyWith({RichMessage? message}) =>
       DraftMessageContentRichMessage(message: message ?? this.message);
+}
+
+extension DraftMessageContentInputRichMessageExtensions
+    on DraftMessageContentInputRichMessage {
+  DraftMessageContentInputRichMessage copyWith({InputRichMessage? message}) =>
+      DraftMessageContentInputRichMessage(message: message ?? this.message);
 }
 
 extension DraftMessageContentVideoNoteExtensions
@@ -26425,6 +29259,7 @@ extension ChatExtensions on Chat {
     bool? isMarkedAsUnread,
     bool? viewAsTopics,
     bool? hasScheduledMessages,
+    bool? hasWelcomeMessages,
     bool? canBeDeletedOnlyForSelf,
     bool? canBeDeletedForAllUsers,
     bool? canBeReported,
@@ -26447,6 +29282,7 @@ extension ChatExtensions on Chat {
     ChatJoinRequestsInfo? pendingJoinRequests,
     int? replyMarkupMessageId,
     DraftMessage? draftMessage,
+    TextCompositionParameters? textCompositionParameters,
     String? clientData,
   }) => Chat(
     id: id ?? this.id,
@@ -26471,6 +29307,7 @@ extension ChatExtensions on Chat {
     isMarkedAsUnread: isMarkedAsUnread ?? this.isMarkedAsUnread,
     viewAsTopics: viewAsTopics ?? this.viewAsTopics,
     hasScheduledMessages: hasScheduledMessages ?? this.hasScheduledMessages,
+    hasWelcomeMessages: hasWelcomeMessages ?? this.hasWelcomeMessages,
     canBeDeletedOnlyForSelf:
         canBeDeletedOnlyForSelf ?? this.canBeDeletedOnlyForSelf,
     canBeDeletedForAllUsers:
@@ -26498,6 +29335,8 @@ extension ChatExtensions on Chat {
     pendingJoinRequests: pendingJoinRequests ?? this.pendingJoinRequests,
     replyMarkupMessageId: replyMarkupMessageId ?? this.replyMarkupMessageId,
     draftMessage: draftMessage ?? this.draftMessage,
+    textCompositionParameters:
+        textCompositionParameters ?? this.textCompositionParameters,
     clientData: clientData ?? this.clientData,
   );
 }
@@ -26581,6 +29420,18 @@ extension ChatActionBarJoinRequestExtensions on ChatActionBarJoinRequest {
     title: title ?? this.title,
     isChannel: isChannel ?? this.isChannel,
     requestDate: requestDate ?? this.requestDate,
+  );
+}
+
+extension ChatActionBarBotInviteExtensions on ChatActionBarBotInvite {
+  ChatActionBarBotInvite copyWith({
+    bool? canUnarchive,
+    int? inviterUserId,
+    int? ownerUserId,
+  }) => ChatActionBarBotInvite(
+    canUnarchive: canUnarchive ?? this.canUnarchive,
+    inviterUserId: inviterUserId ?? this.inviterUserId,
+    ownerUserId: ownerUserId ?? this.ownerUserId,
   );
 }
 
@@ -26801,6 +29652,7 @@ extension ReplyMarkupShowKeyboardExtensions on ReplyMarkupShowKeyboard {
     bool? resizeKeyboard,
     bool? oneTime,
     bool? isPersonal,
+    bool? forceReply,
     String? inputFieldPlaceholder,
   }) => ReplyMarkupShowKeyboard(
     rows: rows ?? this.rows,
@@ -26808,6 +29660,7 @@ extension ReplyMarkupShowKeyboardExtensions on ReplyMarkupShowKeyboard {
     resizeKeyboard: resizeKeyboard ?? this.resizeKeyboard,
     oneTime: oneTime ?? this.oneTime,
     isPersonal: isPersonal ?? this.isPersonal,
+    forceReply: forceReply ?? this.forceReply,
     inputFieldPlaceholder: inputFieldPlaceholder ?? this.inputFieldPlaceholder,
   );
 }
@@ -26815,7 +29668,11 @@ extension ReplyMarkupShowKeyboardExtensions on ReplyMarkupShowKeyboard {
 extension ReplyMarkupInlineKeyboardExtensions on ReplyMarkupInlineKeyboard {
   ReplyMarkupInlineKeyboard copyWith({
     List<List<InlineKeyboardButton>>? rows,
-  }) => ReplyMarkupInlineKeyboard(rows: rows ?? this.rows);
+    bool? forceReply,
+  }) => ReplyMarkupInlineKeyboard(
+    rows: rows ?? this.rows,
+    forceReply: forceReply ?? this.forceReply,
+  );
 }
 
 extension LoginUrlInfoOpenExtensions on LoginUrlInfoOpen {
@@ -26851,6 +29708,10 @@ extension OauthLinkInfoExtensions on OauthLinkInfo {
     int? botUserId,
     bool? requestWriteAccess,
     bool? requestPhoneNumberAccess,
+    bool? requestTonWalletAccess,
+    String? dappClientId,
+    String? tonConnectManifestUrl,
+    String? tonProofPayload,
     String? browser,
     String? platform,
     String? ipAddress,
@@ -26867,6 +29728,11 @@ extension OauthLinkInfoExtensions on OauthLinkInfo {
     requestWriteAccess: requestWriteAccess ?? this.requestWriteAccess,
     requestPhoneNumberAccess:
         requestPhoneNumberAccess ?? this.requestPhoneNumberAccess,
+    requestTonWalletAccess:
+        requestTonWalletAccess ?? this.requestTonWalletAccess,
+    dappClientId: dappClientId ?? this.dappClientId,
+    tonConnectManifestUrl: tonConnectManifestUrl ?? this.tonConnectManifestUrl,
+    tonProofPayload: tonProofPayload ?? this.tonProofPayload,
     browser: browser ?? this.browser,
     platform: platform ?? this.platform,
     ipAddress: ipAddress ?? this.ipAddress,
@@ -27071,6 +29937,7 @@ extension ThemeSettingsExtensions on ThemeSettings {
     Background? background,
     BackgroundFill? outgoingMessageFill,
     bool? animateOutgoingMessageFill,
+    bool? hasOutgoingMessageAccentColor,
     int? outgoingMessageAccentColor,
   }) => ThemeSettings(
     baseTheme: baseTheme ?? this.baseTheme,
@@ -27079,8 +29946,88 @@ extension ThemeSettingsExtensions on ThemeSettings {
     outgoingMessageFill: outgoingMessageFill ?? this.outgoingMessageFill,
     animateOutgoingMessageFill:
         animateOutgoingMessageFill ?? this.animateOutgoingMessageFill,
+    hasOutgoingMessageAccentColor:
+        hasOutgoingMessageAccentColor ?? this.hasOutgoingMessageAccentColor,
     outgoingMessageAccentColor:
         outgoingMessageAccentColor ?? this.outgoingMessageAccentColor,
+  );
+}
+
+extension ProfileShareThemeBackdropExtensions on ProfileShareThemeBackdrop {
+  ProfileShareThemeBackdrop copyWith({
+    int? id,
+    String? name,
+    UpgradedGiftBackdropColors? colors,
+  }) => ProfileShareThemeBackdrop(
+    id: id ?? this.id,
+    name: name ?? this.name,
+    colors: colors ?? this.colors,
+  );
+}
+
+extension ProfileShareThemeBackdropsExtensions on ProfileShareThemeBackdrops {
+  ProfileShareThemeBackdrops copyWith({
+    List<ProfileShareThemeBackdrop>? backdrops,
+  }) => ProfileShareThemeBackdrops(backdrops: backdrops ?? this.backdrops);
+}
+
+extension EmojiTypeRegularExtensions on EmojiTypeRegular {
+  EmojiTypeRegular copyWith({String? emoji}) =>
+      EmojiTypeRegular(emoji: emoji ?? this.emoji);
+}
+
+extension EmojiTypeCustomEmojiExtensions on EmojiTypeCustomEmoji {
+  EmojiTypeCustomEmoji copyWith({int? customEmojiId}) =>
+      EmojiTypeCustomEmoji(customEmojiId: customEmojiId ?? this.customEmojiId);
+}
+
+extension ProfileShareThemeEmojiExtensions on ProfileShareThemeEmoji {
+  ProfileShareThemeEmoji copyWith({
+    List<EmojiType>? emojis,
+    bool? useDefaultBackground,
+    int? backgroundBackdropId,
+  }) => ProfileShareThemeEmoji(
+    emojis: emojis ?? this.emojis,
+    useDefaultBackground: useDefaultBackground ?? this.useDefaultBackground,
+    backgroundBackdropId: backgroundBackdropId ?? this.backgroundBackdropId,
+  );
+}
+
+extension ProfileShareThemeUpgradedGiftExtensions
+    on ProfileShareThemeUpgradedGift {
+  ProfileShareThemeUpgradedGift copyWith({UpgradedGift? gift}) =>
+      ProfileShareThemeUpgradedGift(gift: gift ?? this.gift);
+}
+
+extension InputProfileShareThemeEmojiExtensions on InputProfileShareThemeEmoji {
+  InputProfileShareThemeEmoji copyWith({
+    List<EmojiType>? emojis,
+    bool? useDefaultBackground,
+    int? backgroundBackdropId,
+  }) => InputProfileShareThemeEmoji(
+    emojis: emojis ?? this.emojis,
+    useDefaultBackground: useDefaultBackground ?? this.useDefaultBackground,
+    backgroundBackdropId: backgroundBackdropId ?? this.backgroundBackdropId,
+  );
+}
+
+extension InputProfileShareThemeUpgradedGiftExtensions
+    on InputProfileShareThemeUpgradedGift {
+  InputProfileShareThemeUpgradedGift copyWith({String? receivedGiftId}) =>
+      InputProfileShareThemeUpgradedGift(
+        receivedGiftId: receivedGiftId ?? this.receivedGiftId,
+      );
+}
+
+extension InlineButtonExtensions on InlineButton {
+  InlineButton copyWith({
+    RichText? text,
+    ButtonStyle? style,
+    InlineKeyboardButtonType? type,
+  }) => InlineButton(
+    text: text ?? this.text,
+    style: style ?? this.style,
+    type: type ?? this.type,
   );
 }
 
@@ -27173,6 +30120,14 @@ extension RichTextBankCardNumberExtensions on RichTextBankCardNumber {
       );
 }
 
+extension RichTextTonAddressExtensions on RichTextTonAddress {
+  RichTextTonAddress copyWith({RichText? text, String? address}) =>
+      RichTextTonAddress(
+        text: text ?? this.text,
+        address: address ?? this.address,
+      );
+}
+
 extension RichTextBotCommandExtensions on RichTextBotCommand {
   RichTextBotCommand copyWith({RichText? text, String? botCommand}) =>
       RichTextBotCommand(
@@ -27240,6 +30195,11 @@ extension RichTextMathematicalExpressionExtensions
     on RichTextMathematicalExpression {
   RichTextMathematicalExpression copyWith({String? expression}) =>
       RichTextMathematicalExpression(expression: expression ?? this.expression);
+}
+
+extension RichTextButtonExtensions on RichTextButton {
+  RichTextButton copyWith({InlineButton? button}) =>
+      RichTextButton(button: button ?? this.button);
 }
 
 extension RichTextDiffExtensions on RichTextDiff {
@@ -27448,6 +30408,17 @@ extension PageBlockBlockQuoteExtensions on PageBlockBlockQuote {
       );
 }
 
+extension PageBlockExpandableBlockQuoteExtensions
+    on PageBlockExpandableBlockQuote {
+  PageBlockExpandableBlockQuote copyWith({
+    List<PageBlock>? blocks,
+    RichText? credit,
+  }) => PageBlockExpandableBlockQuote(
+    blocks: blocks ?? this.blocks,
+    credit: credit ?? this.credit,
+  );
+}
+
 extension PageBlockPullQuoteExtensions on PageBlockPullQuote {
   PageBlockPullQuote copyWith({RichText? text, RichText? credit}) =>
       PageBlockPullQuote(
@@ -27474,6 +30445,14 @@ extension PageBlockAudioExtensions on PageBlockAudio {
   PageBlockAudio copyWith({Audio? audio, PageBlockCaption? caption}) =>
       PageBlockAudio(
         audio: audio ?? this.audio,
+        caption: caption ?? this.caption,
+      );
+}
+
+extension PageBlockDocumentExtensions on PageBlockDocument {
+  PageBlockDocument copyWith({Document? document, PageBlockCaption? caption}) =>
+      PageBlockDocument(
+        document: document ?? this.document,
         caption: caption ?? this.caption,
       );
 }
@@ -27603,11 +30582,13 @@ extension PageBlockTableExtensions on PageBlockTable {
     List<List<PageBlockTableCell>>? cells,
     bool? isBordered,
     bool? isStriped,
+    bool? isCompact,
   }) => PageBlockTable(
     caption: caption ?? this.caption,
     cells: cells ?? this.cells,
     isBordered: isBordered ?? this.isBordered,
     isStriped: isStriped ?? this.isStriped,
+    isCompact: isCompact ?? this.isCompact,
   );
 }
 
@@ -27646,6 +30627,16 @@ extension PageBlockMapExtensions on PageBlockMap {
     width: width ?? this.width,
     height: height ?? this.height,
     caption: caption ?? this.caption,
+  );
+}
+
+extension PageBlockButtonRowExtensions on PageBlockButtonRow {
+  PageBlockButtonRow copyWith({
+    List<InlineButton>? buttons,
+    PageBlockHorizontalAlignment? align,
+  }) => PageBlockButtonRow(
+    buttons: buttons ?? this.buttons,
+    align: align ?? this.align,
   );
 }
 
@@ -29209,6 +32200,35 @@ extension MessageStoryExtensions on MessageStory {
   );
 }
 
+extension MessageWidgetExtensions on MessageWidget {
+  MessageWidget copyWith({
+    int? width,
+    int? height,
+    String? html,
+    String? publicData,
+    String? chatData,
+    int? widgetId,
+    FormattedText? caption,
+    bool? showCaptionAboveMedia,
+    bool? isCopy,
+    bool? canSendQueries,
+    bool? canSendBackgroundQueries,
+  }) => MessageWidget(
+    width: width ?? this.width,
+    height: height ?? this.height,
+    html: html ?? this.html,
+    publicData: publicData ?? this.publicData,
+    chatData: chatData ?? this.chatData,
+    widgetId: widgetId ?? this.widgetId,
+    caption: caption ?? this.caption,
+    showCaptionAboveMedia: showCaptionAboveMedia ?? this.showCaptionAboveMedia,
+    isCopy: isCopy ?? this.isCopy,
+    canSendQueries: canSendQueries ?? this.canSendQueries,
+    canSendBackgroundQueries:
+        canSendBackgroundQueries ?? this.canSendBackgroundQueries,
+  );
+}
+
 extension MessageChecklistExtensions on MessageChecklist {
   MessageChecklist copyWith({Checklist? list}) =>
       MessageChecklist(list: list ?? this.list);
@@ -29389,6 +32409,14 @@ extension MessageChatAddMembersExtensions on MessageChatAddMembers {
       MessageChatAddMembers(memberUserIds: memberUserIds ?? this.memberUserIds);
 }
 
+extension MessageChatJoinFromCommunityExtensions
+    on MessageChatJoinFromCommunity {
+  MessageChatJoinFromCommunity copyWith({int? communityId}) =>
+      MessageChatJoinFromCommunity(
+        communityId: communityId ?? this.communityId,
+      );
+}
+
 extension MessageChatDeleteMemberExtensions on MessageChatDeleteMember {
   MessageChatDeleteMember copyWith({int? userId}) =>
       MessageChatDeleteMember(userId: userId ?? this.userId);
@@ -29512,8 +32540,16 @@ extension MessageGameScoreExtensions on MessageGameScore {
 }
 
 extension MessageManagedBotCreatedExtensions on MessageManagedBotCreated {
-  MessageManagedBotCreated copyWith({int? botUserId}) =>
-      MessageManagedBotCreated(botUserId: botUserId ?? this.botUserId);
+  MessageManagedBotCreated copyWith({int? botUserId, int? managerBotUserId}) =>
+      MessageManagedBotCreated(
+        botUserId: botUserId ?? this.botUserId,
+        managerBotUserId: managerBotUserId ?? this.managerBotUserId,
+      );
+}
+
+extension MessageBotInviteExtensions on MessageBotInvite {
+  MessageBotInvite copyWith({int? inviterUserId}) =>
+      MessageBotInvite(inviterUserId: inviterUserId ?? this.inviterUserId);
 }
 
 extension MessagePaymentSuccessfulExtensions on MessagePaymentSuccessful {
@@ -29728,14 +32764,14 @@ extension MessageGiftedStarsExtensions on MessageGiftedStars {
   );
 }
 
-extension MessageGiftedTonExtensions on MessageGiftedTon {
-  MessageGiftedTon copyWith({
+extension MessageGiftedGramsExtensions on MessageGiftedGrams {
+  MessageGiftedGrams copyWith({
     int? gifterUserId,
     int? receiverUserId,
     int? gramAmount,
     String? transactionId,
     Sticker? sticker,
-  }) => MessageGiftedTon(
+  }) => MessageGiftedGrams(
     gifterUserId: gifterUserId ?? this.gifterUserId,
     receiverUserId: receiverUserId ?? this.receiverUserId,
     gramAmount: gramAmount ?? this.gramAmount,
@@ -29762,6 +32798,42 @@ extension MessageGiveawayPrizeStarsExtensions on MessageGiveawayPrizeStars {
   );
 }
 
+extension MessageTonWalletTransferExtensions on MessageTonWalletTransfer {
+  MessageTonWalletTransfer copyWith({
+    int? senderUserId,
+    String? transactionId,
+    String? peerAddress,
+    int? amount,
+    String? comment,
+    bool? isCommentEncrypted,
+    String? onRampProviderName,
+  }) => MessageTonWalletTransfer(
+    senderUserId: senderUserId ?? this.senderUserId,
+    transactionId: transactionId ?? this.transactionId,
+    peerAddress: peerAddress ?? this.peerAddress,
+    amount: amount ?? this.amount,
+    comment: comment ?? this.comment,
+    isCommentEncrypted: isCommentEncrypted ?? this.isCommentEncrypted,
+    onRampProviderName: onRampProviderName ?? this.onRampProviderName,
+  );
+}
+
+extension MessageTonConnectRequestExtensions on MessageTonConnectRequest {
+  MessageTonConnectRequest copyWith({
+    int? sessionId,
+    TonConnectRequestState? state,
+    String? dappName,
+    String? topic,
+    String? traceId,
+  }) => MessageTonConnectRequest(
+    sessionId: sessionId ?? this.sessionId,
+    state: state ?? this.state,
+    dappName: dappName ?? this.dappName,
+    topic: topic ?? this.topic,
+    traceId: traceId ?? this.traceId,
+  );
+}
+
 extension MessageGiftExtensions on MessageGift {
   MessageGift copyWith({
     Gift? gift,
@@ -29778,6 +32850,7 @@ extension MessageGiftExtensions on MessageGift {
     bool? isSaved,
     bool? isPrepaidUpgrade,
     bool? canBeUpgraded,
+    bool? canBeDeleted,
     bool? wasConverted,
     bool? wasUpgraded,
     bool? wasRefunded,
@@ -29799,6 +32872,7 @@ extension MessageGiftExtensions on MessageGift {
     isSaved: isSaved ?? this.isSaved,
     isPrepaidUpgrade: isPrepaidUpgrade ?? this.isPrepaidUpgrade,
     canBeUpgraded: canBeUpgraded ?? this.canBeUpgraded,
+    canBeDeleted: canBeDeleted ?? this.canBeDeleted,
     wasConverted: wasConverted ?? this.wasConverted,
     wasUpgraded: wasUpgraded ?? this.wasUpgraded,
     wasRefunded: wasRefunded ?? this.wasRefunded,
@@ -29815,6 +32889,8 @@ extension MessageUpgradedGiftExtensions on MessageUpgradedGift {
     MessageSender? receiverId,
     UpgradedGiftOrigin? origin,
     String? receivedGiftId,
+    FormattedText? text,
+    bool? isPrivate,
     bool? isSaved,
     bool? canBeTransferred,
     bool? wasTransferred,
@@ -29822,7 +32898,7 @@ extension MessageUpgradedGiftExtensions on MessageUpgradedGift {
     int? dropOriginalDetailsStarCount,
     int? nextTransferDate,
     int? nextResaleDate,
-    int? exportDate,
+    int? mintDate,
     int? craftDate,
   }) => MessageUpgradedGift(
     gift: gift ?? this.gift,
@@ -29830,6 +32906,8 @@ extension MessageUpgradedGiftExtensions on MessageUpgradedGift {
     receiverId: receiverId ?? this.receiverId,
     origin: origin ?? this.origin,
     receivedGiftId: receivedGiftId ?? this.receivedGiftId,
+    text: text ?? this.text,
+    isPrivate: isPrivate ?? this.isPrivate,
     isSaved: isSaved ?? this.isSaved,
     canBeTransferred: canBeTransferred ?? this.canBeTransferred,
     wasTransferred: wasTransferred ?? this.wasTransferred,
@@ -29838,7 +32916,7 @@ extension MessageUpgradedGiftExtensions on MessageUpgradedGift {
         dropOriginalDetailsStarCount ?? this.dropOriginalDetailsStarCount,
     nextTransferDate: nextTransferDate ?? this.nextTransferDate,
     nextResaleDate: nextResaleDate ?? this.nextResaleDate,
-    exportDate: exportDate ?? this.exportDate,
+    mintDate: mintDate ?? this.mintDate,
     craftDate: craftDate ?? this.craftDate,
   );
 }
@@ -29884,6 +32962,29 @@ extension MessageUpgradedGiftPurchaseOfferRejectedExtensions
     price: price ?? this.price,
     offerMessageId: offerMessageId ?? this.offerMessageId,
     wasExpired: wasExpired ?? this.wasExpired,
+  );
+}
+
+extension MessageUpgradedGiftOnChainPurchaseOfferExtensions
+    on MessageUpgradedGiftOnChainPurchaseOffer {
+  MessageUpgradedGiftOnChainPurchaseOffer copyWith({
+    UpgradedGift? gift,
+    bool? isBuyer,
+    GiftOnChainPurchaseOfferState? state,
+    String? offerAddress,
+    int? gramAmount,
+    int? feeBasisPoints,
+    int? expirationDate,
+    int? offerMessageId,
+  }) => MessageUpgradedGiftOnChainPurchaseOffer(
+    gift: gift ?? this.gift,
+    isBuyer: isBuyer ?? this.isBuyer,
+    state: state ?? this.state,
+    offerAddress: offerAddress ?? this.offerAddress,
+    gramAmount: gramAmount ?? this.gramAmount,
+    feeBasisPoints: feeBasisPoints ?? this.feeBasisPoints,
+    expirationDate: expirationDate ?? this.expirationDate,
+    offerMessageId: offerMessageId ?? this.offerMessageId,
   );
 }
 
@@ -30473,6 +33574,17 @@ extension InputPageBlockBlockQuoteExtensions on InputPageBlockBlockQuote {
   );
 }
 
+extension InputPageBlockExpandableBlockQuoteExtensions
+    on InputPageBlockExpandableBlockQuote {
+  InputPageBlockExpandableBlockQuote copyWith({
+    List<InputPageBlock>? blocks,
+    RichText? credit,
+  }) => InputPageBlockExpandableBlockQuote(
+    blocks: blocks ?? this.blocks,
+    credit: credit ?? this.credit,
+  );
+}
+
 extension InputPageBlockPullQuoteExtensions on InputPageBlockPullQuote {
   InputPageBlockPullQuote copyWith({RichText? text, RichText? credit}) =>
       InputPageBlockPullQuote(
@@ -30499,6 +33611,16 @@ extension InputPageBlockAudioExtensions on InputPageBlockAudio {
     PageBlockCaption? caption,
   }) => InputPageBlockAudio(
     audio: audio ?? this.audio,
+    caption: caption ?? this.caption,
+  );
+}
+
+extension InputPageBlockDocumentExtensions on InputPageBlockDocument {
+  InputPageBlockDocument copyWith({
+    InputDocument? document,
+    PageBlockCaption? caption,
+  }) => InputPageBlockDocument(
+    document: document ?? this.document,
     caption: caption ?? this.caption,
   );
 }
@@ -30563,11 +33685,13 @@ extension InputPageBlockTableExtensions on InputPageBlockTable {
     List<List<PageBlockTableCell>>? cells,
     bool? isBordered,
     bool? isStriped,
+    bool? isCompact,
   }) => InputPageBlockTable(
     caption: caption ?? this.caption,
     cells: cells ?? this.cells,
     isBordered: isBordered ?? this.isBordered,
     isStriped: isStriped ?? this.isStriped,
+    isCompact: isCompact ?? this.isCompact,
   );
 }
 
@@ -30596,6 +33720,16 @@ extension InputPageBlockMapExtensions on InputPageBlockMap {
     width: width ?? this.width,
     height: height ?? this.height,
     caption: caption ?? this.caption,
+  );
+}
+
+extension InputPageBlockButtonRowExtensions on InputPageBlockButtonRow {
+  InputPageBlockButtonRow copyWith({
+    List<InlineButton>? buttons,
+    PageBlockHorizontalAlignment? align,
+  }) => InputPageBlockButtonRow(
+    buttons: buttons ?? this.buttons,
+    align: align ?? this.align,
   );
 }
 
@@ -30861,6 +33995,44 @@ extension InputMessageChecklistExtensions on InputMessageChecklist {
       InputMessageChecklist(checklist: checklist ?? this.checklist);
 }
 
+extension InputMessageWidgetExtensions on InputMessageWidget {
+  InputMessageWidget copyWith({
+    int? width,
+    int? height,
+    String? html,
+    String? publicData,
+    String? chatData,
+    FormattedText? caption,
+    bool? showCaptionAboveMedia,
+    bool? allowQueries,
+    bool? isShared,
+  }) => InputMessageWidget(
+    width: width ?? this.width,
+    height: height ?? this.height,
+    html: html ?? this.html,
+    publicData: publicData ?? this.publicData,
+    chatData: chatData ?? this.chatData,
+    caption: caption ?? this.caption,
+    showCaptionAboveMedia: showCaptionAboveMedia ?? this.showCaptionAboveMedia,
+    allowQueries: allowQueries ?? this.allowQueries,
+    isShared: isShared ?? this.isShared,
+  );
+}
+
+extension InputMessageSharedWidgetExtensions on InputMessageSharedWidget {
+  InputMessageSharedWidget copyWith({
+    int? widgetId,
+    String? chatData,
+    FormattedText? caption,
+    bool? showCaptionAboveMedia,
+  }) => InputMessageSharedWidget(
+    widgetId: widgetId ?? this.widgetId,
+    chatData: chatData ?? this.chatData,
+    caption: caption ?? this.caption,
+    showCaptionAboveMedia: showCaptionAboveMedia ?? this.showCaptionAboveMedia,
+  );
+}
+
 extension InputMessageForwardedExtensions on InputMessageForwarded {
   InputMessageForwarded copyWith({
     int? fromChatId,
@@ -30919,6 +34091,7 @@ extension MessagePropertiesExtensions on MessageProperties {
     bool? canReportReactions,
     bool? canReportSupergroupSpam,
     bool? canSetFactCheck,
+    List<int>? customEmojiIds,
     bool? hasProtectedContentByCurrentUser,
     bool? hasProtectedContentByOtherUser,
     bool? needShowStatistics,
@@ -30969,6 +34142,7 @@ extension MessagePropertiesExtensions on MessageProperties {
     canReportSupergroupSpam:
         canReportSupergroupSpam ?? this.canReportSupergroupSpam,
     canSetFactCheck: canSetFactCheck ?? this.canSetFactCheck,
+    customEmojiIds: customEmojiIds ?? this.customEmojiIds,
     hasProtectedContentByCurrentUser:
         hasProtectedContentByCurrentUser ??
         this.hasProtectedContentByCurrentUser,
@@ -30991,6 +34165,14 @@ extension PollOptionPropertiesExtensions on PollOptionProperties {
         canBeRepliedInAnotherChat ?? this.canBeRepliedInAnotherChat,
     canGetLink: canGetLink ?? this.canGetLink,
   );
+}
+
+extension SearchMessagesChatTypeFilterCommunityExtensions
+    on SearchMessagesChatTypeFilterCommunity {
+  SearchMessagesChatTypeFilterCommunity copyWith({int? communityId}) =>
+      SearchMessagesChatTypeFilterCommunity(
+        communityId: communityId ?? this.communityId,
+      );
 }
 
 extension ChatActionUploadingVideoExtensions on ChatActionUploadingVideo {
@@ -31205,25 +34387,6 @@ extension CurrentWeatherExtensions on CurrentWeather {
       );
 }
 
-extension StoryAreaPositionExtensions on StoryAreaPosition {
-  StoryAreaPosition copyWith({
-    double? xPercentage,
-    double? yPercentage,
-    double? widthPercentage,
-    double? heightPercentage,
-    double? rotationAngle,
-    double? cornerRadiusPercentage,
-  }) => StoryAreaPosition(
-    xPercentage: xPercentage ?? this.xPercentage,
-    yPercentage: yPercentage ?? this.yPercentage,
-    widthPercentage: widthPercentage ?? this.widthPercentage,
-    heightPercentage: heightPercentage ?? this.heightPercentage,
-    rotationAngle: rotationAngle ?? this.rotationAngle,
-    cornerRadiusPercentage:
-        cornerRadiusPercentage ?? this.cornerRadiusPercentage,
-  );
-}
-
 extension StoryAreaTypeLocationExtensions on StoryAreaTypeLocation {
   StoryAreaTypeLocation copyWith({
     Location? location,
@@ -31285,7 +34448,7 @@ extension StoryAreaTypeUpgradedGiftExtensions on StoryAreaTypeUpgradedGift {
 }
 
 extension StoryAreaExtensions on StoryArea {
-  StoryArea copyWith({StoryAreaPosition? position, StoryAreaType? type}) =>
+  StoryArea copyWith({AreaPosition? position, StoryAreaType? type}) =>
       StoryArea(position: position ?? this.position, type: type ?? this.type);
 }
 
@@ -31297,15 +34460,6 @@ extension InputStoryAreaTypeLocationExtensions on InputStoryAreaTypeLocation {
     location: location ?? this.location,
     address: address ?? this.address,
   );
-}
-
-extension InputStoryAreaTypeFoundVenueExtensions
-    on InputStoryAreaTypeFoundVenue {
-  InputStoryAreaTypeFoundVenue copyWith({int? queryId, String? resultId}) =>
-      InputStoryAreaTypeFoundVenue(
-        queryId: queryId ?? this.queryId,
-        resultId: resultId ?? this.resultId,
-      );
 }
 
 extension InputStoryAreaTypePreviousVenueExtensions
@@ -31364,13 +34518,11 @@ extension InputStoryAreaTypeUpgradedGiftExtensions
 }
 
 extension InputStoryAreaExtensions on InputStoryArea {
-  InputStoryArea copyWith({
-    StoryAreaPosition? position,
-    InputStoryAreaType? type,
-  }) => InputStoryArea(
-    position: position ?? this.position,
-    type: type ?? this.type,
-  );
+  InputStoryArea copyWith({AreaPosition? position, InputStoryAreaType? type}) =>
+      InputStoryArea(
+        position: position ?? this.position,
+        type: type ?? this.type,
+      );
 }
 
 extension InputStoryAreasExtensions on InputStoryAreas {
@@ -31516,6 +34668,7 @@ extension StoryExtensions on Story {
     StoryContent? content,
     List<StoryArea>? areas,
     FormattedText? caption,
+    Audio? music,
     List<int>? albumIds,
   }) => Story(
     id: id ?? this.id,
@@ -31545,6 +34698,7 @@ extension StoryExtensions on Story {
     content: content ?? this.content,
     areas: areas ?? this.areas,
     caption: caption ?? this.caption,
+    music: music ?? this.music,
     albumIds: albumIds ?? this.albumIds,
   );
 }
@@ -31717,6 +34871,11 @@ extension QuickReplyShortcutExtensions on QuickReplyShortcut {
     firstMessage: firstMessage ?? this.firstMessage,
     messageCount: messageCount ?? this.messageCount,
   );
+}
+
+extension WelcomeMessageExtensions on WelcomeMessage {
+  WelcomeMessage copyWith({int? id, MessageContent? content}) =>
+      WelcomeMessage(id: id ?? this.id, content: content ?? this.content);
 }
 
 extension PublicForwardMessageExtensions on PublicForwardMessage {
@@ -32579,6 +35738,39 @@ extension SpeechRecognitionResultErrorExtensions
       SpeechRecognitionResultError(error: error ?? this.error);
 }
 
+extension SpeechRecognitionLanguagesExtensions on SpeechRecognitionLanguages {
+  SpeechRecognitionLanguages copyWith({List<String>? languageCodes}) =>
+      SpeechRecognitionLanguages(
+        languageCodes: languageCodes ?? this.languageCodes,
+      );
+}
+
+extension SpeechRecognitionModelExtensions on SpeechRecognitionModel {
+  SpeechRecognitionModel copyWith({
+    Document? document,
+    List<String>? languageCodes,
+    int? version,
+  }) => SpeechRecognitionModel(
+    document: document ?? this.document,
+    languageCodes: languageCodes ?? this.languageCodes,
+    version: version ?? this.version,
+  );
+}
+
+extension SpeechRecognitionModelsExtensions on SpeechRecognitionModels {
+  SpeechRecognitionModels copyWith({
+    List<SpeechRecognitionModel>? models,
+    Document? languageDetectionModel,
+    Document? voiceActivityDetectionModel,
+  }) => SpeechRecognitionModels(
+    models: models ?? this.models,
+    languageDetectionModel:
+        languageDetectionModel ?? this.languageDetectionModel,
+    voiceActivityDetectionModel:
+        voiceActivityDetectionModel ?? this.voiceActivityDetectionModel,
+  );
+}
+
 extension BusinessConnectionExtensions on BusinessConnection {
   BusinessConnection copyWith({
     String? id,
@@ -32677,8 +35869,12 @@ extension HttpUrlExtensions on HttpUrl {
 }
 
 extension UserLinkExtensions on UserLink {
-  UserLink copyWith({String? url, int? expiresIn}) =>
-      UserLink(url: url ?? this.url, expiresIn: expiresIn ?? this.expiresIn);
+  UserLink copyWith({String? url, int? expiresIn, bool? canGetPermanentLink}) =>
+      UserLink(
+        url: url ?? this.url,
+        expiresIn: expiresIn ?? this.expiresIn,
+        canGetPermanentLink: canGetPermanentLink ?? this.canGetPermanentLink,
+      );
 }
 
 extension TargetChatTypesExtensions on TargetChatTypes {
@@ -33205,6 +36401,59 @@ extension CallbackQueryAnswerExtensions on CallbackQueryAnswer {
         text: text ?? this.text,
         showAlert: showAlert ?? this.showAlert,
         url: url ?? this.url,
+      );
+}
+
+extension WidgetQueryWalletExtensions on WidgetQueryWallet {
+  WidgetQueryWallet copyWith({
+    String? address,
+    int? gramAmount,
+    String? publicKey,
+    String? stateInit,
+  }) => WidgetQueryWallet(
+    address: address ?? this.address,
+    gramAmount: gramAmount ?? this.gramAmount,
+    publicKey: publicKey ?? this.publicKey,
+    stateInit: stateInit ?? this.stateInit,
+  );
+}
+
+extension WidgetQueryTypeDataExtensions on WidgetQueryTypeData {
+  WidgetQueryTypeData copyWith({bool? withWallet}) =>
+      WidgetQueryTypeData(withWallet: withWallet ?? this.withWallet);
+}
+
+extension WidgetQueryTypeSignDataExtensions on WidgetQueryTypeSignData {
+  WidgetQueryTypeSignData copyWith({
+    WidgetQueryWallet? wallet,
+    String? signData,
+  }) => WidgetQueryTypeSignData(
+    wallet: wallet ?? this.wallet,
+    signData: signData ?? this.signData,
+  );
+}
+
+extension WidgetQueryTypeSentTransactionExtensions
+    on WidgetQueryTypeSentTransaction {
+  WidgetQueryTypeSentTransaction copyWith({
+    WidgetQueryWallet? wallet,
+    String? msgHash,
+  }) => WidgetQueryTypeSentTransaction(
+    wallet: wallet ?? this.wallet,
+    msgHash: msgHash ?? this.msgHash,
+  );
+}
+
+extension WidgetQueryAnswerExtensions on WidgetQueryAnswer {
+  WidgetQueryAnswer copyWith({String? data}) =>
+      WidgetQueryAnswer(data: data ?? this.data);
+}
+
+extension WidgetPublicDataExtensions on WidgetPublicData {
+  WidgetPublicData copyWith({String? data, int? pollPeriod}) =>
+      WidgetPublicData(
+        data: data ?? this.data,
+        pollPeriod: pollPeriod ?? this.pollPeriod,
       );
 }
 
@@ -34587,6 +37836,25 @@ extension PushMessageContentGiveawayExtensions on PushMessageContentGiveaway {
   );
 }
 
+extension PushMessageContentTonWalletTransferExtensions
+    on PushMessageContentTonWalletTransfer {
+  PushMessageContentTonWalletTransfer copyWith({
+    int? senderUserId,
+    String? amount,
+    String? comment,
+  }) => PushMessageContentTonWalletTransfer(
+    senderUserId: senderUserId ?? this.senderUserId,
+    amount: amount ?? this.amount,
+    comment: comment ?? this.comment,
+  );
+}
+
+extension PushMessageContentTonConnectRequestExtensions
+    on PushMessageContentTonConnectRequest {
+  PushMessageContentTonConnectRequest copyWith({String? dappName}) =>
+      PushMessageContentTonConnectRequest(dappName: dappName ?? this.dappName);
+}
+
 extension PushMessageContentGiftExtensions on PushMessageContentGift {
   PushMessageContentGift copyWith({int? starCount, bool? isPrepaidUpgrade}) =>
       PushMessageContentGift(
@@ -35275,6 +38543,11 @@ extension InternalLinkTypeBotAddToChannelExtensions
   );
 }
 
+extension InternalLinkTypeBotInviteExtensions on InternalLinkTypeBotInvite {
+  InternalLinkTypeBotInvite copyWith({String? botUsername}) =>
+      InternalLinkTypeBotInvite(botUsername: botUsername ?? this.botUsername);
+}
+
 extension InternalLinkTypeBotStartExtensions on InternalLinkTypeBotStart {
   InternalLinkTypeBotStart copyWith({
     String? botUsername,
@@ -35511,10 +38784,12 @@ extension InternalLinkTypePublicChatExtensions on InternalLinkTypePublicChat {
     String? chatUsername,
     String? draftText,
     bool? openProfile,
+    String? unpaidMessagesToken,
   }) => InternalLinkTypePublicChat(
     chatUsername: chatUsername ?? this.chatUsername,
     draftText: draftText ?? this.draftText,
     openProfile: openProfile ?? this.openProfile,
+    unpaidMessagesToken: unpaidMessagesToken ?? this.unpaidMessagesToken,
   );
 }
 
@@ -35587,6 +38862,35 @@ extension InternalLinkTypeThemeExtensions on InternalLinkTypeTheme {
       InternalLinkTypeTheme(themeName: themeName ?? this.themeName);
 }
 
+extension InternalLinkTypeTonConnectExtensions on InternalLinkTypeTonConnect {
+  InternalLinkTypeTonConnect copyWith({
+    int? version,
+    String? dappClientId,
+    TonConnectConnectRequest? connectRequest,
+    String? returnStrategy,
+    String? rpcRequest,
+    String? traceId,
+  }) => InternalLinkTypeTonConnect(
+    version: version ?? this.version,
+    dappClientId: dappClientId ?? this.dappClientId,
+    connectRequest: connectRequest ?? this.connectRequest,
+    returnStrategy: returnStrategy ?? this.returnStrategy,
+    rpcRequest: rpcRequest ?? this.rpcRequest,
+    traceId: traceId ?? this.traceId,
+  );
+}
+
+extension InternalLinkTypeTonWalletTransferExtensions
+    on InternalLinkTypeTonWalletTransfer {
+  InternalLinkTypeTonWalletTransfer copyWith({
+    TonWalletTransferReceiver? receiver,
+    int? gramAmount,
+  }) => InternalLinkTypeTonWalletTransfer(
+    receiver: receiver ?? this.receiver,
+    gramAmount: gramAmount ?? this.gramAmount,
+  );
+}
+
 extension InternalLinkTypeUnknownDeepLinkExtensions
     on InternalLinkTypeUnknownDeepLink {
   InternalLinkTypeUnknownDeepLink copyWith({String? link}) =>
@@ -35605,16 +38909,23 @@ extension InternalLinkTypeUserPhoneNumberExtensions
     String? phoneNumber,
     String? draftText,
     bool? openProfile,
+    String? unpaidMessagesToken,
   }) => InternalLinkTypeUserPhoneNumber(
     phoneNumber: phoneNumber ?? this.phoneNumber,
     draftText: draftText ?? this.draftText,
     openProfile: openProfile ?? this.openProfile,
+    unpaidMessagesToken: unpaidMessagesToken ?? this.unpaidMessagesToken,
   );
 }
 
 extension InternalLinkTypeUserTokenExtensions on InternalLinkTypeUserToken {
-  InternalLinkTypeUserToken copyWith({String? token}) =>
-      InternalLinkTypeUserToken(token: token ?? this.token);
+  InternalLinkTypeUserToken copyWith({
+    String? token,
+    String? unpaidMessagesToken,
+  }) => InternalLinkTypeUserToken(
+    token: token ?? this.token,
+    unpaidMessagesToken: unpaidMessagesToken ?? this.unpaidMessagesToken,
+  );
 }
 
 extension InternalLinkTypeVideoChatExtensions on InternalLinkTypeVideoChat {
@@ -36056,6 +39367,11 @@ extension ProxyTypeMtprotoExtensions on ProxyTypeMtproto {
       ProxyTypeMtproto(secret: secret ?? this.secret);
 }
 
+extension ProxyTypeWebExtensions on ProxyTypeWeb {
+  ProxyTypeWeb copyWith({String? path, String? secret}) =>
+      ProxyTypeWeb(path: path ?? this.path, secret: secret ?? this.secret);
+}
+
 extension AddedProxyExtensions on AddedProxy {
   AddedProxy copyWith({
     int? id,
@@ -36075,6 +39391,43 @@ extension AddedProxyExtensions on AddedProxy {
 extension AddedProxiesExtensions on AddedProxies {
   AddedProxies copyWith({List<AddedProxy>? proxies}) =>
       AddedProxies(proxies: proxies ?? this.proxies);
+}
+
+extension WebProxyCarrierExtensions on WebProxyCarrier {
+  WebProxyCarrier copyWith({
+    int? id,
+    int? proxyId,
+    String? url,
+    String? origin,
+    String? pathPrefix,
+    String? bridgeObjectName,
+    bool? isTemporary,
+  }) => WebProxyCarrier(
+    id: id ?? this.id,
+    proxyId: proxyId ?? this.proxyId,
+    url: url ?? this.url,
+    origin: origin ?? this.origin,
+    pathPrefix: pathPrefix ?? this.pathPrefix,
+    bridgeObjectName: bridgeObjectName ?? this.bridgeObjectName,
+    isTemporary: isTemporary ?? this.isTemporary,
+  );
+}
+
+extension WebProxyCarrierMessageTextExtensions on WebProxyCarrierMessageText {
+  WebProxyCarrierMessageText copyWith({String? text}) =>
+      WebProxyCarrierMessageText(text: text ?? this.text);
+}
+
+extension WebProxyCarrierMessageBinaryExtensions
+    on WebProxyCarrierMessageBinary {
+  WebProxyCarrierMessageBinary copyWith({String? data}) =>
+      WebProxyCarrierMessageBinary(data: data ?? this.data);
+}
+
+extension WebProxyCarrierErrorLoadFailedExtensions
+    on WebProxyCarrierErrorLoadFailed {
+  WebProxyCarrierErrorLoadFailed copyWith({String? message}) =>
+      WebProxyCarrierErrorLoadFailed(message: message ?? this.message);
 }
 
 extension NewStickerExtensions on NewSticker {
@@ -36569,6 +39922,19 @@ extension UpdateMessageContentExtensions on UpdateMessageContent {
   );
 }
 
+extension UpdateMessageEphemeralContentExtensions
+    on UpdateMessageEphemeralContent {
+  UpdateMessageEphemeralContent copyWith({
+    int? chatId,
+    int? messageId,
+    EphemeralMessageContent? ephemeralContent,
+  }) => UpdateMessageEphemeralContent(
+    chatId: chatId ?? this.chatId,
+    messageId: messageId ?? this.messageId,
+    ephemeralContent: ephemeralContent ?? this.ephemeralContent,
+  );
+}
+
 extension UpdateMessageEditedExtensions on UpdateMessageEdited {
   UpdateMessageEdited copyWith({
     int? chatId,
@@ -36849,6 +40215,18 @@ extension UpdateChatDraftMessageExtensions on UpdateChatDraftMessage {
   );
 }
 
+extension UpdateChatTextCompositionParametersExtensions
+    on UpdateChatTextCompositionParameters {
+  UpdateChatTextCompositionParameters copyWith({
+    int? chatId,
+    TextCompositionParameters? textCompositionParameters,
+  }) => UpdateChatTextCompositionParameters(
+    chatId: chatId ?? this.chatId,
+    textCompositionParameters:
+        textCompositionParameters ?? this.textCompositionParameters,
+  );
+}
+
 extension UpdateChatEmojiStatusExtensions on UpdateChatEmojiStatus {
   UpdateChatEmojiStatus copyWith({int? chatId, EmojiStatus? emojiStatus}) =>
       UpdateChatEmojiStatus(
@@ -37030,6 +40408,17 @@ extension UpdateChatHasScheduledMessagesExtensions
   );
 }
 
+extension UpdateChatHasWelcomeMessagesExtensions
+    on UpdateChatHasWelcomeMessages {
+  UpdateChatHasWelcomeMessages copyWith({
+    int? chatId,
+    bool? hasWelcomeMessages,
+  }) => UpdateChatHasWelcomeMessages(
+    chatId: chatId ?? this.chatId,
+    hasWelcomeMessages: hasWelcomeMessages ?? this.hasWelcomeMessages,
+  );
+}
+
 extension UpdateChatFoldersExtensions on UpdateChatFolders {
   UpdateChatFolders copyWith({
     List<ChatFolderInfo>? chatFolders,
@@ -37104,6 +40493,16 @@ extension UpdateQuickReplyShortcutMessagesExtensions
     List<QuickReplyMessage>? messages,
   }) => UpdateQuickReplyShortcutMessages(
     shortcutId: shortcutId ?? this.shortcutId,
+    messages: messages ?? this.messages,
+  );
+}
+
+extension UpdateChatWelcomeMessagesExtensions on UpdateChatWelcomeMessages {
+  UpdateChatWelcomeMessages copyWith({
+    int? chatId,
+    List<WelcomeMessage>? messages,
+  }) => UpdateChatWelcomeMessages(
+    chatId: chatId ?? this.chatId,
     messages: messages ?? this.messages,
   );
 }
@@ -37246,12 +40645,28 @@ extension UpdatePendingMessageExtensions on UpdatePendingMessage {
     int? chatId,
     int? forumTopicId,
     int? draftId,
+    bool? canStop,
+    bool? keepOnStop,
     MessageContent? content,
   }) => UpdatePendingMessage(
     chatId: chatId ?? this.chatId,
     forumTopicId: forumTopicId ?? this.forumTopicId,
     draftId: draftId ?? this.draftId,
+    canStop: canStop ?? this.canStop,
+    keepOnStop: keepOnStop ?? this.keepOnStop,
     content: content ?? this.content,
+  );
+}
+
+extension UpdateStopMessageDraftExtensions on UpdateStopMessageDraft {
+  UpdateStopMessageDraft copyWith({
+    int? chatId,
+    int? forumTopicId,
+    int? draftId,
+  }) => UpdateStopMessageDraft(
+    chatId: chatId ?? this.chatId,
+    forumTopicId: forumTopicId ?? this.forumTopicId,
+    draftId: draftId ?? this.draftId,
   );
 }
 
@@ -37312,6 +40727,16 @@ extension UpdateSupergroupFullInfoExtensions on UpdateSupergroupFullInfo {
   }) => UpdateSupergroupFullInfo(
     supergroupId: supergroupId ?? this.supergroupId,
     supergroupFullInfo: supergroupFullInfo ?? this.supergroupFullInfo,
+  );
+}
+
+extension UpdateCommunityFullInfoExtensions on UpdateCommunityFullInfo {
+  UpdateCommunityFullInfo copyWith({
+    int? communityId,
+    CommunityFullInfo? communityFullInfo,
+  }) => UpdateCommunityFullInfo(
+    communityId: communityId ?? this.communityId,
+    communityFullInfo: communityFullInfo ?? this.communityFullInfo,
   );
 }
 
@@ -37660,6 +41085,14 @@ extension UpdateStoryStealthModeExtensions on UpdateStoryStealthMode {
   );
 }
 
+extension UpdateAllowedBotUsernamePremiumSuffixesExtensions
+    on UpdateAllowedBotUsernamePremiumSuffixes {
+  UpdateAllowedBotUsernamePremiumSuffixes copyWith({List<String>? suffixes}) =>
+      UpdateAllowedBotUsernamePremiumSuffixes(
+        suffixes: suffixes ?? this.suffixes,
+      );
+}
+
 extension UpdateTrustedMiniAppBotsExtensions on UpdateTrustedMiniAppBots {
   UpdateTrustedMiniAppBots copyWith({List<int>? botUserIds}) =>
       UpdateTrustedMiniAppBots(botUserIds: botUserIds ?? this.botUserIds);
@@ -37780,6 +41213,24 @@ extension UpdateConnectionStateExtensions on UpdateConnectionState {
       UpdateConnectionState(state: state ?? this.state);
 }
 
+extension UpdateWebProxyCarrierOpenedExtensions on UpdateWebProxyCarrierOpened {
+  UpdateWebProxyCarrierOpened copyWith({WebProxyCarrier? carrier}) =>
+      UpdateWebProxyCarrierOpened(carrier: carrier ?? this.carrier);
+}
+
+extension UpdateWebProxyCarrierDataExtensions on UpdateWebProxyCarrierData {
+  UpdateWebProxyCarrierData copyWith({int? carrierId, String? data}) =>
+      UpdateWebProxyCarrierData(
+        carrierId: carrierId ?? this.carrierId,
+        data: data ?? this.data,
+      );
+}
+
+extension UpdateWebProxyCarrierClosedExtensions on UpdateWebProxyCarrierClosed {
+  UpdateWebProxyCarrierClosed copyWith({int? carrierId}) =>
+      UpdateWebProxyCarrierClosed(carrierId: carrierId ?? this.carrierId);
+}
+
 extension UpdateFreezeStateExtensions on UpdateFreezeState {
   UpdateFreezeState copyWith({
     bool? isFrozen,
@@ -37891,6 +41342,33 @@ extension UpdateOwnedGramCountExtensions on UpdateOwnedGramCount {
       UpdateOwnedGramCount(gramAmount: gramAmount ?? this.gramAmount);
 }
 
+extension UpdateTonWalletStateExtensions on UpdateTonWalletState {
+  UpdateTonWalletState copyWith({TonWalletState? state}) =>
+      UpdateTonWalletState(state: state ?? this.state);
+}
+
+extension UpdateTonWalletGaslessTransfersInfoExtensions
+    on UpdateTonWalletGaslessTransfersInfo {
+  UpdateTonWalletGaslessTransfersInfo copyWith({
+    TonWalletGaslessTransfersInfo? info,
+  }) => UpdateTonWalletGaslessTransfersInfo(info: info ?? this.info);
+}
+
+extension UpdateTonWalletTonConnectSessionExtensions
+    on UpdateTonWalletTonConnectSession {
+  UpdateTonWalletTonConnectSession copyWith({TonConnectSession? session}) =>
+      UpdateTonWalletTonConnectSession(session: session ?? this.session);
+}
+
+extension UpdateTonWalletTonConnectSessionDisconnectRequiredExtensions
+    on UpdateTonWalletTonConnectSessionDisconnectRequired {
+  UpdateTonWalletTonConnectSessionDisconnectRequired copyWith({
+    List<int>? sessionIds,
+  }) => UpdateTonWalletTonConnectSessionDisconnectRequired(
+    sessionIds: sessionIds ?? this.sessionIds,
+  );
+}
+
 extension UpdateChatRevenueAmountExtensions on UpdateChatRevenueAmount {
   UpdateChatRevenueAmount copyWith({
     int? chatId,
@@ -37928,6 +41406,17 @@ extension UpdateSpeechRecognitionTrialExtensions
     weeklyCount: weeklyCount ?? this.weeklyCount,
     leftCount: leftCount ?? this.leftCount,
     nextResetDate: nextResetDate ?? this.nextResetDate,
+  );
+}
+
+extension UpdateSpeechRecognitionInFileExtensions
+    on UpdateSpeechRecognitionInFile {
+  UpdateSpeechRecognitionInFile copyWith({
+    int? recognitionId,
+    String? partialText,
+  }) => UpdateSpeechRecognitionInFile(
+    recognitionId: recognitionId ?? this.recognitionId,
+    partialText: partialText ?? this.partialText,
   );
 }
 
@@ -38146,6 +41635,74 @@ extension UpdateNewBusinessCallbackQueryExtensions
     message: message ?? this.message,
     chatInstance: chatInstance ?? this.chatInstance,
     payload: payload ?? this.payload,
+  );
+}
+
+extension UpdateNewWidgetQueryExtensions on UpdateNewWidgetQuery {
+  UpdateNewWidgetQuery copyWith({
+    int? id,
+    int? senderUserId,
+    int? chatId,
+    int? messageId,
+    int? chatInstance,
+    String? chatType,
+    WidgetQueryType? queryType,
+    String? data,
+    int? widgetId,
+    TonWalletCard? walletCard,
+  }) => UpdateNewWidgetQuery(
+    id: id ?? this.id,
+    senderUserId: senderUserId ?? this.senderUserId,
+    chatId: chatId ?? this.chatId,
+    messageId: messageId ?? this.messageId,
+    chatInstance: chatInstance ?? this.chatInstance,
+    chatType: chatType ?? this.chatType,
+    queryType: queryType ?? this.queryType,
+    data: data ?? this.data,
+    widgetId: widgetId ?? this.widgetId,
+    walletCard: walletCard ?? this.walletCard,
+  );
+}
+
+extension UpdateNewInlineWidgetQueryExtensions on UpdateNewInlineWidgetQuery {
+  UpdateNewInlineWidgetQuery copyWith({
+    int? id,
+    int? senderUserId,
+    String? inlineMessageId,
+    int? chatInstance,
+    String? chatType,
+    WidgetQueryType? queryType,
+    String? data,
+    int? widgetId,
+    TonWalletCard? walletCard,
+  }) => UpdateNewInlineWidgetQuery(
+    id: id ?? this.id,
+    senderUserId: senderUserId ?? this.senderUserId,
+    inlineMessageId: inlineMessageId ?? this.inlineMessageId,
+    chatInstance: chatInstance ?? this.chatInstance,
+    chatType: chatType ?? this.chatType,
+    queryType: queryType ?? this.queryType,
+    data: data ?? this.data,
+    widgetId: widgetId ?? this.widgetId,
+    walletCard: walletCard ?? this.walletCard,
+  );
+}
+
+extension UpdateNewWidgetCopyQueryExtensions on UpdateNewWidgetCopyQuery {
+  UpdateNewWidgetCopyQuery copyWith({
+    int? id,
+    int? senderUserId,
+    WidgetQueryType? queryType,
+    String? data,
+    int? widgetId,
+    TonWalletCard? walletCard,
+  }) => UpdateNewWidgetCopyQuery(
+    id: id ?? this.id,
+    senderUserId: senderUserId ?? this.senderUserId,
+    queryType: queryType ?? this.queryType,
+    data: data ?? this.data,
+    widgetId: widgetId ?? this.widgetId,
+    walletCard: walletCard ?? this.walletCard,
   );
 }
 
@@ -39184,6 +42741,147 @@ extension SetPinnedSavedMessagesTopicsExtensions
       );
 }
 
+extension GetCommunityFullInfoExtensions on GetCommunityFullInfo {
+  GetCommunityFullInfo copyWith({int? communityId}) =>
+      GetCommunityFullInfo(communityId: communityId ?? this.communityId);
+}
+
+extension CreateCommunityExtensions on CreateCommunity {
+  CreateCommunity copyWith({String? name, int? chatId, bool? isChatHidden}) =>
+      CreateCommunity(
+        name: name ?? this.name,
+        chatId: chatId ?? this.chatId,
+        isChatHidden: isChatHidden ?? this.isChatHidden,
+      );
+}
+
+extension SetCommunityNameExtensions on SetCommunityName {
+  SetCommunityName copyWith({int? communityId, String? name}) =>
+      SetCommunityName(
+        communityId: communityId ?? this.communityId,
+        name: name ?? this.name,
+      );
+}
+
+extension SetCommunityPhotoExtensions on SetCommunityPhoto {
+  SetCommunityPhoto copyWith({int? communityId, InputChatPhoto? photo}) =>
+      SetCommunityPhoto(
+        communityId: communityId ?? this.communityId,
+        photo: photo ?? this.photo,
+      );
+}
+
+extension SetCommunityPermissionsExtensions on SetCommunityPermissions {
+  SetCommunityPermissions copyWith({
+    int? communityId,
+    CommunityPermissions? permissions,
+  }) => SetCommunityPermissions(
+    communityId: communityId ?? this.communityId,
+    permissions: permissions ?? this.permissions,
+  );
+}
+
+extension SetCommunityNotificationSettingsExtensions
+    on SetCommunityNotificationSettings {
+  SetCommunityNotificationSettings copyWith({
+    int? communityId,
+    ChatNotificationSettings? notificationSettings,
+  }) => SetCommunityNotificationSettings(
+    communityId: communityId ?? this.communityId,
+    notificationSettings: notificationSettings ?? this.notificationSettings,
+  );
+}
+
+extension AddCommunityChatExtensions on AddCommunityChat {
+  AddCommunityChat copyWith({int? communityId, int? chatId, bool? isHidden}) =>
+      AddCommunityChat(
+        communityId: communityId ?? this.communityId,
+        chatId: chatId ?? this.chatId,
+        isHidden: isHidden ?? this.isHidden,
+      );
+}
+
+extension RemoveCommunityChatExtensions on RemoveCommunityChat {
+  RemoveCommunityChat copyWith({int? communityId, int? chatId}) =>
+      RemoveCommunityChat(
+        communityId: communityId ?? this.communityId,
+        chatId: chatId ?? this.chatId,
+      );
+}
+
+extension GetCommunityAddChatRequestsExtensions on GetCommunityAddChatRequests {
+  GetCommunityAddChatRequests copyWith({
+    int? communityId,
+    String? offset,
+    int? limit,
+  }) => GetCommunityAddChatRequests(
+    communityId: communityId ?? this.communityId,
+    offset: offset ?? this.offset,
+    limit: limit ?? this.limit,
+  );
+}
+
+extension ProcessCommunityAddChatRequestExtensions
+    on ProcessCommunityAddChatRequest {
+  ProcessCommunityAddChatRequest copyWith({
+    int? communityId,
+    int? chatId,
+    bool? approve,
+  }) => ProcessCommunityAddChatRequest(
+    communityId: communityId ?? this.communityId,
+    chatId: chatId ?? this.chatId,
+    approve: approve ?? this.approve,
+  );
+}
+
+extension ProcessCommunityAddChatRequestsExtensions
+    on ProcessCommunityAddChatRequests {
+  ProcessCommunityAddChatRequests copyWith({int? communityId, bool? approve}) =>
+      ProcessCommunityAddChatRequests(
+        communityId: communityId ?? this.communityId,
+        approve: approve ?? this.approve,
+      );
+}
+
+extension ToggleCommunityAreChatsCollapsedExtensions
+    on ToggleCommunityAreChatsCollapsed {
+  ToggleCommunityAreChatsCollapsed copyWith({
+    int? communityId,
+    bool? areChatsCollapsed,
+  }) => ToggleCommunityAreChatsCollapsed(
+    communityId: communityId ?? this.communityId,
+    areChatsCollapsed: areChatsCollapsed ?? this.areChatsCollapsed,
+  );
+}
+
+extension ToggleCommunityMemberIsBannedExtensions
+    on ToggleCommunityMemberIsBanned {
+  ToggleCommunityMemberIsBanned copyWith({
+    int? communityId,
+    MessageSender? memberId,
+    bool? isBanned,
+  }) => ToggleCommunityMemberIsBanned(
+    communityId: communityId ?? this.communityId,
+    memberId: memberId ?? this.memberId,
+    isBanned: isBanned ?? this.isBanned,
+  );
+}
+
+extension GetCommunityMemberChatsExtensions on GetCommunityMemberChats {
+  GetCommunityMemberChats copyWith({
+    int? communityId,
+    MessageSender? memberId,
+  }) => GetCommunityMemberChats(
+    communityId: communityId ?? this.communityId,
+    memberId: memberId ?? this.memberId,
+  );
+}
+
+extension DeleteCommunityExtensions on DeleteCommunity {
+  DeleteCommunity copyWith({int? communityId}) =>
+      DeleteCommunity(communityId: communityId ?? this.communityId);
+}
+
 extension GetGroupsInCommonExtensions on GetGroupsInCommon {
   GetGroupsInCommon copyWith({int? userId, int? offsetChatId, int? limit}) =>
       GetGroupsInCommon(
@@ -39491,6 +43189,20 @@ extension GetChatMessageCountExtensions on GetChatMessageCount {
     chatId: chatId ?? this.chatId,
     topicId: topicId ?? this.topicId,
     filter: filter ?? this.filter,
+    returnLocal: returnLocal ?? this.returnLocal,
+  );
+}
+
+extension GetChatMessageCountsExtensions on GetChatMessageCounts {
+  GetChatMessageCounts copyWith({
+    int? chatId,
+    MessageTopic? topicId,
+    List<SearchMessagesFilter>? filters,
+    bool? returnLocal,
+  }) => GetChatMessageCounts(
+    chatId: chatId ?? this.chatId,
+    topicId: topicId ?? this.topicId,
+    filters: filters ?? this.filters,
     returnLocal: returnLocal ?? this.returnLocal,
   );
 }
@@ -39847,6 +43559,17 @@ extension FixRichMessageWithAiExtensions on FixRichMessageWithAi {
       FixRichMessageWithAi(message: message ?? this.message);
 }
 
+extension FixRecognizedTextWithAiExtensions on FixRecognizedTextWithAi {
+  FixRecognizedTextWithAi copyWith({FormattedText? text}) =>
+      FixRecognizedTextWithAi(text: text ?? this.text);
+}
+
+extension FixRecognizedRichMessageWithAiExtensions
+    on FixRecognizedRichMessageWithAi {
+  FixRecognizedRichMessageWithAi copyWith({InputRichMessage? message}) =>
+      FixRecognizedRichMessageWithAi(message: message ?? this.message);
+}
+
 extension RecognizeSpeechExtensions on RecognizeSpeech {
   RecognizeSpeech copyWith({int? chatId, int? messageId}) => RecognizeSpeech(
     chatId: chatId ?? this.chatId,
@@ -39861,6 +43584,25 @@ extension RateSpeechRecognitionExtensions on RateSpeechRecognition {
         messageId: messageId ?? this.messageId,
         isGood: isGood ?? this.isGood,
       );
+}
+
+extension RecognizeSpeechInFileExtensions on RecognizeSpeechInFile {
+  RecognizeSpeechInFile copyWith({InputFile? audioFile, int? recognitionId}) =>
+      RecognizeSpeechInFile(
+        audioFile: audioFile ?? this.audioFile,
+        recognitionId: recognitionId ?? this.recognitionId,
+      );
+}
+
+extension GetSpeechRecognitionLanguagesExtensions
+    on GetSpeechRecognitionLanguages {
+  GetSpeechRecognitionLanguages copyWith({int? chatId}) =>
+      GetSpeechRecognitionLanguages(chatId: chatId ?? this.chatId);
+}
+
+extension GetSpeechRecognitionModelsExtensions on GetSpeechRecognitionModels {
+  GetSpeechRecognitionModels copyWith({int? version}) =>
+      GetSpeechRecognitionModels(version: version ?? this.version);
 }
 
 extension GetChatAvailableMessageSendersExtensions
@@ -39999,7 +43741,9 @@ extension SendEphemeralMessageExtensions on SendEphemeralMessage {
     MessageTopic? topicId,
     int? receiverUserId,
     int? callbackQueryId,
+    bool? replaceCallbackQueryMessage,
     InputMessageReplyTo? replyTo,
+    bool? protectContent,
     int? sendingId,
     bool? onlyPreview,
     ReplyMarkup? replyMarkup,
@@ -40009,7 +43753,10 @@ extension SendEphemeralMessageExtensions on SendEphemeralMessage {
     topicId: topicId ?? this.topicId,
     receiverUserId: receiverUserId ?? this.receiverUserId,
     callbackQueryId: callbackQueryId ?? this.callbackQueryId,
+    replaceCallbackQueryMessage:
+        replaceCallbackQueryMessage ?? this.replaceCallbackQueryMessage,
     replyTo: replyTo ?? this.replyTo,
+    protectContent: protectContent ?? this.protectContent,
     sendingId: sendingId ?? this.sendingId,
     onlyPreview: onlyPreview ?? this.onlyPreview,
     replyMarkup: replyMarkup ?? this.replyMarkup,
@@ -40160,6 +43907,24 @@ extension EditMessageReplyMarkupExtensions on EditMessageReplyMarkup {
   );
 }
 
+extension EditMessageWidgetDataExtensions on EditMessageWidgetData {
+  EditMessageWidgetData copyWith({
+    int? chatId,
+    int? messageId,
+    bool? editPublicData,
+    String? publicData,
+    bool? editChatData,
+    String? chatData,
+  }) => EditMessageWidgetData(
+    chatId: chatId ?? this.chatId,
+    messageId: messageId ?? this.messageId,
+    editPublicData: editPublicData ?? this.editPublicData,
+    publicData: publicData ?? this.publicData,
+    editChatData: editChatData ?? this.editChatData,
+    chatData: chatData ?? this.chatData,
+  );
+}
+
 extension EditInlineMessageTextExtensions on EditInlineMessageText {
   EditInlineMessageText copyWith({
     String? inlineMessageId,
@@ -40222,6 +43987,34 @@ extension EditInlineMessageReplyMarkupExtensions
   );
 }
 
+extension EditInlineMessageWidgetDataExtensions on EditInlineMessageWidgetData {
+  EditInlineMessageWidgetData copyWith({
+    String? inlineMessageId,
+    bool? editPublicData,
+    String? publicData,
+    bool? editChatData,
+    String? chatData,
+  }) => EditInlineMessageWidgetData(
+    inlineMessageId: inlineMessageId ?? this.inlineMessageId,
+    editPublicData: editPublicData ?? this.editPublicData,
+    publicData: publicData ?? this.publicData,
+    editChatData: editChatData ?? this.editChatData,
+    chatData: chatData ?? this.chatData,
+  );
+}
+
+extension EditWidgetDataExtensions on EditWidgetData {
+  EditWidgetData copyWith({
+    int? widgetId,
+    String? publicData,
+    int? cacheTime,
+  }) => EditWidgetData(
+    widgetId: widgetId ?? this.widgetId,
+    publicData: publicData ?? this.publicData,
+    cacheTime: cacheTime ?? this.cacheTime,
+  );
+}
+
 extension EditEphemeralMessageExtensions on EditEphemeralMessage {
   EditEphemeralMessage copyWith({
     int? chatId,
@@ -40238,6 +44031,42 @@ extension EditEphemeralMessageExtensions on EditEphemeralMessage {
   );
 }
 
+extension EditEphemeralMessageCaptionExtensions on EditEphemeralMessageCaption {
+  EditEphemeralMessageCaption copyWith({
+    int? chatId,
+    int? receiverUserId,
+    int? ephemeralMessageId,
+    ReplyMarkup? replyMarkup,
+    FormattedText? caption,
+    bool? showCaptionAboveMedia,
+  }) => EditEphemeralMessageCaption(
+    chatId: chatId ?? this.chatId,
+    receiverUserId: receiverUserId ?? this.receiverUserId,
+    ephemeralMessageId: ephemeralMessageId ?? this.ephemeralMessageId,
+    replyMarkup: replyMarkup ?? this.replyMarkup,
+    caption: caption ?? this.caption,
+    showCaptionAboveMedia: showCaptionAboveMedia ?? this.showCaptionAboveMedia,
+  );
+}
+
+extension ReplyToCallbackQueryWithEphemeralMessageExtensions
+    on ReplyToCallbackQueryWithEphemeralMessage {
+  ReplyToCallbackQueryWithEphemeralMessage copyWith({
+    int? callbackQueryId,
+    bool? replaceCallbackQueryMessage,
+    bool? protectContent,
+    ReplyMarkup? replyMarkup,
+    InputMessageContent? inputMessageContent,
+  }) => ReplyToCallbackQueryWithEphemeralMessage(
+    callbackQueryId: callbackQueryId ?? this.callbackQueryId,
+    replaceCallbackQueryMessage:
+        replaceCallbackQueryMessage ?? this.replaceCallbackQueryMessage,
+    protectContent: protectContent ?? this.protectContent,
+    replyMarkup: replyMarkup ?? this.replyMarkup,
+    inputMessageContent: inputMessageContent ?? this.inputMessageContent,
+  );
+}
+
 extension EditMessageSchedulingStateExtensions on EditMessageSchedulingState {
   EditMessageSchedulingState copyWith({
     int? chatId,
@@ -40248,6 +44077,15 @@ extension EditMessageSchedulingStateExtensions on EditMessageSchedulingState {
     messageId: messageId ?? this.messageId,
     schedulingState: schedulingState ?? this.schedulingState,
   );
+}
+
+extension DeleteMessageEphemeralContentExtensions
+    on DeleteMessageEphemeralContent {
+  DeleteMessageEphemeralContent copyWith({int? chatId, int? messageId}) =>
+      DeleteMessageEphemeralContent(
+        chatId: chatId ?? this.chatId,
+        messageId: messageId ?? this.messageId,
+      );
 }
 
 extension SetMessageFactCheckExtensions on SetMessageFactCheck {
@@ -40658,6 +44496,47 @@ extension EditQuickReplyMessageExtensions on EditQuickReplyMessage {
   );
 }
 
+extension LoadChatWelcomeMessagesExtensions on LoadChatWelcomeMessages {
+  LoadChatWelcomeMessages copyWith({int? chatId}) =>
+      LoadChatWelcomeMessages(chatId: chatId ?? this.chatId);
+}
+
+extension AddChatWelcomeMessageExtensions on AddChatWelcomeMessage {
+  AddChatWelcomeMessage copyWith({
+    int? chatId,
+    InputMessageContent? inputMessageContent,
+  }) => AddChatWelcomeMessage(
+    chatId: chatId ?? this.chatId,
+    inputMessageContent: inputMessageContent ?? this.inputMessageContent,
+  );
+}
+
+extension EditChatWelcomeMessageExtensions on EditChatWelcomeMessage {
+  EditChatWelcomeMessage copyWith({
+    int? chatId,
+    int? welcomeMessageId,
+    InputMessageContent? inputMessageContent,
+  }) => EditChatWelcomeMessage(
+    chatId: chatId ?? this.chatId,
+    welcomeMessageId: welcomeMessageId ?? this.welcomeMessageId,
+    inputMessageContent: inputMessageContent ?? this.inputMessageContent,
+  );
+}
+
+extension DeleteChatWelcomeMessageExtensions on DeleteChatWelcomeMessage {
+  DeleteChatWelcomeMessage copyWith({int? chatId, int? welcomeMessageId}) =>
+      DeleteChatWelcomeMessage(
+        chatId: chatId ?? this.chatId,
+        welcomeMessageId: welcomeMessageId ?? this.welcomeMessageId,
+      );
+}
+
+extension DeleteAllChatWelcomeMessagesExtensions
+    on DeleteAllChatWelcomeMessages {
+  DeleteAllChatWelcomeMessages copyWith({int? chatId}) =>
+      DeleteAllChatWelcomeMessages(chatId: chatId ?? this.chatId);
+}
+
 extension CreateForumTopicExtensions on CreateForumTopic {
   CreateForumTopic copyWith({
     int? chatId,
@@ -40723,6 +44602,9 @@ extension GetForumTopicsExtensions on GetForumTopics {
   GetForumTopics copyWith({
     int? chatId,
     String? query,
+    int? iconCustomEmojiId,
+    bool? excludeOpen,
+    bool? excludeClosed,
     int? offsetDate,
     int? offsetMessageId,
     int? offsetForumTopicId,
@@ -40730,11 +44612,19 @@ extension GetForumTopicsExtensions on GetForumTopics {
   }) => GetForumTopics(
     chatId: chatId ?? this.chatId,
     query: query ?? this.query,
+    iconCustomEmojiId: iconCustomEmojiId ?? this.iconCustomEmojiId,
+    excludeOpen: excludeOpen ?? this.excludeOpen,
+    excludeClosed: excludeClosed ?? this.excludeClosed,
     offsetDate: offsetDate ?? this.offsetDate,
     offsetMessageId: offsetMessageId ?? this.offsetMessageId,
     offsetForumTopicId: offsetForumTopicId ?? this.offsetForumTopicId,
     limit: limit ?? this.limit,
   );
+}
+
+extension GetForumTopicPopularIconsExtensions on GetForumTopicPopularIcons {
+  GetForumTopicPopularIcons copyWith({int? chatId}) =>
+      GetForumTopicPopularIcons(chatId: chatId ?? this.chatId);
 }
 
 extension SetForumTopicNotificationSettingsExtensions
@@ -41035,6 +44925,11 @@ extension SearchQuoteExtensions on SearchQuote {
 extension GetTextEntitiesExtensions on GetTextEntities {
   GetTextEntities copyWith({String? text}) =>
       GetTextEntities(text: text ?? this.text);
+}
+
+extension GetTextEmojiRangesExtensions on GetTextEmojiRanges {
+  GetTextEmojiRanges copyWith({String? text}) =>
+      GetTextEmojiRanges(text: text ?? this.text);
 }
 
 extension ParseTextEntitiesExtensions on ParseTextEntities {
@@ -41511,6 +45406,36 @@ extension AnswerCallbackQueryExtensions on AnswerCallbackQuery {
   );
 }
 
+extension AnswerWidgetQueryExtensions on AnswerWidgetQuery {
+  AnswerWidgetQuery copyWith({int? widgetQueryId, String? data}) =>
+      AnswerWidgetQuery(
+        widgetQueryId: widgetQueryId ?? this.widgetQueryId,
+        data: data ?? this.data,
+      );
+}
+
+extension GetWidgetQueryAnswerExtensions on GetWidgetQueryAnswer {
+  GetWidgetQueryAnswer copyWith({
+    int? chatId,
+    int? messageId,
+    WidgetQueryType? queryType,
+    String? data,
+  }) => GetWidgetQueryAnswer(
+    chatId: chatId ?? this.chatId,
+    messageId: messageId ?? this.messageId,
+    queryType: queryType ?? this.queryType,
+    data: data ?? this.data,
+  );
+}
+
+extension GetWidgetPublicDataExtensions on GetWidgetPublicData {
+  GetWidgetPublicData copyWith({int? chatId, int? messageId}) =>
+      GetWidgetPublicData(
+        chatId: chatId ?? this.chatId,
+        messageId: messageId ?? this.messageId,
+      );
+}
+
 extension AnswerShippingQueryExtensions on AnswerShippingQuery {
   AnswerShippingQuery copyWith({
     int? shippingQueryId,
@@ -41611,11 +45536,15 @@ extension SendTextMessageDraftExtensions on SendTextMessageDraft {
     int? chatId,
     int? forumTopicId,
     int? draftId,
+    bool? canStop,
+    bool? keepOnStop,
     FormattedText? text,
   }) => SendTextMessageDraft(
     chatId: chatId ?? this.chatId,
     forumTopicId: forumTopicId ?? this.forumTopicId,
     draftId: draftId ?? this.draftId,
+    canStop: canStop ?? this.canStop,
+    keepOnStop: keepOnStop ?? this.keepOnStop,
     text: text ?? this.text,
   );
 }
@@ -41625,12 +45554,28 @@ extension SendRichMessageDraftExtensions on SendRichMessageDraft {
     int? chatId,
     int? forumTopicId,
     int? draftId,
+    bool? canStop,
+    bool? keepOnStop,
     InputRichMessage? message,
   }) => SendRichMessageDraft(
     chatId: chatId ?? this.chatId,
     forumTopicId: forumTopicId ?? this.forumTopicId,
     draftId: draftId ?? this.draftId,
+    canStop: canStop ?? this.canStop,
+    keepOnStop: keepOnStop ?? this.keepOnStop,
     message: message ?? this.message,
+  );
+}
+
+extension StopPendingMessageExtensions on StopPendingMessage {
+  StopPendingMessage copyWith({
+    int? chatId,
+    MessageTopic? topicId,
+    int? draftId,
+  }) => StopPendingMessage(
+    chatId: chatId ?? this.chatId,
+    topicId: topicId ?? this.topicId,
+    draftId: draftId ?? this.draftId,
   );
 }
 
@@ -41749,12 +45694,14 @@ extension AcceptOauthRequestExtensions on AcceptOauthRequest {
     String? matchCode,
     bool? allowWriteAccess,
     bool? allowPhoneNumberAccess,
+    TonConnectConnectData? tonConnectConnectData,
   }) => AcceptOauthRequest(
     url: url ?? this.url,
     matchCode: matchCode ?? this.matchCode,
     allowWriteAccess: allowWriteAccess ?? this.allowWriteAccess,
     allowPhoneNumberAccess:
         allowPhoneNumberAccess ?? this.allowPhoneNumberAccess,
+    tonConnectConnectData: tonConnectConnectData ?? this.tonConnectConnectData,
   );
 }
 
@@ -42113,6 +46060,18 @@ extension SetChatDraftMessageExtensions on SetChatDraftMessage {
     chatId: chatId ?? this.chatId,
     topicId: topicId ?? this.topicId,
     draftMessage: draftMessage ?? this.draftMessage,
+  );
+}
+
+extension SetChatTextCompositionParametersExtensions
+    on SetChatTextCompositionParameters {
+  SetChatTextCompositionParameters copyWith({
+    int? chatId,
+    TextCompositionParameters? textCompositionParameters,
+  }) => SetChatTextCompositionParameters(
+    chatId: chatId ?? this.chatId,
+    textCompositionParameters:
+        textCompositionParameters ?? this.textCompositionParameters,
   );
 }
 
@@ -42491,6 +46450,7 @@ extension PostStoryExtensions on PostStory {
     InputStoryContent? content,
     InputStoryAreas? areas,
     FormattedText? caption,
+    InputAudio? music,
     StoryPrivacySettings? privacySettings,
     List<int>? albumIds,
     int? activePeriod,
@@ -42502,6 +46462,7 @@ extension PostStoryExtensions on PostStory {
     content: content ?? this.content,
     areas: areas ?? this.areas,
     caption: caption ?? this.caption,
+    music: music ?? this.music,
     privacySettings: privacySettings ?? this.privacySettings,
     albumIds: albumIds ?? this.albumIds,
     activePeriod: activePeriod ?? this.activePeriod,
@@ -42554,6 +46515,18 @@ extension EditStoryCoverExtensions on EditStoryCover {
     storyPosterChatId: storyPosterChatId ?? this.storyPosterChatId,
     storyId: storyId ?? this.storyId,
     coverFrameTimestamp: coverFrameTimestamp ?? this.coverFrameTimestamp,
+  );
+}
+
+extension EditStoryMusicExtensions on EditStoryMusic {
+  EditStoryMusic copyWith({
+    int? storyPosterChatId,
+    int? storyId,
+    InputAudio? music,
+  }) => EditStoryMusic(
+    storyPosterChatId: storyPosterChatId ?? this.storyPosterChatId,
+    storyId: storyId ?? this.storyId,
+    music: music ?? this.music,
   );
 }
 
@@ -44591,9 +48564,29 @@ extension GetBusinessChatLinkInfoExtensions on GetBusinessChatLinkInfo {
       GetBusinessChatLinkInfo(linkName: linkName ?? this.linkName);
 }
 
+extension GetUserLinkExtensions on GetUserLink {
+  GetUserLink copyWith({
+    bool? removeMessagesFee,
+    bool? returnPermanentLink,
+    bool? revokePreviousLinks,
+  }) => GetUserLink(
+    removeMessagesFee: removeMessagesFee ?? this.removeMessagesFee,
+    returnPermanentLink: returnPermanentLink ?? this.returnPermanentLink,
+    revokePreviousLinks: revokePreviousLinks ?? this.revokePreviousLinks,
+  );
+}
+
 extension SearchUserByTokenExtensions on SearchUserByToken {
   SearchUserByToken copyWith({String? token}) =>
       SearchUserByToken(token: token ?? this.token);
+}
+
+extension ApplyUnpaidMessagesTokenExtensions on ApplyUnpaidMessagesToken {
+  ApplyUnpaidMessagesToken copyWith({int? userId, String? token}) =>
+      ApplyUnpaidMessagesToken(
+        userId: userId ?? this.userId,
+        token: token ?? this.token,
+      );
 }
 
 extension SetCommandsExtensions on SetCommands {
@@ -44744,8 +48737,11 @@ extension DeleteBotMediaPreviewsExtensions on DeleteBotMediaPreviews {
 }
 
 extension CheckBotUsernameExtensions on CheckBotUsername {
-  CheckBotUsername copyWith({String? username}) =>
-      CheckBotUsername(username: username ?? this.username);
+  CheckBotUsername copyWith({String? username, bool? isSecondary}) =>
+      CheckBotUsername(
+        username: username ?? this.username,
+        isSecondary: isSecondary ?? this.isSecondary,
+      );
 }
 
 extension CreateBotExtensions on CreateBot {
@@ -44785,6 +48781,22 @@ extension SetManagedBotAccessSettingsExtensions on SetManagedBotAccessSettings {
   );
 }
 
+extension InviteUsersToBotExtensions on InviteUsersToBot {
+  InviteUsersToBot copyWith({int? botUserId, List<int>? userIds}) =>
+      InviteUsersToBot(
+        botUserId: botUserId ?? this.botUserId,
+        userIds: userIds ?? this.userIds,
+      );
+}
+
+extension SetBotSettingsExtensions on SetBotSettings {
+  SetBotSettings copyWith({int? botUserId, List<BotSetting>? settings}) =>
+      SetBotSettings(
+        botUserId: botUserId ?? this.botUserId,
+        settings: settings ?? this.settings,
+      );
+}
+
 extension SetBotNameExtensions on SetBotName {
   SetBotName copyWith({int? botUserId, String? languageCode, String? name}) =>
       SetBotName(
@@ -44807,6 +48819,19 @@ extension SetBotProfilePhotoExtensions on SetBotProfilePhoto {
         botUserId: botUserId ?? this.botUserId,
         photo: photo ?? this.photo,
       );
+}
+
+extension AddBotSecondaryUsernameExtensions on AddBotSecondaryUsername {
+  AddBotSecondaryUsername copyWith({int? botUserId, String? username}) =>
+      AddBotSecondaryUsername(
+        botUserId: botUserId ?? this.botUserId,
+        username: username ?? this.username,
+      );
+}
+
+extension DeleteBotSecondaryUsernameExtensions on DeleteBotSecondaryUsername {
+  DeleteBotSecondaryUsername copyWith({int? botUserId}) =>
+      DeleteBotSecondaryUsername(botUserId: botUserId ?? this.botUserId);
 }
 
 extension ToggleBotUsernameIsActiveExtensions on ToggleBotUsernameIsActive {
@@ -44876,7 +48901,7 @@ extension SetMessageSenderBotVerificationExtensions
   SetMessageSenderBotVerification copyWith({
     int? botUserId,
     MessageSender? verifiedId,
-    String? customDescription,
+    FormattedText? customDescription,
   }) => SetMessageSenderBotVerification(
     botUserId: botUserId ?? this.botUserId,
     verifiedId: verifiedId ?? this.verifiedId,
@@ -45122,10 +49147,12 @@ extension ToggleSupergroupIsForumExtensions on ToggleSupergroupIsForum {
     int? supergroupId,
     bool? isForum,
     bool? hasForumTabs,
+    bool? hasForumSidebar,
   }) => ToggleSupergroupIsForum(
     supergroupId: supergroupId ?? this.supergroupId,
     isForum: isForum ?? this.isForum,
     hasForumTabs: hasForumTabs ?? this.hasForumTabs,
+    hasForumSidebar: hasForumSidebar ?? this.hasForumSidebar,
   );
 }
 
@@ -45319,6 +49346,14 @@ extension SellGiftExtensions on SellGift {
       );
 }
 
+extension DeleteGiftExtensions on DeleteGift {
+  DeleteGift copyWith({String? businessConnectionId, String? receivedGiftId}) =>
+      DeleteGift(
+        businessConnectionId: businessConnectionId ?? this.businessConnectionId,
+        receivedGiftId: receivedGiftId ?? this.receivedGiftId,
+      );
+}
+
 extension ToggleGiftIsSavedExtensions on ToggleGiftIsSaved {
   ToggleGiftIsSaved copyWith({String? receivedGiftId, bool? isSaved}) =>
       ToggleGiftIsSaved(
@@ -45420,10 +49455,14 @@ extension SendResoldGiftExtensions on SendResoldGift {
     String? giftName,
     MessageSender? ownerId,
     GiftResalePrice? price,
+    FormattedText? text,
+    bool? isPrivate,
   }) => SendResoldGift(
     giftName: giftName ?? this.giftName,
     ownerId: ownerId ?? this.ownerId,
     price: price ?? this.price,
+    text: text ?? this.text,
+    isPrivate: isPrivate ?? this.isPrivate,
   );
 }
 
@@ -45449,6 +49488,71 @@ extension ProcessGiftPurchaseOfferExtensions on ProcessGiftPurchaseOffer {
         messageId: messageId ?? this.messageId,
         accept: accept ?? this.accept,
       );
+}
+
+extension SendGiftOnChainPurchaseOfferExtensions
+    on SendGiftOnChainPurchaseOffer {
+  SendGiftOnChainPurchaseOffer copyWith({
+    String? giftName,
+    int? gramAmount,
+    int? duration,
+  }) => SendGiftOnChainPurchaseOffer(
+    giftName: giftName ?? this.giftName,
+    gramAmount: gramAmount ?? this.gramAmount,
+    duration: duration ?? this.duration,
+  );
+}
+
+extension CancelGiftOnChainPurchaseOfferExtensions
+    on CancelGiftOnChainPurchaseOffer {
+  CancelGiftOnChainPurchaseOffer copyWith({int? messageId}) =>
+      CancelGiftOnChainPurchaseOffer(messageId: messageId ?? this.messageId);
+}
+
+extension AcceptGiftOnChainPurchaseOfferExtensions
+    on AcceptGiftOnChainPurchaseOffer {
+  AcceptGiftOnChainPurchaseOffer copyWith({int? messageId}) =>
+      AcceptGiftOnChainPurchaseOffer(messageId: messageId ?? this.messageId);
+}
+
+extension DeclineGiftOnChainPurchaseOfferExtensions
+    on DeclineGiftOnChainPurchaseOffer {
+  DeclineGiftOnChainPurchaseOffer copyWith({int? messageId}) =>
+      DeclineGiftOnChainPurchaseOffer(messageId: messageId ?? this.messageId);
+}
+
+extension GetGiftOnChainPurchaseTransactionExtensions
+    on GetGiftOnChainPurchaseTransaction {
+  GetGiftOnChainPurchaseTransaction copyWith({
+    String? giftName,
+    MessageSender? ownerId,
+    int? gramAmount,
+    FormattedText? text,
+    bool? isPrivate,
+  }) => GetGiftOnChainPurchaseTransaction(
+    giftName: giftName ?? this.giftName,
+    ownerId: ownerId ?? this.ownerId,
+    gramAmount: gramAmount ?? this.gramAmount,
+    text: text ?? this.text,
+    isPrivate: isPrivate ?? this.isPrivate,
+  );
+}
+
+extension GetGiftOnChainListingTransactionExtensions
+    on GetGiftOnChainListingTransaction {
+  GetGiftOnChainListingTransaction copyWith({
+    String? giftName,
+    int? gramAmount,
+  }) => GetGiftOnChainListingTransaction(
+    giftName: giftName ?? this.giftName,
+    gramAmount: gramAmount ?? this.gramAmount,
+  );
+}
+
+extension GetGiftOnChainDelistingTransactionExtensions
+    on GetGiftOnChainDelistingTransaction {
+  GetGiftOnChainDelistingTransaction copyWith({String? giftName}) =>
+      GetGiftOnChainDelistingTransaction(giftName: giftName ?? this.giftName);
 }
 
 extension GetReceivedGiftsExtensions on GetReceivedGifts {
@@ -45512,15 +49616,36 @@ extension GetUpgradedGiftValueInfoExtensions on GetUpgradedGiftValueInfo {
       GetUpgradedGiftValueInfo(name: name ?? this.name);
 }
 
-extension GetUpgradedGiftWithdrawalUrlExtensions
-    on GetUpgradedGiftWithdrawalUrl {
-  GetUpgradedGiftWithdrawalUrl copyWith({
-    String? receivedGiftId,
-    String? password,
-  }) => GetUpgradedGiftWithdrawalUrl(
+extension GetGiftMintingUrlExtensions on GetGiftMintingUrl {
+  GetGiftMintingUrl copyWith({String? receivedGiftId}) =>
+      GetGiftMintingUrl(receivedGiftId: receivedGiftId ?? this.receivedGiftId);
+}
+
+extension MintGiftExtensions on MintGift {
+  MintGift copyWith({String? receivedGiftId, bool? keepOnProfile}) => MintGift(
     receivedGiftId: receivedGiftId ?? this.receivedGiftId,
-    password: password ?? this.password,
+    keepOnProfile: keepOnProfile ?? this.keepOnProfile,
   );
+}
+
+extension GetUpgradedGiftDepositInfoExtensions on GetUpgradedGiftDepositInfo {
+  GetUpgradedGiftDepositInfo copyWith({
+    MessageSender? ownerId,
+    String? name,
+    bool? hideSender,
+  }) => GetUpgradedGiftDepositInfo(
+    ownerId: ownerId ?? this.ownerId,
+    name: name ?? this.name,
+    hideSender: hideSender ?? this.hideSender,
+  );
+}
+
+extension DisplayUpgradedGiftExtensions on DisplayUpgradedGift {
+  DisplayUpgradedGift copyWith({MessageSender? ownerId, String? name}) =>
+      DisplayUpgradedGift(
+        ownerId: ownerId ?? this.ownerId,
+        name: name ?? this.name,
+      );
 }
 
 extension SetGiftResalePriceExtensions on SetGiftResalePrice {
@@ -45539,6 +49664,8 @@ extension SearchGiftsForResaleExtensions on SearchGiftsForResale {
     GiftForResaleOrder? order,
     bool? forCrafting,
     bool? forStars,
+    bool? forGrams,
+    bool? forFragment,
     List<UpgradedGiftAttributeId>? attributes,
     String? offset,
     int? limit,
@@ -45547,6 +49674,8 @@ extension SearchGiftsForResaleExtensions on SearchGiftsForResale {
     order: order ?? this.order,
     forCrafting: forCrafting ?? this.forCrafting,
     forStars: forStars ?? this.forStars,
+    forGrams: forGrams ?? this.forGrams,
+    forFragment: forFragment ?? this.forFragment,
     attributes: attributes ?? this.attributes,
     offset: offset ?? this.offset,
     limit: limit ?? this.limit,
@@ -45691,6 +49820,14 @@ extension RemoveInstalledBackgroundExtensions on RemoveInstalledBackground {
   RemoveInstalledBackground copyWith({int? backgroundId}) =>
       RemoveInstalledBackground(
         backgroundId: backgroundId ?? this.backgroundId,
+      );
+}
+
+extension SetProfileShareThemeExtensions on SetProfileShareTheme {
+  SetProfileShareTheme copyWith({int? chatId, InputProfileShareTheme? theme}) =>
+      SetProfileShareTheme(
+        chatId: chatId ?? this.chatId,
+        theme: theme ?? this.theme,
       );
 }
 
@@ -45952,6 +50089,335 @@ extension GetTonTransactionsExtensions on GetTonTransactions {
     direction: direction ?? this.direction,
     offset: offset ?? this.offset,
     limit: limit ?? this.limit,
+  );
+}
+
+extension GetTonWalletTransactionsExtensions on GetTonWalletTransactions {
+  GetTonWalletTransactions copyWith({
+    TransactionDirection? direction,
+    String? offset,
+    int? limit,
+  }) => GetTonWalletTransactions(
+    direction: direction ?? this.direction,
+    offset: offset ?? this.offset,
+    limit: limit ?? this.limit,
+  );
+}
+
+extension GetTonWalletTransactionExtensions on GetTonWalletTransaction {
+  GetTonWalletTransaction copyWith({String? transactionId}) =>
+      GetTonWalletTransaction(
+        transactionId: transactionId ?? this.transactionId,
+      );
+}
+
+extension GetTonWalletTransactionByMsgHashExtensions
+    on GetTonWalletTransactionByMsgHash {
+  GetTonWalletTransactionByMsgHash copyWith({String? msgHash}) =>
+      GetTonWalletTransactionByMsgHash(msgHash: msgHash ?? this.msgHash);
+}
+
+extension GetUserTonWalletAddressesExtensions on GetUserTonWalletAddresses {
+  GetUserTonWalletAddresses copyWith({List<int>? userIds}) =>
+      GetUserTonWalletAddresses(userIds: userIds ?? this.userIds);
+}
+
+extension CreateUserTonWalletExtensions on CreateUserTonWallet {
+  CreateUserTonWallet copyWith({int? userId}) =>
+      CreateUserTonWallet(userId: userId ?? this.userId);
+}
+
+extension GetAddressTonWalletExtensions on GetAddressTonWallet {
+  GetAddressTonWallet copyWith({String? address}) =>
+      GetAddressTonWallet(address: address ?? this.address);
+}
+
+extension GetTonWalletSecretPhraseExtensions on GetTonWalletSecretPhrase {
+  GetTonWalletSecretPhrase copyWith({String? password}) =>
+      GetTonWalletSecretPhrase(password: password ?? this.password);
+}
+
+extension EnableTonWalletBackupExtensions on EnableTonWalletBackup {
+  EnableTonWalletBackup copyWith({
+    String? secretPhrase,
+    TonWalletOwnershipProof? proof,
+  }) => EnableTonWalletBackup(
+    secretPhrase: secretPhrase ?? this.secretPhrase,
+    proof: proof ?? this.proof,
+  );
+}
+
+extension DisableTonWalletBackupExtensions on DisableTonWalletBackup {
+  DisableTonWalletBackup copyWith({String? password}) =>
+      DisableTonWalletBackup(password: password ?? this.password);
+}
+
+extension DisableTonWalletBackupWithProofExtensions
+    on DisableTonWalletBackupWithProof {
+  DisableTonWalletBackupWithProof copyWith({TonWalletOwnershipProof? proof}) =>
+      DisableTonWalletBackupWithProof(proof: proof ?? this.proof);
+}
+
+extension SendTonWalletTransferExtensions on SendTonWalletTransfer {
+  SendTonWalletTransfer copyWith({
+    int? userId,
+    String? address,
+    int? amount,
+    String? comment,
+    bool? isCommentEncrypted,
+    int? sendingId,
+    String? regularTransferData,
+    String? gaslessTransferData,
+  }) => SendTonWalletTransfer(
+    userId: userId ?? this.userId,
+    address: address ?? this.address,
+    amount: amount ?? this.amount,
+    comment: comment ?? this.comment,
+    isCommentEncrypted: isCommentEncrypted ?? this.isCommentEncrypted,
+    sendingId: sendingId ?? this.sendingId,
+    regularTransferData: regularTransferData ?? this.regularTransferData,
+    gaslessTransferData: gaslessTransferData ?? this.gaslessTransferData,
+  );
+}
+
+extension SendTonWalletTransactionExtensions on SendTonWalletTransaction {
+  SendTonWalletTransaction copyWith({
+    String? regularTransactionData,
+    String? gaslessTransactionData,
+  }) => SendTonWalletTransaction(
+    regularTransactionData:
+        regularTransactionData ?? this.regularTransactionData,
+    gaslessTransactionData:
+        gaslessTransactionData ?? this.gaslessTransactionData,
+  );
+}
+
+extension DeleteTonWalletExtensions on DeleteTonWallet {
+  DeleteTonWallet copyWith({String? password}) =>
+      DeleteTonWallet(password: password ?? this.password);
+}
+
+extension ReplaceTonWalletExtensions on ReplaceTonWallet {
+  ReplaceTonWallet copyWith({
+    String? password,
+    String? anchorPublicKey,
+    TonWalletOwnershipProof? proof,
+  }) => ReplaceTonWallet(
+    password: password ?? this.password,
+    anchorPublicKey: anchorPublicKey ?? this.anchorPublicKey,
+    proof: proof ?? this.proof,
+  );
+}
+
+extension GetTonWalletNftsExtensions on GetTonWalletNfts {
+  GetTonWalletNfts copyWith({String? offset, int? limit}) => GetTonWalletNfts(
+    offset: offset ?? this.offset,
+    limit: limit ?? this.limit,
+  );
+}
+
+extension SetTonWalletCardStickersExtensions on SetTonWalletCardStickers {
+  SetTonWalletCardStickers copyWith({
+    List<InputTonWalletCardSticker>? stickers,
+    String? backgroundNftAddress,
+  }) => SetTonWalletCardStickers(
+    stickers: stickers ?? this.stickers,
+    backgroundNftAddress: backgroundNftAddress ?? this.backgroundNftAddress,
+  );
+}
+
+extension CreateTonConnectSessionExtensions on CreateTonConnectSession {
+  CreateTonConnectSession copyWith({
+    String? dappClientId,
+    String? manifestUrl,
+  }) => CreateTonConnectSession(
+    dappClientId: dappClientId ?? this.dappClientId,
+    manifestUrl: manifestUrl ?? this.manifestUrl,
+  );
+}
+
+extension SetTonConnectSessionWalletClientIdExtensions
+    on SetTonConnectSessionWalletClientId {
+  SetTonConnectSessionWalletClientId copyWith({
+    int? sessionId,
+    String? walletClientId,
+  }) => SetTonConnectSessionWalletClientId(
+    sessionId: sessionId ?? this.sessionId,
+    walletClientId: walletClientId ?? this.walletClientId,
+  );
+}
+
+extension SendTonConnectSessionConnectResultExtensions
+    on SendTonConnectSessionConnectResult {
+  SendTonConnectSessionConnectResult copyWith({
+    int? sessionId,
+    String? challengeAnswer,
+    bool? isError,
+    String? body,
+    String? traceId,
+  }) => SendTonConnectSessionConnectResult(
+    sessionId: sessionId ?? this.sessionId,
+    challengeAnswer: challengeAnswer ?? this.challengeAnswer,
+    isError: isError ?? this.isError,
+    body: body ?? this.body,
+    traceId: traceId ?? this.traceId,
+  );
+}
+
+extension GetTonConnectSessionPendingRequestsExtensions
+    on GetTonConnectSessionPendingRequests {
+  GetTonConnectSessionPendingRequests copyWith({int? sessionId}) =>
+      GetTonConnectSessionPendingRequests(
+        sessionId: sessionId ?? this.sessionId,
+      );
+}
+
+extension GetTonConnectDAppPendingRequestsExtensions
+    on GetTonConnectDAppPendingRequests {
+  GetTonConnectDAppPendingRequests copyWith({String? dappClientId}) =>
+      GetTonConnectDAppPendingRequests(
+        dappClientId: dappClientId ?? this.dappClientId,
+      );
+}
+
+extension ClaimTonConnectRequestExtensions on ClaimTonConnectRequest {
+  ClaimTonConnectRequest copyWith({
+    int? sessionId,
+    int? messageId,
+    String? dappRequestId,
+    bool? isRejected,
+  }) => ClaimTonConnectRequest(
+    sessionId: sessionId ?? this.sessionId,
+    messageId: messageId ?? this.messageId,
+    dappRequestId: dappRequestId ?? this.dappRequestId,
+    isRejected: isRejected ?? this.isRejected,
+  );
+}
+
+extension AnswerTonConnectRequestExtensions on AnswerTonConnectRequest {
+  AnswerTonConnectRequest copyWith({
+    int? sessionId,
+    int? messageId,
+    String? traceId,
+    String? body,
+  }) => AnswerTonConnectRequest(
+    sessionId: sessionId ?? this.sessionId,
+    messageId: messageId ?? this.messageId,
+    traceId: traceId ?? this.traceId,
+    body: body ?? this.body,
+  );
+}
+
+extension GetTonConnectSessionNextEventIdExtensions
+    on GetTonConnectSessionNextEventId {
+  GetTonConnectSessionNextEventId copyWith({int? sessionId}) =>
+      GetTonConnectSessionNextEventId(sessionId: sessionId ?? this.sessionId);
+}
+
+extension DisconnectTonConnectSessionExtensions on DisconnectTonConnectSession {
+  DisconnectTonConnectSession copyWith({int? sessionId, String? body}) =>
+      DisconnectTonConnectSession(
+        sessionId: sessionId ?? this.sessionId,
+        body: body ?? this.body,
+      );
+}
+
+extension GetOnRampProvidersExtensions on GetOnRampProviders {
+  GetOnRampProviders copyWith({String? cryptocurrency}) =>
+      GetOnRampProviders(cryptocurrency: cryptocurrency ?? this.cryptocurrency);
+}
+
+extension GetOnRampProviderBaseCurrenciesExtensions
+    on GetOnRampProviderBaseCurrencies {
+  GetOnRampProviderBaseCurrencies copyWith({
+    String? providerId,
+    String? cryptocurrency,
+  }) => GetOnRampProviderBaseCurrencies(
+    providerId: providerId ?? this.providerId,
+    cryptocurrency: cryptocurrency ?? this.cryptocurrency,
+  );
+}
+
+extension GetOnRampPaymentAvailabilityExtensions
+    on GetOnRampPaymentAvailability {
+  GetOnRampPaymentAvailability copyWith({
+    String? providerId,
+    String? cryptocurrency,
+    String? baseCurrency,
+  }) => GetOnRampPaymentAvailability(
+    providerId: providerId ?? this.providerId,
+    cryptocurrency: cryptocurrency ?? this.cryptocurrency,
+    baseCurrency: baseCurrency ?? this.baseCurrency,
+  );
+}
+
+extension GetOnRampPaymentLimitsExtensions on GetOnRampPaymentLimits {
+  GetOnRampPaymentLimits copyWith({
+    String? providerId,
+    String? cryptocurrency,
+    String? baseCurrency,
+    String? paymentMethodName,
+  }) => GetOnRampPaymentLimits(
+    providerId: providerId ?? this.providerId,
+    cryptocurrency: cryptocurrency ?? this.cryptocurrency,
+    baseCurrency: baseCurrency ?? this.baseCurrency,
+    paymentMethodName: paymentMethodName ?? this.paymentMethodName,
+  );
+}
+
+extension GetOnRampPaymentQuoteExtensions on GetOnRampPaymentQuote {
+  GetOnRampPaymentQuote copyWith({
+    String? providerId,
+    String? cryptocurrency,
+    String? baseCurrency,
+    String? cryptocurrencyAmount,
+    String? baseCurrencyAmount,
+    String? paymentMethodName,
+  }) => GetOnRampPaymentQuote(
+    providerId: providerId ?? this.providerId,
+    cryptocurrency: cryptocurrency ?? this.cryptocurrency,
+    baseCurrency: baseCurrency ?? this.baseCurrency,
+    cryptocurrencyAmount: cryptocurrencyAmount ?? this.cryptocurrencyAmount,
+    baseCurrencyAmount: baseCurrencyAmount ?? this.baseCurrencyAmount,
+    paymentMethodName: paymentMethodName ?? this.paymentMethodName,
+  );
+}
+
+extension CreateOnRampPaymentSessionExtensions on CreateOnRampPaymentSession {
+  CreateOnRampPaymentSession copyWith({
+    String? providerId,
+    String? cryptocurrency,
+    String? address,
+    String? paymentMethodName,
+    String? baseCurrency,
+    String? cryptocurrencyAmount,
+    String? baseCurrencyAmount,
+    String? memo,
+    String? theme,
+    String? successReturnUrl,
+    String? failReturnUrl,
+  }) => CreateOnRampPaymentSession(
+    providerId: providerId ?? this.providerId,
+    cryptocurrency: cryptocurrency ?? this.cryptocurrency,
+    address: address ?? this.address,
+    paymentMethodName: paymentMethodName ?? this.paymentMethodName,
+    baseCurrency: baseCurrency ?? this.baseCurrency,
+    cryptocurrencyAmount: cryptocurrencyAmount ?? this.cryptocurrencyAmount,
+    baseCurrencyAmount: baseCurrencyAmount ?? this.baseCurrencyAmount,
+    memo: memo ?? this.memo,
+    theme: theme ?? this.theme,
+    successReturnUrl: successReturnUrl ?? this.successReturnUrl,
+    failReturnUrl: failReturnUrl ?? this.failReturnUrl,
+  );
+}
+
+extension SendTonCenterApiRequestExtensions on SendTonCenterApiRequest {
+  SendTonCenterApiRequest copyWith({
+    String? endpoint,
+    TonCenterApiRequestType? type,
+  }) => SendTonCenterApiRequest(
+    endpoint: endpoint ?? this.endpoint,
+    type: type ?? this.type,
   );
 }
 
@@ -46705,6 +51171,11 @@ extension GetDeepLinkInfoExtensions on GetDeepLinkInfo {
       GetDeepLinkInfo(link: link ?? this.link);
 }
 
+extension DismissWebTokenExtensions on DismissWebToken {
+  DismissWebToken copyWith({String? token}) =>
+      DismissWebToken(token: token ?? this.token);
+}
+
 extension SaveApplicationLogEventExtensions on SaveApplicationLogEvent {
   SaveApplicationLogEvent copyWith({
     String? type,
@@ -46751,6 +51222,27 @@ extension RemoveProxyExtensions on RemoveProxy {
 
 extension PingProxyExtensions on PingProxy {
   PingProxy copyWith({Proxy? proxy}) => PingProxy(proxy: proxy ?? this.proxy);
+}
+
+extension ProcessWebProxyCarrierMessageExtensions
+    on ProcessWebProxyCarrierMessage {
+  ProcessWebProxyCarrierMessage copyWith({
+    int? carrierId,
+    WebProxyCarrierMessage? message,
+  }) => ProcessWebProxyCarrierMessage(
+    carrierId: carrierId ?? this.carrierId,
+    message: message ?? this.message,
+  );
+}
+
+extension ReportWebProxyCarrierErrorExtensions on ReportWebProxyCarrierError {
+  ReportWebProxyCarrierError copyWith({
+    int? carrierId,
+    WebProxyCarrierError? error,
+  }) => ReportWebProxyCarrierError(
+    carrierId: carrierId ?? this.carrierId,
+    error: error ?? this.error,
+  );
 }
 
 extension SetLogStreamExtensions on SetLogStream {

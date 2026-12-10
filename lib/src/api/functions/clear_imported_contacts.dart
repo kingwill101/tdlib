@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Clears all imported contacts, contact list remains unchanged
+/// Clears all imported contacts; the contact list remains unchanged
 /// Returns [Ok]
 @immutable
 final class ClearImportedContacts extends TdFunction {

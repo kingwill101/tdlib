@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Changes order of active usernames of the current user
+/// Changes the order of active usernames of the current user
 /// Returns [Ok]
 @immutable
 final class ReorderActiveUsernames extends TdFunction {

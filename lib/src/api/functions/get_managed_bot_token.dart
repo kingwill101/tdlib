@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Returns token of a managed bot; for bots only
+/// Returns the token of a managed bot; for bots only
 /// Returns [Text]
 @immutable
 final class GetManagedBotToken extends TdFunction {

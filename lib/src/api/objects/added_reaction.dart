@@ -16,7 +16,7 @@ final class AddedReaction extends TdObject {
   /// [type] Type of the reaction
   final ReactionType? type;
 
-  /// [senderId] Identifier of the chat member, applied the reaction
+  /// [senderId] Identifier of the chat member who applied the reaction
   final MessageSender? senderId;
 
   /// [isOutgoing] True, if the reaction was added by the current user

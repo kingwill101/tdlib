@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Creates a new invite link for a chat. Available for basic groups,
+/// Creates a new invite link for a chat. Available in basic groups,
 /// supergroups, and channels. Requires administrator privileges and
 /// can_invite_users right in the chat
 /// Returns [ChatInviteLink]
@@ -27,8 +27,8 @@ final class CreateChatInviteLink extends TdFunction {
   /// pass 0 if never
   final int expirationDate;
 
-  /// [memberLimit] The maximum number of chat members that can join the chat
-  /// via the link simultaneously; 0-99999; pass 0 if not limited
+  /// [memberLimit] The maximum number of chat members who can join the chat via
+  /// the link simultaneously; 0-99999; pass 0 if not limited
   final int memberLimit;
 
   /// [createsJoinRequest] Pass true if users joining the chat via the link need

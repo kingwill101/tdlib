@@ -3,16 +3,16 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Informs TDLib that an audio was listened by the user
+/// Informs TDLib that an audio file was listened to by the user
 /// Returns [Ok]
 @immutable
 final class ListenToAudio extends TdFunction {
   ListenToAudio({required this.audioFileId, required this.duration});
 
-  /// [audioFileId] Identifier of the file with an audio
+  /// [audioFileId] Identifier of the file with the audio
   final int audioFileId;
 
-  /// [duration] Duration of the listening to the audio, in seconds
+  /// [duration] Duration of listening to the audio, in seconds
   final int duration;
 
   static const String constructor = 'listenToAudio';

@@ -344,14 +344,12 @@ final class ChatEventActiveUsernamesChanged extends ChatEventAction {
 
     return ChatEventActiveUsernamesChanged(
       oldUsernames: List<String>.from(
-        tdListFromJson(
-          json['old_usernames'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['old_usernames'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
       newUsernames: List<String>.from(
-        tdListFromJson(
-          json['new_usernames'],
-        ).map((item) => (item as dynamic)?.toString() ?? ''),
+        tdListFromJson(json['new_usernames'])
+            .map((item) => (item as dynamic)?.toString() ?? ''),
       ),
     );
   }
@@ -922,7 +920,7 @@ final class ChatEventHasAggressiveAntiSpamEnabledToggled
   int get hashCode => overriddenHashCode;
 }
 
-/// The has_protected_content setting of a channel was toggled
+/// The has_protected_content setting of a chat was toggled
 @immutable
 final class ChatEventHasProtectedContentToggled extends ChatEventAction {
   ChatEventHasProtectedContentToggled({required this.hasProtectedContent});
@@ -1082,7 +1080,7 @@ final class ChatEventInviteLinkRevoked extends ChatEventAction {
 final class ChatEventInvitesToggled extends ChatEventAction {
   ChatEventInvitesToggled({required this.canInviteUsers});
 
-  /// [canInviteUsers] New value of can_invite_users permission
+  /// [canInviteUsers] New value of the can_invite_users permission
   final bool canInviteUsers;
 
   static const String constructor = 'chatEventInvitesToggled';
@@ -1152,7 +1150,7 @@ final class ChatEventIsAllHistoryAvailableToggled extends ChatEventAction {
   int get hashCode => overriddenHashCode;
 }
 
-/// The is_forum setting of a channel was toggled
+/// The is_forum setting of a supergroup was toggled
 @immutable
 final class ChatEventIsForumToggled extends ChatEventAction {
   ChatEventIsForumToggled({required this.isForum});
@@ -1398,8 +1396,8 @@ final class ChatEventMemberJoinedByRequest extends ChatEventAction {
     this.inviteLink,
   });
 
-  /// [approverUserId] User identifier of the chat administrator, approved user
-  /// join request
+  /// [approverUserId] User identifier of the chat administrator who approved
+  /// the user join request
   final int approverUserId;
 
   /// [inviteLink] Invite link used to join the chat; may be null
@@ -2003,7 +2001,7 @@ final class ChatEventProfileAccentColorChanged extends ChatEventAction {
     required this.newProfileBackgroundCustomEmojiId,
   });
 
-  /// [oldProfileAccentColorId] Previous identifier of chat's profile accent
+  /// [oldProfileAccentColorId] Previous identifier of the chat's profile accent
   /// color; -1 if none
   final int oldProfileAccentColorId;
 
@@ -2011,8 +2009,8 @@ final class ChatEventProfileAccentColorChanged extends ChatEventAction {
   /// emoji; 0 if none
   final int oldProfileBackgroundCustomEmojiId;
 
-  /// [newProfileAccentColorId] New identifier of chat's profile accent color;
-  /// -1 if none
+  /// [newProfileAccentColorId] New identifier of the chat's profile accent
+  /// color; -1 if none
   final int newProfileAccentColorId;
 
   /// [newProfileBackgroundCustomEmojiId] New identifier of the custom emoji; 0
@@ -2492,7 +2490,7 @@ final class ChatEventVideoChatParticipantIsMutedToggled
   int get hashCode => overriddenHashCode;
 }
 
-/// A video chat participant volume level was changed
+/// A video chat participant's volume level was changed
 @immutable
 final class ChatEventVideoChatParticipantVolumeLevelChanged
     extends ChatEventAction {
@@ -2504,7 +2502,8 @@ final class ChatEventVideoChatParticipantVolumeLevelChanged
   /// [participantId] Identifier of the affected group call participant
   final MessageSender? participantId;
 
-  /// [volumeLevel] New value of volume_level; 1-20000 in hundreds of percents
+  /// [volumeLevel] New value of volume_level; 1-20000 in hundredths of a
+  /// percent
   final int volumeLevel;
 
   static const String constructor =

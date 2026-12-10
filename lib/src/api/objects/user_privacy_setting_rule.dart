@@ -133,14 +133,14 @@ final class UserPrivacySettingRuleAllowBots extends UserPrivacySettingRule {
 }
 
 /// A rule to allow all members of certain specified basic groups and
-/// supergroups to doing something
+/// supergroups to do something
 @immutable
 final class UserPrivacySettingRuleAllowChatMembers
     extends UserPrivacySettingRule {
   UserPrivacySettingRuleAllowChatMembers({required this.chatIds});
 
-  /// [chatIds] The chat identifiers, total number of chats in all rules must
-  /// not exceed 20
+  /// [chatIds] The chat identifiers; the total number of chats in all rules
+  /// must not exceed 20
   final List<int> chatIds;
 
   static const String constructor = 'userPrivacySettingRuleAllowChatMembers';
@@ -207,7 +207,7 @@ final class UserPrivacySettingRuleAllowContacts extends UserPrivacySettingRule {
   int get hashCode => overriddenHashCode;
 }
 
-/// A rule to allow all Premium Users to do something; currently, allowed only
+/// A rule to allow all Premium users to do something; currently, allowed only
 /// for userPrivacySettingAllowChatInvites
 @immutable
 final class UserPrivacySettingRuleAllowPremiumUsers
@@ -244,8 +244,8 @@ final class UserPrivacySettingRuleAllowPremiumUsers
 final class UserPrivacySettingRuleAllowUsers extends UserPrivacySettingRule {
   UserPrivacySettingRuleAllowUsers({required this.userIds});
 
-  /// [userIds] The user identifiers, total number of users in all rules must
-  /// not exceed 1000
+  /// [userIds] The user identifiers; the total number of users in all rules
+  /// must not exceed 1000
   final List<int> userIds;
 
   static const String constructor = 'userPrivacySettingRuleAllowUsers';
@@ -349,8 +349,8 @@ final class UserPrivacySettingRuleRestrictChatMembers
     extends UserPrivacySettingRule {
   UserPrivacySettingRuleRestrictChatMembers({required this.chatIds});
 
-  /// [chatIds] The chat identifiers, total number of chats in all rules must
-  /// not exceed 20
+  /// [chatIds] The chat identifiers; the total number of chats in all rules
+  /// must not exceed 20
   final List<int> chatIds;
 
   static const String constructor = 'userPrivacySettingRuleRestrictChatMembers';
@@ -423,8 +423,8 @@ final class UserPrivacySettingRuleRestrictContacts
 final class UserPrivacySettingRuleRestrictUsers extends UserPrivacySettingRule {
   UserPrivacySettingRuleRestrictUsers({required this.userIds});
 
-  /// [userIds] The user identifiers, total number of users in all rules must
-  /// not exceed 1000
+  /// [userIds] The user identifiers; the total number of users in all rules
+  /// must not exceed 1000
   final List<int> userIds;
 
   static const String constructor = 'userPrivacySettingRuleRestrictUsers';

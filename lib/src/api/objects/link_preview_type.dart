@@ -20,6 +20,7 @@ sealed class LinkPreviewType extends TdObject {
   /// [LinkPreviewTypeArticle]
   /// [LinkPreviewTypeAudio]
   /// [LinkPreviewTypeBackground]
+  /// [LinkPreviewTypeBotInvite]
   /// [LinkPreviewTypeChannelBoost]
   /// [LinkPreviewTypeChat]
   /// [LinkPreviewTypeDirectMessagesChat]
@@ -77,6 +78,9 @@ sealed class LinkPreviewType extends TdObject {
 
       case LinkPreviewTypeBackground.constructor:
         return LinkPreviewTypeBackground.fromJson(json);
+
+      case LinkPreviewTypeBotInvite.constructor:
+        return LinkPreviewTypeBotInvite.fromJson(json);
 
       case LinkPreviewTypeChannelBoost.constructor:
         return LinkPreviewTypeChannelBoost.fromJson(json);
@@ -273,12 +277,12 @@ final class LinkPreviewTypeAnimation extends LinkPreviewType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The link is a link to an app at App Store or Google Play
+/// The link is a link to an app in the App Store or on Google Play
 @immutable
 final class LinkPreviewTypeApp extends LinkPreviewType {
   LinkPreviewTypeApp({this.photo});
 
-  /// [photo] Photo for the app
+  /// [photo] Photo for the app; may be null
   final Photo? photo;
 
   static const String constructor = 'linkPreviewTypeApp';
@@ -426,6 +430,34 @@ final class LinkPreviewTypeBackground extends LinkPreviewType {
   int get hashCode => overriddenHashCode;
 }
 
+/// The link is a link to invite users to private chats with a bot
+@immutable
+final class LinkPreviewTypeBotInvite extends LinkPreviewType {
+  const LinkPreviewTypeBotInvite();
+
+  static const String constructor = 'linkPreviewTypeBotInvite';
+
+  @override
+  String getConstructor() => constructor;
+
+  @override
+  Map<String, dynamic> toJson() => <String, dynamic>{'@type': constructor};
+
+  static LinkPreviewTypeBotInvite? fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return null;
+    }
+
+    return const LinkPreviewTypeBotInvite();
+  }
+
+  @override
+  bool operator ==(Object other) => overriddenEquality(other);
+
+  @override
+  int get hashCode => overriddenHashCode;
+}
+
 /// The link is a link to boost a channel chat
 @immutable
 final class LinkPreviewTypeChannelBoost extends LinkPreviewType {
@@ -477,7 +509,7 @@ final class LinkPreviewTypeChat extends LinkPreviewType {
   /// [photo] Photo of the chat; may be null
   final ChatPhoto? photo;
 
-  /// [createsJoinRequest] True, if the link only creates join request
+  /// [createsJoinRequest] True, if the link only creates a join request
   final bool createsJoinRequest;
 
   static const String constructor = 'linkPreviewTypeChat';
@@ -916,8 +948,7 @@ final class LinkPreviewTypeGiftAuction extends LinkPreviewType {
   /// [gift] The gift
   final Gift? gift;
 
-  /// [auctionEndDate] Point in time (Unix timestamp) when the auction will be
-  /// ended
+  /// [auctionEndDate] Point in time (Unix timestamp) when the auction will end
   final int auctionEndDate;
 
   static const String constructor = 'linkPreviewTypeGiftAuction';
@@ -1182,7 +1213,7 @@ final class LinkPreviewTypePremiumGiftCode extends LinkPreviewType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The link is a link to a dialog for creating of a managed bot
+/// The link is a link to create a managed bot
 @immutable
 final class LinkPreviewTypeRequestManagedBot extends LinkPreviewType {
   const LinkPreviewTypeRequestManagedBot();
@@ -1248,7 +1279,7 @@ final class LinkPreviewTypeSticker extends LinkPreviewType {
   LinkPreviewTypeSticker({this.sticker});
 
   /// [sticker] The sticker. It can be an arbitrary WEBP image and can have
-  /// dimensions bigger than 512
+  /// dimensions larger than 512
   final Sticker? sticker;
 
   static const String constructor = 'linkPreviewTypeSticker';
@@ -1319,7 +1350,7 @@ final class LinkPreviewTypeStickerSet extends LinkPreviewType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The link is a link to a story. Link preview description is unavailable
+/// The link is a link to a story. The link preview description is unavailable
 @immutable
 final class LinkPreviewTypeStory extends LinkPreviewType {
   LinkPreviewTypeStory({
@@ -1488,7 +1519,7 @@ final class LinkPreviewTypeTextCompositionStyle extends LinkPreviewType {
 final class LinkPreviewTypeTheme extends LinkPreviewType {
   LinkPreviewTypeTheme({required this.documents, this.settings});
 
-  /// [documents] The list of files with theme description
+  /// [documents] The list of files with the theme description
   final List<Document> documents;
 
   /// [settings] Settings for the cloud theme; may be null if unknown
@@ -1528,7 +1559,7 @@ final class LinkPreviewTypeTheme extends LinkPreviewType {
   int get hashCode => overriddenHashCode;
 }
 
-/// The link preview type is unsupported yet
+/// The link preview type isn't supported yet
 @immutable
 final class LinkPreviewTypeUnsupported extends LinkPreviewType {
   const LinkPreviewTypeUnsupported();

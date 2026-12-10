@@ -12,10 +12,12 @@ final class AnimatedEmoji extends TdObject {
     required this.stickerHeight,
     required this.fitzpatrickType,
     this.sound,
+    required this.isRegularEmoji,
   });
 
   /// [sticker] Sticker for the emoji; may be null if yet unknown for a custom
-  /// emoji. If the sticker is a custom emoji, then it can have arbitrary format
+  /// emoji. If the sticker is a custom emoji, then it can have an arbitrary
+  /// format
   final Sticker? sticker;
 
   /// [stickerWidth] Expected width of the sticker, which can be used if the
@@ -26,13 +28,16 @@ final class AnimatedEmoji extends TdObject {
   /// sticker is null
   final int stickerHeight;
 
-  /// [fitzpatrickType] Emoji modifier fitzpatrick type; 0-6; 0 if none
+  /// [fitzpatrickType] Emoji modifier Fitzpatrick type; 0-6; 0 if none
   final int fitzpatrickType;
 
   /// [sound] File containing the sound to be played when the sticker is
-  /// clicked; may be null. The sound is encoded with the Opus codec, and stored
+  /// clicked; may be null. The sound is encoded with the Opus codec and stored
   /// inside an OGG container
   final File? sound;
+
+  /// [isRegularEmoji] True, if the emoji is a regular emoji
+  final bool isRegularEmoji;
 
   static const String constructor = 'animatedEmoji';
 
@@ -46,6 +51,7 @@ final class AnimatedEmoji extends TdObject {
     'sticker_height': stickerHeight,
     'fitzpatrick_type': fitzpatrickType,
     'sound': sound?.toJson(),
+    'is_regular_emoji': isRegularEmoji,
     '@type': constructor,
   };
 
@@ -60,6 +66,7 @@ final class AnimatedEmoji extends TdObject {
       stickerHeight: (json['sticker_height'] as int?) ?? 0,
       fitzpatrickType: (json['fitzpatrick_type'] as int?) ?? 0,
       sound: File.fromJson(tdMapFromJson(json['sound'])),
+      isRegularEmoji: (json['is_regular_emoji'] as bool?) ?? false,
     );
   }
 

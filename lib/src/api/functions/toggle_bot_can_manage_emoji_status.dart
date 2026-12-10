@@ -3,7 +3,7 @@ import 'package:meta/meta.dart';
 import '../extensions/data_class_extensions.dart';
 import '../tdapi.dart';
 
-/// Toggles whether the bot can manage emoji status of the current user
+/// Toggles whether the bot can manage the emoji status of the current user
 /// Returns [Ok]
 @immutable
 final class ToggleBotCanManageEmojiStatus extends TdFunction {
@@ -15,7 +15,7 @@ final class ToggleBotCanManageEmojiStatus extends TdFunction {
   /// [botUserId] User identifier of the bot
   final int botUserId;
 
-  /// [canManageEmojiStatus] Pass true if the bot is allowed to change emoji
+  /// [canManageEmojiStatus] Pass true if the bot is allowed to change the emoji
   /// status of the user; pass false otherwise
   final bool canManageEmojiStatus;
 

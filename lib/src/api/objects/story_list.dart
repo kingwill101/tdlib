@@ -40,7 +40,7 @@ sealed class StoryList extends TdObject {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of stories, shown in the Archive chat list
+/// The list of stories shown in the Archive chat list
 @immutable
 final class StoryListArchive extends StoryList {
   const StoryListArchive();
@@ -68,7 +68,7 @@ final class StoryListArchive extends StoryList {
   int get hashCode => overriddenHashCode;
 }
 
-/// The list of stories, shown in the main chat list and folder chat lists
+/// The list of stories shown in the main chat list and folder chat lists
 @immutable
 final class StoryListMain extends StoryList {
   const StoryListMain();
