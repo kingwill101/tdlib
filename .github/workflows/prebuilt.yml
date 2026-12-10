@@ -11,31 +11,33 @@ permissions:
   contents: read
 
 jobs:
+  # Experimental: every target builds on one Linux host with Zig
+  # (zig-build.yml) instead of the per-OS native_prebuilt recipes.
   build:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: ubuntu-latest
-            target: linux-x64
-          - runner: macos-15
-            target: macos-arm64
-          - runner: windows-latest
-            target: windows-x64
-          - runner: ubuntu-latest
-            target: android-arm64
-          - runner: ubuntu-latest
-            target: android-arm
-          - runner: ubuntu-latest
-            target: android-x64
-          - runner: ubuntu-latest
-            target: android-ia32
-          - runner: macos-15
-            target: ios-arm64
-    uses: ./.github/workflows/native-prebuilt-build.yml
+          - cross_target: x86_64-linux-gnu
+            dart_target: linux-x64
+          - cross_target: aarch64-macos-none
+            dart_target: macos-arm64
+          - cross_target: x86_64-windows-gnu
+            dart_target: windows-x64
+          - cross_target: aarch64-linux-android
+            dart_target: android-arm64
+          - cross_target: arm-linux-androideabi
+            dart_target: android-arm
+          - cross_target: x86_64-linux-android
+            dart_target: android-x64
+          - cross_target: x86-linux-android
+            dart_target: android-ia32
+          - cross_target: aarch64-ios-none
+            dart_target: ios-arm64
+    uses: ./.github/workflows/zig-build.yml
     with:
-      runner: ${{ matrix.runner }}
-      target: ${{ matrix.target }}
+      cross-target: ${{ matrix.cross_target }}
+      dart-target: ${{ matrix.dart_target }}
 
   package:
     needs: build

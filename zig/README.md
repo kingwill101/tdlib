@@ -64,6 +64,9 @@ The Linux host target still uses system OpenSSL/zlib.
 - [x] `x86_64-windows-gnu` end-to-end build from a Linux host
       (verified PE32+ `libtdjson.dll` with `td_json_*` exports;
       OpenSSL API supplied by LibreSSL, see `build.zig` notes)
+- [ ] CI experiment: `.github/workflows/zig-build.yml` builds all
+      eight Dart targets on one Linux runner (see the `feat/zig-ci`
+      PR stacked on the release PR)
 - [ ] More cross targets: `aarch64-linux-gnu`, `aarch64-macos`,
       Android (`aarch64-linux-android`, ...)
 - [ ] Feed `out/<triple>/` artifacts into the Dart package
