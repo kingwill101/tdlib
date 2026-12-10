@@ -1,37 +1,231 @@
-//! Build TDLib for a cross target from a single host.
+//! Build TDLib (`libtdjson`) for a cross target from a single host.
 //!
-//! This build drives TDLib's existing CMake build with Zig as the
-//! cross compiler (see cmake/zig.toolchain.cmake). The heavy lifting
-//! lives in scripts/build-target.sh; this file is the `zig build`
-//! entry point so the experiment behaves like a normal Zig project.
+//! Everything is driven from Zig — no shell scripts:
+//! - zlib and OpenSSL come from Zig packages (see build.zig.zon,
+//!   allyourcodebase/zlib + allyourcodebase/openssl) and are built
+//!   by Zig for the requested triple, then handed to CMake.
+//! - TDLib's CMake build runs with Zig compilers via the per-triple
+//!   toolchain files in cmake/ (adapted from mrexodia/zig-cross).
+//! - Host-side source generation (gperf tables, TL codegen) runs
+//!   first with host tools, because cross builds cannot run them.
 //!
 //! Usage:
+//!   zig build -Dcross-target=x86_64-windows-gnu
 //!   zig build -Dcross-target=x86_64-linux-gnu
-//!   zig build -Dcross-target=aarch64-linux-gnu -Dbuild-type=Release
 
 const std = @import("std");
 
-pub fn build(b: *std.Build) void {
-    const cross_target = b.option(
+/// Dependency install paths can be relative (`.zig-cache/i/...`).
+/// CMake resolves relative library paths against the build dir,
+/// so always hand it absolute paths.
+fn absDepPath(b: *std.Build, path: []const u8) []const u8 {
+    if (std.fs.path.isAbsolute(path)) return path;
+    return b.pathJoin(&.{ b.pathFromRoot("."), path });
+}
+
+fn pathExists(b: *std.Build, path: []const u8) bool {
+    std.Io.Dir.accessAbsolute(b.graph.io, path, .{}) catch return false;
+    return true;
+}
+
+fn gitHead(b: *std.Build, vendor_abs: []const u8) ?[]const u8 {
+    const result = std.process.run(b.allocator, b.graph.io, .{
+        .argv = &.{ "git", "-C", vendor_abs, "rev-parse", "HEAD" },
+        .stdout_limit = .limited(1024),
+    }) catch return null;
+    if (result.term != .exited or result.term.exited != 0) return null;
+    return std.mem.trim(u8, result.stdout, " \t\r\n");
+}
+
+pub fn build(b: *std.Build) !void {
+    const triple = b.option(
         []const u8,
         "cross-target",
-        "Zig target triple to build TDLib for",
+        "Zig target triple, e.g. x86_64-windows-gnu",
     ) orelse "x86_64-linux-gnu";
     const build_type = b.option(
         []const u8,
         "build-type",
         "CMake build type (Release, RelWithDebInfo, Debug)",
     ) orelse "Release";
+    const jobs_opt = b.option(u32, "jobs", "Parallel jobs (0 = CPU count)");
 
-    const run = b.addSystemCommand(&.{
-        "sh",
-        "scripts/build-target.sh",
-        cross_target,
-        build_type,
+    // --- TDLib source (pinned by ../native_prebuilt.yaml) ----------
+    const config_text = std.Io.Dir.cwd().readFileAlloc(
+        b.graph.io,
+        "../native_prebuilt.yaml",
+        b.allocator,
+        .limited(1 << 20),
+    ) catch {
+        std.log.err("cannot read ../native_prebuilt.yaml for the TDLib pin", .{});
+        return error.InvalidConfiguration;
+    };
+    const rev_marker = "\n  revision: ";
+    const rev_start = (std.mem.indexOf(u8, config_text, rev_marker) orelse {
+        std.log.err("no source.revision pin in ../native_prebuilt.yaml", .{});
+        return error.InvalidConfiguration;
+    }) + rev_marker.len;
+    const rev_end = std.mem.indexOfScalarPos(u8, config_text, rev_start, '\n') orelse config_text.len;
+    const td_rev = std.mem.trim(u8, config_text[rev_start..rev_end], " \t\r");
+
+    const vendor_abs = b.pathFromRoot("vendor/td");
+    const out_abs = b.pathFromRoot(b.fmt("out/{s}", .{triple}));
+    const build_abs = b.pathJoin(&.{ out_abs, "build" });
+    const toolchain_abs = b.pathFromRoot(b.fmt("cmake/{s}.cmake", .{triple}));
+
+    if (!pathExists(b, toolchain_abs)) {
+        std.log.err("no CMake toolchain for target {s} (missing cmake/{s}.cmake)", .{ triple, triple });
+        return error.InvalidConfiguration;
+    }
+
+    const query = std.Target.Query.parse(.{
+        .arch_os_abi = triple,
+    }) catch {
+        std.log.err("invalid -Dcross-target triple: {s}", .{triple});
+        return error.InvalidConfiguration;
+    };
+
+    // Host target keeps using system OpenSSL/zlib (already proven);
+    // every cross target uses the Zig-built dependencies below.
+    const use_zig_deps = !std.mem.eql(u8, triple, "x86_64-linux-gnu");
+
+    var deps_args = std.ArrayList([]const u8).empty;
+    defer deps_args.deinit(b.allocator);
+
+    var deps_ready: ?*std.Build.Step = null;
+    if (use_zig_deps) {
+        const zlib_dep = b.dependency("zlib", .{
+            .target = query,
+            .optimize = .Release,
+            .pie = true,
+        });
+        // OpenSSL via LibreSSL (allyourcodebase/libressl): the AYC
+        // OpenSSL recipe feeds ELF assembly to Windows targets.
+        // LibreSSL provides the libssl/libcrypto APIs TDLib uses.
+        // Assembly is disabled for reliable cross builds.
+        const libressl_dep = b.dependency("libressl", .{
+            .target = query,
+            .optimize = .Release,
+            .@"enable-asm" = false,
+        });
+        // Run the deps' install steps so CMake sees headers/libs
+        // under zig-out/{include,lib}. Chain libressl after zlib.
+        const zlib_install = &zlib_dep.builder.install_tls.step;
+        const libressl_install = &libressl_dep.builder.install_tls.step;
+        _ = zlib_dep.artifact("z");
+        _ = libressl_dep.artifact("ssl");
+        _ = libressl_dep.artifact("crypto");
+        libressl_install.dependOn(zlib_install);
+        deps_ready = libressl_install;
+
+        // Installed library names differ per OS: Windows uses
+        // <name>.lib, other targets use lib<name>.a.
+        const is_windows = (query.os_tag orelse .linux) == .windows;
+        const ssl_lib = if (is_windows) "ssl.lib" else "libssl.a";
+        const crypto_lib = if (is_windows) "crypto.lib" else "libcrypto.a";
+        const z_lib = if (is_windows) "z.lib" else "libz.a";
+
+        // Zig 0.16 installs each dependency into its own cache
+        // install root; address headers/libs through those roots.
+        const zlib_prefix = absDepPath(b, zlib_dep.builder.getInstallPath(.prefix, "."));
+        const libressl_prefix = absDepPath(b, libressl_dep.builder.getInstallPath(.prefix, "."));
+        deps_args.appendSlice(b.allocator, &.{
+            b.fmt("-DCMAKE_PREFIX_PATH={s};{s}", .{ zlib_prefix, libressl_prefix }),
+            b.fmt("-DOPENSSL_ROOT_DIR={s}", .{libressl_prefix}),
+            b.fmt("-DOPENSSL_INCLUDE_DIR={s}", .{absDepPath(b, libressl_dep.builder.getInstallPath(.header, ""))}),
+            b.fmt("-DOPENSSL_SSL_LIBRARY={s}", .{absDepPath(b, libressl_dep.builder.getInstallPath(.lib, ssl_lib))}),
+            b.fmt("-DOPENSSL_CRYPTO_LIBRARY={s}", .{absDepPath(b, libressl_dep.builder.getInstallPath(.lib, crypto_lib))}),
+            b.fmt("-DZLIB_INCLUDE_DIR={s}", .{absDepPath(b, zlib_dep.builder.getInstallPath(.header, ""))}),
+            b.fmt("-DZLIB_LIBRARY={s}", .{absDepPath(b, zlib_dep.builder.getInstallPath(.lib, z_lib))}),
+        }) catch @panic("oom");
+    }
+    // --- Ensure pinned TDLib checkout in vendor/td ------------------
+    var source_ready: ?*std.Build.Step = null;
+    if (!pathExists(b, b.pathJoin(&.{ vendor_abs, ".git" }))) {
+        const clone = b.addSystemCommand(&.{
+            "git",                             "clone",    "--filter=blob:none", "--no-checkout",
+            "https://github.com/tdlib/td.git", vendor_abs,
+        });
+        source_ready = &clone.step;
+    }
+    if (gitHead(b, vendor_abs) == null or !std.mem.eql(u8, gitHead(b, vendor_abs).?, td_rev)) {
+        const fetch = b.addSystemCommand(&.{
+            "git", "-C", vendor_abs, "fetch", "--depth", "1", "origin", td_rev,
+        });
+        if (source_ready) |s| fetch.step.dependOn(s);
+        const checkout = b.addSystemCommand(&.{
+            "git", "-C", vendor_abs, "checkout", "-q", td_rev,
+        });
+        checkout.step.dependOn(&fetch.step);
+        source_ready = &checkout.step;
+    }
+
+    // --- Host generation phase --------------------------------------
+    // Cross builds cannot run TDLib generators; produce the sources
+    // once with host tools (prepare_cross_compiling), mirroring the
+    // TD_GENERATE_SOURCE_FILES flow in native_prebuilt.yaml.
+    var gen_ready: ?*std.Build.Step = source_ready;
+    const marker = b.pathJoin(&.{ vendor_abs, "tdutils/generate/auto/mime_type_to_extension.cpp" });
+    if (!pathExists(b, marker)) {
+        const gen_dir = b.pathFromRoot("out/host-gen");
+        const gen_configure = b.addSystemCommand(&.{
+            "cmake",                                        "-S",                            vendor_abs, "-B", gen_dir,
+            b.fmt("-DCMAKE_BUILD_TYPE={s}", .{build_type}), "-DTD_GENERATE_SOURCE_FILES=ON",
+        });
+        if (gen_ready) |s| gen_configure.step.dependOn(s);
+        const gen_build = b.addSystemCommand(&.{
+            "cmake",    "--build",                 gen_dir,
+            "--target", "prepare_cross_compiling",
+        });
+        gen_build.step.dependOn(&gen_configure.step);
+        gen_ready = &gen_build.step;
+    }
+
+    // --- Cross configure + build ------------------------------------
+    var configure_argv = std.ArrayList([]const u8).empty;
+    defer configure_argv.deinit(b.allocator);
+    configure_argv.appendSlice(b.allocator, &.{
+        "cmake",                                               "-S",                                           vendor_abs,                                                                   "-B", build_abs,
+        b.fmt("-DCMAKE_TOOLCHAIN_FILE={s}", .{toolchain_abs}), b.fmt("-DCMAKE_BUILD_TYPE={s}", .{build_type}), b.fmt("-DCMAKE_INSTALL_PREFIX={s}", .{b.pathJoin(&.{ out_abs, "install" })}),
+    }) catch @panic("oom");
+    configure_argv.appendSlice(b.allocator, deps_args.items) catch @panic("oom");
+    if (pathExists(b, "/usr/bin/sccache") or pathExists(b, "/usr/local/bin/sccache")) {
+        configure_argv.appendSlice(b.allocator, &.{
+            "-DCMAKE_C_COMPILER_LAUNCHER=sccache",
+            "-DCMAKE_CXX_COMPILER_LAUNCHER=sccache",
+        }) catch @panic("oom");
+    }
+
+    // CMake cannot switch toolchain files in an existing build tree.
+    const cache_file = b.pathJoin(&.{ build_abs, "CMakeCache.txt" });
+    if (pathExists(b, cache_file)) {
+        const cache_text = std.Io.Dir.cwd().readFileAlloc(
+            b.graph.io,
+            cache_file,
+            b.allocator,
+            .limited(1 << 24),
+        ) catch "";
+        const want = b.fmt("CMAKE_TOOLCHAIN_FILE={s}", .{toolchain_abs});
+        if (!std.mem.containsAtLeast(u8, cache_text, 1, want)) {
+            const wipe = b.addSystemCommand(&.{ "rm", "-rf", build_abs });
+            if (gen_ready) |s| wipe.step.dependOn(s);
+            gen_ready = &wipe.step;
+        }
+    }
+
+    const configure = b.addSystemCommand(configure_argv.items);
+    if (gen_ready) |s| configure.step.dependOn(s);
+    if (deps_ready) |ready| configure.step.dependOn(ready);
+
+    const jobs = jobs_opt orelse std.Thread.getCpuCount() catch 4;
+    const build_cmd = b.addSystemCommand(&.{
+        "cmake",                 "--build", build_abs, "--target", "tdjson",
+        b.fmt("-j{d}", .{jobs}),
     });
-    run.has_side_effects = true;
+    build_cmd.step.dependOn(&configure.step);
+    build_cmd.has_side_effects = true;
 
     const build_step = b.step("build", "Build libtdjson for the cross target");
-    build_step.dependOn(&run.step);
-    b.default_step = build_step;
+    build_step.dependOn(&build_cmd.step);
+    b.default_step.dependOn(build_step);
 }

@@ -29,8 +29,12 @@ Why Zig:
 - `cmake/zig-cc`, `zig-c++`, `zig-ar`, `zig-ranlib`, `zig-rc` —
   one-line shims forwarding to `zig cc|c++|ar|ranlib|rc`, plus
   `.cmd` variants for Windows hosts.
-- `scripts/build-target.sh` — fetches the pinned TDLib source,
-  configures with the toolchain, and builds the `tdjson` target.
+- Dependencies come from Zig packages in `build.zig.zon`
+  ([allyourcodebase/zlib](https://github.com/allyourcodebase/zlib)
+  and
+  [allyourcodebase/openssl](https://github.com/allyourcodebase/openssl)).
+  `build.zig` builds them for the triple and installs headers and
+  libraries under `zig-out/` for CMake. There are no shell scripts.
 - `vendor/td/` — pinned TDLib checkout (generated, git-ignored).
 - `out/<triple>/` — per-target build trees (generated, git-ignored).
 
@@ -43,23 +47,23 @@ project follows.
 
 ```sh
 zig build -Dcross-target=x86_64-linux-gnu
-# equivalent to:
-zig/scripts/build-target.sh x86_64-linux-gnu Release
+zig build -Dcross-target=x86_64-windows-gnu
 ```
 
 Requirements: `zig` (0.16+), `cmake`, `ninja` or make, `gperf`,
 `git`, and whatever `TD_GENERATE_SOURCE_FILES` needs on the host.
-OpenSSL and zlib are still taken from the host for the first Linux
-target; see the roadmap below.
+Cross targets build OpenSSL/zlib with Zig (see `build.zig.zon`).
+The Linux host target still uses system OpenSSL/zlib.
 
 ## Status
 
-- [x] Project scaffold (`zig build` entry, toolchain, shims, script)
+- [x] Project scaffold (`zig build` entry, toolchain, shims)
 - [x] `x86_64-linux-gnu` end-to-end build of `libtdjson` (verified
       ELF exports `td_json_client_create`, links system OpenSSL/zlib)
-- [ ] Bundled OpenSSL/zlib built with Zig for true bare-host builds
-- [ ] Cross targets: `aarch64-linux-gnu`, `x86_64-windows-gnu`,
-      `aarch64-macos`, Android (`aarch64-linux-android`, ...)
+- [x] OpenSSL/zlib as Zig package dependencies (built per triple)
+- [ ] `x86_64-windows-gnu` end-to-end build (in progress)
+- [ ] More cross targets: `aarch64-linux-gnu`, `aarch64-macos`,
+      Android (`aarch64-linux-android`, ...)
 - [ ] Feed `out/<triple>/` artifacts into the Dart package
       `binary/<target>/` bundles, replacing per-OS CI builders
 

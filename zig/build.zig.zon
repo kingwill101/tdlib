@@ -3,12 +3,20 @@
     .version = "0.1.0",
     .fingerprint = 0x3219a27f40fe3727,
     .minimum_zig_version = "0.16.0",
-    .dependencies = .{},
+    .dependencies = .{
+        .zlib = .{
+            .url = "git+https://github.com/allyourcodebase/zlib#d3b5519d3b73616a6bfece0712f080029d2a9244",
+            .hash = "zlib-1.3.2-ZZQ7lc8NAAAHm9MDfplvwoesXvk4tVm6VCsiI8KnIbT0",
+        },
+        .libressl = .{
+            .url = "git+https://github.com/allyourcodebase/libressl#8c63fadf71925d74942a847b9a6b3a28930792a3",
+            .hash = "libressl-4.0.0--kqV4FHUAABdqKrbT3i3K-m1m7s_HyZZMMoBpbHjCiNQ",
+        },
+    },
     .paths = .{
         "build.zig",
         "build.zig.zon",
         "cmake",
-        "scripts",
         "README.md",
     },
 }
