@@ -101,8 +101,9 @@ build:
         - &android_source_config_step
           id: configure_source
           type: cmake_configure
+          execution: host
           source_directory: "{{ source.path }}/example/android"
-          build_directory: "{{ work }}/build-native"
+          build_directory: "{{ work }}/host-generators"
           definitions:
             TD_GENERATE_SOURCE_FILES: ON
             TD_ANDROID_JSON: ON
@@ -110,7 +111,9 @@ build:
         - &android_source_build_step
           id: build_source
           type: cmake_build
-          build_directory: "{{ work }}/build-native"
+          execution: host
+          build_directory: "{{ work }}/host-generators"
+          targets: [prepare_cross_compiling]
 
         - &android_openssl_step
           id: build_openssl
@@ -244,6 +247,7 @@ build:
       steps:
         - id: configure_prepare
           type: cmake_configure
+          execution: host
           source_directory: "{{ source.path }}"
           build_directory: "{{ work }}/native-build"
           generator: Ninja
@@ -253,6 +257,7 @@ build:
 
         - id: build_prepare
           type: cmake_build
+          execution: host
           build_directory: "{{ work }}/native-build"
           targets:
             - prepare_cross_compiling
