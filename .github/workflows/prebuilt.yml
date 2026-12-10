@@ -11,10 +11,12 @@ permissions:
   contents: read
 
 jobs:
-  # Zig builds: every target on one Linux host (iOS on macOS for
-  # the Xcode SDK), except Android. Zig ships no Bionic headers
-  # and the Zig OpenSSL recipes assume glibc/x86_64, so Android
-  # keeps the proven native_prebuilt NDK recipes below.
+  # Zig builds: Linux/Windows/macOS on one Linux host. Android
+  # and iOS keep the proven native_prebuilt SDK recipes below:
+  # Zig bundles no Bionic or iOS headers, its OpenSSL recipes
+  # assume glibc/x86_64, and Apple SDK headers hit nullability
+  # errors under the Zig frontend with no flag-injection point
+  # for dependency compiles.
   build:
     strategy:
       fail-fast: false
@@ -32,10 +34,6 @@ jobs:
             dart_target: windows-x64
             runner: ubuntu-latest
             sysroot_kind: none
-          - cross_target: aarch64-ios-none
-            dart_target: ios-arm64
-            runner: macos-15
-            sysroot_kind: ios
     uses: ./.github/workflows/zig-build.yml
     with:
       cross-target: ${{ matrix.cross_target }}
@@ -49,12 +47,18 @@ jobs:
       matrix:
         include:
           - target: android-arm64
+            runner: ubuntu-latest
           - target: android-arm
+            runner: ubuntu-latest
           - target: android-x64
+            runner: ubuntu-latest
           - target: android-ia32
+            runner: ubuntu-latest
+          - target: ios-arm64
+            runner: macos-15
     uses: ./.github/workflows/native-prebuilt-build.yml
     with:
-      runner: ubuntu-latest
+      runner: ${{ matrix.runner }}
       target: ${{ matrix.target }}
 
   package:

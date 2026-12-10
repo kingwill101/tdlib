@@ -67,11 +67,12 @@ headers, so Android targets need an NDK sysroot (future work).
 - [x] `x86_64-windows-gnu` end-to-end build from a Linux host
       (verified PE32+ `libtdjson.dll` with `td_json_*` exports;
       OpenSSL API supplied by LibreSSL, see `build.zig` notes)
-- [ ] CI experiment: `.github/workflows/zig-build.yml` builds
-      Linux/Windows/macOS/iOS with Zig (iOS on a macOS runner with
-      the Xcode SDK sysroot). Android stays on the proven
-      `native_prebuilt` NDK recipes: Zig bundles no Bionic headers
-      and the Zig OpenSSL recipes assume glibc/x86_64. See the
+- [x] CI experiment: `.github/workflows/zig-build.yml` builds
+      Linux/Windows/macOS with Zig on one Linux host (all passing
+      in CI). Android and iOS stay on the proven `native_prebuilt`
+      SDK recipes: Zig bundles no Bionic/iOS headers, its OpenSSL
+      recipes assume glibc/x86_64, and Apple SDK headers hit
+      nullability errors under the Zig frontend. See the
       `feat/zig-ci` PR stacked on the release PR.
 - [ ] More cross targets: `aarch64-linux-gnu`, `aarch64-macos`,
       Android (`aarch64-linux-android`, ...)
