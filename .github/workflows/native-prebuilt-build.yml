@@ -8,9 +8,6 @@ on:
       target:
         required: true
         type: string
-      artifact-name:
-        required: true
-        type: string
 jobs:
   build:
     runs-on: ${{ inputs.runner }}
@@ -22,7 +19,7 @@ jobs:
       CMAKE_CXX_COMPILER_LAUNCHER: sccache
       VCPKG_ROOT: ${{ github.workspace }}/vcpkg
       VCPKG_INSTALLED_DIR: ${{ github.workspace }}/.dart_tool/tdlib-cmake-cache/windows-x64/vcpkg_installed
-      VCPKG_DEFAULT_TRIPLET: x64-windows
+      VCPKG_DEFAULT_TRIPLET: x64-windows-static-md
       VCPKG_DEFAULT_HOST_TRIPLET: x64-windows
     steps:
       - uses: actions/checkout@v4
@@ -161,11 +158,11 @@ jobs:
 
           $zlibHeader = Join-Path `
             $env:VCPKG_INSTALLED_DIR `
-            "x64-windows/include/zlib.h"
+            "x64-windows-static-md/include/zlib.h"
 
           $opensslHeader = Join-Path `
             $env:VCPKG_INSTALLED_DIR `
-            "x64-windows/include/openssl/ssl.h"
+            "x64-windows-static-md/include/openssl/ssl.h"
 
           if (-not (Test-Path $vcpkgExe)) {
             throw "vcpkg.exe was not found: $vcpkgExe"
@@ -189,13 +186,25 @@ jobs:
           Write-Host "VCPKG_INSTALLED_DIR = $env:VCPKG_INSTALLED_DIR"
 
       - name: Resolve Dart dependencies
-        run: dart pub get
+        run: dart pub get --no-example
 
       - name: Build native artifacts
         shell: bash
         env:
           TARGET: ${{ inputs.target }}
-        run: dart run native_prebuilt build --target "$TARGET" --output built-library --from-source
+        run: dart --packages=.dart_tool/package_config.json tool/native_prebuilt.dart bundle --target "$TARGET"
+
+      - name: Load bundled TDLib on the host
+        if: inputs.target == 'windows-x64' || inputs.target == 'macos-arm64'
+        run: dart test test/tdjson_native_test.dart
+
+      - name: Check macOS dependency paths
+        if: inputs.target == 'macos-arm64'
+        run: |
+          otool -L binary/macos-arm64/libtdjson.dylib | tee "$RUNNER_TEMP/tdjson-deps"
+          if grep -E '/(opt/homebrew|usr/local)/' "$RUNNER_TEMP/tdjson-deps"; then
+            exit 1
+          fi
 
       - name: Verify Android binary architecture
         if: startsWith(inputs.target, 'android-')
@@ -205,7 +214,7 @@ jobs:
         run: |
           set -euo pipefail
 
-          LIB="built-library/$TARGET/libtdjson.so"
+          LIB="binary/$TARGET/libtdjson.so"
 
           if [ ! -f "$LIB" ]; then
             echo "Error: Built library not found: $LIB" >&2
@@ -273,6 +282,6 @@ jobs:
       - uses: actions/upload-artifact@v7
         if: success()
         with:
-          name: ${{ inputs.artifact-name }}
-          path: built-library/${{ inputs.target }}/
+          name: ${{ inputs.target }}
+          path: binary/${{ inputs.target }}/
           if-no-files-found: error

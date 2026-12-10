@@ -24,19 +24,7 @@ void main() {
       isTrue,
     );
 
-    expect(File('native_prebuilt.lock.yaml').existsSync(), isTrue);
-    final tagMatch = RegExp(
-      r'^  tag: (\S+)$',
-      multiLine: true,
-    ).firstMatch(config);
-    expect(
-      tagMatch,
-      isNotNull,
-      reason: 'native_prebuilt.yaml must declare a release tag',
-    );
-    expect(
-      File('native_prebuilt.lock.yaml').readAsStringSync(),
-      contains("tag: '${tagMatch!.group(1)}'"),
-    );
+    expect(config, isNot(contains('\nrelease:')));
+    expect(File('native_prebuilt.lock.yaml').existsSync(), isFalse);
   });
 }
