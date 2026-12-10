@@ -1,0 +1,73 @@
+# Shared Zig CMake toolchain. Adapted from mrexodia/zig-cross:
+# https://github.com/mrexodia/zig-cross (see README credits).
+#
+# Include this from a per-triple file named <arch>-<os>-<abi>.cmake,
+# e.g. x86_64-linux-gnu.cmake containing one line:
+#   include(${CMAKE_CURRENT_LIST_DIR}/zig-toolchain.cmake)
+# The triple is inferred from that file's name, or set ZIG_TARGET
+# explicitly with -DZIG_TARGET=<arch>-<os>-<abi>.
+
+include_guard()
+
+if(CMAKE_GENERATOR MATCHES "Visual Studio")
+  message(FATAL_ERROR "Visual Studio generator not supported, use: cmake -G Ninja")
+endif()
+
+if(NOT DEFINED ZIG_TARGET)
+  get_filename_component(PARENT_LIST_DIR "${CMAKE_PARENT_LIST_FILE}" DIRECTORY)
+  string(FIND "${CMAKE_CURRENT_LIST_DIR}" "${PARENT_LIST_DIR}" POS)
+  if(POS EQUAL 0)
+    get_filename_component(ZIG_TARGET "${CMAKE_PARENT_LIST_FILE}" NAME_WLE)
+  endif()
+endif()
+
+if(NOT ZIG_TARGET MATCHES "^([a-zA-Z0-9_]+)-([a-zA-Z0-9_]+)-([a-zA-Z0-9_.]+)$")
+  message(FATAL_ERROR "Expected ZIG_TARGET=<arch>-<os>-<abi>, got: ${ZIG_TARGET}")
+endif()
+
+set(ZIG_ARCH "${CMAKE_MATCH_1}")
+set(ZIG_OS "${CMAKE_MATCH_2}")
+set(ZIG_ABI "${CMAKE_MATCH_3}")
+
+if(ZIG_OS STREQUAL "linux")
+  # Android triples (aarch64-linux-android) also land here for now.
+  # True Android builds need CMAKE_SYSTEM_NAME=Android plus NDK
+  # sysroot handling; see native_prebuilt.yaml recipes.
+  set(CMAKE_SYSTEM_NAME "Linux")
+elseif(ZIG_OS STREQUAL "windows")
+  set(CMAKE_SYSTEM_NAME "Windows")
+elseif(ZIG_OS STREQUAL "macos")
+  set(CMAKE_SYSTEM_NAME "Darwin")
+elseif(ZIG_OS STREQUAL "freestanding")
+  set(CMAKE_SYSTEM_NAME "Generic")
+else()
+  message(FATAL_ERROR "Unknown OS in triple ${ZIG_TARGET}: ${ZIG_OS}")
+endif()
+
+# No CMAKE_SYSTEM_VERSION: setting one flips CMAKE_CROSSCOMPILING
+# even when target == host, which makes TDLib skip its host-side
+# source generation (gperf mime tables, TL generators).
+set(CMAKE_SYSTEM_PROCESSOR "${ZIG_ARCH}")
+
+if(CMAKE_HOST_WIN32)
+  set(SCRIPT_SUFFIX ".cmd")
+else()
+  set(SCRIPT_SUFFIX "")
+endif()
+
+# Compiler-plus-args form: the target travels with the compiler, so
+# the shims stay one-liners and clangd can query the zig driver.
+set(CMAKE_C_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-cc${SCRIPT_SUFFIX}" -target "${ZIG_TARGET}")
+set(CMAKE_CXX_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-c++${SCRIPT_SUFFIX}" -target "${ZIG_TARGET}")
+set(CMAKE_AR "${CMAKE_CURRENT_LIST_DIR}/zig-ar${SCRIPT_SUFFIX}")
+set(CMAKE_RANLIB "${CMAKE_CURRENT_LIST_DIR}/zig-ranlib${SCRIPT_SUFFIX}")
+set(CMAKE_RC_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-rc${SCRIPT_SUFFIX}")
+
+# Cross builds cannot run try_run probes.
+set(CMAKE_TRY_COMPILE_TARGET_TYPE STATIC_LIBRARY)
+
+# Host tools (gperf, etc.) must stay findable on the build machine.
+set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
+set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY BOTH)
+set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE BOTH)
+set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE BOTH)

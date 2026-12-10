@@ -1,0 +1,73 @@
+# tdlib-zig
+
+Attempt to build TDLib (`libtdjson`) for many targets from a single
+host by using Zig as the cross compiler for TDLib's existing CMake
+build.
+
+Why Zig:
+
+- One host builds every target. No per-OS runners or NDK/Xcode
+  installs just to start a cross build.
+- `zig cc`/`zig c++` bundle clang and each target libc, so a triple
+  such as `aarch64-linux-gnu` is a compiler flag, not a sysroot hunt.
+- Zig's on-disk cache plus `sccache` (when present) keep rebuilds
+  across targets fast.
+
+## Layout
+
+- `build.zig` — `zig build` entry point. Options:
+  `-Dcross-target=<triple>` and `-Dbuild-type=<type>`.
+- `cmake/zig-toolchain.cmake` — shared CMake toolchain that maps
+  the triple to `CMAKE_SYSTEM_NAME`/`CMAKE_SYSTEM_PROCESSOR` and
+  points CMake at the Zig shims with `-target <triple>` attached to
+  the compiler. Adapted from
+  [mrexodia/zig-cross](https://github.com/mrexodia/zig-cross) and
+  its [zig.news article](https://zig.news/kristoff/cross-compile-a-c-c-project-with-zig-3599).
+- `cmake/<triple>.cmake` — one-line per-target files (for example
+  `x86_64-linux-gnu.cmake`) that include the shared toolchain. The
+  triple is inferred from the file name.
+- `cmake/zig-cc`, `zig-c++`, `zig-ar`, `zig-ranlib`, `zig-rc` —
+  one-line shims forwarding to `zig cc|c++|ar|ranlib|rc`, plus
+  `.cmd` variants for Windows hosts.
+- `scripts/build-target.sh` — fetches the pinned TDLib source,
+  configures with the toolchain, and builds the `tdjson` target.
+- `vendor/td/` — pinned TDLib checkout (generated, git-ignored).
+- `out/<triple>/` — per-target build trees (generated, git-ignored).
+
+The TDLib revision comes from `source.revision` in
+`../native_prebuilt.yaml`, the same pin the Dart package uses.
+Update that pin with `tool/update_tdlib.dart` as usual and this
+project follows.
+
+## Build
+
+```sh
+zig build -Dcross-target=x86_64-linux-gnu
+# equivalent to:
+zig/scripts/build-target.sh x86_64-linux-gnu Release
+```
+
+Requirements: `zig` (0.16+), `cmake`, `ninja` or make, `gperf`,
+`git`, and whatever `TD_GENERATE_SOURCE_FILES` needs on the host.
+OpenSSL and zlib are still taken from the host for the first Linux
+target; see the roadmap below.
+
+## Status
+
+- [x] Project scaffold (`zig build` entry, toolchain, shims, script)
+- [ ] `x86_64-linux-gnu` end-to-end build of `libtdjson`
+- [ ] Bundled OpenSSL/zlib built with Zig for true bare-host builds
+- [ ] Cross targets: `aarch64-linux-gnu`, `x86_64-windows-gnu`,
+      `aarch64-macos`, Android (`aarch64-linux-android`, ...)
+- [ ] Feed `out/<triple>/` artifacts into the Dart package
+      `binary/<target>/` bundles, replacing per-OS CI builders
+
+## Roadmap notes
+
+- Android and iOS targets need sysroot/NDK and Apple SDK handling
+  on top of the toolchain file. Recipes in `../native_prebuilt.yaml`
+  show the flags those platforms currently require.
+- For fast rebuilds, keep `sccache` available; the build script
+  enables it automatically when found.
+- Once every target builds here, CI can collapse from eight
+  native runners to one Zig host.

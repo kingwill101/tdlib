@@ -103,3 +103,9 @@ release-assets/
 !/binary/*/libtdjson.so
 !/binary/*/libtdjson.dylib
 !/binary/*/tdjson.dll
+
+# Zig cross-compile experiment (zig/)
+zig/vendor/
+zig/out/
+zig/.zig-cache/
+zig/zig-out/

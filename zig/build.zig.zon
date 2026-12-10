@@ -1,0 +1,14 @@
+.{
+    .name = .tdlib_zig,
+    .version = "0.1.0",
+    .fingerprint = 0x3219a27f40fe3727,
+    .minimum_zig_version = "0.16.0",
+    .dependencies = .{},
+    .paths = .{
+        "build.zig",
+        "build.zig.zon",
+        "cmake",
+        "scripts",
+        "README.md",
+    },
+}
