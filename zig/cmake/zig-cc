@@ -1,8 +1,9 @@
 #!/bin/sh
-# TDLib links libtdjson with -Wl,--exclude-libs,ALL (GNU ld).
-# Zig's linker rejects --exclude-libs, so drop the flag here.
-# This only relaxes symbol hiding in the .so; the td_* C API
-# exports are unaffected.
+# C compiler shim: forwards to `zig cc`.
+# - Drops TDLib's -Wl,--exclude-libs,ALL (GNU ld only; zig ld rejects it).
+# - When TD_SYSROOT is set (Android NDK / Apple SDK via build.zig
+#   -Dsysroot), adds SDK search paths Zig lacks by default:
+#   -isysroot for framework/library layout, -isystem for headers.
 n=$#
 i=0
 while [ $i -lt $n ]; do
@@ -20,4 +21,25 @@ while [ $i -lt $n ]; do
     *) set -- "$@" "$a" ;;
   esac
 done
+if [ -n "${TD_SYSROOT:-}" ]; then
+  target=""
+  prev=""
+  for a in "$@"; do
+    if [ "$prev" = "-target" ]; then target=$a; fi
+    prev=$a
+  done
+  case "$target" in
+    aarch64-linux-android) archdir=aarch64-linux-android ;;
+    arm-linux-androideabi) archdir=arm-linux-androideabi ;;
+    x86_64-linux-android) archdir=x86_64-linux-android ;;
+    x86-linux-android) archdir=i686-linux-android ;;
+    *) archdir="" ;;
+  esac
+  extra="-isysroot $TD_SYSROOT -isystem $TD_SYSROOT/usr/include"
+  if [ -n "$archdir" ] && [ -d "$TD_SYSROOT/usr/include/$archdir" ]; then
+    extra="$extra -isystem $TD_SYSROOT/usr/include/$archdir"
+  fi
+  # shellcheck disable=SC2086
+  exec zig cc $extra "$@"
+fi
 exec zig cc "$@"

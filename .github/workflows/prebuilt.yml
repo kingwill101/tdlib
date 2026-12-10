@@ -11,8 +11,10 @@ permissions:
   contents: read
 
 jobs:
-  # Experimental: every target builds on one Linux host with Zig
-  # (zig-build.yml) instead of the per-OS native_prebuilt recipes.
+  # Zig builds: every target on one Linux host (iOS on macOS for
+  # the Xcode SDK), except Android. Zig ships no Bionic headers
+  # and the Zig OpenSSL recipes assume glibc/x86_64, so Android
+  # keeps the proven native_prebuilt NDK recipes below.
   build:
     strategy:
       fail-fast: false
@@ -20,27 +22,43 @@ jobs:
         include:
           - cross_target: x86_64-linux-gnu
             dart_target: linux-x64
+            runner: ubuntu-latest
+            sysroot_kind: none
           - cross_target: aarch64-macos-none
             dart_target: macos-arm64
+            runner: ubuntu-latest
+            sysroot_kind: none
           - cross_target: x86_64-windows-gnu
             dart_target: windows-x64
-          - cross_target: aarch64-linux-android
-            dart_target: android-arm64
-          - cross_target: arm-linux-androideabi
-            dart_target: android-arm
-          - cross_target: x86_64-linux-android
-            dart_target: android-x64
-          - cross_target: x86-linux-android
-            dart_target: android-ia32
+            runner: ubuntu-latest
+            sysroot_kind: none
           - cross_target: aarch64-ios-none
             dart_target: ios-arm64
+            runner: macos-15
+            sysroot_kind: ios
     uses: ./.github/workflows/zig-build.yml
     with:
       cross-target: ${{ matrix.cross_target }}
       dart-target: ${{ matrix.dart_target }}
+      runner: ${{ matrix.runner }}
+      sysroot-kind: ${{ matrix.sysroot_kind }}
+
+  build-android:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: android-arm64
+          - target: android-arm
+          - target: android-x64
+          - target: android-ia32
+    uses: ./.github/workflows/native-prebuilt-build.yml
+    with:
+      runner: ubuntu-latest
+      target: ${{ matrix.target }}
 
   package:
-    needs: build
+    needs: [build, build-android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
