@@ -85,9 +85,10 @@ pub fn build(b: *std.Build) !void {
         return error.InvalidConfiguration;
     };
 
-    // Host target keeps using system OpenSSL/zlib (already proven);
-    // every cross target uses the Zig-built dependencies below.
-    const use_zig_deps = !std.mem.eql(u8, triple, "x86_64-linux-gnu");
+    // Every target uses the Zig-built dependencies below. (The
+    // host target used system OpenSSL/zlib first; Zig deps remove
+    // CI variance from distro library layouts.)
+    const use_zig_deps = true;
 
     var deps_args = std.ArrayList([]const u8).empty;
     defer deps_args.deinit(b.allocator);

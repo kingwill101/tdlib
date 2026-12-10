@@ -32,7 +32,7 @@ jobs:
             dart_target: android-x64
           - cross_target: x86-linux-android
             dart_target: android-ia32
-          - cross_target: aarch64-ios-macabi
+          - cross_target: aarch64-ios-none
             dart_target: ios-arm64
     uses: ./.github/workflows/zig-build.yml
     with:
