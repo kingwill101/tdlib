@@ -1,2 +1,23 @@
 #!/bin/sh
+# TDLib links libtdjson with -Wl,--exclude-libs,ALL (GNU ld).
+# Zig's linker rejects --exclude-libs, so drop the flag here.
+# This only relaxes symbol hiding in the .so; the td_* C API
+# exports are unaffected.
+n=$#
+i=0
+while [ $i -lt $n ]; do
+  a=$1
+  shift
+  i=$((i + 1))
+  case "$a" in
+    -Wl,--exclude-libs* | --exclude-libs=*) ;;
+    --exclude-libs)
+      if [ $i -lt $n ]; then
+        shift
+        i=$((i + 1))
+      fi
+      ;;
+    *) set -- "$@" "$a" ;;
+  esac
+done
 exec zig c++ "$@"

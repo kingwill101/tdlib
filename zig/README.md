@@ -55,7 +55,8 @@ target; see the roadmap below.
 ## Status
 
 - [x] Project scaffold (`zig build` entry, toolchain, shims, script)
-- [ ] `x86_64-linux-gnu` end-to-end build of `libtdjson`
+- [x] `x86_64-linux-gnu` end-to-end build of `libtdjson` (verified
+      ELF exports `td_json_client_create`, links system OpenSSL/zlib)
 - [ ] Bundled OpenSSL/zlib built with Zig for true bare-host builds
 - [ ] Cross targets: `aarch64-linux-gnu`, `x86_64-windows-gnu`,
       `aarch64-macos`, Android (`aarch64-linux-android`, ...)
@@ -63,6 +64,12 @@ target; see the roadmap below.
       `binary/<target>/` bundles, replacing per-OS CI builders
 
 ## Roadmap notes
+
+- The `zig-cc`/`zig-c++` shims drop TDLib's `-Wl,--exclude-libs,ALL`
+  link flag because Zig's linker rejects `--exclude-libs`. Symbol
+  hiding is relaxed; the `td_*` C API exports are unaffected.
+- Output is unstripped (large). Strip before bundling for release,
+  as the `native_prebuilt` recipes do.
 
 - Android and iOS targets need sysroot/NDK and Apple SDK handling
   on top of the toolchain file. Recipes in `../native_prebuilt.yaml`
