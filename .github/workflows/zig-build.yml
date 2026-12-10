@@ -65,10 +65,7 @@ jobs:
 
       - name: Build libtdjson with Zig
         working-directory: zig
-        run: |
-          EXTRA=""
-          if [ -n "${TD_SYSROOT:-}" ]; then EXTRA="-Dsysroot=$TD_SYSROOT"; fi
-          zig build -Dcross-target=${{ inputs.cross-target }} -Dbuild-type=Release $EXTRA
+        run: zig build -Dcross-target=${{ inputs.cross-target }} -Dbuild-type=Release
 
       - name: Stage binary artifact
         run: |

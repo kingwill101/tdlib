@@ -49,6 +49,12 @@ pub fn build(b: *std.Build) !void {
         "CMake build type (Release, RelWithDebInfo, Debug)",
     ) orelse "Release";
     const jobs_opt = b.option(u32, "jobs", "Parallel jobs (0 = CPU count)");
+    // SDK sysroot for targets whose libc headers Zig does not bundle
+    // (Android NDK, Apple SDKs), passed via the TD_SYSROOT env var.
+    // Propagates to every Compile step in the graph (including
+    // dependencies) and to CMake via TD_SYSROOT.
+    const sysroot = b.graph.environ_map.get("TD_SYSROOT");
+    if (sysroot) |s| b.sysroot = s;
 
     // --- TDLib source (pinned by ../native_prebuilt.yaml) ----------
     const config_text = std.Io.Dir.cwd().readFileAlloc(
@@ -247,6 +253,7 @@ pub fn build(b: *std.Build) !void {
     }
 
     const configure = b.addSystemCommand(configure_argv.items);
+    if (sysroot) |s| configure.setEnvironmentVariable("TD_SYSROOT", s);
     if (gen_ready) |s| configure.step.dependOn(s);
     if (deps_ready) |ready| configure.step.dependOn(ready);
 
