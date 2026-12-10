@@ -138,6 +138,15 @@ pub fn build(b: *std.Build) !void {
             b.fmt("-DZLIB_INCLUDE_DIR={s}", .{absDepPath(b, zlib_dep.builder.getInstallPath(.header, ""))}),
             b.fmt("-DZLIB_LIBRARY={s}", .{absDepPath(b, zlib_dep.builder.getInstallPath(.lib, z_lib))}),
         }) catch @panic("oom");
+        if (is_windows) {
+            // LibreSSL needs bcrypt (getentropy), zlib objects carry
+            // UBSan instrumentation from the Zig build, and sockets
+            // need ws2_32. CMake does not know these, so pass them
+            // as shared-linker flags through the zig-c++ driver.
+            deps_args.appendSlice(b.allocator, &.{
+                "-DCMAKE_SHARED_LINKER_FLAGS=-lbcrypt -lws2_32 -fsanitize=undefined",
+            }) catch @panic("oom");
+        }
     }
     // --- Ensure pinned TDLib checkout in vendor/td ------------------
     var source_ready: ?*std.Build.Step = null;

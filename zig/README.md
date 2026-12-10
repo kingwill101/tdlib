@@ -61,7 +61,9 @@ The Linux host target still uses system OpenSSL/zlib.
 - [x] `x86_64-linux-gnu` end-to-end build of `libtdjson` (verified
       ELF exports `td_json_client_create`, links system OpenSSL/zlib)
 - [x] OpenSSL/zlib as Zig package dependencies (built per triple)
-- [ ] `x86_64-windows-gnu` end-to-end build (in progress)
+- [x] `x86_64-windows-gnu` end-to-end build from a Linux host
+      (verified PE32+ `libtdjson.dll` with `td_json_*` exports;
+      OpenSSL API supplied by LibreSSL, see `build.zig` notes)
 - [ ] More cross targets: `aarch64-linux-gnu`, `aarch64-macos`,
       Android (`aarch64-linux-android`, ...)
 - [ ] Feed `out/<triple>/` artifacts into the Dart package
