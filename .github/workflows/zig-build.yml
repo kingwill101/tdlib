@@ -32,6 +32,7 @@ jobs:
           version: 0.16.0
 
       - name: Build libtdjson with Zig
+        working-directory: zig
         run: zig build -Dcross-target=${{ inputs.cross-target }} -Dbuild-type=Release
 
       - name: Stage binary artifact
