@@ -32,6 +32,7 @@ jobs:
           curl -fsSL https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz \
             | tar -xJ -C "$RUNNER_TEMP"
           echo "$RUNNER_TEMP/zig-x86_64-linux-0.16.0" >> "$GITHUB_PATH"
+          export PATH="$RUNNER_TEMP/zig-x86_64-linux-0.16.0:$PATH"
           zig version
 
       - name: Build libtdjson with Zig
