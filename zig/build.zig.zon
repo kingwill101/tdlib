@@ -12,6 +12,10 @@
             .url = "git+https://github.com/allyourcodebase/libressl#8c63fadf71925d74942a847b9a6b3a28930792a3",
             .hash = "libressl-4.0.0--kqV4FHUAABdqKrbT3i3K-m1m7s_HyZZMMoBpbHjCiNQ",
         },
+        .openssl = .{
+            .url = "git+https://github.com/allyourcodebase/openssl#6b318b447c8ff7529e3a2337a1df2a9b4816fee2",
+            .hash = "openssl-3.3.2-TC9C3Ze3ZABaKR5hc8KRnRPhTClKrKQKqTnXTUYkvmSR",
+        },
     },
     .paths = .{
         "build.zig",

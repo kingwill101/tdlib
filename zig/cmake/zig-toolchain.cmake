@@ -34,6 +34,11 @@ if(ZIG_OS STREQUAL "linux")
   # True Android builds need CMAKE_SYSTEM_NAME=Android plus NDK
   # sysroot handling; see native_prebuilt.yaml recipes.
   set(CMAKE_SYSTEM_NAME "Linux")
+  # Debian multiarch: zig cc does not report -print-multiarch, so
+  # tell find_library where system libraries live.
+  if(NOT ZIG_ABI STREQUAL "android")
+    set(CMAKE_LIBRARY_ARCHITECTURE "${ZIG_ARCH}-${ZIG_OS}-${ZIG_ABI}")
+  endif()
 elseif(ZIG_OS STREQUAL "windows")
   set(CMAKE_SYSTEM_NAME "Windows")
 elseif(ZIG_OS STREQUAL "macos" OR ZIG_OS STREQUAL "ios")

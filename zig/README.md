@@ -52,8 +52,11 @@ zig build -Dcross-target=x86_64-windows-gnu
 
 Requirements: `zig` (0.16+), `cmake`, `ninja` or make, `gperf`,
 `git`, and whatever `TD_GENERATE_SOURCE_FILES` needs on the host.
-Cross targets build OpenSSL/zlib with Zig (see `build.zig.zon`).
-The Linux host target still uses system OpenSSL/zlib.
+Cross targets build TLS/zlib with Zig (see `build.zig.zon`):
+LibreSSL provides the OpenSSL API on Windows/macOS/Linux, and the
+OpenSSL package is used on Android/iOS. The Linux host target
+still uses system OpenSSL/zlib. Note: Zig ships no Android Bionic
+headers, so Android targets need an NDK sysroot (future work).
 
 ## Status
 

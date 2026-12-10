@@ -96,45 +96,68 @@ pub fn build(b: *std.Build) !void {
     if (use_zig_deps) {
         const zlib_dep = b.dependency("zlib", .{
             .target = query,
-            .optimize = .Release,
+            .optimize = std.builtin.OptimizeMode.ReleaseFast,
             .pie = true,
         });
-        // OpenSSL via LibreSSL (allyourcodebase/libressl): the AYC
-        // OpenSSL recipe feeds ELF assembly to Windows targets.
-        // LibreSSL provides the libssl/libcrypto APIs TDLib uses.
-        // Assembly is disabled for reliable cross builds.
-        const libressl_dep = b.dependency("libressl", .{
-            .target = query,
-            .optimize = .Release,
-            .@"enable-asm" = false,
-        });
-        // Run the deps' install steps so CMake sees headers/libs
-        // under zig-out/{include,lib}. Chain libressl after zlib.
         const zlib_install = &zlib_dep.builder.install_tls.step;
-        const libressl_install = &libressl_dep.builder.install_tls.step;
         _ = zlib_dep.artifact("z");
-        _ = libressl_dep.artifact("ssl");
-        _ = libressl_dep.artifact("crypto");
-        libressl_install.dependOn(zlib_install);
-        deps_ready = libressl_install;
 
-        // Installed library names differ per OS: Windows uses
-        // <name>.lib, other targets use lib<name>.a.
-        const is_windows = (query.os_tag orelse .linux) == .windows;
-        const ssl_lib = if (is_windows) "ssl.lib" else "libssl.a";
-        const crypto_lib = if (is_windows) "crypto.lib" else "libcrypto.a";
+        // TLS library by OS. LibreSSL (allyourcodebase/libressl)
+        // covers Windows/macOS/Linux but its recipe panics on
+        // Android/iOS ABIs. The AYC OpenSSL recipe feeds ELF
+        // assembly to Windows, but its C fallback works for
+        // Android and iOS arm64.
+        const os_tag = query.os_tag orelse .linux;
+        const is_windows = os_tag == .windows;
+
+        var tls_prefix: []const u8 = undefined;
+        var tls_include: []const u8 = undefined;
+        var ssl_lib_path: []const u8 = undefined;
+        var crypto_lib_path: []const u8 = undefined;
+        var tls_install: *std.Build.Step = undefined;
+
+        const abi_tag = query.abi orelse .none;
+        const is_android = os_tag == .linux and (abi_tag == .android or abi_tag == .androideabi);
+        if (is_android or os_tag == .ios) {
+            const openssl_dep = b.dependency("openssl", .{
+                .target = query,
+                .optimize = std.builtin.OptimizeMode.ReleaseFast,
+            });
+            _ = openssl_dep.artifact("openssl");
+            tls_install = &openssl_dep.builder.install_tls.step;
+            tls_prefix = absDepPath(b, openssl_dep.builder.getInstallPath(.prefix, "."));
+            tls_include = absDepPath(b, openssl_dep.builder.getInstallPath(.header, ""));
+            ssl_lib_path = absDepPath(b, openssl_dep.builder.getInstallPath(.lib, "libopenssl.a"));
+            crypto_lib_path = ssl_lib_path;
+        } else {
+            const libressl_dep = b.dependency("libressl", .{
+                .target = query,
+                .optimize = std.builtin.OptimizeMode.ReleaseFast,
+                .@"enable-asm" = false,
+            });
+            _ = libressl_dep.artifact("ssl");
+            _ = libressl_dep.artifact("crypto");
+            tls_install = &libressl_dep.builder.install_tls.step;
+            tls_prefix = absDepPath(b, libressl_dep.builder.getInstallPath(.prefix, "."));
+            tls_include = absDepPath(b, libressl_dep.builder.getInstallPath(.header, ""));
+            // Installed names differ per OS: Windows <name>.lib,
+            // other targets lib<name>.a.
+            const ssl_lib = if (is_windows) "ssl.lib" else "libssl.a";
+            const crypto_lib = if (is_windows) "crypto.lib" else "libcrypto.a";
+            ssl_lib_path = absDepPath(b, libressl_dep.builder.getInstallPath(.lib, ssl_lib));
+            crypto_lib_path = absDepPath(b, libressl_dep.builder.getInstallPath(.lib, crypto_lib));
+        }
+        tls_install.dependOn(zlib_install);
+        deps_ready = tls_install;
+
         const z_lib = if (is_windows) "z.lib" else "libz.a";
-
-        // Zig 0.16 installs each dependency into its own cache
-        // install root; address headers/libs through those roots.
         const zlib_prefix = absDepPath(b, zlib_dep.builder.getInstallPath(.prefix, "."));
-        const libressl_prefix = absDepPath(b, libressl_dep.builder.getInstallPath(.prefix, "."));
         deps_args.appendSlice(b.allocator, &.{
-            b.fmt("-DCMAKE_PREFIX_PATH={s};{s}", .{ zlib_prefix, libressl_prefix }),
-            b.fmt("-DOPENSSL_ROOT_DIR={s}", .{libressl_prefix}),
-            b.fmt("-DOPENSSL_INCLUDE_DIR={s}", .{absDepPath(b, libressl_dep.builder.getInstallPath(.header, ""))}),
-            b.fmt("-DOPENSSL_SSL_LIBRARY={s}", .{absDepPath(b, libressl_dep.builder.getInstallPath(.lib, ssl_lib))}),
-            b.fmt("-DOPENSSL_CRYPTO_LIBRARY={s}", .{absDepPath(b, libressl_dep.builder.getInstallPath(.lib, crypto_lib))}),
+            b.fmt("-DCMAKE_PREFIX_PATH={s};{s}", .{ zlib_prefix, tls_prefix }),
+            b.fmt("-DOPENSSL_ROOT_DIR={s}", .{tls_prefix}),
+            b.fmt("-DOPENSSL_INCLUDE_DIR={s}", .{tls_include}),
+            b.fmt("-DOPENSSL_SSL_LIBRARY={s}", .{ssl_lib_path}),
+            b.fmt("-DOPENSSL_CRYPTO_LIBRARY={s}", .{crypto_lib_path}),
             b.fmt("-DZLIB_INCLUDE_DIR={s}", .{absDepPath(b, zlib_dep.builder.getInstallPath(.header, ""))}),
             b.fmt("-DZLIB_LIBRARY={s}", .{absDepPath(b, zlib_dep.builder.getInstallPath(.lib, z_lib))}),
         }) catch @panic("oom");
