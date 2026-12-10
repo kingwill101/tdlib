@@ -25,9 +25,18 @@ void main() {
     );
 
     expect(File('native_prebuilt.lock.yaml').existsSync(), isTrue);
+    final tagMatch = RegExp(
+      r'^  tag: (\S+)$',
+      multiLine: true,
+    ).firstMatch(config);
+    expect(
+      tagMatch,
+      isNotNull,
+      reason: 'native_prebuilt.yaml must declare a release tag',
+    );
     expect(
       File('native_prebuilt.lock.yaml').readAsStringSync(),
-      contains("tag: 'tdlib-v1.8.64'"),
+      contains("tag: '${tagMatch!.group(1)}'"),
     );
   });
 }
