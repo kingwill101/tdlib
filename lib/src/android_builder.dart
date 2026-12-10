@@ -1,3 +1,6 @@
+// @ Deprecated: android_builder.dart is legacy. The declarative native_prebuilt.yaml (with NativeToolchainResolver auto toolchain) is now the source of truth.
+// This file remains for reference only and will be removed in a future release.
+// See native_prebuilt.yaml variables + auto ABI injection.
 import 'dart:io';
 
 import 'package:logging/logging.dart';

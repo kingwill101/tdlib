@@ -1,21 +1,23 @@
 # TDLib native_prebuilt configuration.
 # This file is the source of truth for TDLib build recipes.
+# Variables reduce duplication; toolchain/ABI auto-injected via NativeToolchainResolver.
 
-schema: 1
+schema: 2
 package: tdlib2
 asset_name: src/client/platform/io/tdjson_native.dart
 library_stem: tdjson
 link_mode: dynamic_library
 
+variables:
+  openssl_version: OpenSSL_1_1_1w
+  android_api: "24"
+  android_stl: c++_static
+  ios_deployment: "17"
+
 source:
   type: git
   repository: https://github.com/tdlib/td.git
   revision: b04fce43724cbbe58646f8a1966bb8fc9c3c2a6d
-
-release:
-  provider: github
-  repository: kingwill101/tdlib
-  tag: tdlib-v1.8.65
 
 build:
   recipes:
@@ -50,6 +52,7 @@ build:
           build_directory: "{{ work }}/build"
           definitions:
             CMAKE_BUILD_TYPE: Release
+            OPENSSL_USE_STATIC_LIBS: "TRUE"
 
         - id: build
           type: cmake_build
@@ -74,7 +77,7 @@ build:
           definitions:
             CMAKE_BUILD_TYPE: Release
             CMAKE_TOOLCHAIN_FILE: "{{ env.VCPKG_ROOT }}/scripts/buildsystems/vcpkg.cmake"
-            VCPKG_TARGET_TRIPLET: x64-windows
+            VCPKG_TARGET_TRIPLET: x64-windows-static-md
             VCPKG_HOST_TRIPLET: x64-windows
             VCPKG_INSTALLED_DIR: "{{ env.VCPKG_INSTALLED_DIR }}"
             CMAKE_INSTALL_PREFIX: "{{ work }}/install"
@@ -122,7 +125,7 @@ build:
               - "{{ env.ANDROID_SDK_ROOT }}"
               - "{{ env.ANDROID_NDK_VERSION }}"
               - "{{ work }}/openssl"
-              - OpenSSL_1_1_1w
+              - "{{ variables.openssl_version }}"
           working_directory: "{{ source.path }}/example/android"
           needs:
             - build_source
@@ -132,12 +135,9 @@ build:
           source_directory: "{{ source.path }}/example/android"
           build_directory: "{{ work }}/build"
           generator: Ninja
-          toolchain_file: "{{ env.ANDROID_NDK_HOME }}/build/cmake/android.toolchain.cmake"
           definitions:
             CMAKE_BUILD_TYPE: RelWithDebInfo
-            ANDROID_ABI: armeabi-v7a
-            ANDROID_STL: c++_static
-            ANDROID_PLATFORM: android-24
+            # ANDROID_ABI/STL/PLATFORM auto-injected via NativeToolchainResolver
             OPENSSL_ROOT_DIR: "{{ work }}/openssl/armeabi-v7a"
             TD_ANDROID_JSON: ON
           needs:
@@ -176,12 +176,9 @@ build:
           source_directory: "{{ source.path }}/example/android"
           build_directory: "{{ work }}/build"
           generator: Ninja
-          toolchain_file: "{{ env.ANDROID_NDK_HOME }}/build/cmake/android.toolchain.cmake"
           definitions:
             CMAKE_BUILD_TYPE: RelWithDebInfo
-            ANDROID_ABI: arm64-v8a
-            ANDROID_STL: c++_static
-            ANDROID_PLATFORM: android-24
+            # ANDROID_ABI/STL/PLATFORM auto-injected via NativeToolchainResolver
             OPENSSL_ROOT_DIR: "{{ work }}/openssl/arm64-v8a"
             TD_ANDROID_JSON: ON
           needs:
@@ -204,12 +201,9 @@ build:
           source_directory: "{{ source.path }}/example/android"
           build_directory: "{{ work }}/build"
           generator: Ninja
-          toolchain_file: "{{ env.ANDROID_NDK_HOME }}/build/cmake/android.toolchain.cmake"
           definitions:
             CMAKE_BUILD_TYPE: RelWithDebInfo
-            ANDROID_ABI: x86_64
-            ANDROID_STL: c++_static
-            ANDROID_PLATFORM: android-24
+            # ANDROID_ABI/STL/PLATFORM auto-injected via NativeToolchainResolver
             OPENSSL_ROOT_DIR: "{{ work }}/openssl/x86_64"
             TD_ANDROID_JSON: ON
           needs:
@@ -232,12 +226,9 @@ build:
           source_directory: "{{ source.path }}/example/android"
           build_directory: "{{ work }}/build"
           generator: Ninja
-          toolchain_file: "{{ env.ANDROID_NDK_HOME }}/build/cmake/android.toolchain.cmake"
           definitions:
             CMAKE_BUILD_TYPE: RelWithDebInfo
-            ANDROID_ABI: x86
-            ANDROID_STL: c++_static
-            ANDROID_PLATFORM: android-24
+            # ANDROID_ABI/STL/PLATFORM auto-injected via NativeToolchainResolver
             OPENSSL_ROOT_DIR: "{{ work }}/openssl/x86"
             TD_ANDROID_JSON: ON
           needs:
@@ -299,7 +290,7 @@ build:
             CMAKE_BUILD_TYPE: Release
             CMAKE_INSTALL_PREFIX: "{{ work }}/install"
             IOS_PLATFORM: OS
-            IOS_DEPLOYMENT_TARGET: '17'
+            IOS_DEPLOYMENT_TARGET: '{{ variables.ios_deployment }}'
             OPENSSL_FOUND: '1'
             OPENSSL_CRYPTO_LIBRARY: "{{ work }}/python-apple-support/merge/iOS/openssl/lib/libcrypto.a"
             OPENSSL_SSL_LIBRARY: "{{ work }}/python-apple-support/merge/iOS/openssl/lib/libssl.a"
@@ -327,42 +318,11 @@ build:
           primary: "{{ work }}/install/lib/libtdjson.dylib"
 
 artifacts:
-  android-arm:
-    archive: tdlib-android-arm.tar.gz
-    payload:
-      type: dynamic_library
-
-  android-arm64:
-    archive: tdlib-android-arm64.tar.gz
-    payload:
-      type: dynamic_library
-
-  android-x64:
-    archive: tdlib-android-x64.tar.gz
-    payload:
-      type: dynamic_library
-
-  android-ia32:
-    archive: tdlib-android-ia32.tar.gz
-    payload:
-      type: dynamic_library
-
-  linux-x64:
-    archive: tdlib-linux-x64.tar.gz
-    payload:
-      type: dynamic_library
-
-  windows-x64:
-    archive: tdlib-windows-x64.tar.gz
-    payload:
-      type: dynamic_library
-
-  macos-arm64:
-    archive: tdlib-macos-arm64.tar.gz
-    payload:
-      type: dynamic_library
-
-  ios-arm64:
-    archive: tdlib-ios-arm64.tar.gz
-    payload:
-      type: dynamic_library
+  - android-arm
+  - android-arm64
+  - android-x64
+  - android-ia32
+  - linux-x64
+  - windows-x64
+  - macos-arm64
+  - ios-arm64

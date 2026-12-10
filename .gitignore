@@ -94,4 +94,12 @@ example/README.md
 *.lib
 *.exe
 *.pdb
-built-library/*/native_prebuilt.json
+built-library/
+!built-library/.gitkeep
+release-assets/
+!release-assets/.gitkeep
+
+# Include CI-generated target libraries in the pub package.
+!/binary/*/libtdjson.so
+!/binary/*/libtdjson.dylib
+!/binary/*/tdjson.dll

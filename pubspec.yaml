@@ -1,11 +1,11 @@
 name: tdlib2
-version: 1.8.65
+version: 1.8.71
 description: Dart bindings for TDLib with native prebuilts and source-build fallback.
 repository: https://github.com/kingwill101/tdlib
 homepage: https://github.com/kingwill101/tdlib
 issue_tracker: https://github.com/kingwill101/tdlib/issues
 environment:
-  sdk: ">=3.12.0 <4.0.0"
+  sdk: ">=3.13.0 <4.0.0"
 
 dependencies:
   args: ^2.7.0
@@ -15,10 +15,10 @@ dependencies:
   dart_style: ^3.1.9
   ffi: ^2.2.0
   meta: ^1.15.0
-  native_prebuilt: ^0.4.0
+  native_prebuilt: ^0.6.1
   rxdart: ^0.28.0
-  code_assets: ^1.2.0
-  hooks: ^2.0.0
+  code_assets: ^2.2.0
+  hooks: ^2.2.0
   logging: ^1.3.0
 
 dev_dependencies:
