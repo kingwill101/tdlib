@@ -126,11 +126,13 @@ jobs:
         uses: lukka/run-vcpkg@v11
         with:
           vcpkgDirectory: ${{ env.VCPKG_ROOT }}
-          vcpkgGitCommitId: b2cb0da531c2f1f740045bfe7c4dac59f0b2b69c
+          # Tool bootstrap pin. vcpkg.json pins the OpenSSL and zlib ports.
+          vcpkgGitCommitId: 5c1e7166deb9bc7232d5f0719b848c904fdc8a68
           vcpkgJsonGlob: 'vcpkg.json'
           runVcpkgInstall: true
 
       - name: Configure C/C++ compiler cache
+        id: sccache
         uses: mozilla-actions/sccache-action@v0.0.10
 
       - name: Verify native build tools (Linux/macOS)
@@ -271,12 +273,12 @@ jobs:
           echo "Architecture verification passed for $TARGET"
 
       - name: Show compiler cache statistics (Windows)
-        if: always() && inputs.runner == 'windows-latest'
+        if: always() && steps.sccache.outcome == 'success' && inputs.runner == 'windows-latest'
         shell: pwsh
         run: sccache --show-stats
 
       - name: Show compiler cache statistics (Linux/macOS)
-        if: always() && inputs.runner != 'windows-latest'
+        if: always() && steps.sccache.outcome == 'success' && inputs.runner != 'windows-latest'
         run: "${SCCACHE_PATH} --show-stats"
 
       - uses: actions/upload-artifact@v7
