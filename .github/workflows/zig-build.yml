@@ -17,7 +17,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
 
@@ -25,15 +25,11 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            cmake ninja-build gperf libssl-dev zlib1g-dev xz-utils
+            cmake ninja-build gperf libssl-dev zlib1g-dev
 
-      - name: Install Zig 0.16.0
-        run: |
-          curl -fsSL https://ziglang.org/download/0.16.0/zig-x86_64-linux-0.16.0.tar.xz \
-            | tar -xJ -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/zig-x86_64-linux-0.16.0" >> "$GITHUB_PATH"
-          export PATH="$RUNNER_TEMP/zig-x86_64-linux-0.16.0:$PATH"
-          zig version
+      - uses: vercel-labs/setup-zig@v1
+        with:
+          version: 0.16.0
 
       - name: Build libtdjson with Zig
         run: zig build -Dcross-target=${{ inputs.cross-target }} -Dbuild-type=Release
