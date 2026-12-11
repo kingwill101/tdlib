@@ -75,10 +75,15 @@ headers, so Android targets need an NDK sysroot (future work).
       recipes assume glibc/x86_64, and Apple SDK headers hit
       nullability errors under the Zig frontend. See the
       `feat/zig-ci` PR stacked on the release PR.
-- [ ] More cross targets: `aarch64-linux-gnu`, `aarch64-macos`,
-      Android (`aarch64-linux-android`, ...)
-- [ ] Feed `out/<triple>/` artifacts into the Dart package
-      `binary/<target>/` bundles, replacing per-OS CI builders
+- [x] `aarch64-linux-gnu` end-to-end build from an x86_64 host
+      (verified ARM `libtdjson.so` with `td_json_*` exports)
+- [x] `aarch64-macos-none` in CI as `macos-arm64`
+- [ ] Android (`aarch64-linux-android`, ...) with Zig (needs NDK
+      sysroot wiring for dependency compiles; CI uses native recipes)
+- [x] Feed `out/<triple>/` artifacts into the Dart package
+      `binary/<target>/` bundles: the `zig-build` CI workflow stages
+      them for the package job (Android/iOS native recipes stage
+      the same layout)
 
 ## Roadmap notes
 
