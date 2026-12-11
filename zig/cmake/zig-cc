@@ -1,0 +1,76 @@
+#!/bin/sh
+# C compiler shim: forwards to `zig cc`.
+# - Drops TDLib's -Wl,--exclude-libs,ALL (GNU ld only; zig ld rejects it).
+# - When TD_SYSROOT is set (Android NDK / Apple SDK via build.zig
+#   -Dsysroot), adds SDK search paths Zig lacks by default:
+#   -isysroot for framework/library layout, -isystem for headers.
+n=$#
+i=0
+while [ $i -lt $n ]; do
+  a=$1
+  shift
+  i=$((i + 1))
+  case "$a" in
+    -Wl,*--exclude-libs*)
+      # Drop only --exclude-libs and its operand from the comma
+      # list; forward any remaining linker options.
+      rest=${a#-Wl,}
+      out=""
+      skip=0
+      oldIFS=$IFS
+      IFS=,
+      set -f
+      for f in $rest; do
+        if [ "$skip" = 1 ]; then
+          skip=0
+          continue
+        fi
+        case "$f" in
+          --exclude-libs=*) continue ;;
+        esac
+        if [ "$f" = "--exclude-libs" ]; then
+          skip=1
+          continue
+        fi
+        case "$out" in
+          "") out=$f ;;
+          *) out="$out,$f" ;;
+        esac
+      done
+      IFS=$oldIFS
+      set +f
+      if [ -n "$out" ]; then
+        set -- "$@" "-Wl,$out"
+      fi
+      ;;
+    --exclude-libs=*) ;;
+    --exclude-libs)
+      if [ $i -lt $n ]; then
+        shift
+        i=$((i + 1))
+      fi
+      ;;
+    *) set -- "$@" "$a" ;;
+  esac
+done
+if [ -n "${TD_SYSROOT:-}" ]; then
+  target=""
+  prev=""
+  for a in "$@"; do
+    if [ "$prev" = "-target" ]; then target=$a; fi
+    prev=$a
+  done
+  case "$target" in
+    aarch64-linux-android) archdir=aarch64-linux-android ;;
+    arm-linux-androideabi) archdir=arm-linux-androideabi ;;
+    x86_64-linux-android) archdir=x86_64-linux-android ;;
+    x86-linux-android) archdir=i686-linux-android ;;
+    *) archdir="" ;;
+  esac
+  if [ -n "$archdir" ] && [ -d "$TD_SYSROOT/usr/include/$archdir" ]; then
+    set -- "-isystem" "$TD_SYSROOT/usr/include/$archdir" "$@"
+  fi
+  set -- "-isysroot" "$TD_SYSROOT" "-isystem" "$TD_SYSROOT/usr/include" "$@"
+  exec zig cc "$@"
+fi
+exec zig cc "$@"
