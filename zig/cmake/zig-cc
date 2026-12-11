@@ -25,6 +25,9 @@ while [ $i -lt $n ]; do
           skip=0
           continue
         fi
+        case "$f" in
+          --exclude-libs=*) continue ;;
+        esac
         if [ "$f" = "--exclude-libs" ]; then
           skip=1
           continue
