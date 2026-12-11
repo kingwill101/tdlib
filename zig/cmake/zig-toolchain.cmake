@@ -53,9 +53,10 @@ else()
   message(FATAL_ERROR "Unknown OS in triple ${ZIG_TARGET}: ${ZIG_OS}")
 endif()
 
-# No CMAKE_SYSTEM_VERSION: setting one flips CMAKE_CROSSCOMPILING
-# even when target == host, which makes TDLib skip its host-side
-# source generation (gperf mime tables, TL generators).
+# Setting CMAKE_SYSTEM_NAME makes CMAKE_CROSSCOMPILING true even
+# when target == host. That is fine here: build.zig runs TDLib's
+# host generation (prepare_cross_compiling) before configuring, so
+# generated sources already exist when this toolchain is loaded.
 set(CMAKE_SYSTEM_PROCESSOR "${ZIG_ARCH}")
 
 if(CMAKE_HOST_WIN32)
@@ -86,3 +87,12 @@ set(CMAKE_FIND_ROOT_PATH_MODE_PROGRAM NEVER)
 set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY BOTH)
 set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE BOTH)
 set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE BOTH)
+
+# With an SDK sysroot, target dependency searches must resolve
+# inside the SDK, never against incompatible host installations.
+if(DEFINED ENV{TD_SYSROOT})
+  set(CMAKE_SYSROOT "$ENV{TD_SYSROOT}")
+  set(CMAKE_FIND_ROOT_PATH_MODE_LIBRARY ONLY)
+  set(CMAKE_FIND_ROOT_PATH_MODE_INCLUDE ONLY)
+  set(CMAKE_FIND_ROOT_PATH_MODE_PACKAGE ONLY)
+endif()

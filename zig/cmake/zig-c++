@@ -11,7 +11,36 @@ while [ $i -lt $n ]; do
   shift
   i=$((i + 1))
   case "$a" in
-    -Wl,--exclude-libs* | --exclude-libs=*) ;;
+    -Wl,*--exclude-libs*)
+      # Drop only --exclude-libs and its operand from the comma
+      # list; forward any remaining linker options.
+      rest=${a#-Wl,}
+      out=""
+      skip=0
+      oldIFS=$IFS
+      IFS=,
+      set -f
+      for f in $rest; do
+        if [ "$skip" = 1 ]; then
+          skip=0
+          continue
+        fi
+        if [ "$f" = "--exclude-libs" ]; then
+          skip=1
+          continue
+        fi
+        case "$out" in
+          "") out=$f ;;
+          *) out="$out,$f" ;;
+        esac
+      done
+      IFS=$oldIFS
+      set +f
+      if [ -n "$out" ]; then
+        set -- "$@" "-Wl,$out"
+      fi
+      ;;
+    --exclude-libs=*) ;;
     --exclude-libs)
       if [ $i -lt $n ]; then
         shift

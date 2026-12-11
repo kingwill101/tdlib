@@ -40,7 +40,7 @@ jobs:
         if: inputs.runner == 'macos-15'
         run: brew install cmake gperf ninja
 
-      - uses: vercel-labs/setup-zig@v1
+      - uses: vercel-labs/setup-zig@83c1594f26b86da8a9a8ddd9b5ee5f3af0f96943 # v1
         with:
           version: 0.16.0
 

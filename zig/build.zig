@@ -96,6 +96,16 @@ pub fn build(b: *std.Build) !void {
     // CI variance from distro library layouts.)
     const use_zig_deps = true;
 
+    // Android/iOS Zig builds remain experimental: Zig bundles no
+    // Bionic/iOS headers, so dependency compiles need an SDK
+    // sysroot (TD_SYSROOT) and still fail late. CI uses the proven
+    // native_prebuilt recipes for these targets.
+    const early_os = query.os_tag orelse .linux;
+    const early_abi = query.abi orelse .none;
+    if ((early_os == .linux and (early_abi == .android or early_abi == .androideabi)) or early_os == .ios) {
+        std.log.warn("Android/iOS Zig builds are experimental and unsupported in CI; use the native_prebuilt recipes instead", .{});
+    }
+
     var deps_args = std.ArrayList([]const u8).empty;
     defer deps_args.deinit(b.allocator);
 
@@ -187,7 +197,8 @@ pub fn build(b: *std.Build) !void {
         });
         source_ready = &clone.step;
     }
-    if (gitHead(b, vendor_abs) == null or !std.mem.eql(u8, gitHead(b, vendor_abs).?, td_rev)) {
+    const head = gitHead(b, vendor_abs);
+    if (head == null or !std.mem.eql(u8, head.?, td_rev)) {
         const fetch = b.addSystemCommand(&.{
             "git", "-C", vendor_abs, "fetch", "--depth", "1", "origin", td_rev,
         });
