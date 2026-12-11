@@ -204,8 +204,12 @@ pub fn build(b: *std.Build) !void {
     // once with host tools (prepare_cross_compiling), mirroring the
     // TD_GENERATE_SOURCE_FILES flow in native_prebuilt.yaml.
     var gen_ready: ?*std.Build.Step = source_ready;
-    const marker = b.pathJoin(&.{ vendor_abs, "tdutils/generate/auto/mime_type_to_extension.cpp" });
-    if (!pathExists(b, marker)) {
+    // Completion record keyed by revision, touched only after the
+    // whole generation target succeeds. A single generated file
+    // appearing early (or surviving a pin change) must not skip
+    // generation and reuse partial or outdated outputs.
+    const gen_stamp = b.pathFromRoot(b.fmt("out/host-gen/generated-{s}.stamp", .{td_rev}));
+    if (!pathExists(b, gen_stamp)) {
         const gen_dir = b.pathFromRoot("out/host-gen");
         const gen_configure = b.addSystemCommand(&.{
             "cmake",                                        "-S",                            vendor_abs, "-B", gen_dir,
@@ -217,7 +221,9 @@ pub fn build(b: *std.Build) !void {
             "--target", "prepare_cross_compiling",
         });
         gen_build.step.dependOn(&gen_configure.step);
-        gen_ready = &gen_build.step;
+        const stamp = b.addSystemCommand(&.{ "touch", gen_stamp });
+        stamp.step.dependOn(&gen_build.step);
+        gen_ready = &stamp.step;
     }
 
     // --- Cross configure + build ------------------------------------
@@ -244,8 +250,16 @@ pub fn build(b: *std.Build) !void {
             b.allocator,
             .limited(1 << 24),
         ) catch "";
-        const want = b.fmt("CMAKE_TOOLCHAIN_FILE={s}", .{toolchain_abs});
-        if (!std.mem.containsAtLeast(u8, cache_text, 1, want)) {
+        // Cache entries are typed (`NAME:TYPE=value`); compare the
+        // parsed CMAKE_TOOLCHAIN_FILE value with the wanted path.
+        const cached_toolchain: ?[]const u8 = blk: {
+            const marker = "\nCMAKE_TOOLCHAIN_FILE:";
+            const start = (std.mem.indexOf(u8, cache_text, marker) orelse break :blk null) + marker.len;
+            const eq = std.mem.indexOfScalarPos(u8, cache_text, start, '=') orelse break :blk null;
+            const end = std.mem.indexOfScalarPos(u8, cache_text, eq, '\n') orelse cache_text.len;
+            break :blk std.mem.trim(u8, cache_text[eq + 1 .. end], " \t\r");
+        };
+        if (cached_toolchain == null or !std.mem.eql(u8, cached_toolchain.?, toolchain_abs)) {
             const wipe = b.addSystemCommand(&.{ "rm", "-rf", build_abs });
             if (gen_ready) |s| wipe.step.dependOn(s);
             gen_ready = &wipe.step;
@@ -257,7 +271,8 @@ pub fn build(b: *std.Build) !void {
     if (gen_ready) |s| configure.step.dependOn(s);
     if (deps_ready) |ready| configure.step.dependOn(ready);
 
-    const jobs = jobs_opt orelse std.Thread.getCpuCount() catch 4;
+    const cpu_jobs: u32 = std.math.cast(u32, std.Thread.getCpuCount() catch 4) orelse 4;
+    const jobs: u32 = if (jobs_opt) |j| (if (j == 0) cpu_jobs else j) else cpu_jobs;
     const build_cmd = b.addSystemCommand(&.{
         "cmake",                 "--build", build_abs, "--target", "tdjson",
         b.fmt("-j{d}", .{jobs}),

@@ -35,11 +35,10 @@ if [ -n "${TD_SYSROOT:-}" ]; then
     x86-linux-android) archdir=i686-linux-android ;;
     *) archdir="" ;;
   esac
-  extra="-isysroot $TD_SYSROOT -isystem $TD_SYSROOT/usr/include"
   if [ -n "$archdir" ] && [ -d "$TD_SYSROOT/usr/include/$archdir" ]; then
-    extra="$extra -isystem $TD_SYSROOT/usr/include/$archdir"
+    set -- "-isystem" "$TD_SYSROOT/usr/include/$archdir" "$@"
   fi
-  # shellcheck disable=SC2086
-  exec zig cc $extra "$@"
+  set -- "-isysroot" "$TD_SYSROOT" "-isystem" "$TD_SYSROOT/usr/include" "$@"
+  exec zig cc "$@"
 fi
 exec zig cc "$@"

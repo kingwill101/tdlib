@@ -54,15 +54,16 @@ Requirements: `zig` (0.16+), `cmake`, `ninja` or make, `gperf`,
 `git`, and whatever `TD_GENERATE_SOURCE_FILES` needs on the host.
 Cross targets build TLS/zlib with Zig (see `build.zig.zon`):
 LibreSSL provides the OpenSSL API on Windows/macOS/Linux, and the
-OpenSSL package is used on Android/iOS. The Linux host target
-still uses system OpenSSL/zlib. Note: Zig ships no Android Bionic
+OpenSSL package is used on Android/iOS. Linux also uses
+Zig-built LibreSSL/zlib. Note: Zig ships no Android Bionic
 headers, so Android targets need an NDK sysroot (future work).
 
 ## Status
 
 - [x] Project scaffold (`zig build` entry, toolchain, shims)
 - [x] `x86_64-linux-gnu` end-to-end build of `libtdjson` (verified
-      ELF exports `td_json_client_create`, links system OpenSSL/zlib)
+      ELF exports `td_json_client_create`, links Zig-built
+      LibreSSL/zlib)
 - [x] OpenSSL/zlib as Zig package dependencies (built per triple)
 - [x] `x86_64-windows-gnu` end-to-end build from a Linux host
       (verified PE32+ `libtdjson.dll` with `td_json_*` exports;
