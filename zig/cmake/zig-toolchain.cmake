@@ -67,14 +67,11 @@ endif()
 
 # Compiler-plus-args form: the target travels with the compiler, so
 # the shims stay one-liners and clangd can query the zig driver.
-# TD_SYSROOT (set from -Dsysroot by build.zig) points zig cc at SDK
-# headers Zig does not bundle (Android NDK, Apple SDKs).
-set(TD_SYSROOT_ARGS "")
-if(DEFINED ENV{TD_SYSROOT})
-  set(TD_SYSROOT_ARGS --sysroot=$ENV{TD_SYSROOT})
-endif()
-set(CMAKE_C_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-cc${SCRIPT_SUFFIX}" -target "${ZIG_TARGET}" ${TD_SYSROOT_ARGS})
-set(CMAKE_CXX_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-c++${SCRIPT_SUFFIX}" -target "${ZIG_TARGET}" ${TD_SYSROOT_ARGS})
+# TD_SYSROOT (set from -Dsysroot by build.zig) reaches the compiler
+# through CMAKE_SYSROOT below and the wrappers' environment read, so
+# no SDK path is persisted in the cached compiler strings.
+set(CMAKE_C_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-cc${SCRIPT_SUFFIX}" -target "${ZIG_TARGET}")
+set(CMAKE_CXX_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-c++${SCRIPT_SUFFIX}" -target "${ZIG_TARGET}")
 set(CMAKE_AR "${CMAKE_CURRENT_LIST_DIR}/zig-ar${SCRIPT_SUFFIX}")
 set(CMAKE_RANLIB "${CMAKE_CURRENT_LIST_DIR}/zig-ranlib${SCRIPT_SUFFIX}")
 set(CMAKE_RC_COMPILER "${CMAKE_CURRENT_LIST_DIR}/zig-rc${SCRIPT_SUFFIX}")

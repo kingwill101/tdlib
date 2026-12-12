@@ -216,11 +216,13 @@ pub fn build(b: *std.Build) !void {
     // TD_GENERATE_SOURCE_FILES flow in native_prebuilt.yaml.
     var gen_ready: ?*std.Build.Step = source_ready;
     // Completion record keyed by revision, touched only after the
-    // whole generation target succeeds. A single generated file
+    // whole generation target succeeds. It lives inside the vendor
+    // checkout, so deleting the checkout invalidates it too, and a
+    // revision mismatch always regenerates. A single generated file
     // appearing early (or surviving a pin change) must not skip
     // generation and reuse partial or outdated outputs.
-    const gen_stamp = b.pathFromRoot(b.fmt("out/host-gen/generated-{s}.stamp", .{td_rev}));
-    if (!pathExists(b, gen_stamp)) {
+    const gen_stamp = b.pathJoin(&.{ vendor_abs, b.fmt(".zig-generated-{s}.stamp", .{td_rev}) });
+    if (!pathExists(b, gen_stamp) or head == null or !std.mem.eql(u8, head.?, td_rev)) {
         const gen_dir = b.pathFromRoot("out/host-gen");
         const gen_configure = b.addSystemCommand(&.{
             "cmake",                                        "-S",                            vendor_abs, "-B", gen_dir,
