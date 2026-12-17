@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.72
+
+- Add `SharedClientManager` so several handles can share one TDLib client per `database_directory`, and fail immediately with a clear error when a second plain client targets a directory already in use in the same process instead of waiting on TDLib's binlog lock.
+- Time-box the receive drain (4ms budget, delayed backlog rescheduling) so update storms cannot monopolize the calling isolate, and document when to prefer `send()` over synchronous `execute()`.
+
 ## 1.8.71
 
 - Update TDLib bindings to v1.8.71 and bundle TDLib for all eight targets in the pub package using `native_prebuilt` 0.6.1.

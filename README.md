@@ -14,6 +14,8 @@ The packages were combined here and rewritten in some areas.
 - [Features](#features)
 - [Install](#install)
 - [Quick start](#quick-start)
+- [Multiple clients](#multiple-clients)
+- [Not blocking the UI](#not-blocking-the-ui)
 - [Prebuilt binaries](#prebuilt-binaries)
 - [Build from source](#build-from-source)
 - [Build and publish in CI](#build-and-publish-in-ci)
@@ -31,7 +33,7 @@ The packages were combined here and rewritten in some areas.
 
 ```yaml
 dependencies:
-  tdlib2: ^1.8.71
+  tdlib2: ^1.8.72
 ```
 
 
@@ -56,6 +58,60 @@ Future<void> main() async {
   print(result.toJson());
 }
 ```
+
+## Multiple clients
+
+TDLib locks `<database_directory>/td.binlog`, so only one native client may
+use a given `database_directory` at a time. Sharing one directory between
+two native clients is not possible (the second one would wait ~10 seconds
+for TDLib's lock retry loop and then fail with "Can't lock file ... already
+in use"). There are two supported ways to run more than one client:
+
+- **Distinct directories, concurrently.** Each account gets its own
+  `databaseDirectory` (and `filesDirectory`), and each `Client.create()`
+  runs independently in the same process. This is the mode to use for
+  multiple accounts.
+- **One directory, shared client.** When short-lived tasks (for example a
+  fresh client per file download) all need the same account, acquire
+  handles from `SharedClientManager` instead of creating new native
+  clients. The first acquire for a directory creates the underlying client
+  once; later acquires return handles to it, and the client is destroyed
+  when the last handle is released:
+
+```dart
+final manager = SharedClientManager();
+final client = await manager.acquire(
+  databaseDirectory: dbDir,
+  create: () async {
+    final client = Client.create();
+    await client.initialize();
+    await client.send(td.SetTdlibParameters(
+      // ... databaseDirectory: dbDir ...
+    ));
+    return client;
+  },
+);
+await client.send(td.GetCurrentState());
+client.destroy(); // releases this handle; other handles keep working
+```
+
+A second plain `Client.create()` that sends `setTdlibParameters` with a
+`databaseDirectory` already owned by a live client in the same process
+fails immediately with a `TdError` explaining the conflict, instead of
+waiting on TDLib's lock. The check is per process: a second *process*
+pointed at the same directory still hits TDLib's own lock error, so give
+each process its own directory or funnel its work through one process.
+
+## Not blocking the UI
+
+TDLib does its network and database work on its own native threads, and
+the client's receive loop is non-blocking and time-boxed, so awaiting
+`send()` does not stall a Flutter UI isolate. Two things can still stall
+it: `execute()`, which runs synchronously on the calling isolate (use it
+only for the small pure helpers the schema marks "can be called
+synchronously", and `send()` for everything else), and update listeners,
+which run on the isolate that receives them — keep `updates` handlers
+cheap and defer heavy work.
 
 ## Prebuilt binaries
 
