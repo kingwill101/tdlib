@@ -10,6 +10,12 @@ on:
 permissions:
   contents: read
 
+# Cancel superseded runs: a newer push/PR update/tag push to the
+# same ref makes any in-flight prebuilt run for that ref stale.
+concurrency:
+  group: prebuilt-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   # Zig builds: Linux/Windows/macOS on one Linux host. Android
   # and iOS keep the proven native_prebuilt SDK recipes below:

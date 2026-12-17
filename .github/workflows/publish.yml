@@ -8,6 +8,12 @@ on:
 permissions:
   contents: read
 
+# A newer push to the same tag supersedes any run still in
+# flight for it (e.g. after moving a tag to a fix commit).
+concurrency:
+  group: publish-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   prebuilt:
     uses: ./.github/workflows/prebuilt.yml
