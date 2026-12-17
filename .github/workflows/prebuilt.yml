@@ -11,34 +11,58 @@ permissions:
   contents: read
 
 jobs:
+  # Zig builds: Linux/Windows/macOS on one Linux host. Android
+  # and iOS keep the proven native_prebuilt SDK recipes below:
+  # Zig bundles no Bionic or iOS headers, its OpenSSL recipes
+  # assume glibc/x86_64, and Apple SDK headers hit nullability
+  # errors under the Zig frontend with no flag-injection point
+  # for dependency compiles.
   build:
     strategy:
       fail-fast: false
       matrix:
         include:
-          - runner: ubuntu-latest
-            target: linux-x64
-          - runner: macos-15
-            target: macos-arm64
-          - runner: windows-latest
-            target: windows-x64
-          - runner: ubuntu-latest
-            target: android-arm64
-          - runner: ubuntu-latest
-            target: android-arm
-          - runner: ubuntu-latest
-            target: android-x64
-          - runner: ubuntu-latest
-            target: android-ia32
-          - runner: macos-15
-            target: ios-arm64
+          - cross_target: x86_64-linux-gnu
+            dart_target: linux-x64
+            runner: ubuntu-latest
+            sysroot_kind: none
+          - cross_target: aarch64-macos-none
+            dart_target: macos-arm64
+            runner: ubuntu-latest
+            sysroot_kind: none
+          - cross_target: x86_64-windows-gnu
+            dart_target: windows-x64
+            runner: ubuntu-latest
+            sysroot_kind: none
+    uses: ./.github/workflows/zig-build.yml
+    with:
+      cross-target: ${{ matrix.cross_target }}
+      dart-target: ${{ matrix.dart_target }}
+      runner: ${{ matrix.runner }}
+      sysroot-kind: ${{ matrix.sysroot_kind }}
+
+  build-android:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: android-arm64
+            runner: ubuntu-latest
+          - target: android-arm
+            runner: ubuntu-latest
+          - target: android-x64
+            runner: ubuntu-latest
+          - target: android-ia32
+            runner: ubuntu-latest
+          - target: ios-arm64
+            runner: macos-15
     uses: ./.github/workflows/native-prebuilt-build.yml
     with:
       runner: ${{ matrix.runner }}
       target: ${{ matrix.target }}
 
   package:
-    needs: build
+    needs: [build, build-android]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

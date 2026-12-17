@@ -1,0 +1,95 @@
+name: Zig Build
+
+# Builds libtdjson for one cross target from a single Linux host
+# using Zig (see zig/README.md). This replaces the per-OS
+# native_prebuilt recipe builders for the CI experiment.
+on:
+  workflow_call:
+    inputs:
+      cross-target:
+        required: true
+        type: string
+      dart-target:
+        required: true
+        type: string
+      runner:
+        required: false
+        type: string
+        default: ubuntu-latest
+      sysroot-kind:
+        required: false
+        type: string
+        default: none
+
+jobs:
+  build:
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install host build tools (Linux)
+        if: inputs.runner == 'ubuntu-latest'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            cmake ninja-build gperf libssl-dev zlib1g-dev
+
+      - name: Install host build tools (macOS)
+        if: inputs.runner == 'macos-15'
+        run: brew install cmake gperf ninja
+
+      - uses: vercel-labs/setup-zig@83c1594f26b86da8a9a8ddd9b5ee5f3af0f96943 # v1
+        with:
+          version: 0.16.0
+
+      - name: Resolve Android NDK sysroot
+        if: inputs.sysroot-kind == 'android'
+        run: |
+          NDK_HOME="${ANDROID_NDK_HOME:-}"
+          if [ -z "$NDK_HOME" ] && [ -n "${ANDROID_SDK_ROOT:-}" ]; then
+            NDK_HOME="$(ls -d "$ANDROID_SDK_ROOT"/ndk/* 2>/dev/null | sort -V | tail -1)"
+          fi
+          test -n "$NDK_HOME"
+          echo "TD_SYSROOT=$NDK_HOME/toolchains/llvm/prebuilt/linux-x86_64/sysroot" >> "$GITHUB_ENV"
+          echo "Using NDK: $NDK_HOME"
+
+      - name: Resolve iOS SDK sysroot
+        if: inputs.sysroot-kind == 'ios'
+        run: |
+          SDK_PATH="$(xcrun --sdk iphoneos --show-sdk-path)"
+          echo "TD_SYSROOT=$SDK_PATH" >> "$GITHUB_ENV"
+          echo "CPATH=$SDK_PATH/usr/include" >> "$GITHUB_ENV"
+          echo "Using iOS SDK: $SDK_PATH"
+
+      - name: Build libtdjson with Zig
+        working-directory: zig
+        run: zig build -Dcross-target=${{ inputs.cross-target }} -Dbuild-type=Release
+
+      - name: Stage binary artifact
+        run: |
+          set -euo pipefail
+          mkdir -p "binary/${{ inputs.dart-target }}"
+          case "${{ inputs.cross-target }}" in
+            *windows*)
+              src="zig/out/${{ inputs.cross-target }}/build/libtdjson.dll"
+              dest="binary/${{ inputs.dart-target }}/tdjson.dll"
+              ;;
+            *macos*|*ios*)
+              src="zig/out/${{ inputs.cross-target }}/build/libtdjson.dylib"
+              dest="binary/${{ inputs.dart-target }}/libtdjson.dylib"
+              ;;
+            *)
+              src="zig/out/${{ inputs.cross-target }}/build/libtdjson.so"
+              dest="binary/${{ inputs.dart-target }}/libtdjson.so"
+              ;;
+          esac
+          cp -L "$src" "$dest"
+          ls -lh "$dest"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ inputs.dart-target }}
+          path: binary/${{ inputs.dart-target }}/
+          if-no-files-found: error
