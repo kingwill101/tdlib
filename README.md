@@ -33,7 +33,7 @@ The packages were combined here and rewritten in some areas.
 
 ```yaml
 dependencies:
-  tdlib2: ^1.8.71
+  tdlib2: ^1.8.72
 ```
 
 
