@@ -86,6 +86,14 @@ jobs:
               ;;
           esac
           cp -L "$src" "$dest"
+          case "${{ inputs.cross-target }}" in
+            *linux*)
+              # Zig Release ELF builds retain DWARF debug info
+              # (~475 MB); strip it or the pub.dev archive
+              # exceeds the upload size limit.
+              strip --strip-all "$dest"
+              ;;
+          esac
           ls -lh "$dest"
 
       - uses: actions/upload-artifact@v7
